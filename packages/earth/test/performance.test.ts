@@ -315,6 +315,12 @@ describe('earth device detail policy', () => {
       expect(ambient[2]?.[field], field).toBeGreaterThan(ambient[1]?.[field] as number);
     }
     expect(ambient[1]?.detailedCarReach).toBeGreaterThan(ambient[0]?.detailedCarReach as number);
+    // Traffic changes to its models well down the street from Medium up, not at the old 45 m.
+    const low = earthPerformanceTier(1).ambient;
+    const medium = earthPerformanceTier(2).ambient;
+    expect(medium.detailedCarReach).toBeGreaterThanOrEqual(70);
+    expect(medium.detailedCarReach).toBeGreaterThan(low.detailedCarReach as number);
+    expect(ambient[0]?.detailedCarReach).toBeGreaterThan(medium.detailedCarReach as number);
     // Built at the same preset, lit by the same shadows: what differs is how much, how far.
     expect(earthFixedPreset('high')).toBe(earthFixedPreset('ultra'));
   });

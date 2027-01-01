@@ -19,6 +19,7 @@ import {
   type TerrainLinePath,
   type TerrainPoiFeature,
   type TerrainTransportationFeature,
+  terrainWalkReach,
 } from '@bendyline/molen-terrain/kernel';
 import { fnv1a, shortHash } from '../ids';
 import { documentPois, documentRunways, type TransportNetworkDocument, wayDraft } from './doc';
@@ -130,6 +131,10 @@ interface TileRecord {
 
 const DOC_TILE = '*';
 const SIDEWALK_LIFT = 0.14;
+/** Width of the sidewalk the painter infers along a street (its style's `sidewalkWidth`), metres. */
+const SIDEWALK_WIDTH = 1.8;
+/** Metres past a street's edge within which any walk stands for its sidewalks. */
+const WALK_REACH = 4;
 
 /**
  * Signed metres an edge keeps along one curb for parked cars (TransportEdge.parking), or 0:
@@ -619,7 +624,7 @@ export class TransportNetwork implements GraphStore {
         draft.class === 'road' &&
         SIDEWALK_KINDS.has(draft.kind) &&
         !draft.tunnel &&
-        !nearWalk(walkSegments, path, draft.width / 2 + 4);
+        !nearWalk(walkSegments, path, draft.width / 2);
       this.createLanes(edge, draft, inferSidewalks, surface);
       this.edges.set(id, edge);
       record.edges.push(id);
@@ -1118,6 +1123,8 @@ interface SegmentRef {
   az: number;
   bx: number;
   bz: number;
+  /** Metres past a street's edge at which a walk mapped as a sidewalk still is that street's. */
+  sidewalkReach: number;
 }
 
 function segmentIndex(drafts: readonly EdgeDraft[]): Map<string, SegmentRef[]> {
@@ -1126,7 +1133,11 @@ function segmentIndex(drafts: readonly EdgeDraft[]): Map<string, SegmentRef[]> {
     for (let i = 1; i < draft.points.length; i++) {
       const a = draft.points[i - 1] as Point2;
       const b = draft.points[i] as Point2;
-      const seg = { ax: a[0], az: a[1], bx: b[0], bz: b[1] };
+      const sidewalkReach =
+        draft.sidewalk === true
+          ? terrainWalkReach('sidewalk', SIDEWALK_WIDTH) + draft.width / 2
+          : 0;
+      const seg = { ax: a[0], az: a[1], bx: b[0], bz: b[1], sidewalkReach };
       const x0 = dmath.floor(dmath.min(a[0], b[0]) / 32);
       const x1 = dmath.floor(dmath.max(a[0], b[0]) / 32);
       const z0 = dmath.floor(dmath.min(a[1], b[1]) / 32);
@@ -1142,8 +1153,12 @@ function segmentIndex(drafts: readonly EdgeDraft[]): Map<string, SegmentRef[]> {
   return cells;
 }
 
-/** Whether any walk segment lies within `reach` of the path at 25/50/75 %. */
-function nearWalk(cells: Map<string, SegmentRef[]>, path: TerrainLinePath, reach: number): boolean {
+/**
+ * Whether a walk stands for the sidewalks of a street `half` metres from centreline to edge, at
+ * 25/50/75 % of its path: any walk within `WALK_REACH` of its edge, or one mapped as a sidewalk
+ * running beside it (within 30°) across a planting strip, where the painter infers none either.
+ */
+function nearWalk(cells: Map<string, SegmentRef[]>, path: TerrainLinePath, half: number): boolean {
   for (const fraction of [0.25, 0.5, 0.75]) {
     const target = path.length * fraction;
     let i = 1;
@@ -1165,7 +1180,12 @@ function nearWalk(cells: Map<string, SegmentRef[]>, path: TerrainLinePath, reach
           const len2 = dx * dx + dz * dz;
           const u =
             len2 > 0 ? dmath.clamp(((x - seg.ax) * dx + (z - seg.az) * dz) / len2, 0, 1) : 0;
-          if (dmath.hypot(seg.ax + dx * u - x, seg.az + dz * u - z) <= reach) return true;
+          const away = dmath.hypot(seg.ax + dx * u - x, seg.az + dz * u - z) - half;
+          if (away <= WALK_REACH) return true;
+          if (away > seg.sidewalkReach) continue;
+          const along = dmath.abs(dx * (b[0] - a[0]) + dz * (b[1] - a[1]));
+          if (along > 0.86 * dmath.hypot(dx, dz) * dmath.hypot(b[0] - a[0], b[1] - a[1]))
+            return true;
         }
   }
   return false;

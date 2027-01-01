@@ -845,6 +845,15 @@ ancestors, since one ancestor serves up to four children at a time. Layers creat
 `createTerrainPackageSemanticLayers` then reach the package's `maxLevel`; pass `overzoom: false`
 to stop them at the sidecar's levels.
 
+A sidecar can also lack a tile at a level it carries elsewhere. An archive cut to an area keeps
+every tile that touches the area, so its coarse tiles reach kilometers past the edge while their
+finer descendants there do not exist. Such a tile is overzoomed from the nearest coarser one the
+sidecar has, as missing elevation is resampled, so the water, land cover and roads the coarser tile
+showed stay when it refines. It carries the coarser tile's detail: past a regional extract's edge
+there are lakes and main roads, but few or no houses. With `createOverzoomTerrainSemanticSource`
+directly, pass the source's coarsest level as `minLevel` to get this; without it a missing tile
+stays missing. A tile missing at every level down to that one is empty ground.
+
 Basemaps also generalize buildings below their last zoom: Protomaps keeps almost no footprints
 below zoom 15, so a zoom-13 or zoom-14 feature tile shows streets and trees but no houses. A
 package can carry that last zoom separately, often only near where people look, as a building

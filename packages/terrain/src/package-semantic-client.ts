@@ -444,27 +444,36 @@ export async function createTerrainPackageSemanticLayers(
       },
     };
   }
-  // The feature tiles at their own levels: water staging reads a body's outline from them.
-  const nativeFeatures = featuresSource;
-  // Layers may reach past a sidecar's last level; those tiles overzoom its finest tiles.
+  // Layers may reach past a sidecar's last level; those tiles overzoom its finest tiles. Nor does
+  // every sidecar hold all its levels everywhere: an archive cut to an area has coarse tiles that
+  // reach past its edge and no finer ones there. A tile it lacks is drawn from the nearest coarser
+  // one (as elevation is), so refining never takes away what the coarser tile showed.
   const packageMaxLevel = pkg.tileMatrix.maxLevel;
   const reach = (sidecarMax: number): number => (overzoom ? packageMaxLevel : sidecarMax);
   if (overzoom && landcoverSource !== undefined && semantics.landcover !== undefined) {
     landcoverSource = createOverzoomTerrainSemanticSource(
       landcoverSource,
       semantics.landcover.maxLevel,
-      { cacheSize: scaledTileCache(32, decodedTileCache) },
+      {
+        minLevel: semantics.landcover.minLevel,
+        cacheSize: scaledTileCache(32, decodedTileCache),
+      },
     );
   }
   if (overzoom && featuresSource !== undefined && semantics.features !== undefined) {
     featuresSource = createOverzoomTerrainSemanticSource(
       featuresSource,
       semantics.features.maxLevel,
-      { cacheSize: scaledTileCache(32, decodedTileCache) },
+      {
+        minLevel: semantics.features.minLevel,
+        cacheSize: scaledTileCache(32, decodedTileCache),
+      },
     );
   }
   // The feature tiles before the detail streets join the finest of them: water staging levels a
-  // terrain tile's ground from these, which never wait for the streets' own archive.
+  // terrain tile's ground from these, which never wait for the streets' own archive, and reads each
+  // body's outline from them at the sidecar's own levels, with the same tiles standing in for ones
+  // it lacks (each tile of a lake past the sidecar's edge otherwise took a level of its own).
   const groundFeatures = featuresSource;
   // Tiles at the building-detail level or finer take their roads from it (the streets a basemap
   // keeps only at its last zoom), for every reader of the plain road tiles alike: grading, tunnels,
@@ -500,16 +509,16 @@ export async function createTerrainPackageSemanticLayers(
   if (
     waterStages !== undefined &&
     featuresSource !== undefined &&
-    nativeFeatures !== undefined &&
+    groundFeatures !== undefined &&
     semantics.features !== undefined &&
     pkg.features?.layers.includes('water') === true
   ) {
     staging = createTerrainWaterStages({
       // Whole feature tiles, decoded once for every reader that holds them: a separate decode of
       // their water alone was work the decoder worker, a city's bottleneck, did twice.
-      native: nativeFeatures,
+      native: groundFeatures,
       tiles: featuresSource,
-      ...(groundFeatures !== undefined ? { ground: groundFeatures } : {}),
+      ground: groundFeatures,
       pyramid: terrainPyramidDescriptorFromPackage(pkg),
       sourceMinLevel: semantics.features.minLevel,
       sourceMaxLevel: semantics.features.maxLevel,

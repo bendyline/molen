@@ -3,7 +3,9 @@
 // characters with the same pooled figures.
 
 import {
+  FIGURE_FACE_CHANNELS,
   type FigureData,
+  type FigureFaceChannel,
   FigureGeometryCache,
   resolveFigureDescriptor,
 } from '@bendyline/molen-figures/client';
@@ -83,6 +85,76 @@ describe('AmbientFigures for host characters', () => {
     figures.update(crowd, CAMERA, 30, 30);
     figures.update(crowd, CAMERA, 30, 30);
     expect(figures.count).toBe(6);
+  });
+
+  it('shows an expression on a body of its own, eased in, blinking, and eased away', () => {
+    const figures = new AmbientFigures();
+    const plain = draw(figures, [walker()]) as THREE.SkinnedMesh;
+    expect(plain.morphTargetInfluences).toBeUndefined();
+    const at = (ms: number, face: WalkerView['face']): THREE.SkinnedMesh => {
+      figures.update([walker({ face })], CAMERA, (ms * 60) / 1000, 60);
+      let found: THREE.SkinnedMesh | undefined;
+      figures.group.traverseVisible((object) => {
+        if ((object as THREE.SkinnedMesh).isSkinnedMesh) found = object as THREE.SkinnedMesh;
+      });
+      return found as THREE.SkinnedMesh;
+    };
+    const channel = (mesh: THREE.SkinnedMesh, name: FigureFaceChannel): number =>
+      mesh.morphTargetInfluences?.[FIGURE_FACE_CHANNELS.indexOf(name)] as number;
+    const faced = at(1_000, 'happy');
+    expect(faced).not.toBe(plain);
+    expect(faced.geometry).not.toBe(plain.geometry);
+    expect(channel(faced, 'smile')).toBe(0);
+    expect(channel(at(1_060, 'happy'), 'smile')).toBeGreaterThan(0.2);
+    for (let ms = 1_080; ms <= 2_000; ms += 20) at(ms, 'happy');
+    expect(channel(faced, 'smile')).toBeCloseTo(0.75, 2);
+    // A blink now and then, the lids open in between.
+    let closed = 0;
+    let last = 0;
+    for (let ms = 2_020; ms <= 22_000; ms += 20) {
+      const blink = channel(at(ms, 'happy'), 'blink');
+      if (blink > 0.9 && last <= 0.9) closed++;
+      last = blink;
+    }
+    expect(closed).toBeGreaterThanOrEqual(3);
+    expect(closed).toBeLessThanOrEqual(9);
+    // Let go, the face eases back on the same body.
+    for (let ms = 22_020; ms <= 23_000; ms += 20) at(ms, {});
+    expect(at(23_020, {})).toBe(faced);
+    expect(channel(faced, 'smile')).toBe(0);
+    // Somebody else with the same body carries no face.
+    figures.update(
+      [walker({ face: 'happy' }), walker({ id: 'twin' })],
+      CAMERA,
+      (23_040 * 60) / 1000,
+      60,
+    );
+    const twin = figures.bodyOf('twin');
+    let bare = false;
+    twin?.traverse((object) => {
+      const mesh = object as THREE.SkinnedMesh;
+      if (mesh.isSkinnedMesh) bare = mesh.morphTargetInfluences === undefined;
+    });
+    expect(bare).toBe(true);
+    figures.dispose();
+  });
+
+  it('keeps showing the old body until one with a face has its shaders', async () => {
+    let ready: () => void = () => {};
+    const held = new Promise<void>((resolve) => {
+      ready = resolve;
+    });
+    let bodies = 0;
+    const figures = new AmbientFigures(() => (++bodies === 1 ? undefined : held));
+    const plain = draw(figures, [walker()]);
+    expect(draw(figures, [walker({ face: 'cross' })])).toBe(plain);
+    ready();
+    await held;
+    await Promise.resolve();
+    const faced = draw(figures, [walker({ face: 'cross' })]);
+    expect(faced).not.toBe(plain);
+    expect(faced?.morphTargetInfluences).toHaveLength(FIGURE_FACE_CHANNELS.length);
+    figures.dispose();
   });
 
   it('names the body drawn for a walker, while it is on show', () => {

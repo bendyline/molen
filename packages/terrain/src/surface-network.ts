@@ -13,6 +13,7 @@ import type {
   TerrainSemanticTile,
   TerrainTransportationFeature,
 } from './semantic-types';
+import { terrainWalkReach } from './street-frontage';
 import { findSurfaceAlleys, sliceSurfacePath } from './surface-alleys';
 import type { TerrainSurfaceStyle } from './surface-styles';
 import {
@@ -474,19 +475,38 @@ export class SurfaceNetwork {
   }
 
   /**
-   * Whether a mapped footway runs alongside a point: within `radius` of it and within about 30°
-   * of parallel to the direction (dx, dz). Many cities map their sidewalks as separate ways; where
-   * one runs beside a street, the street's own inferred sidewalk on that side would double it.
+   * Whether a mapped footway is a street's sidewalk on one side of a point of its centerline: one
+   * that runs within about 30° of parallel to the street and crosses the normal (nx, nz) there
+   * past the curb, `curb` meters out, and within its reach of it (`terrainWalkReach`). One wholly
+   * under the drawn carriageway is clipped away (`clipPath`), so it stands for nothing.
    */
-  parallelPath(x: number, z: number, dx: number, dz: number, radius: number): boolean {
-    const cx = Math.floor(x / this.cellSize),
-      cz = Math.floor(z / this.cellSize);
+  sidewalkMapped(
+    x: number,
+    z: number,
+    nx: number,
+    nz: number,
+    curb: number,
+    sidewalkWidth: number,
+  ): boolean {
+    const cx = Math.floor((x + nx * curb) / this.cellSize),
+      cz = Math.floor((z + nz * curb) / this.cellSize);
     for (let i = -1; i <= 1; i++)
       for (let j = -1; j <= 1; j++)
         for (const s of this.cells.get(cellKey(cx + i, cz + j)) ?? NO_SEGMENTS) {
           if (s.road.kind !== 'path' || s.road.feature.bridge || s.length < 0.5) continue;
-          const along = Math.abs(((s.b[0] - s.a[0]) * dx + (s.b[1] - s.a[1]) * dz) / s.length);
-          if (along > 0.86 && distanceToSegment(x, z, s) < radius + s.road.width / 2) return true;
+          const sx = s.b[0] - s.a[0],
+            sz = s.b[1] - s.a[1];
+          // Across the normal: the sine of its angle to the way is the cosine of the street's.
+          const across = nx * sz - nz * sx;
+          if (Math.abs(across) < 0.86 * s.length) continue;
+          const qx = s.a[0] - x,
+            qz = s.a[1] - z;
+          const along = (qx * nz - qz * nx) / across;
+          if (along < 0 || along > 1) continue;
+          const gap = (qx * sz - qz * sx) / across - curb,
+            half = s.road.width / 2;
+          if (gap > -half && gap - half < terrainWalkReach(s.road.feature.subclass, sidewalkWidth))
+            return true;
         }
     return false;
   }

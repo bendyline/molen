@@ -745,6 +745,7 @@ const guide = view.actors.add({
 view.actors.setBehaviour(guide, { kind: 'goTo', to: { latitude, longitude, heading } });
 view.actors.lookAt(guide, 'viewer');      // a place, 'viewer', { actor: id }, or null
 view.actors.setIk(guide, { 'hand.r': [-0.25, 1.9, 0.2] }); // a raised hand; null lets go
+view.actors.setExpression(guide, 'happy'); // or { smile: 0.4, browsUp: 0.2 }; null lets go
 view.actors.pose(guide);                  // { latitude, longitude, altitude, heading, speed, mode, behaviour, mounted?, placed }
 view.on('actorchange', ({ id, change, reason }) => {
   // added | arrived | boarded | alighted | stuck | teleported | removed
@@ -761,7 +762,7 @@ until `remove(id)`. A behaviour decides what it does:
 | `{ kind: 'idle' }` | Stands, turning toward its `lookAt` target when that is behind it. The default. |
 | `{ kind: 'wander', around, radius?, on? }` | Strolls within `radius` (default 20 m) of a place, pausing between walks: along the mapped footways (it stands when ambient life is off or no footway is near), or with `on: 'ground'` to spots anywhere on the open ground, as a dog in a park or sheep in a field do; a ground stroll that runs into something picks another spot. An override's actors take `on` where `view.overrides.features.groundWander` is true. |
 | `{ kind: 'follow', target, distance?, jogBeyond?, teleportBeyond? }` | Keeps `distance` (2.5 m) behind the viewer on foot or another actor (`{ actor: id }`), jogs past `jogBeyond` (8 m), and teleports behind the target past `teleportBeyond` (60 m; `Infinity` never). |
-| `{ kind: 'goTo', to, arriveWithin? }` | Walks to a place, emits `arrived` within `arriveWithin` (1 m), then idles facing `to.heading`. |
+| `{ kind: 'goTo', to, arriveWithin?, pace? }` | Walks to a place, emits `arrived` within `arriveWithin` (1 m), then idles facing `to.heading`. `pace` is how fast, m/s: a walk (1.5) unless given, 4 at most, and a jog above a walk. It goes in a straight line: a host that knows a way round sends it point by point. |
 | `{ kind: 'board', vehicle, seat?, force?, running? }` | Walks to the door nearest the seat and sits: `seat` names one, otherwise the first free `passenger` seat. An aircraft is boarded with its engine stopped, or with `running` while it stands on the ground with its engine on (a helicopter under a turning rotor). `force` seats it at once, from anywhere and whatever the vehicle is doing. |
 | `{ kind: 'ride', seat? }` | Sits on a [ride](rides.md)'s seat at once (rides never stop): `seat` names one (an `EarthRideSeat.id`), otherwise the free seat on the viewer's own mount when the viewer rides, then the nearest on that ride, else the free seat nearest the actor. |
 | `{ kind: 'alight' }` | Steps out by the vehicle's exits once it has stopped, then idles; off a ride, stands on the ground under the seat. |
@@ -770,6 +771,21 @@ until `remove(id)`. A behaviour decides what it does:
 left, +y up from its feet, +z ahead), with the way each elbow bends, until it is given `null`: the
 figure's IK, as a set piece's gestures use it (`gestureFrame` in `@bendyline/molen-stage`). Not on an
 actor that sits.
+
+`setExpression(id, expression)` has an actor's face show something, by name or as weights per movement
+([Expressions](figure-looks.md#expressions)): it eases in over about a third of a second, on foot or
+seated, and the actor blinks now and then from then on. `null` eases back to the face its body was
+built with. The face is drawn while the actor is near the camera (within about 100 m), on a body of its
+own with morph targets, about 1 MB each, so give it to whoever the viewer is talking to rather than to
+everyone. A replay shows the faces as built.
+
+`lookAt` a place turns the head toward eye height over the ground there, or to the place's `altitude`
+(metres above the sea) where it has one: up at a tower. Only a point within 30 m turns it, so for
+something across town name a point nearer by on the way to it.
+
+Actors step up curbs and the edge of a lawn beside a pavement, as the viewer does
+(`EARTH_ACTOR_FEATURES.stepRise`, 0.35 m). `EARTH_ACTOR_FEATURES` says what actors can do before a view
+exists: `expressions`, a `goTo`'s `pace`, and that.
 
 `stuck` carries a reason: `blocked` (a goal and no progress for three seconds), `target-mounted`,
 `no-vehicle`, `no-seat`, `moving` (the vehicle has not stopped) or `unreachable`. Each is reported

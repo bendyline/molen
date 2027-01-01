@@ -11,6 +11,10 @@
  * tile without footprints reads mapped residential land as built up; one without land data either
  * cannot tell, and calls everything built up.
  *
+ * Many cities map their sidewalks as ways of their own. Where one runs beside a street it is that
+ * side's sidewalk, and the one the surface would infer at the curb a second copy of it:
+ * `terrainWalkReach` says how far from the curb a mapped way still counts.
+ *
  * Pure (no three.js): exported from `@bendyline/molen-terrain/kernel` for worldgen adapters.
  *
  * Related: surface-client.ts (sidewalks, markings), street-trees.ts (street tree sites).
@@ -35,6 +39,27 @@ export interface TerrainStreetFrontage {
  */
 export function frontageThreshold(category: string): number {
   return /^(trunk|primary|secondary|tertiary)/.test(category) ? 5 : 8;
+}
+
+/**
+ * The widest planting strip, meters, between a street's curb and a way mapped as its sidewalk.
+ * Measured along the built-up streets of Sydney, Seattle, Sammamish, Rome, Kyoto and Amsterdam as
+ * they are drawn, the nearest sidewalk stands 0-6 m behind the curb, and past a low at 7 m come
+ * the sidewalks of other streets and of a divided road's far side.
+ */
+const SIDEWALK_STRIP = 7;
+/** Meters past an inferred sidewalk's place at the curb within which any footway stands for it. */
+const FOOTWAY_MARGIN = 1.48;
+
+/**
+ * Meters from a street's curb to the near edge of a mapped way running beside it, within which
+ * that way is the street's sidewalk on that side, and none is inferred at the curb. A way mapped
+ * as a sidewalk (`subclass`) counts across a planting strip; a plain footway, a cycle track or a
+ * park's path only about where the inferred sidewalk, `sidewalkWidth` wide, would lie.
+ */
+export function terrainWalkReach(subclass: string | undefined, sidewalkWidth: number): number {
+  const beside = sidewalkWidth + FOOTWAY_MARGIN;
+  return subclass === 'sidewalk' ? Math.max(SIDEWALK_STRIP, beside) : beside;
 }
 
 /** The frontage evidence of a semantic tile `tileSize` world units across. */

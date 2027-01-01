@@ -99,28 +99,29 @@ const SPECS = [
 // ambient.ts. Trains count consists: a freight is a few locomotives and a score of cars, drawn
 // far as instanced stand-ins and in full only near the camera. Animals are wildlife, one skinned
 // draw each, with a count of their own: half the pedestrian cap left 4 to 7 of them, the
-// nearest often too far to see. High and Ultra draw more cars in full, as far out as
-// `CAR_MODEL_REACH` reaches.
+// nearest often too far to see. From Medium up, more cars are drawn in full, as many as a busy
+// street holds within `CAR_MODEL_REACH`: at 8 the cap, not the reach, chose which cars had models.
 const AMBIENT = [
   [8, 1, 0, 0, 2, 6, 60, 250, 4, 6],
   [16, 2, 1, 1, 4, 12, 80, 350, 8, 8],
-  [32, 4, 2, 1, 6, 20, 100, 450, 12, 12],
-  [54, 6, 3, 2, 8, 32, 120, 600, 20, 16],
-  [80, 9, 4, 3, 16, 48, 150, 800, 32, 24],
-  [108, 13, 6, 4, 22, 64, 180, 1000, 48, 32],
+  [32, 4, 2, 1, 10, 20, 100, 450, 12, 12],
+  [54, 6, 3, 2, 14, 32, 120, 600, 20, 16],
+  [80, 9, 4, 3, 22, 48, 150, 800, 32, 24],
+  [108, 13, 6, 4, 30, 64, 180, 1000, 48, 32],
 ] as const;
 
 /**
  * Meters within which a car takes its full model, by level: traffic (`detailedCarReach`), parked
  * cars in lots (`parkedCarReach`), and cars parked along a curb (`curbCarReach`), of which a street
  * holds hundreds. At 45 m a car coming down the street changed from its box proxy to its model
- * while it still filled a good part of the screen, from a car's own seat or a chase camera; High
- * and Ultra make the change farther off. Traffic's models are merged (molen-ambient's
+ * while it still filled a good part of the screen, from a car's own seat or a chase camera, and
+ * later still while driving, since a model takes about a second to load; Medium and up make the
+ * change farther off. Traffic's models are merged (molen-ambient's
  * car-merge.ts), some 45 draws each and one for the shadow. A parked car can be boarded, so it keeps
  * its model's hundred and twenty meshes, and casts its shadow from some 17 (vehicles.ts,
  * `castInParts`): only Ultra reaches for them past where Balanced does.
  */
-const CAR_MODEL_REACH = [45, 45, 45, 45, 70, 100] as const;
+const CAR_MODEL_REACH = [45, 45, 70, 90, 120, 160] as const;
 const PARKED_CAR_REACH = [45, 45, 45, 45, 45, 100] as const;
 const CURB_CAR_REACH = [12, 12, 12, 12, 12, 22] as const;
 

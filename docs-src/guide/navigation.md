@@ -70,7 +70,8 @@ scale. Shift sprints.
 ## Walk
 
 `WalkController` is a 1.8 m capsule with gravity, jumping, wall sliding and a 50° walkable-slope
-limit. It integrates at a fixed 120 Hz, so the same input produces the same path at any frame rate.
+limit, and steps up onto anything no more than `WALK_STEP_RISE` (35 cm) above its feet, a curb or a
+doorstep, without a jump. It integrates at a fixed 120 Hz, so the same input produces the same path at any frame rate.
 Its world position is `feet`; render the camera `WALK_EYE_HEIGHT` above it. Collision comes from
 `WalkCollision`, which builds a small bounding-volume tree from the **visible** meshes under a root
 (usually your terrain stream's object) within a neighborhood of the walker: 24 m by default,

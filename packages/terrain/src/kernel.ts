@@ -326,6 +326,7 @@ export {
   createOverzoomTerrainSemanticSource,
   overzoomTerrainSemanticTile,
   type TerrainSemanticOverzoomOptions,
+  type TerrainSemanticOverzoomSourceOptions,
   type TerrainSemanticTileLoader,
 } from './semantic-overzoom';
 export {
@@ -364,6 +365,7 @@ export {
   createStreetFrontage,
   frontageThreshold,
   type TerrainStreetFrontage,
+  terrainWalkReach,
 } from './street-frontage';
 export {
   planStreetTrees,

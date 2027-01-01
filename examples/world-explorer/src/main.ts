@@ -1931,6 +1931,8 @@ async function main(): Promise<void> {
   const levelSteps: Array<() => void> = [];
   // The night lighting's lamp budget, once it exists (it is made after the first level applies).
   let applyNightLampBudget: ((level: number) => void) | undefined;
+  // How near parked cars take their full model, once the vehicles exist (made later still).
+  let applyParkedCarReach: ((level: number) => void) | undefined;
   const applyPerformanceLevel = (staged = false): void => {
     const tier = earthPerformanceTier(performanceLevel);
     if (automaticQuality) quality = tier.quality;
@@ -1983,6 +1985,7 @@ async function main(): Promise<void> {
         ambient?.setBudget(earthPerformanceTier(level).ambient);
         wildlife?.setBudget(earthPerformanceTier(level).ambient);
         harbors?.setBudget(earthPerformanceTier(level).ambient);
+        applyParkedCarReach?.(level);
       },
       () => {
         shadowQuality = shadowsWanted
@@ -2240,6 +2243,14 @@ async function main(): Promise<void> {
     // `?tires=0` leaves no rubber, tracks, smoke or dust.
     ...(params.get('tires') === '0' ? { tireEffects: false as const } : {}),
   });
+  applyParkedCarReach = (level) => {
+    const { parkedCarReach, curbCarReach } = earthPerformanceTier(level).ambient;
+    vehicles.setModelReach({
+      ...(parkedCarReach !== undefined ? { parked: parkedCarReach } : {}),
+      ...(curbCarReach !== undefined ? { crowd: curbCarReach } : {}),
+    });
+  };
+  applyParkedCarReach(automaticQuality ? performanceLevel : earthQualityLevel(quality));
   explorerTrains.attach(vehicles, content.types);
   // The last seconds of play, kept to replay and export as a video: everything in the vehicles'
   // world (the player, cars, aircraft, trains, traffic), plus what each frame showed (see the

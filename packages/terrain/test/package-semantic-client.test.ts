@@ -407,6 +407,71 @@ describe('terrain package semantic layer wiring', () => {
     expect(line?.at(-1)?.[0]).toBeGreaterThanOrEqual(1);
   });
 
+  it('keeps what a coarser tile showed where an archive cut to an area has no finer one', async () => {
+    // Every layer, over ground inside the area's level-5 tile and past the area itself: the finer
+    // tiles there do not exist. They drew bare ground in place of the coarse tile's lake and road.
+    const drawn: Record<string, ReturnType<typeof createEmptyTerrainSemanticTile>> = {};
+    const into = (id: string) => ({
+      visible: true,
+      minLevel: 2,
+      renderer: {
+        createTile(tile: ReturnType<typeof createEmptyTerrainSemanticTile>) {
+          drawn[id] = tile;
+          return undefined;
+        },
+      },
+    });
+    const regional: TerrainTileArchive = {
+      ...archive,
+      getZxy: async (z) => (z <= 5 ? { data: new Uint8Array([1]).buffer } : undefined),
+    };
+    const opened = await createTerrainPackageSemanticLayers(descriptor(), {
+      decoder: {
+        decode: () => {
+          const tile = createEmptyTerrainSemanticTile();
+          const whole = {
+            outer: [
+              [0, 0],
+              [1, 0],
+              [1, 1],
+              [0, 1],
+            ] as [number, number][],
+          };
+          tile.water.push({ class: 'lake', polygons: [whole] });
+          tile.landcover.push({ class: 'wood', polygons: [whole] });
+          tile.transportation.push({
+            class: 'major_road',
+            lines: [
+              [
+                [0, 0.1],
+                [1, 0.1],
+              ],
+            ],
+          });
+          return tile;
+        },
+      },
+      landcoverArchive: regional,
+      featuresArchive: regional,
+      landcoverLayer: into('land'),
+      waterLayer: into('water'),
+      featuresLayer: into('features'),
+    });
+    // Within the sidecar's levels (2 to 8), and past them.
+    for (const level of [6, 8, 10]) {
+      for (const key of Object.keys(drawn)) delete drawn[key];
+      for (const layer of opened.layers)
+        await layer.createTile({
+          address: { level, x: 0, z: 0 },
+          signal: new AbortController().signal,
+        } as TerrainPyramidTileLayerContext);
+      expect(drawn.water?.water).toHaveLength(1);
+      expect(drawn.land?.landcover).toHaveLength(1);
+      expect(drawn.features?.landcover).toHaveLength(1);
+    }
+    expect(drawn.features?.transportation).toHaveLength(0);
+  });
+
   it('hands every reader of the road tiles a street under bridges as an ordinary way', async () => {
     let rendered: ReturnType<typeof createEmptyTerrainSemanticTile> | undefined;
     const opened = await createTerrainPackageSemanticLayers(descriptor(), {

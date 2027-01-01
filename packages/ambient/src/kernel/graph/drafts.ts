@@ -43,6 +43,8 @@ export interface EdgeDraft {
   link: boolean;
   speed?: number;
   name?: string;
+  /** A walk mapped as a street's sidewalk. */
+  sidewalk?: true;
   /**
    * Metres along each parking curb kept for cars (molen-terrain's `curbParkingReserve`): the
    * painter parks there, and the road's lanes keep to the rest of the carriageway.
@@ -415,6 +417,9 @@ function prepareTile(input: TileDraftInput, options: FeatureDraftOptions): Prepa
       tunnel: feature.tunnel === true,
       link: isTransportLink(feature),
       ...(feature.name !== undefined ? { name: feature.name } : {}),
+      ...(classified.class === 'walk' && feature.subclass === 'sidewalk'
+        ? { sidewalk: true as const }
+        : {}),
       ...(parkingReserve > 0
         ? {
             parkingReserve,

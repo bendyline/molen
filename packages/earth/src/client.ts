@@ -30,15 +30,18 @@ export {
   mapOverrideFrame,
   mapOverridePoint,
 } from '@bendyline/molen-worldgen-earth/kernel';
-export type {
-  EarthActorBehaviour,
-  EarthActorChange,
-  EarthActorIk,
-  EarthActorLookTarget,
-  EarthActorPose,
-  EarthActorSettings,
-  EarthActorSpec,
-  EarthActors,
+export {
+  EARTH_ACTOR_FEATURES,
+  type EarthActorBehaviour,
+  type EarthActorChange,
+  type EarthActorExpression,
+  type EarthActorFeatures,
+  type EarthActorIk,
+  type EarthActorLookTarget,
+  type EarthActorPose,
+  type EarthActorSettings,
+  type EarthActorSpec,
+  type EarthActors,
 } from './client/actors';
 export {
   EarthAircraft,

@@ -232,6 +232,8 @@ function appendAreaFringe(
 const PAVING_OVERLAP = 0.3;
 /** Meters between the stations along a street at which its sidewalks are decided. */
 const SIDEWALK_STATION = 10;
+/** Meters between the stations at which a street looks for a sidewalk mapped beside it. */
+const MAPPED_WALK_STATION = 5;
 /** Meters between the stations at which a two-lane road's passing zones are decided. */
 const PASSING_STATION = 5;
 /** Meters above its lift on the ground at which a junction's roads no longer stand on the ground. */
@@ -470,6 +472,28 @@ export function createTerrainSurfaceObject(
   const sidewalkAt = (road: SurfaceRoad, distance: number): boolean =>
     walkable(road) && builtAt(road, distance);
   const sidewalked = (road: SurfaceRoad): boolean => walkable(road) && urbanRoad(road);
+  /**
+   * Per station along a street's `side` (-1 or 1, as its offsets), whether its sidewalk there is
+   * mapped as a way of its own. A mapped sidewalk turns off at each corner and may break at a
+   * driveway: gaps of up to 30 m are closed, or each would get a stub of inferred sidewalk.
+   */
+  const mappedSidewalk = (road: SurfaceRoad, side: number): Uint8Array => {
+    const stations = new Uint8Array(Math.ceil(road.path.length / MAPPED_WALK_STATION) + 1);
+    for (let i = 0; i < stations.length; i++) {
+      const p = sampleTerrainLine(road.path, Math.min(road.path.length, i * MAPPED_WALK_STATION));
+      const mapped = network.sidewalkMapped(
+        p.x,
+        p.z,
+        -p.dz * side,
+        p.dx * side,
+        road.width / 2,
+        style.sidewalkWidth,
+      );
+      stations[i] = mapped ? 1 : 0;
+    }
+    settleRuns(stations, 2, 2, 0);
+    return stations;
+  };
   // Asphalt condition by class: busy roads are resurfaced, side streets and alleys wait.
   const wearOf = (road: SurfaceRoad): TerrainRoadWear => {
     if (road.kind === 'service') return 3;
@@ -1426,6 +1450,7 @@ export function createTerrainSurfaceObject(
         points.every((p) => !network.occupied(p[0], p[1], 0.25, road) && !blocked(p[0], p[1]));
       for (const sign of [-1, 1]) {
         const start = edges.vertexCount;
+        const mapped = mappedSidewalk(road, sign);
         band(
           edges,
           road,
@@ -1437,19 +1462,10 @@ export function createTerrainSurfaceObject(
             surface: TERRAIN_SURFACE_KIND.sidewalk,
             fray: 'outer',
           },
-          (points, distance) => {
-            if (!clear(points, distance)) return false;
-            // A sidewalk mapped as its own way beside the street replaces this one (the curb
-            // stays), leaving the planting strip between them.
-            const along = sampleTerrainLine(road.path, distance);
-            let cx = 0,
-              cz = 0;
-            for (const p of points) {
-              cx += p[0] / points.length;
-              cz += p[1] / points.length;
-            }
-            return !network.parallelPath(cx, cz, along.dx, along.dz, style.sidewalkWidth / 2 + 1.3);
-          },
+          // A sidewalk mapped as its own way beside the street replaces this one (the curb
+          // stays), leaving the planting strip between them.
+          (points, distance) =>
+            mapped[Math.round(distance / MAPPED_WALK_STATION)] !== 1 && clear(points, distance),
         );
         // Where a driveway, footway or paved lot crosses its lawn side, that edge meets paving.
         edges.unfraySince(start, (x, z) => !overPaving(x, z, road));

@@ -111,6 +111,7 @@ export {
   WALK_EYE_HEIGHT,
   WALK_PLACEMENT_RADIUS,
   WALK_SPEED,
+  WALK_STEP_RISE,
   WALK_WATER_HYSTERESIS,
   WalkController,
   type WalkInput,

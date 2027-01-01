@@ -186,4 +186,73 @@ describe('semantic overzoom', () => {
     aborted.abort();
     expect(await source.load(child(0, 0), aborted.signal)).toBeUndefined();
   });
+
+  describe('with a tile the source lacks', () => {
+    /** An archive cut to an area: level 13's tile reaches past the edge; only `held` is finer. */
+    const cut = (held: readonly string[], levels: { min: number; max: number }) => {
+      const loads: string[] = [];
+      const source = createOverzoomTerrainSemanticSource(
+        {
+          async load(address) {
+            const key = `${address.level}/${address.x}/${address.z}`;
+            loads.push(key);
+            return held.includes(key) ? sample() : undefined;
+          },
+        },
+        levels.max,
+        { minLevel: levels.min },
+      );
+      return { loads, source };
+    };
+    const signal = new AbortController().signal;
+
+    it('draws it from the nearest coarser tile, at and past the finest level', async () => {
+      const { source } = cut(['13/10/20', '14/20/40'], { min: 8, max: 15 });
+      // Inside the area the archive's own tile answers, unscaled.
+      expect((await source.load(child(0, 0), signal))?.buildings).toHaveLength(2);
+      // Past the edge, what the coarser tile showed there stays.
+      const past = await source.load(child(1, 0), signal);
+      expect(past).toEqual(overzoomTerrainSemanticTile(sample(), parent, child(1, 0)));
+      expect(past?.water).toHaveLength(1);
+      for (const level of [15, 16]) {
+        const scale = 2 ** (level - 13);
+        const address = { level, x: 11 * scale - 1, z: 20 * scale };
+        expect(await source.load(address, signal)).toEqual(
+          overzoomTerrainSemanticTile(sample(), parent, address),
+        );
+      }
+    });
+
+    it('stays missing with nothing coarser to draw it from', async () => {
+      const { loads, source } = cut([], { min: 12, max: 14 });
+      expect(await source.load(child(1, 1), signal)).toBeUndefined();
+      expect(loads).toEqual(['14/21/41', '13/10/20', '12/5/10']);
+    });
+
+    it('stays missing when the source does not say how coarse it goes', async () => {
+      const source = createOverzoomTerrainSemanticSource(
+        { load: async (address) => (address.level === 13 ? sample() : undefined) },
+        14,
+      );
+      expect(await source.load(child(0, 0), signal)).toBeUndefined();
+    });
+
+    it('does not read a coarser tile for a load cancelled meanwhile', async () => {
+      const controller = new AbortController();
+      const loads: number[] = [];
+      const source = createOverzoomTerrainSemanticSource(
+        {
+          async load(address) {
+            loads.push(address.level);
+            controller.abort();
+            return undefined;
+          },
+        },
+        14,
+        { minLevel: 8 },
+      );
+      expect(await source.load(child(0, 0), controller.signal)).toBeUndefined();
+      expect(loads).toEqual([14]);
+    });
+  });
 });

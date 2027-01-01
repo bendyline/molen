@@ -49,6 +49,8 @@ function tileAt(
   size: number,
   extra: {
     footway?: number;
+    /** What the way at `footway` is mapped as (default a plain footway). */
+    walk?: string;
     pois?: TerrainSemanticTile['pois'];
     name?: string;
     /** Meters from Elm's centerline to the house fronts (default 13). */
@@ -92,7 +94,7 @@ function tileAt(
   if (extra.footway !== undefined)
     transportation.push({
       class: 'path',
-      subclass: 'footway',
+      subclass: extra.walk ?? 'footway',
       lines: [
         clipLine(
           [
@@ -267,6 +269,26 @@ describe('planStreetTrees', () => {
     for (const [, z] of south) {
       expect(z - STREET_Z).toBeGreaterThan(3.3);
       expect(z - STREET_Z).toBeLessThan(4.7);
+    }
+  });
+
+  it('has a wide strip to itself beside a mapped sidewalk, and shares it with an inferred one', () => {
+    const origin: [number, number] = [0, 0];
+    // A way 9 m south of the centerline, its edge 4.8 m behind the curb. Mapped as a sidewalk it is
+    // the street's own, and the row stands midway from the curb (3.18 m) to it (7.8 m). Beside a
+    // plain footway the surface draws its own sidewalk too, and the row stands between the two.
+    for (const [walk, middle] of [
+      ['sidewalk', 5.49],
+      ['footway', 6.39],
+    ] as const) {
+      const sites = planStreetTrees(
+        tileAt(origin, 400, { footway: 9, walk }),
+        { tileSize: 400, origin },
+        { rows: 1, fill: 1 },
+      );
+      const south = world(sites, origin).filter(([, z]) => z > STREET_Z && z < STREET_Z + 10);
+      expect(south.length).toBeGreaterThan(10);
+      for (const [, z] of south) expect(z - STREET_Z).toBeCloseTo(middle, 2);
     }
   });
 

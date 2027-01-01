@@ -59,6 +59,7 @@ import type { SurfaceSign } from './surface-sign-mesh';
 import { appendTerrainSignalLenses, type TerrainSignalHead } from './surface-signals';
 import type { TerrainParkedVehicle, TerrainSurfaceOptions } from './surface-styles';
 import { tagTerrainObject } from './tagged-objects';
+import { type TerrainWorkerErrorEvent, terrainWorkerLost } from './worker-errors';
 
 export type TerrainSurfaceWorker = TerrainLandcoverWorker;
 
@@ -342,7 +343,11 @@ export function createTerrainSurfaceWorkerBridge(
   let active: Job | undefined;
   let nextId = 1;
   let disposed = false;
+  /** Set once the worker is lost (see worker-errors.ts). */
   let failure: Error | undefined;
+  let answered = false;
+  /** Send the fonts and shields whether or not they were sent: what the worker kept is unknown. */
+  let resend = false;
   let sentFonts: FontLibrary | undefined;
   let sentShields: TerrainRouteShieldLibrary | undefined;
   /** The fleets the worker has, by the host's list. */
@@ -399,13 +404,14 @@ export function createTerrainSurfaceWorkerBridge(
           height: heightfield.heightRange,
         },
         options,
-        ...(fonts !== sentFonts ? { fontUpdate: { fonts } } : {}),
-        ...(routeShields !== sentShields ? { shieldUpdate: { routeShields } } : {}),
+        ...(resend || fonts !== sentFonts ? { fontUpdate: { fonts } } : {}),
+        ...(resend || routeShields !== sentShields ? { shieldUpdate: { routeShields } } : {}),
         ...(fleet ? { fleet } : {}),
       };
       active = job;
       try {
         worker.postMessage(request, [request.ground.samples.buffer]);
+        resend = false;
         sentFonts = fonts;
         sentShields = routeShields;
         if (parkedVehicles && fleet?.vehicles) rememberFleet(sentFleets, parkedVehicles, fleet.id);
@@ -420,6 +426,7 @@ export function createTerrainSurfaceWorkerBridge(
   const receive = (event: { data?: unknown }): void => {
     const result = event.data as Result;
     const job = active;
+    answered = true;
     if (!job || result.id !== job.id) return;
     active = undefined;
     job.cleanup();
@@ -535,14 +542,23 @@ export function createTerrainSurfaceWorkerBridge(
     markTerrainSurfaceDetail(group);
     return group;
   };
-  const fail = (event: { message?: string }): void => {
-    failure = new Error(event.message ?? 'Terrain surface worker failed');
-    for (const job of [...(active ? [active] : []), ...queue]) {
-      job.cleanup();
-      job.reject(failure);
-    }
+  const fail = (event: TerrainWorkerErrorEvent): void => {
+    const error = new Error(event.message ?? 'Terrain surface worker failed');
+    const failed = active ? [active] : [];
     active = undefined;
-    queue.length = 0;
+    if (terrainWorkerLost(event, answered)) {
+      failure = error;
+      failed.push(...queue.splice(0));
+    } else {
+      // The exception may have come before it kept what the job carried.
+      resend = true;
+      sentFleets.clear();
+    }
+    for (const job of failed) {
+      job.cleanup();
+      job.reject(error);
+    }
+    pump();
   };
   worker.addEventListener('message', receive);
   worker.addEventListener('error', fail);
