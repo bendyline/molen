@@ -14,6 +14,7 @@ import {
 } from '../../src/client/stand-geometry';
 import {
   STAND_BEND,
+  STAND_EDGE,
   STAND_MASK,
   STAND_SLOPE,
   standDepthMaterial,
@@ -427,7 +428,7 @@ describe('stand objects', () => {
           const mask = own && mesh.geometry.getAttribute(STAND_MASK).getX(i);
           for (let v = 0; v < position.count; v++) {
             // Bark and leaves alone: the shade under a patch's trees is no plant's.
-            if (own && (own.getZ(v) % 1 === 0 || ((mask >>> own.getZ(v)) & 1) === 0)) continue;
+            if (own && (own.getZ(v) % 1 < 0.1 || ((mask >>> own.getZ(v)) & 1) === 0)) continue;
             foot.set(own?.getX(v) ?? 0, 0, own?.getY(v) ?? 0).applyMatrix4(matrix);
             at.fromBufferAttribute(position, v).applyMatrix4(matrix);
             add(foot.x, foot.z);
@@ -541,7 +542,7 @@ describe('stand material', () => {
       shader as unknown as THREE.WebGLProgramParametersWithUniforms,
       undefined as unknown as THREE.WebGLRenderer,
     );
-    for (const name of [STAND_MASK, STAND_SLOPE, STAND_BEND, STAND_FOOT_ATTRIBUTE])
+    for (const name of [STAND_MASK, STAND_EDGE, STAND_SLOPE, STAND_BEND, STAND_FOOT_ATTRIBUTE])
       expect(shader.vertexShader).toMatch(new RegExp(`attribute \\w+ ${name};`));
     expect(shader.vertexShader).toContain('transformed.y += standRise');
     expect(shader.fragmentShader).toContain('standLeaves( vMapUv, standCut )');

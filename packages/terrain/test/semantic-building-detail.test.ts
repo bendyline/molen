@@ -695,6 +695,8 @@ describe('building detail in a terrain package', () => {
       .find((layer) => layer.category === 'human-feature')
       ?.createTile({
         address: { level: 10, x: 3, z: 3 },
+        origin: [0, 0],
+        tileSize: 256,
         signal: new AbortController().signal,
       } as TerrainPyramidTileLayerContext);
     expect(rendered?.buildings.map((b) => b.id).sort()).toEqual(['h6-6', 'h6-7', 'h7-6', 'h7-7']);
@@ -747,6 +749,8 @@ describe('building detail in a terrain package', () => {
       .find((layer) => layer.category === 'human-feature')
       ?.createTile({
         address: { level: 10, x: 3, z: 3 },
+        origin: [0, 0],
+        tileSize: 256,
         signal: new AbortController().signal,
       } as TerrainPyramidTileLayerContext);
     expect(rendered?.buildings.map((b) => b.id)).toEqual(['merged']);
@@ -875,6 +879,8 @@ describe('building detail in a terrain package', () => {
         .find((layer) => layer.category === 'human-feature')
         ?.createTile({
           address: { level, x: 6, z: 6 },
+          origin: [0, 0],
+          tileSize: 256,
           signal: new AbortController().signal,
         } as TerrainPyramidTileLayerContext);
       return rendered?.transportation.map((road) => road.name);
@@ -959,6 +965,8 @@ describe('building detail in a terrain package', () => {
     });
     const context = {
       address: { level: 10, x: 3, z: 3 },
+      origin: [0, 0],
+      tileSize: 256,
       signal: new AbortController().signal,
     } as TerrainPyramidTileLayerContext;
     await opened.layers.find((layer) => layer.category === 'hydrology')?.createTile(context);
@@ -1019,6 +1027,8 @@ describe('building detail in a terrain package', () => {
       .find((layer) => layer.category === 'classification')
       ?.createTile({
         address: { level: reason === 'depth-limited' ? 8 : 10, x: 3, z: 3 },
+        origin: [0, 0],
+        tileSize: 256,
         signal: new AbortController().signal,
       } as TerrainPyramidTileLayerContext);
     expect(rendered?.buildings.map((b) => b.id)).toEqual(['merged']);

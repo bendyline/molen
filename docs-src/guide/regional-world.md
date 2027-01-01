@@ -423,6 +423,7 @@ The Earth binding decides what grows grass from what the ground is painted as:
 | --- | --- |
 | `grass`, `park`, `garden`, `cemetery` | Mown turf, 15 cm |
 | `aerodrome` | Airfield grass, 26 cm |
+| `verge` (beside [country roads](surface-rendering.md#roadsides)) | Roadside grass, 22 cm, unless the region's grass is sand |
 | `meadow`, `grassland` | Standing grass, 50 cm |
 | `orchard`, `wetland` | Rough grass and marsh tussocks |
 | `open_ground`, `residential`, `scrub`, `heath` | Grass only where the region paints them green |

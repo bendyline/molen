@@ -153,6 +153,8 @@ const BUILT_SHARE = 0.35;
 const WALK = 2;
 /** World units a widened street leaves between its asphalt and that of a way beside it. */
 const BESIDE_GAP = 0.4;
+/** World units two carriageways of a divided road leave between them as they widen: its median. */
+const MEDIAN = 1.5;
 /** How far to each side of its line a street looks for a way running beside it. */
 const BESIDE_REACH = 14;
 /** A way this near a street's line is the street itself, or crosses it there. */
@@ -474,11 +476,14 @@ class Beside {
   readonly edges: Float64Array;
   /** Each edge's half width: what a street beside it keeps clear of its line. */
   readonly halves: Float64Array;
+  /** 1 where the edge's way is one-way: perhaps the other carriageway. */
+  readonly oneWay: Uint8Array;
   readonly grid: BoxGrid;
 
   constructor(features: readonly TerrainTransportationFeature[], tileSize: number) {
     const edges: number[] = [];
     const halves: number[] = [];
+    const oneWay: number[] = [];
     for (const feature of features) {
       const kind = transportKind(feature);
       // Rails run in the street (a tram's), and other layers over or under it.
@@ -491,10 +496,12 @@ class Beside {
           const b = line[i] as TerrainSemanticPoint;
           edges.push(a[0] * tileSize, a[1] * tileSize, b[0] * tileSize, b[1] * tileSize);
           halves.push(half);
+          oneWay.push(kind === 'street' && feature.oneway === true ? 1 : 0);
         }
     }
     this.edges = Float64Array.from(edges);
     this.halves = Float64Array.from(halves);
+    this.oneWay = Uint8Array.from(oneWay);
     const boxes = new Float64Array(edges.length);
     for (let k = 0; k < edges.length; k += 4) {
       boxes[k] = Math.min(edges[k] as number, edges[k + 2] as number);
@@ -508,9 +515,12 @@ class Beside {
   /**
    * Half the width a street has from (x, z) along its unit normal (nx, nz) before it meets the
    * asphalt of a way running beside it, within `BESIDE_REACH` (`Infinity` for none). A way at
-   * more than about 35 degrees to the street crosses it, and does not count.
+   * more than about 35 degrees to the street crosses it, and does not count. Beside a one-way
+   * street (`oneWay`), another may be the other carriageway and widen as it does, so the two share
+   * what lies between them, and a median stays: each measured against the other's class width, they
+   * met in the middle.
    */
-  room(x: number, z: number, nx: number, nz: number): number {
+  room(x: number, z: number, nx: number, nz: number, oneWay: boolean): number {
     const { edges, grid, halves } = this;
     const step = grid.cell / 4;
     let best = Number.POSITIVE_INFINITY;
@@ -533,7 +543,8 @@ class Beside {
         if (!(distance >= SAME_WAY && distance <= BESIDE_REACH)) continue;
         const u = (ox * nz - oz * nx) / across;
         if (!(u >= 0 && u <= 1)) continue;
-        const room = distance - (halves[edge] as number) - BESIDE_GAP;
+        let room = distance - (halves[edge] as number) - BESIDE_GAP;
+        if (oneWay && this.oneWay[edge] === 1) room = Math.min(room, (distance - MEDIAN) / 2);
         if (room < best) best = room;
       }
     }
@@ -546,6 +557,7 @@ interface Surveyed {
   width: number;
   /** Its class's rows, for the widths between the class's and this one. */
   rows: readonly TerrainStreetWidthRow[];
+  oneWay: boolean;
 }
 
 /** The stations of one line: typed columns, one entry per station. */
@@ -838,7 +850,8 @@ class StreetFitter {
       const rows = terrainStreetWidthRows(this.widths, category, feature.oneway === true) ?? [];
       let width = 0;
       for (const [room, wide] of rows) if (built.median >= room) width = Math.max(width, wide);
-      if (width > transportWidth(feature, 'street')) this.surveyed.set(key, { width, rows });
+      if (width > transportWidth(feature, 'street'))
+        this.surveyed.set(key, { width, rows, oneWay: feature.oneway === true });
     }
     if (this.surveyed.size > 0) this.beside = new Beside(transportation, tileSize);
   }
@@ -911,8 +924,8 @@ class StreetFitter {
           2 *
           Math.min(
             wall - WALK,
-            beside?.room(x, z, nx, nz) ?? Number.POSITIVE_INFINITY,
-            beside?.room(x, z, -nx, -nz) ?? Number.POSITIVE_INFINITY,
+            beside?.room(x, z, nx, nz, surveyed.oneWay) ?? Number.POSITIVE_INFINITY,
+            beside?.room(x, z, -nx, -nz, surveyed.oneWay) ?? Number.POSITIVE_INFINITY,
           );
         if (free < surveyed.width) {
           let width = classWidth;
@@ -1428,6 +1441,28 @@ export function withTerrainStreetsFitted(
     remember(tile, known);
   }
   return applied(tile, known, known.fit);
+}
+
+const NO_BUILDINGS: readonly TerrainBuildingFeature[] = [];
+
+/**
+ * The tile with its country roads as wide as they are drawn (road-setting.ts), its streets between
+ * walls left alone: for a layer that draws the land round the roads, not the roads, and wants to
+ * know where a field or a verge begins. It costs next to nothing, where the fit reads every
+ * footprint. Returns the tile itself when nothing changes.
+ */
+export function withTerrainRoadSettings(
+  tile: TerrainSemanticTile,
+  tileSize: number,
+  widths: TerrainStreetWidths = TERRAIN_STREET_WIDTHS,
+): TerrainSemanticTile {
+  const bare = { ...tile, buildings: NO_BUILDINGS as TerrainBuildingFeature[] };
+  const { transportation } = withTerrainStreetsFitted(bare, tileSize, widths);
+  if (transportation === tile.transportation) return tile;
+  const derived: TerrainSemanticTile = { ...tile, transportation };
+  deriveTerrainSemanticTileContentHash(tile, derived, `road-settings@1:${widths.id}:${tileSize}`);
+  deriveTerrainSemanticTilePacket(tile, derived);
+  return derived;
 }
 
 /** How a sliced fit runs its slices: each one a task run whole. */

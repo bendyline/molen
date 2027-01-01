@@ -126,6 +126,7 @@ import {
 import { townGroundPolygons } from './town-ground';
 import { CORE_SETTING, DOWNTOWN_SETTING, townSettings } from './town-setting';
 import { turfRequestFromTile } from './turf';
+import { withVergeGround } from './verge-ground';
 import { worshipCrowns, worshipLabels, worshipReligion } from './worship';
 
 export interface TileGeometry {
@@ -1291,7 +1292,7 @@ export function semanticTileToBatch(
       const turf = turfRequestFromTile(
         tile,
         size,
-        { open_ground: scatterDoc.surface.default, ...scatterDoc.surface.colors },
+        withVergeGround({ open_ground: scatterDoc.surface.default, ...scatterDoc.surface.colors }),
         scatter.exclusions,
         options.environment?.hasEcology === true,
       );

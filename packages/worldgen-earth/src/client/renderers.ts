@@ -145,6 +145,7 @@ import {
   worldgenTileBudgetForQuality,
 } from '../kernel/tile-budgets';
 import type { WorldgenTileOutput } from '../kernel/tile-generate';
+import { withVergeGround } from '../kernel/verge-ground';
 import {
   createTileBuildingIndex,
   type TileBuildingIndex,
@@ -918,13 +919,13 @@ export function regionalLandColors(
   host: Readonly<Record<string, string>> | undefined,
 ): Record<string, string> {
   const own: Record<string, string> = { open_ground: surface.default, ...surface.colors };
-  if (host === undefined) return own;
+  if (host === undefined) return withVergeGround(own);
   const colors = { ...own, ...host };
   for (const label of surface.fixed ?? []) {
     const color = own[label];
     if (color !== undefined) colors[label] = color;
   }
-  return colors;
+  return withVergeGround(colors);
 }
 
 /** Renderers for the classification and human-feature layers of a terrain package. */
@@ -3093,7 +3094,7 @@ export function createWorldgenSemanticRenderers(
               ...LAND_SITE_COLORS,
               ...(regionalSurface !== undefined
                 ? regionalLandColors(regionalSurface, hostColors)
-                : { ...packColors, ...hostColors }),
+                : withVergeGround({ ...packColors, ...hostColors })),
             };
       const meshOptions: TerrainSemanticMeshOptions = {
         ...(models !== undefined ? { maxTreesPerTile: 0 } : {}),

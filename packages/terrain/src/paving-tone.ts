@@ -42,7 +42,7 @@ export const TERRAIN_PAVING_STRETCH = 240;
 
 /**
  * How each class of road is resurfaced, indexed by road importance (freeways 0, trunk to
- * tertiary 1–4, streets 5, service roads 6, the rest 7; `roadImportance` in surface-client.ts):
+ * tertiary 1–4, streets 5, service roads 6, the rest 7; `surfaceRoadImportance`):
  * the side of the lattice cells it takes its tones from, meters, the share of the style's
  * spread it varies by, and how much paler than the style's color it is, in stops. A straight road
  * changes tone about every 0.7–1.3 × its stretch. The busier the road the paler: concrete and

@@ -122,8 +122,8 @@ The worker packs it into 16-bit numbers where they hold it (3 cm along, 2 mm acr
 negative kind, and the material reads either.
 Roads and lots get asphalt aggregate
 (within a few meters, crisp pale chips and dark pits a few centimeters across), blotchy wear,
-polished wheel tracks and an oil line in each lane, grit in the gutters, storm-drain grates,
-manhole covers and the odd darker repaired section; asphalt and concrete both get hairline cracks.
+polished wheel tracks and an oil line in each lane, grit in the gutters, storm-drain grates and
+manhole covers (only where the road has curbs: a band's `uncurbed` tells by distance), and the odd darker repaired section; asphalt and concrete both get hairline cracks.
 Worn roads also get potholes in the wheel tracks, each with a ragged lip and a halo of alligator
 cracking, plus more patches and cracks: none on freeways, trunk and primary roads (grade 0), a few
 on secondary and tertiary roads (1), more on residential streets (2) and most on service roads and
@@ -238,9 +238,11 @@ spills past a footway onto a lawn (`SurfaceNetwork.findTurningCircles`).
 
 Roads overlap wherever they meet: at a junction, at the corners of their sidewalks, across a narrow
 median. Their paving never shares a plane there, or which road drew on top would change pixel by
-pixel as the camera moved: the widest road keeps its nominal heights, and each road overlapping
-another sits one or more 2 mm steps lower, asphalt, sidewalks, curbs and paint alike
-(`SurfaceNetwork.stackRoads`). There are five levels; where a crowded road finds them all held, it
+pixel as the camera moved: the most important road keeps its nominal heights (by class, then by
+width), and each road overlapping another sits one or more 2 mm steps lower, asphalt, sidewalks,
+curbs and paint alike (`SurfaceNetwork.stackRoads`). On the ground its paving is also cut away
+beneath the road above it, since the coarser meshes drawn from about 100 m up stray farther in
+height than a step. There are five levels; where a crowded road finds them all held, it
 shares the one whose roads lie beside the fewest meters of it, so a busway mapped down an avenue's
 median lane shares a level with a side street at one crossing, never with the avenue along its
 length, and there its paving is cut away beneath the side street's rather than lying in its plane
@@ -1039,6 +1041,43 @@ residential streets and from 71% to 1.3% on living streets.
 
 `streetFit: false` turns it off; in world explorer, compare with `?streetFit=0`. The kernel
 functions are `withTerrainStreetsFitted` (in one go) and `withTerrainStreetsFittedSliced`.
+
+## Roadsides
+
+A basemap says where a road's middle runs and where a field is, so a crop stood up to the asphalt
+and into the river. On the finest two levels the land-classification layer gets what lies between,
+as land cover of its own, before anything reads it: the painter, grass, plants and wheels all find
+the same strip.
+
+- **Verges.** A road in the country has a strip of mown grass on each side (class `verge`):
+  2.5 to 6 m by class in most of the world and 4.5 to 9 m where roads were laid out in wide
+  reserves, 8 and 11 m along a motorway, whose median it fills too. Railways get one of 4 or 5 m.
+  The widths are medians from aerial photos of France, Switzerland, Spain, the Netherlands and
+  Australia. `TERRAIN_ROADSIDES` is the common table and `TERRAIN_ROADSIDES_WIDE` the other, which
+  the Earth view uses in the United States, Canada, Australia, New Zealand, southern Africa and
+  the Netherlands.
+- **Where.** Over fields, woods, rough country and ground nothing maps, out to a mapped field's edge
+  where that begins up to 12 m farther on, and with a wandering edge where there is none. It gives
+  way to a sidewalk where houses line the street, and stays off gardens, parks, paving, sand,
+  rock and water, and off unmapped ground in a town (over 30% built round about).
+- **Banks.** Where the ground was graded to a raised road or a cutting
+  ([Road grading](#road-grading)), the strip follows the slope to its foot or its top.
+- **Rivers.** A river, stream, canal, ditch or lake has a rough strip between its water and a field
+  or a pasture (class `riverbank`): 8 m along a river, 4 along a stream or canal, 2 along a ditch and
+  3 to 5 round a pond or lake. It is tall grass, and scrub in stretches, but not on a canal. Woods,
+  marsh, parks and the sea's shores stay as mapped.
+- **Color.** A verge is the region's `grass`, a quarter of the way to straw, since it is cut and never
+  watered; a palette may name its own `verge`. Where a region's grass is sand, the verge is sand
+  and nothing grows on it.
+- **Edges of the asphalt.** A street with sidewalks has curbs, storm drains and manholes. The
+  stretches of a road without them have none: asphalt, a shoulder 0.4 m wide, then the verge.
+  Sidewalks are weathered concrete, a little lighter than the road (1.2 to 1.5 times the light on
+  aerial photos of eleven towns, where they were once drawn at 2.8).
+
+`roadsides: false` and `riversides: false` on `createTerrainPackageSemanticLayers` leave the land
+as mapped, and `roadsides: { widths }` names a table by place. A host that hands the stream a
+`frame` passes the same one there, so that widths are meters. The kernel functions are
+`withTerrainRoadsides` and `withTerrainRiversides`.
 
 ## Tunnels
 

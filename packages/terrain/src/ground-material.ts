@@ -1647,7 +1647,7 @@ const CREEP_TUFT = 0.35;
  * attribute's z packs `kind * 128 + band width`, x is the distance along the band and y the
  * offset across it from its edge. For a road, w is its lane width (0 when unknown) plus 16 times
  * its condition (0 well kept to 3 poor, which sets how often it cracks and holes; only with a lane
- * width); for other kinds it marks the edges that fray into the ground (1: across 0, 2: across
+ * width) plus 64 where it has no curb, and so no drains or sewers; for other kinds it marks the edges that fray into the ground (1: across 0, 2: across
  * the full width, 3: both).
  */
 const PAVEMENT_GLSL = /* glsl */ `
@@ -1681,9 +1681,12 @@ const PAVEMENT_GLSL = /* glsl */ `
     float along = vSurfaceDetail.x;
     float across = vSurfaceDetail.y;
     // A road carries its condition on its lane width, w = lane + 16 * condition (0 well kept,
-    // 1 fair, 2 worn, 3 poor); every other kind keeps its fray mask in w (read further down).
+    // 1 fair, 2 worn, 3 poor), and 64 more without a curb; every other kind keeps its fray mask in
+    // w (read further down).
     float condition = (1.0 - step(0.5, abs(kind - 1.0))) * floor(vSurfaceDetail.w / 16.0);
     float lane = vSurfaceDetail.w - 16.0 * condition;
+    float curbed = 1.0 - step(4.0, condition);
+    condition = mod(condition, 4.0);
     // Worn and poor roads crack and are patched more often; zero on well-kept and fair ones.
     float decay = clamp(condition - 1.0, 0.0, 2.0) * 0.5;
     float footprint = max(max(length(dFdx(p)), length(dFdy(p))), 0.0001);
@@ -1831,13 +1834,13 @@ const PAVEMENT_GLSL = /* glsl */ `
       (floor(terrainGroundHash(vec2(coverCell, 43.0), 65536.0) * lanes) + 0.5) * laneMeters);
     float coverR = length(vec2(along, across) - coverCentre);
     float coverAa = max(fwidth(coverR), 0.004);
-    float cover = isRoad * step(0.5, lane) * step(coverPick, 0.7) * near *
+    float cover = isRoad * curbed * step(0.5, lane) * step(coverPick, 0.7) * near *
       (1.0 - smoothstep(0.34 - coverAa, 0.34 + coverAa, coverR));
     float coverRim = cover * smoothstep(0.27, 0.3, coverR);
     float drainCell = floor(along / 32.0);
     float drainPick = terrainGroundHash(vec2(drainCell, 57.0), 65536.0);
     float drainAlong = along - (drainCell * 32.0 + 6.0 + drainPick * 20.0);
-    float drain = isRoad * step(0.5, lane) * step(drainPick, 0.8) * near *
+    float drain = isRoad * curbed * step(0.5, lane) * step(drainPick, 0.8) * near *
       terrainPavementBox(vec2(drainAlong, min(across, width - across)), vec2(-0.45, 0.05),
         vec2(0.45, 0.42), aa);
     float slats = terrainPavementLine(along, 0.09, 0.022);
@@ -2188,6 +2191,8 @@ export async function createTerrainPavementMaterialAsync(
       .mul(floor(detail.w.div(16)))
       .toVar() as unknown as F;
     const lane = detail.w.sub(condition.mul(16)).toVar() as unknown as F;
+    const curbed = step(4, condition).oneMinus().toVar();
+    condition.assign(condition.mod(4));
     const decay = clamp(condition.sub(1), 0, 2).mul(0.5).toVar() as unknown as F;
     // Derivatives first, in uniform control flow. Each layer below then runs only where it
     // still shows: past its fade every term it feeds is zero, so a distant view skips those
@@ -2437,6 +2442,7 @@ export async function createTerrainPavementMaterialAsync(
       .mul(near)
       .mul(isAsphalt.add(isConcrete));
     const cover = isRoad
+      .mul(curbed)
       .mul(step(0.5, lane))
       .mul(step(coverPick, 0.7))
       .mul(near)
@@ -2452,6 +2458,7 @@ export async function createTerrainPavementMaterialAsync(
       clamp(vec2(0.45, 0.42).sub(drainLocal).div(aa).add(0.5), 0, 1),
     );
     const drain = isRoad
+      .mul(curbed)
       .mul(step(0.5, lane))
       .mul(step(drainPick, 0.8))
       .mul(near)

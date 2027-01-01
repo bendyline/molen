@@ -2,6 +2,11 @@ import { isTerrainCoverGridFeature } from './cover-grid';
 import { pointInPolygon, polygonArea, polygonBounds } from './polygon';
 import type { TerrainLandcoverFeature, TerrainSemanticPolygon } from './semantic-types';
 
+/** The strip beside a road, over the country it crosses (roadsides.ts). */
+export const TERRAIN_VERGE_CLASS = 'verge';
+/** The rough strip between a field and the water; its finer class is what grows (riversides.ts). */
+export const TERRAIN_RIVERBANK_CLASS = 'riverbank';
+
 const USES = new Set([
   'open_ground',
   'urban_area',
@@ -17,6 +22,7 @@ const USES = new Set([
 const ALIASES: Readonly<Record<string, string>> = {
   recreation_ground: 'park',
   village_green: 'grass',
+  [TERRAIN_VERGE_CLASS]: 'grass',
   golf_course: 'grass',
   allotments: 'farmland',
   plant_nursery: 'farmland',
@@ -122,13 +128,17 @@ export function orderLandcover(
         use:
           feature.class === 'open_ground'
             ? 0
-            : feature.evidence === 'classified'
-              ? seen
-                ? 2
-                : 1
-              : USES.has(landcoverAppearance(feature))
-                ? 3
-                : 4,
+            : feature.class === TERRAIN_RIVERBANK_CLASS
+              ? 5
+              : feature.class === TERRAIN_VERGE_CLASS
+                ? 6
+                : feature.evidence === 'classified'
+                  ? seen
+                    ? 2
+                    : 1
+                  : USES.has(landcoverAppearance(feature))
+                    ? 3
+                    : 4,
         area: seen ? 0 : feature.polygons.reduce((sum, polygon) => sum + polygonArea(polygon), 0),
       };
     })

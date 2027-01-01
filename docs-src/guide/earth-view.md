@@ -2734,6 +2734,8 @@ not have its houses standing in the road and a suburb's streets have room to par
 States and Canada have a table of widths of their own. Where a package's built-up evidence shows
 open country, main roads are drawn with two lanes, as most are. `streetFit: false` draws every street at its class width (see
 [Street widths](surface-rendering.md#street-widths)).
+Country roads have mown verges and rivers rough banks, wider where a country's roads were laid out
+in wide reserves (see [Roadsides](surface-rendering.md#roadsides)).
 
 The `molen.earth` content pack supplies a lazy worldwide runway catalog and a detailed Boeing
 Field layout. Both Earth hosts use measured runway endpoints and widths, draw runway numbers,

@@ -194,6 +194,7 @@ export {
   standBit,
   standCrownHash,
   standCrowns,
+  standEdges,
   standGround,
   standPatchAt,
   standTurned,

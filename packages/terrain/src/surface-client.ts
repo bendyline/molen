@@ -51,7 +51,13 @@ import type {
   TerrainSemanticTile,
   TerrainTransportationFeature,
 } from './semantic-types';
-import { createStreetFrontage, forEachRun, frontageThreshold, settleRuns } from './street-frontage';
+import {
+  createStreetFrontage,
+  forEachRun,
+  frontageStretches,
+  frontageThreshold,
+  settleRuns,
+} from './street-frontage';
 import { planStreetTrees } from './street-trees';
 import {
   appendBridgeApproachSupport,
@@ -77,6 +83,7 @@ import {
   sortedJunctionArms,
   surfaceHash,
   surfaceJunctionCorners,
+  surfaceRoadImportance,
 } from './surface-network';
 import { inferTerrainParkingAreas } from './surface-parking';
 import { appendTerrainRailways, dressTerrainRailMeshes, TERRAIN_RAIL_MESHES } from './surface-rail';
@@ -230,8 +237,6 @@ function appendAreaFringe(
  * on into it: two decks agree to some centimeters, and cut at the edge that was a crack.
  */
 const PAVING_OVERLAP = 0.3;
-/** Meters between the stations along a street at which its sidewalks are decided. */
-const SIDEWALK_STATION = 10;
 /** Meters between the stations at which a street looks for a sidewalk mapped beside it. */
 const MAPPED_WALK_STATION = 5;
 /** Meters between the stations at which a two-lane road's passing zones are decided. */
@@ -271,18 +276,7 @@ const LINE_WIDTH = 0.11;
 const EDGE_LINE_WIDTH = 0.15;
 const DOUBLE_LINE_GAP = 0.11;
 
-const ARTERIAL_RANKS = ['trunk', 'primary', 'secondary', 'tertiary'];
-
-/** Freeways 0, then trunk to tertiary roads, other streets, service roads, and the rest. */
-function roadImportance(road: SurfaceRoad): number {
-  if (road.kind === 'motorway') return 0;
-  const category = road.feature.subclass ?? road.feature.class;
-  const rank = ARTERIAL_RANKS.findIndex((name) => category.startsWith(name));
-  if (rank >= 0) return rank + 1;
-  return road.kind === 'street' ? 5 : road.kind === 'service' ? 6 : 7;
-}
-
-/** Importance from which a road is a service road or a path (`roadImportance`). */
+/** Importance from which a road is a service road or a path (`surfaceRoadImportance`). */
 const SMALL_ROAD = 6;
 
 function midpoint(a: TerrainSemanticPoint, b: TerrainSemanticPoint): TerrainSemanticPoint {
@@ -356,7 +350,7 @@ export function createTerrainSurfaceObject(
   const toneFor = (road: SurfaceRoad): ((x: number, z: number) => number) => {
     let tone = roadTones.get(road);
     if (!tone) {
-      const importance = roadImportance(road);
+      const importance = surfaceRoadImportance(road);
       const key = road.feature.name ?? road.feature.ref;
       const deck =
         concreteDecks && !!road.feature.bridge && !road.unpaved && importance < SMALL_ROAD;
@@ -439,29 +433,23 @@ export function createTerrainSurfaceObject(
   // street trees read too): building centroids and mapped commercial land. A sidewalk on every
   // street gave country lanes and farm roads curbs and concrete through open fields.
   const frontage = createStreetFrontage(tile, context.tileSize);
-  // Per street, which 10 m stations are built up: there it has sidewalks (when the style draws
-  // them), and its markings are a city street's rather than a country road's.
-  const builtStations = new Map<SurfaceRoad, Uint8Array>();
-  const stationsFor = (road: SurfaceRoad): Uint8Array => {
-    let stations = builtStations.get(road);
-    if (stations) return stations;
-    const count = Math.ceil(road.path.length / SIDEWALK_STATION) + 1;
-    stations = new Uint8Array(count);
-    const threshold = frontageThreshold(road.feature.subclass ?? road.feature.class);
-    if (road.kind === 'street') {
-      for (let i = 0; i < count; i++) {
-        const p = sampleTerrainLine(road.path, Math.min(road.path.length, i * SIDEWALK_STATION));
-        stations[i] = frontage.builtUp(p.x, p.z, threshold) ? 1 : 0;
-      }
-      // A sidewalk runs on past the last house to the corner instead of stopping lot by lot.
-      settleRuns(stations, 4, 12, 8);
+  // Per street, which stretches are built up: there it has sidewalks (when the style draws them),
+  // and its markings are a city street's rather than a country road's.
+  const builtStretches = new Map<SurfaceRoad, ReturnType<typeof frontageStretches>>();
+  const stretchesOf = (road: SurfaceRoad): ReturnType<typeof frontageStretches> => {
+    let stretches = builtStretches.get(road);
+    if (stretches === undefined) {
+      const threshold = frontageThreshold(road.feature.subclass ?? road.feature.class);
+      stretches =
+        road.kind === 'street'
+          ? frontageStretches(road.path, frontage, threshold)
+          : { at: () => false, any: false };
+      builtStretches.set(road, stretches);
     }
-    builtStations.set(road, stations);
-    return stations;
+    return stretches;
   };
-  const builtAt = (road: SurfaceRoad, distance: number): boolean =>
-    stationsFor(road)[Math.round(Math.max(0, distance) / SIDEWALK_STATION)] === 1;
-  const urbanRoad = (road: SurfaceRoad): boolean => stationsFor(road).includes(1);
+  const builtAt = (road: SurfaceRoad, distance: number): boolean => stretchesOf(road).at(distance);
+  const urbanRoad = (road: SurfaceRoad): boolean => stretchesOf(road).any;
   const walkable = (road: SurfaceRoad): boolean =>
     style.sidewalks &&
     road.kind === 'street' &&
@@ -520,8 +508,9 @@ export function createTerrainSurfaceObject(
     signProfile.countries.some((country) => YELLOW_CENTER_LINES.has(country))
       ? style.center
       : style.white;
-  // A country road (no curb) has a gravel shoulder outside its edge line; a curbed street only
-  // the gutter's seam.
+  // A country road (no curb) breaks off into a hand's breadth of grit, then its grass verge
+  // (roadsides.ts): on aerial photos of five countries the asphalt turned to grass within half a
+  // meter, with no pale band between. A curbed street has only the gutter's seam.
   const shoulder = (road: SurfaceRoad): number =>
     road.unpaved
       ? 0.7
@@ -530,7 +519,7 @@ export function createTerrainSurfaceObject(
           ? 0.8
           : 2
         : road.kind === 'street' && !urbanRoad(road) && !road.feature.bridge
-          ? 0.8
+          ? 0.4
           : 0.3;
   // Overlapping roads' paving must not share a plane: past the carriageway edge, each reaches
   // over its shoulders or, beyond a curb, its sidewalks.
@@ -971,7 +960,7 @@ export function createTerrainSurfaceObject(
   // Major roads first: where a dense tile runs out of detail budget, the side streets furnished
   // last go without some sidewalk and paint, not the arterials.
   const byImportance = network.roads
-    .map((road, order) => ({ road, order, rank: roadImportance(road) }))
+    .map((road, order) => ({ road, order, rank: surfaceRoadImportance(road) }))
     .sort((a, b) => a.rank - b.rank || a.order - b.order)
     .map(({ road }) => road);
   const placeOf = new Map(byImportance.map((road, place) => [road, place]));
@@ -1299,19 +1288,23 @@ export function createTerrainSurfaceObject(
     const elevation = (bridgeProfiles.has(road) ? 0 : road.elevation) + road.stack;
     // Frayed edges show the ground beneath, so a deck keeps its edges whole.
     const grounded = !bridgeProfiles.has(road) && !road.feature.bridge;
-    // Footways are cut away under streets; any road sharing its stacking level with roads
-    // placed before it (`SurfaceRoad.under`) under those.
+    // Footways are cut away under streets; any road under those it meets that lie over it on the
+    // ground (`SurfaceRoad.beneath`), and any sharing its stacking level with roads placed before
+    // it (`SurfaceRoad.under`) under those.
     const path = road.kind === 'path' && !road.feature.bridge;
-    const under = road.under !== undefined;
+    const over = [
+      ...(road.under ?? []),
+      ...(grounded ? (road.beneath ?? []).filter((other) => !bridgeProfiles.has(other)) : []),
+    ];
     const clipFor = (
       lining: boolean,
     ): { clip?: (points: readonly TerrainSemanticPoint[]) => TerrainSemanticPoint[][] } => {
       const level = levelClip(road, lining, lining || road.kind === 'path' ? 0 : PAVING_OVERLAP);
-      if (!path && !under && !level) return {};
+      if (!path && over.length === 0 && !level) return {};
       return {
         clip: (points) =>
           (path ? network.clipPath(points, road) : [[...points]])
-            .flatMap((piece) => (under ? network.clipUnder(piece, road) : [piece]))
+            .flatMap((piece) => network.clipUnder(piece, road, over))
             .flatMap((piece) => (level ? level(piece) : [piece])),
       };
     };
@@ -1345,6 +1338,10 @@ export function createTerrainSurfaceObject(
           ? {
               lanes: road.kind === 'service' ? 1 : laneCount(road),
               wear: wearOf(road),
+              // Water runs off a road without curbs into its verge.
+              ...(road.kind !== 'service'
+                ? { uncurbed: (distance: number) => !sidewalkAt(road, distance) }
+                : {}),
             }
           : {}),
         // Footpaths and dirt roads meet the ground directly on both sides.

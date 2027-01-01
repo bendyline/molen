@@ -76,18 +76,27 @@ export interface TerrainSurfaceStyle {
  */
 export const TERRAIN_ASPHALT = '#7b7c7b';
 
+/**
+ * Weathered concrete and pavers, L* 64 (a curb 70): a city sidewalk is not much brighter than its
+ * street. On open aerial photos of eleven towns in France, the Netherlands, Switzerland and Spain
+ * the paving beside 1,500 stretches of street reflected 1.2 to 1.5 times as much light as the road
+ * (the brightest quarter of them 1.9); until December 2026 it was drawn with 2.8, near white.
+ */
+const SIDEWALK = '#9d9b93';
+const CURB = '#aeaba1';
+
 const MODERN: Readonly<TerrainSurfaceStyle> = Object.freeze({
   id: 'modern',
   label: 'Modern traffic',
   road: TERRAIN_ASPHALT,
   parking: '#81817f',
   dirt: '#a18a64',
-  path: '#bab3a3',
+  path: '#a8a293',
   trail: '#8a785c',
   plaza: '#afa89b',
-  shoulder: '#918974',
-  sidewalk: '#c6c4b9',
-  curb: '#ded9cb',
+  shoulder: '#857f71',
+  sidewalk: SIDEWALK,
+  curb: CURB,
   white: '#cdcbbf',
   center: '#c3aa68',
   roadWidthScale: 1,

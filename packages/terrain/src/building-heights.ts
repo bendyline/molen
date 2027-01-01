@@ -62,9 +62,9 @@ export const TERRAIN_LEVELS_FROM_HEIGHT_TAG = 'molen:levels-from-height';
  * parts in 2026. A slip of a few storeys passes; what is caught is a tower no footprint of that
  * size carries: on a 10 m house, anything past 300 m.
  *
- * The extent is in world units, and a meter is 1/cos(latitude) of them on a Web Mercator
- * package (1.5 in Seattle), so the test leans lenient away from the equator, as molen's other
- * footprint measures do.
+ * The survey measured footprints in Web Mercator units, of which a meter is 1/cos(latitude): in
+ * meters, as a tile drawn in a metric frame (`TerrainPackageFrame`) has them, the Chicago tower
+ * comes to 22. On a package drawn without a frame the test leans lenient away from the equator.
  */
 export const TERRAIN_BUILDING_MAX_SLENDERNESS = 30;
 /**

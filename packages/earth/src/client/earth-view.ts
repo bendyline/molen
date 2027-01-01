@@ -3367,6 +3367,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             });
             const decoderWorker = semanticDecoderWorker();
             const semantic = await createProfiledTerrainPackageSemanticLayers(pkg, {
+              frame,
               ...(roadAlignments ? { transformFeatures: roadAlignments.transformFeatures } : {}),
               // Worldgen bounds distant tiles to land colors and simple building silhouettes.
               distantCoverage: worldgen !== undefined,
@@ -3427,6 +3428,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 : roadSigns
                   ? { streetFit: { widths: roadSigns.streetWidthsAt } }
                   : {}),
+              ...(roadSigns ? { roadsides: { widths: roadSigns.roadsidesAt } } : {}),
               // A detail tile that cannot be read leaves the tiles over it their own buildings and
               // roads; the layers build them again later themselves (detail-refresh.ts).
               onDetailMissing: (_address, error) => {

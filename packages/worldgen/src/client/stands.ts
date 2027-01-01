@@ -35,6 +35,7 @@ import {
   type StandCrown,
   type StandSet,
   standCrowns,
+  standEdges,
   standTurned,
 } from '../kernel/stands';
 import type { GroundOpenings } from './ground-openings';
@@ -51,6 +52,7 @@ import {
 } from './stand-geometry';
 import {
   STAND_BEND,
+  STAND_EDGE,
   STAND_MASK,
   STAND_SLOPE,
   standDepthMaterial,
@@ -59,6 +61,7 @@ import {
 
 const FIELDS: readonly InstanceField[] = [
   { name: STAND_MASK, size: 1, integer: true },
+  { name: STAND_EDGE, size: 1, integer: true },
   { name: STAND_SLOPE, size: 2 },
   { name: STAND_BEND, size: 3 },
 ];
@@ -188,6 +191,8 @@ export class StandObject extends THREE.LOD {
   private readonly drawnLevels: Uint8Array;
   private readonly masks: Uint32Array;
   private readonly treeMasks: Uint32Array;
+  /** The crowns of each patch at the wood's edge. */
+  private readonly edges: Uint32Array;
   /** The plants' own sum of what was last written. */
   private written = Number.NaN;
   /** The widest crown's radius and the tallest's height, meters. */
@@ -206,6 +211,7 @@ export class StandObject extends THREE.LOD {
     this.drawnLevels = new Uint8Array(count).fill(255);
     this.masks = new Uint32Array(count);
     this.treeMasks = new Uint32Array(count);
+    this.edges = standEdges(set);
     this.crowns =
       span === 1
         ? Array.from({ length: STAND_TYPES }, (_, type) => standCrowns(stand, across, type))
@@ -541,6 +547,7 @@ export class StandObject extends THREE.LOD {
       slot * 3,
     );
     batch.values(STAND_MASK)[slot] = mask;
+    batch.values(STAND_EDGE)[slot] = this.edges[i] as number;
     batch.values(STAND_SLOPE).set(data.subarray(at + 4, at + 6), slot * 2);
     batch.values(STAND_BEND).set(data.subarray(at + 6, at + 9), slot * 3);
     this.patches++;

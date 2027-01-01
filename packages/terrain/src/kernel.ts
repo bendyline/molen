@@ -198,6 +198,8 @@ export {
   landcoverAppearance,
   landcoverColorLabel,
   orderLandcover,
+  TERRAIN_RIVERBANK_CLASS,
+  TERRAIN_VERGE_CLASS,
   woodsOverParks,
 } from './landcover-appearance';
 export {
@@ -297,6 +299,7 @@ export {
   terrainCellHeight,
   terrainCellSplitNwSe,
 } from './rendered-ground';
+export { TERRAIN_RIVERSIDES, terrainRiversidePolygons, withTerrainRiversides } from './riversides';
 export {
   beginRoadEarthworks,
   clipRoadLine,
@@ -314,6 +317,14 @@ export {
   roadProfileHeight,
   roadProfiles,
 } from './road-earthworks';
+export {
+  TERRAIN_ROADSIDES,
+  TERRAIN_ROADSIDES_WIDE,
+  type TerrainRoadsideFrame,
+  type TerrainRoadsideWidths,
+  terrainRoadsidePolygons,
+  withTerrainRoadsides,
+} from './roadsides';
 export { registerTerrainSchemas } from './schema';
 export {
   composeTerrainBuildingDetail,
@@ -363,6 +374,7 @@ export {
 } from './street-fit';
 export {
   createStreetFrontage,
+  frontageStretches,
   frontageThreshold,
   type TerrainStreetFrontage,
   terrainWalkReach,

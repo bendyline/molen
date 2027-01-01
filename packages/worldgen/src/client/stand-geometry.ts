@@ -635,6 +635,8 @@ function drawDome(
 
 /** What is added to a crown's bit in `standFoot` where it is drawn as its own plant. */
 const OWN_TREE = 0.25;
+/** The same where the vertex is of the shade between crowns: gone from one at the wood's edge. */
+const BETWEEN = 0.05;
 /**
  * The shade under a crown drawn so: its sides, how far it reaches at least, as a share of the crowns'
  * spacing (so that it meets the next ones' where crowns stand apart and a sunlit floor would show),
@@ -740,18 +742,13 @@ function drawPlant(dome: Dome, plant: THREE.BufferGeometry, spacing: number, out
   if (dome.look.branches !== undefined) return;
   const over = top * Math.max(SHADE_FOOT, dome.look.crownBase);
   const rim = Math.max(radius + SKIRT, spacing * UNDER_REACH);
-  const middle = out.vertex(dome, [x, over, z], [0, 1, 0], HANG_HEIGHT, dome.color, UNDER_TONE);
+  const shade = (at: Triple, normal: Triple): number =>
+    out.vertex(dome, at, normal, HANG_HEIGHT, dome.color, UNDER_TONE, SCATTER_MASS_UV, BETWEEN);
+  const middle = shade([x, over, z], [0, 1, 0]);
   for (let side = 0; side < UNDER_SIDES; side++) {
     const angle = turn + (side * Math.PI * 2) / UNDER_SIDES;
     const [ux, uz] = [Math.cos(angle), Math.sin(angle)];
-    out.vertex(
-      dome,
-      [x + ux * rim, over * UNDER_DROP, z + uz * rim],
-      [ux * 0.3, 1, uz * 0.3],
-      HANG_HEIGHT,
-      dome.color,
-      UNDER_TONE,
-    );
+    shade([x + ux * rim, over * UNDER_DROP, z + uz * rim], [ux * 0.3, 1, uz * 0.3]);
     out.index.push(middle, middle + 1 + ((side + 1) % UNDER_SIDES), middle + 1 + side);
   }
 }

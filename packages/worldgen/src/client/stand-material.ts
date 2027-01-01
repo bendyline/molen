@@ -5,7 +5,8 @@
  * Placing: a patch is one instance, but a wood ends where its ground does, so each vertex knows the
  * foot and the bit of its crown (`STAND_FOOT_ATTRIBUTE`). A crown whose bit is cleared is folded into
  * a point; the others stand upright, each on the ground under its own foot, from the plane and
- * curvature the patch was fitted to.
+ * curvature the patch was fitted to. The shade drawn between crowns (`BETWEEN` in ./stand-geometry.ts)
+ * goes the same way under those at the wood's edge (`standEdges`), which have nothing to meet there.
  *
  * Leaves: seen from above a crown is boughs of leaves lit from every side, with small soft shades
  * between them: tones from a third to twice the mean, in grains of a couple of meters down to a
@@ -22,6 +23,8 @@ import { STAND_FOOT_ATTRIBUTE } from './stand-geometry';
 
 /** Per instance: which crowns of the patch stand, a bit each. */
 export const STAND_MASK = 'standMask';
+/** Per instance: which of them stand at the wood's edge, where the shade between crowns ends. */
+export const STAND_EDGE = 'standEdge';
 /** Per instance: the ground's slope along x and z, and its curvature xx, zz and xz (`standGround`). */
 export const STAND_SLOPE = 'standSlope';
 export const STAND_BEND = 'standBend';
@@ -53,6 +56,7 @@ const RAGGED = 0.3;
 
 const VERTEX_HEAD = /* glsl */ `
 attribute uint ${STAND_MASK};
+attribute uint ${STAND_EDGE};
 attribute vec2 ${STAND_SLOPE};
 attribute vec3 ${STAND_BEND};
 attribute vec3 ${STAND_FOOT_ATTRIBUTE};
@@ -61,8 +65,12 @@ flat varying vec3 vStandCrown;
 
 const PLACE = /* glsl */ `
 #include <begin_vertex>
-	vStandCrown = vec3( ${STAND_FOOT_ATTRIBUTE}.xy, step( 0.1, fract( ${STAND_FOOT_ATTRIBUTE}.z ) ) );
-	if ( ( ( ${STAND_MASK} >> uint( ${STAND_FOOT_ATTRIBUTE}.z + 0.5 ) ) & 1u ) == 0u ) transformed = vec3( 0.0 );
+	float standPart = fract( ${STAND_FOOT_ATTRIBUTE}.z );
+	vStandCrown = vec3( ${STAND_FOOT_ATTRIBUTE}.xy, step( 0.1, standPart ) );
+	uint standBit = uint( ${STAND_FOOT_ATTRIBUTE}.z + 0.5 );
+	if ( ( ( ${STAND_MASK} >> standBit ) & 1u ) == 0u ) transformed = vec3( 0.0 );
+	// The shade between crowns is there for the next one's to meet: not past the last tree.
+	else if ( standPart > 0.02 && standPart < 0.1 && ( ( ${STAND_EDGE} >> standBit ) & 1u ) == 1u ) transformed = vec3( 0.0 );
 	vec2 standAt = ( instanceMatrix * vec4( ${STAND_FOOT_ATTRIBUTE}.x, 0.0, ${STAND_FOOT_ATTRIBUTE}.y, 0.0 ) ).xz;
 	float standRise = dot( ${STAND_SLOPE}, standAt ) +
 		dot( ${STAND_BEND}, vec3( standAt * standAt, standAt.x * standAt.y ) );
@@ -148,7 +156,7 @@ export function standDepthMaterial(): THREE.MeshDepthMaterial {
     depth.onBeforeCompile = (shader): void => {
       shader.vertexShader = placed(shader.vertexShader);
     };
-    depth.customProgramCacheKey = (): string => 'worldgen-stand-depth@1';
+    depth.customProgramCacheKey = (): string => 'worldgen-stand-depth@2';
     depth.name = 'worldgen:stand:depth';
   }
   return depth;
@@ -178,7 +186,7 @@ export function standMaterial(base: THREE.Material): THREE.Material {
       .replace('void main() {', () => `${LEAVES}\nvoid main() {`);
   };
   const key = base.customProgramCacheKey.bind(base);
-  material.customProgramCacheKey = (): string => `${key()}|stand@4`;
+  material.customProgramCacheKey = (): string => `${key()}|stand@5`;
   material.name = `${base.name}:stand`;
   base.addEventListener('dispose', () => {
     material.dispose();

@@ -21,6 +21,7 @@ import {
 import {
   TERRAIN_STREET_WALL_CLEARANCE,
   terrainStreetWidthFloor,
+  withTerrainRoadSettings,
   withTerrainStreetsFitted,
   withTerrainStreetsFittedSliced,
 } from '../src/street-fit';
@@ -314,6 +315,15 @@ describe('streets fitted between their walls', () => {
       lines: [[at(400, 9), at(-400, 9)]],
     };
     expect(drawn(twin, row(-450, 450, 22), [other], north)).toEqual([[undefined, undefined]]);
+    // Further off, both would widen to 11: they share what lies between, and keep a median.
+    const both = (apart: number): (number | undefined)[] =>
+      withTerrainStreetsFitted(
+        tileOf([twin, { ...twin, lines: [[at(400, apart), at(-400, apart)]] }], row(-450, 450, 30)),
+        SIZE,
+        north,
+      ).transportation.map((road) => road.width);
+    expect(both(11.5)).toEqual([undefined, undefined]);
+    expect(both(13)).toEqual([11, 11]);
     // A path that crosses the street leaves it as wide as it was.
     const crossing: TerrainTransportationFeature = {
       class: 'path',
@@ -566,6 +576,18 @@ describe('roads narrowed by the country round them', () => {
     expect(widthsOf(wide)).toEqual([7]);
     const tight = inCountry([street('primary')], evidence(0.04), row(-450, 450, 3.8));
     expect(widthsOf(tight)).toEqual([6]);
+  });
+
+  it('answers the same for a layer that draws the land beside the road, walls or none', () => {
+    // Houses a fitted road is narrowed between: the land is told the country road's own width.
+    const tile = inCountry([street('primary')], evidence(0.04), row(-450, 450, 3.8));
+    setTerrainSemanticTileContentHash(tile, 'village');
+    const set = withTerrainRoadSettings(tile, SIZE);
+    expect(pieces(set).map((piece) => piece.width)).toEqual([7]);
+    expect(set.buildings).toBe(tile.buildings);
+    expect(terrainSemanticTileContentHash(set)).not.toBe(terrainSemanticTileContentHash(tile));
+    const city = inCountry([street('primary')], evidence(0.4));
+    expect(withTerrainRoadSettings(city, SIZE)).toBe(city);
   });
 
   it('leaves a city road, a measured road, a ramp, a motorway and a tunnel as they are', () => {

@@ -796,6 +796,113 @@ describe('surface styles', () => {
       expect(coplanarOverlaps(object, name), name).toBe(0);
   });
 
+  it('lays a main road over the side streets and slip roads that meet it, however wide they are', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    const road = (
+      subclass: string,
+      width: number,
+      line: [number, number][],
+    ): TerrainSemanticTile['transportation'][number] => ({
+      class: 'major_road',
+      subclass,
+      name: subclass,
+      width,
+      lines: [line],
+    });
+    tile.transportation = [
+      road('tertiary', 12, [
+        [0.5, 0.5],
+        [0.95, 0.5],
+      ]),
+      road('secondary_link', 9, [
+        [0.1, 0.6],
+        [0.5, 0.7],
+      ]),
+      road('secondary', 9, [
+        [0.5, 0.05],
+        [0.5, 0.5],
+        [0.5, 0.95],
+      ]),
+    ];
+    const network = new SurfaceNetwork(tile, 400, resolveTerrainSurfaceStyle());
+    network.stackRoads(() => 2);
+    const stack = (name: string): number | undefined =>
+      network.roads.find((each) => each.feature.name === name)?.stack;
+    expect(stack('secondary')).toBeCloseTo(0, 6);
+    expect(stack('tertiary')).toBeLessThan(0);
+    expect(stack('secondary_link')).toBeLessThan(0);
+    // Beside the lower of two carriageways only: under it too, not on the free level above.
+    tile.transportation = [
+      road('secondary', 9, [
+        [0.5, 0.05],
+        [0.5, 0.95],
+      ]),
+      road('secondary', 8, [
+        [0.475, 0.95],
+        [0.475, 0.05],
+      ]),
+      road('secondary_link', 4.5, [
+        [0.1, 0.6],
+        [0.47, 0.7],
+      ]),
+    ];
+    const pair = new SurfaceNetwork(tile, 400, resolveTerrainSurfaceStyle());
+    pair.stackRoads(() => 1);
+    // It is cut away beneath it as well: a coarser mesh's heights stray farther than the steps.
+    const meets = pair.roads.find((each) => each.width === 4.5)?.beneath;
+    expect(meets?.map((each) => each.width)).toContain(8);
+    const [main, other, slip] = [9, 8, 4.5].map(
+      (width) => pair.roads.find((each) => each.width === width)?.stack as number,
+    );
+    expect(main).toBeCloseTo(0, 6);
+    expect(other).toBeLessThan(main as number);
+    expect(slip).toBeLessThan(other as number);
+  });
+
+  it('cuts a side street away where it runs in under the main road, leaving one sheet of asphalt', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    tile.transportation = [
+      {
+        class: 'major_road',
+        subclass: 'secondary',
+        width: 9,
+        lines: [
+          [
+            [0.5, 0.05],
+            [0.5, 0.95],
+          ],
+        ],
+      },
+      {
+        class: 'major_road',
+        subclass: 'tertiary',
+        width: 12,
+        lines: [
+          [
+            [0.5, 0.5],
+            [0.95, 0.5],
+          ],
+        ],
+      },
+    ];
+    const object = createTerrainSurfaceObject(tile, context());
+    const p = positions(object, 'semantic:transportation');
+    const sheets = (x: number, z: number): number => {
+      let count = 0;
+      for (let i = 0; i + 2 < p.count; i += 3) {
+        const side = (a: number, b: number): number =>
+          (p.getX(b) - p.getX(a)) * (z - p.getZ(a)) - (p.getZ(b) - p.getZ(a)) * (x - p.getX(a));
+        const [u, v, w] = [side(i, i + 1), side(i + 1, i + 2), side(i + 2, i)];
+        if ((u > 0 && v > 0 && w > 0) || (u < 0 && v < 0 && w < 0)) count++;
+      }
+      return count;
+    };
+    // The main road's middle is at 100, its edge at 104.5; the side street runs in from the east.
+    for (const x of [100.7, 102.3, 103.9])
+      for (const z of [95.3, 98.1, 101.7, 104.9]) expect(sheets(x, z), `${x}, ${z}`).toBe(1);
+    expect(sheets(107.3, 98.1)).toBe(1);
+  });
+
   it('keeps a busway down an avenue median lane off the avenue level, however crowded its crossings', () => {
     // Belém's Avenida Almirante Barroso: a 12 m carriageway with the BRT mapped down its median
     // lane, 5 m off its centerline, and side streets across both. Here four streets cross at one

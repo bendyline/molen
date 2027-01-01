@@ -20,6 +20,7 @@
  * Related: surface-client.ts (sidewalks, markings), street-trees.ts (street tree sites).
  */
 
+import { sampleTerrainLinePoint, type TerrainLinePath } from './line-path';
 import { pointInPolygon, polygonBounds, type TerrainSemanticBounds } from './polygon';
 import type { TerrainSemanticPolygon, TerrainSemanticTile } from './semantic-types';
 
@@ -129,6 +130,32 @@ export function settleRuns(flags: Uint8Array, grow: number, gap: number, minimum
   forEachRun(flags, 1, (start, end) => {
     if (start > 0 && end < flags.length && end - start < minimum) flags.fill(0, start, end);
   });
+}
+
+/** World units between the points a street's frontage is asked at. */
+const FRONTAGE_STATION = 10;
+
+/**
+ * Where along a street it is built up (`builtUp`, by `threshold`), settled into stretches: a
+ * sidewalk runs on past the last house to the corner instead of stopping lot by lot. Answers for a
+ * distance along `path`. The painter's sidewalks and curbs, and the verges that take their place
+ * out of town (roadsides.ts), both stand where this says.
+ */
+export function frontageStretches(
+  path: TerrainLinePath,
+  frontage: TerrainStreetFrontage,
+  threshold: number,
+): { at(distance: number): boolean; any: boolean } {
+  const stations = new Uint8Array(Math.ceil(path.length / FRONTAGE_STATION) + 1);
+  for (let i = 0; i < stations.length; i++) {
+    const [x, z] = sampleTerrainLinePoint(path, Math.min(path.length, i * FRONTAGE_STATION));
+    stations[i] = frontage.builtUp(x, z, threshold) ? 1 : 0;
+  }
+  settleRuns(stations, 4, 12, 8);
+  return {
+    at: (distance) => stations[Math.round(Math.max(0, distance) / FRONTAGE_STATION)] === 1,
+    any: stations.includes(1),
+  };
 }
 
 /** Visit each maximal run `[start, end)` of `value` in `flags`. */

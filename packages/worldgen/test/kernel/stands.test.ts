@@ -8,6 +8,7 @@ import {
   type StandSet,
   standBit,
   standCrowns,
+  standEdges,
   standGround,
   standPatchAt,
   standTurned,
@@ -193,6 +194,36 @@ describe('stands', () => {
       expect(coarse.length / fine.length).toBeLessThan(1.15);
       const region = maxStands === 16 ? CELL / 2 : CELL;
       for (const [x = 0, z = 0] of coarse) expect(x + z).toBeLessThan(size + region * 1.5);
+    }
+  });
+
+  it('knows the crowns at its edge, and takes a gap or the next batch for wood', () => {
+    // Whole: nothing is at an edge, though the layout leaves one crown in fourteen out.
+    const whole = sample(request(3, 5, 8));
+    expect(whole.masks.some((mask) => mask !== (1 << (whole.across * whole.across)) - 1)).toBe(
+      true,
+    );
+    expect([...standEdges(whole)].every((mask) => mask === 0)).toBe(true);
+    // Cut across, at every tier.
+    const size = 8 * CELL;
+    const middle = size / 2 + 7;
+    const cut = request(3, 5, 8, {
+      polygons: [{ label: 'wood', ring: box(0, 0, size, middle) }],
+    });
+    for (const maxStands of [64, 16, 4]) {
+      const set = sample(cut, { budget: { ...budget, maxStands } });
+      const places = (masks: Uint32Array): number[] =>
+        crownsOf({ ...set, masks }, 0, 0).map((crown) => Number(crown.split(',')[1]));
+      const edge = standEdges(set);
+      const [all, last] = [places(set.masks), places(edge)];
+      const step = set.span === 1 ? CELL / set.across : (CELL * set.span) / 4;
+      const end = Math.max(...all);
+      expect(last.length).toBeGreaterThan(size / step / 2);
+      // The last row of places and no other: the wood goes on past the request's own sides.
+      expect(Math.max(...last)).toBe(end);
+      for (const z of last) expect(z).toBeGreaterThan(end - 2 * step);
+      for (const z of all) if (z > end - step / 4) expect(last).toContain(z);
+      expect([...edge].every((mask, i) => (mask & ~(set.masks[i] as number)) === 0)).toBe(true);
     }
   });
 

@@ -75,6 +75,13 @@ export interface SurfaceRoad {
    * paving is cut away beneath theirs (`SurfaceNetwork.clipUnder`) rather than sharing a plane.
    */
   under?: SurfaceRoad[];
+  /**
+   * Overlapping roads a step or more above this one. Where both lie on the ground its paving is
+   * cut away beneath theirs too: the steps part the two only in the mesh as built. Its coarser
+   * versions, drawn from about 100 m up (mesh-levels.ts), stray a centimeter in height, and there
+   * corners of a side street stood out of the main road it meets.
+   */
+  beneath?: SurfaceRoad[];
 }
 interface Segment {
   road: SurfaceRoad;
@@ -113,6 +120,17 @@ export interface SurfaceTurningCircle {
 
 export function isSurfaceLink(road: SurfaceRoad): boolean {
   return isTransportLink(road.feature);
+}
+
+const ARTERIAL_RANKS = ['trunk', 'primary', 'secondary', 'tertiary'];
+
+/** Freeways 0, then trunk to tertiary roads, other streets, service roads, and the rest. */
+export function surfaceRoadImportance(road: SurfaceRoad): number {
+  if (road.kind === 'motorway') return 0;
+  const category = road.feature.subclass ?? road.feature.class;
+  const rank = ARTERIAL_RANKS.findIndex((name) => category.startsWith(name));
+  if (rank >= 0) return rank + 1;
+  return road.kind === 'street' ? 5 : road.kind === 'service' ? 6 : 7;
 }
 
 /** A stable value in [0, 1) for a world position (decimeter resolution), shared by tile neighbors. */
@@ -600,10 +618,14 @@ export class SurfaceNetwork {
    * draws its asphalt, shoulders, sidewalks, curbs and paint at the same heights over the one
    * draped ground, so where two overlapped (a junction, the corners of their sidewalks, a narrow
    * median between carriageways) their triangles were exactly coplanar, and which one drew on
-   * top changed pixel by pixel as the camera moved: joints, wear and paint flickered. Widest
-   * roads are placed first, each on the highest level no overlapping neighbor holds, so a through
-   * road stays on top and a road that overlaps nothing keeps its nominal heights. `reach` is how
-   * far a road's paving extends past its carriageway edge.
+   * top changed pixel by pixel as the camera moved: joints, wear and paint flickered. The most
+   * important roads are placed first (`surfaceRoadImportance`, slip roads after the roads of their
+   * class, then the widest), each on the highest level that no overlapping neighbor holds and that
+   * lies under every more important one, so a through road stays on top and a road that overlaps
+   * nothing keeps its nominal heights. By width alone, a side street fitted wider than the main
+   * road it meets (street-fit.ts) was laid across it and ended in a blunt edge at its middle, as did
+   * a slip road beside the lower of two carriageways, which took the free level above it. `reach` is how far a road's paving extends past its
+   * carriageway edge.
    *
    * Where every level is held, a road takes the one whose neighbors lie beside the fewest meters
    * of it, not the fewest neighbors: a busway mapped down an avenue's median lane (Belém's BRT)
@@ -686,38 +708,59 @@ export class SurfaceNetwork {
         near.set(other, (near.get(other) ?? 0) + mergedLength(stretches));
     }
     const levels = new Map<SurfaceRoad, number>();
+    const ranks = new Map(
+      this.roads.map((road) => [
+        road,
+        surfaceRoadImportance(road) + (isSurfaceLink(road) ? 0.5 : 0),
+      ]),
+    );
+    const rankOf = (road: SurfaceRoad): number => ranks.get(road) as number;
     const order = this.roads.map((road, i) => ({ road, i }));
-    order.sort((p, q) => q.road.width - p.road.width || p.i - q.i);
+    order.sort(
+      (p, q) => rankOf(p.road) - rankOf(q.road) || q.road.width - p.road.width || p.i - q.i,
+    );
     for (const { road } of order) {
-      // Meters of this road beside the placed neighbors on each level: the first empty level,
-      // else the one it would share least of itself on.
+      // Meters of this road beside the placed neighbors on each level. It takes the first empty
+      // level under the more important of them, else, of those levels, the one it would share
+      // least of itself on, where it is cut away beneath them (below): on a free level above, it
+      // would lie across them. A track's rails show above any road's asphalt whatever its level.
       const held = new Array<number>(STACK_LEVELS).fill(0);
+      let highest = 0;
       for (const [other, meters] of shared.get(road) ?? []) {
         const level = levels.get(other);
-        if (level !== undefined) held[level] = (held[level] ?? 0) + Math.max(1, meters);
+        if (level === undefined) continue;
+        held[level] = (held[level] ?? 0) + Math.max(1, meters);
+        if (road.kind !== 'rail' && rankOf(other) < rankOf(road))
+          highest = Math.max(highest, level + 1);
       }
-      const level = held.indexOf(Math.min(...held));
+      const from = Math.min(highest, STACK_LEVELS - 1);
+      const level = held.indexOf(Math.min(...held.slice(from)), from);
       levels.set(road, level);
       road.stack = -level * STACK_STEP;
       // Every level held: the neighbors it now shares a plane with draw over it, and it is cut
       // away beneath them. A boulevard mapped as two carriageways, each a lane wider than drawn,
       // with a busway and two tram tracks down its median overlaps itself more times than there
       // are levels (Amsterdam's Wibautstraat).
-      const under = [...(shared.get(road)?.keys() ?? [])].filter(
-        (other) => other !== road && levels.get(other) === level,
-      );
+      const placed = [...(shared.get(road)?.keys() ?? [])].filter((other) => other !== road);
+      const under = placed.filter((other) => levels.get(other) === level);
       if (under.length > 0) road.under = under;
       else delete road.under;
+      const beneath = placed.filter((other) => (levels.get(other) ?? STACK_LEVELS) < level);
+      if (beneath.length > 0) road.beneath = beneath;
+      else delete road.beneath;
     }
   }
 
   /**
-   * Convex `points` of `road`'s paving less the carriageways of the roads it lies under on a
-   * shared level (`SurfaceRoad.under`), as convex pieces for the draper. Unchanged when it lies
+   * Convex `points` of `road`'s paving less the carriageways of `over`, the roads it lies under
+   * (`SurfaceRoad.under` by default), as convex pieces for the draper. Unchanged when it lies
    * under none.
    */
-  clipUnder(points: readonly TerrainSemanticPoint[], road: SurfaceRoad): TerrainSemanticPoint[][] {
-    const over = road.under;
+  clipUnder(
+    points: readonly TerrainSemanticPoint[],
+    road: SurfaceRoad,
+    over: readonly SurfaceRoad[] | undefined = road.under,
+  ): TerrainSemanticPoint[][] {
     if (over === undefined || over.length === 0) return [[...points]];
     return this.subtractRoads([[...points]], (other) => over.includes(other));
   }

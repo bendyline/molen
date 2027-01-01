@@ -172,6 +172,7 @@ export {
   createTerrainPackageSemanticLayers,
   type TerrainPackageSemanticLayerStyle,
   type TerrainPackageSemanticLayers,
+  type TerrainRoadsideOptions,
   type TerrainStreetFitOptions,
 } from './package-semantic-client';
 export type {

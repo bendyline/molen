@@ -282,3 +282,83 @@ export interface StandSet {
    */
   ground?: Float32Array;
 }
+
+/**
+ * The crowns of each patch that stand at the wood's edge, as `StandSet.masks` has its crowns (or
+ * sixteenths): one of the eight places round it has no tree, by the ground's answer and not because
+ * the layout leaves a gap there. A host leaves out what it draws between crowns (the shade that hides
+ * a sunlit floor) where there is nothing for it to meet: past the last tree of a wood it lay on the
+ * verge, the field or the river as a dark slab. A place outside the patches the set spans counts as
+ * wood, since the next batch has it.
+ */
+export function standEdges(set: StandSet): Uint32Array {
+  const { data, count, masks, span, across, cell, stand } = set;
+  const side = span === 1 ? across : STAND_REGIONS;
+  // A place the layout leaves without a crown is wood all the same.
+  const gaps = Array.from({ length: STAND_TYPES }, (_, type) => {
+    if (span > 1 || !stand.gaps) return 0;
+    let held = 0;
+    for (const crown of standCrowns(stand, across, type)) held |= 1 << crown.member;
+    return ~held;
+  });
+  // Where each bit of a turned patch lies in the lattice's own rows.
+  const turned = Array.from({ length: 4 }, (_, turn) =>
+    Array.from({ length: side * side }, (_entry, bit) => {
+      const [u, v] = standTurned(
+        ((bit % side) + 0.5) / side - 0.5,
+        (Math.floor(bit / side) + 0.5) / side - 0.5,
+        turn,
+      );
+      return Math.floor((v + 0.5) * side) * side + Math.floor((u + 0.5) * side);
+    }),
+  );
+  const patch = cell * span;
+  const index = (i: number, axis: 0 | 1): number =>
+    Math.round(((data[i * STAND_STRIDE + axis] as number) - (data[axis] as number)) / patch);
+  const key = (ix: number, iz: number): number => iz * 65536 + ix;
+  const wooded = new Map<number, number>();
+  const low = [0, 0],
+    high = [0, 0];
+  const order = (i: number): readonly number[] =>
+    turned[Math.floor((data[i * STAND_STRIDE + 2] as number) / STAND_TYPES) & 3] as number[];
+  for (let i = 0; i < count; i++) {
+    const at = [index(i, 0), index(i, 1)] as const;
+    for (const axis of [0, 1] as const) {
+      low[axis] = Math.min(low[axis] as number, at[axis]);
+      high[axis] = Math.max(high[axis] as number, at[axis]);
+    }
+    const held =
+      (masks[i] as number) | (gaps[(data[i * STAND_STRIDE + 2] as number) % STAND_TYPES] as number);
+    let rows = 0;
+    order(i).forEach((place, bit) => {
+      if ((held & (1 << bit)) !== 0) rows |= 1 << place;
+    });
+    wooded.set(key(...at), rows);
+  }
+  const has = (ix: number, iz: number, u: number, v: number): boolean => {
+    const px = ix + Math.floor(u / side),
+      pz = iz + Math.floor(v / side);
+    if (px < (low[0] as number) || px > (high[0] as number)) return true;
+    if (pz < (low[1] as number) || pz > (high[1] as number)) return true;
+    const place = ((v + side) % side) * side + ((u + side) % side);
+    return ((wooded.get(key(px, pz)) ?? 0) & (1 << place)) !== 0;
+  };
+  const out = new Uint32Array(count);
+  for (let i = 0; i < count; i++) {
+    const ix = index(i, 0),
+      iz = index(i, 1);
+    let edge = 0;
+    order(i).forEach((place, bit) => {
+      if (((masks[i] as number) & (1 << bit)) === 0) return;
+      const u = place % side,
+        v = Math.floor(place / side);
+      for (let k = 0; k < 9; k++)
+        if (!has(ix, iz, u + (k % 3) - 1, v + Math.floor(k / 3) - 1)) {
+          edge |= 1 << bit;
+          break;
+        }
+    });
+    out[i] = edge >>> 0;
+  }
+  return out;
+}
