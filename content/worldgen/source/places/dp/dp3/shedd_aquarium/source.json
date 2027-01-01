@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shedd_aquarium",
+  "kind": "static-structure",
+  "title": "Shedd Aquarium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shedd_aquarium",
+        "output": "assets/places/dp/dp3/shedd_aquarium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37ff7ea14082cd5539d1df54c569748b972d32c1ebf199f882dab77fcaca9f4e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shedd_aquarium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json"
+    ]
+  }
+}

@@ -20,7 +20,9 @@ fair and a Saturday market, and three data-only rides stand alone: a Ferris whee
 (`ferris-wheel`), a carousel (`carousel`) and a whole fairground (`fairground`). Four data-only
 construction sites stage a block being rebuilt, groundworks first and then the structure, each on
 a small and a large pad (`construction-dig-small`, `construction-dig-large`,
-`construction-build-small`, `construction-build-large`). Every scene is a
+`construction-build-small`, `construction-build-large`). Two more play beside a parked airliner that
+the host supplies, its bags or containers being loaded while it is fueled (`airside-turnaround`,
+`airside-turnaround-wide`). Every scene is a
 self-contained source bundle with local bounds and fixed entity pools; the scripted ones carry a
 typed script.
 
@@ -36,8 +38,14 @@ const playback = createDiorama({
 });
 const initial = playback.keyframe();
 const delta = playback.advance(1 / 30);
+playback.seek(4000); // to any tick, back or on
 playback.dispose();
 ```
+
+`seek(tick, from?)` goes to a whole tick by playing every tick between, from here, from the start or
+from a keyframe of the same scene you kept, whichever is nearest, and returns what changed: a delta
+for a few ticks onward, a keyframe after a jump. A scene whose scripts are not checkpoint-safe is
+always played from its start.
 
 Each instance owns a separate seeded world, script state, entity ids, figures, timers and RNG.
 Two stadiums can use identical entity ids. Moving or rotating the stage never changes its local
@@ -129,6 +137,12 @@ seed. There is no offline catch-up, persistent game result or synchronization be
 Frame stalls advance at most 0.2 seconds per call. Passing zero holds playback. Normal entities,
 static batching and figure distance tiers are reused; local scenes cannot replace the viewer's
 lighting, weather or sky clock.
+
+To show again what was drawn, keep `director.moments()` with each frame (every loaded scene's id,
+tick rate and moment: its tick, and every five seconds its whole state) and hand the moments back
+with `director.present(observer, timeMs, momentOf)` in place of `update`. The scenes then stand at
+those moments in whatever order they are asked for, and no clock steps them. The Earth view's
+[replays](earth-replay.md) do this for its scenes.
 
 ## Data-only scenes (no SES)
 

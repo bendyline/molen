@@ -8,6 +8,7 @@
 
 import type { ArchRoofType } from './archstyle-types';
 import type { InteriorSite } from './interior-types';
+import type { ScatterRule } from './scatter-types';
 import type { SignEffect, SignHours, SignLight } from './sign-night';
 
 export type Vec2 = [x: number, z: number];
@@ -594,6 +595,11 @@ export interface ScatterPolygon {
   holes?: Vec2[][];
   /** Density multiplier for this polygon (default 1). */
   density?: number;
+  /**
+   * A further multiplier for the rules of one layer (default 1): ground that holds its trees and
+   * few garden plants, as between the houses of a town nobody mapped the land of.
+   */
+  layers?: { readonly [layer in NonNullable<ScatterRule['layer']>]?: number };
   /** Optional owner seed for acceptance and appearance; the shared placement grid stays fixed. */
   seed?: number;
   /**
@@ -632,6 +638,19 @@ export interface ScatterFrame {
   originZ: number;
   /** Frame units per meter (1 for metric frames). */
   unitsPerMeter: number;
+  /**
+   * Frame units a rule's meters take when its cells and patches are laid out; `unitsPerMeter` when
+   * omitted. Give it where `unitsPerMeter` depends on where the host's world is anchored, a value
+   * of the place alone: cells are counted from the anchor origin, which may be thousands of
+   * kilometers off, so a spacing a millionth longer already moves every plant.
+   */
+  layoutUnitsPerMeter?: number;
+  /**
+   * Edge of the cells closed woods are laid out on (`ScatterRule.stand`), frame units; the same for
+   * every batch of a world, whatever its tier, and best a fraction of a batch's edge, so that each
+   * batch's patches end where it does. Omitted, rules with a `stand` plant single trees.
+   */
+  cell?: number;
 }
 
 export interface ScatterRequest {
@@ -708,6 +727,12 @@ export interface WorldgenBudgets {
    * across, or wider where the batch is too large to fit. Omitted or zero, no cover is made.
    */
   maxTurfCells?: number;
+  /**
+   * Patches of closed wood the batch may place for `WorldgenBatchOutput.stands`
+   * (`ScatterRule.stand`): a patch is one cell of the lattice, four where a batch has more cells
+   * than this, or sixteen. Omitted or zero, such rules plant single trees.
+   */
+  maxStands?: number;
   maxMaterialGroups: number;
 }
 

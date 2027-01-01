@@ -1,0 +1,356 @@
+{
+  "id": "campanile_di_san_marco",
+  "planId": "campanile_di_san_marco",
+  "title": "St Mark's Campanile",
+  "assetId": "molen.worldgen.structure.campanile_di_san_marco",
+  "wikidataId": "Q754194",
+  "category": "bell tower",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.3390463,
+    "latitude": 45.4340364
+  },
+  "visualBrief": "The bell tower of St Mark's Basilica in Venice, rebuilt in 1912 as it stood before its fall in 1902: a plain brick shaft with lesenes and one small window at each turn of the ramp, a white stone band with four shell arches a side, the open belfry with four arches between corner piers, the brick attic with the lion of St Mark on two faces and Venice as Justice on the other two, the copper pyramid between stone ribs, and the gilded archangel Gabriel. Sansovino's loggetta stands at its foot on the side of the basilica and the Doge's Palace.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u20/campanile_di_san_marco/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Campanile_of_St._Mark%27s_Basilica_Kozuch_05.JPG",
+    "https://commons.wikimedia.org/wiki/File:Campanile_of_St._Mark%27s_Basilica_Kozuch_03.JPG",
+    "https://commons.wikimedia.org/wiki/File:Loggetta_Sansovino_a_Venezia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Campanile_of_St._Mark%27s_Basilica_-_remote_view.jpg",
+    "https://en.wikipedia.org/wiki/St_Mark%27s_Campanile"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan and storey heights of the mapped building parts: shaft to 50 m, band to 54.5 m, cornice to 55.3 m, belfry to 63.8 m, cornice to 64.6 m, attic to 73.8 m, cornice to 74.6 m, top 98.6 m; loggetta 8.5 to 9 m on a 0.8 m plinth",
+      "source": "footprint.json"
+    },
+    {
+      "fact": "98.6 m tall; shaft 12 m wide and 50 m tall; belfry with five bells; attic with the Lion of St Mark and Venice as Justice on alternate faces; gilded archangel Gabriel on the spire; rebuilt 1903 to 1912",
+      "source": "https://en.wikipedia.org/wiki/St_Mark%27s_Campanile"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 11.35,
+    "anchor": [
+      12.3390463,
+      45.4340364
+    ],
+    "heading": 1.923787,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "bounds": [
+      12.338912,
+      45.4339408,
+      12.3393046,
+      45.4341718
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.3,
+          -8.2
+        ],
+        [
+          8.1,
+          -8.2
+        ],
+        [
+          8.1,
+          4.4
+        ],
+        [
+          9.4,
+          4.4
+        ],
+        [
+          9.4,
+          18
+        ],
+        [
+          2.9,
+          18
+        ],
+        [
+          2.9,
+          19
+        ],
+        [
+          -3.6,
+          19
+        ],
+        [
+          -3.6,
+          18
+        ],
+        [
+          -9.5,
+          18
+        ],
+        [
+          -9.5,
+          4.4
+        ],
+        [
+          -8.3,
+          4.4
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped building and all its parts, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/way/252637693",
+    "notes": "The tower's centre stands at the anchor and the heading runs along its mapped side, loggetta towards the Porta della Carta. Plan and storeys follow the mapped parts (footprint.json), whose belfry and spire are missing: drawn from the map, the tower was a shaft with two thin plates hovering over it. The ground is the level already graded for the Piazzetta with the Doge's Palace."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u2/u20/campanile_di_san_marco/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75,
+        "metallic": 0.05
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.32,
+        "metallic": 0.75
+      },
+      "dark": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 1.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.75
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.75
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.75
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "loggetta",
+      "position": [
+        34,
+        14,
+        62
+      ],
+      "lookAt": [
+        0,
+        20,
+        4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "whole",
+      "position": [
+        95,
+        45,
+        105
+      ],
+      "lookAt": [
+        0,
+        48,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "belfry",
+      "position": [
+        24,
+        78,
+        30
+      ],
+      "lookAt": [
+        0,
+        66,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "back",
+      "position": [
+        -70,
+        60,
+        -85
+      ],
+      "lookAt": [
+        0,
+        48,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Sculpture (lions, Justice, the archangel, the loggetta's reliefs and bronze gods) is suggested, not copied.",
+    "Which faces carry the lion is read from the view from the lagoon (south) and assumed the same on the opposite face.",
+    "The number and exact height of the ramp's windows on each face are estimated.",
+    "The entrance on the north side and the lift are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.949999809265137,
+      -1.2000000476837158,
+      -6.75
+    ],
+    "max": [
+      7.900000095367432,
+      98.5999984741211,
+      17.350000381469727
+    ]
+  },
+  "size": [
+    15.849999904632568,
+    99.79999852180481,
+    24.100000381469727
+  ],
+  "mesh": {
+    "triangles": 24965,
+    "vertices": 49233,
+    "materials": 5,
+    "bytes": 2075132,
+    "sha256": "sha256:b3ce4ab79ef0227e1c898211ee5430d6459133388860689c3a6a9e9e4bd186bd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

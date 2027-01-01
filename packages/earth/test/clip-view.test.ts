@@ -42,6 +42,7 @@ function cycleContent(): EarthContent {
 async function mount(
   recording: false | { seconds: number },
   playback?: import('../src/client/clip-playback').EarthPlaybackOptions,
+  dioramas?: import('../src/client/dioramas').EarthDioramaOptions,
 ) {
   return mountEarthView({
     canvas: fakeCanvas() as unknown as HTMLCanvasElement,
@@ -54,6 +55,7 @@ async function mount(
     camera: { latitude: 47.6, longitude: -122.33, range: 500 },
     recording,
     ...(playback !== undefined ? { playback } : {}),
+    ...(dioramas !== undefined ? { dioramas } : {}),
   });
 }
 
@@ -502,5 +504,105 @@ it('builds the model of what the player rides before the playback reaches the bo
     expect(asked).toContain(type);
   } finally {
     view.dispose();
+  }
+});
+
+/** The shipped Ferris wheel beside where the view looks, as slow to load as `wait` says. */
+function wheel(wait = () => Promise.resolve()) {
+  const read = (file: string) =>
+    JSON.parse(
+      readFileSync(
+        new URL(`../../../content/dioramas/ferris-wheel/${file}`, import.meta.url),
+        'utf8',
+      ),
+    );
+  const load = vi.fn(async () => {
+    await wait();
+    return { scene: read('scene.json'), bounds: read('bounds.json') };
+  });
+  const placements = [
+    { id: 'wheel', latitude: 47.6, longitude: -122.33, enterDistance: 900, load },
+  ];
+  return { load, options: { placements } };
+}
+
+/** Where a gondola of the wheel is drawn in a view. */
+function gondola(view: { dioramas: unknown }): number[] {
+  const director = view.dioramas as import('../src/client/dioramas').EarthDioramaDirector;
+  const entity = director.mounts('wheel')[0]?.entity;
+  const pose = entity === undefined ? undefined : director.pose('wheel', entity);
+  if (pose === undefined) throw new Error('the wheel is not drawn');
+  return [...pose.position];
+}
+const apart = (a: readonly number[], b: readonly number[]): number =>
+  Math.hypot(...a.map((value, axis) => value - (b[axis] as number)));
+
+it('replays a Ferris wheel and a chairlift as they turned, to an exporter as well', async () => {
+  const live = await mount({ seconds: 20 }, undefined, wheel().options);
+  let clip: import('../src/client/clip').EarthClip;
+  let last: number[];
+  try {
+    live.cableways.set({
+      id: 'lift',
+      title: 'Test Chair',
+      kind: 'chairlift',
+      line: [
+        { latitude: 47.601, longitude: -122.33 },
+        { latitude: 47.604, longitude: -122.33 },
+      ],
+    });
+    for (let i = 0; i < 40 && live.dioramas.status('wheel') !== 'playing'; i++) await pump(5);
+    await pump(420);
+    last = gondola(live);
+    const recorded = live.recorder?.snapshot();
+    if (recorded === undefined) throw new Error('no clip');
+    clip = recorded;
+  } finally {
+    live.dispose();
+  }
+  const { decodeEarthClip, encodeEarthClip } = await import('../src/client/clip-file');
+  // Written to a file and read back, it says the same.
+  const again = decodeEarthClip(encodeEarthClip(clip));
+  for (const t of [clip.duration - 5, clip.duration / 2 + 0.01, clip.duration]) {
+    expect(again.scene('wheel', t)?.tick).toBe(clip.scene('wheel', t)?.tick);
+    expect(again.cableways(t)).toEqual(clip.cableways(t));
+  }
+  const late = clip.scene('wheel', clip.duration)?.tick ?? 0;
+  const early = clip.scene('wheel', clip.duration - 5)?.tick ?? 0;
+  expect(late - early).toBeCloseTo(5 * 30, 0);
+  expect(clip.scene('no such scene', 1)).toBeUndefined();
+
+  let release: (() => void) | undefined;
+  const slow = wheel(() => new Promise<void>((resolve) => (release = resolve)));
+  const replay = await mount(false, { clip: again, autoplay: false }, slow.options);
+  try {
+    const { playback } = replay;
+    if (playback === undefined) throw new Error('no playback');
+    playback.seek(clip.duration);
+    await pump(20);
+    expect(slow.load).toHaveBeenCalledOnce();
+    // A replay holds at its start for a scene in shot, and an exporter holds its frame.
+    expect(replay.readiness().models).toBe(1);
+    expect(playback.offline?.readiness()).toMatchObject({ ready: false, scenes: 1 });
+    release?.();
+    for (let i = 0; i < 40 && replay.dioramas.status('wheel') !== 'playing'; i++) await pump(2);
+    await pump(2);
+    expect(playback.offline?.readiness().scenes).toBe(0);
+    expect(apart(gondola(replay), last)).toBeLessThan(0.1);
+    // It stands there however long the frames go on.
+    await pump(60);
+    const atEnd = gondola(replay);
+    expect(apart(atEnd, last)).toBeLessThan(0.1);
+    // Five seconds back it stood elsewhere; and at the end again, exactly as before.
+    playback.seek(clip.duration - 5);
+    await pump(2);
+    expect(apart(gondola(replay), last)).toBeGreaterThan(2);
+    playback.seek(clip.duration);
+    await pump(2);
+    expect(gondola(replay)).toEqual(atEnd);
+    // The lift the host never gave this view.
+    expect(replay.cableways.status('lift')?.standing).toBe(true);
+  } finally {
+    replay.dispose();
   }
 });

@@ -179,6 +179,9 @@ down), `browsUp`, `browsDown` (lowered and drawn together), `browsInnerUp` (the 
 and `blink`. `FIGURE_EXPRESSIONS` names mixes of them: `neutral`, `happy`, `delighted`, `sad`,
 `surprised`, `cross` and `worried`. Under reduced motion an expression is reached at once.
 
+In the Earth view an actor takes the same expressions, `view.actors.setExpression(id, 'happy')`
+([Actors](earth-view.md#actors-companions-and-npcs)).
+
 The morph targets come from the face the head builder records on every human body
 (`FigureBody.face`: its landmarks and which vertices are the face and the upper lids). A host that
 draws a body itself gives the geometry the targets with `attachFaceMorphs(geometry, body)` before

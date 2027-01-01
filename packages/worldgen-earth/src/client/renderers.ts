@@ -40,6 +40,8 @@ import {
   terrainPyramidStreamRoot,
   terrainRootOffset,
   terrainSemanticTileContentHash,
+  terrainWaterStageOf,
+  terrainWaterSurfaceHeight,
   updateTerrainStreetLights,
 } from '@bendyline/molen-terrain/client';
 import {
@@ -67,6 +69,7 @@ import {
   createModelNightExtras,
   createNearPlacements,
   createSignMeshObject,
+  createStand,
   createTurf,
   createVertexColorMaterialSet,
   disposeWorldgenObject,
@@ -87,6 +90,7 @@ import {
   nightShellShare,
   PlacementSetGroup,
   type PreparedModel,
+  prepareStand,
   type ScreenSpaceLodPolicy,
   type StructureModelSource,
   TEXTURED_SURFACE_MEAN,
@@ -103,6 +107,7 @@ import {
   type PlacementSet,
   type ResolvedStylePack,
   type ScatterDoc,
+  type StandSet,
   type TurfCover,
   type WorldgenBudgets,
 } from '@bendyline/molen-worldgen/kernel';
@@ -121,6 +126,7 @@ import {
 } from '../kernel/container-yards';
 import { distantBuildingLooks } from '../kernel/distant-looks';
 import { withDistrictLevels } from '../kernel/district-heights';
+import { EARTH_WATER_OFFSET, floatingWaterSurfaces } from '../kernel/floating-homes';
 import { buildingLabels, isLandcoverDesignation } from '../kernel/labels';
 import { LAND_SITE_COLORS, prepareLandSites } from '../kernel/land-sites';
 import { isMapOverrideFeature, MAP_OVERRIDE_TAG } from '../kernel/map-override-tags';
@@ -139,6 +145,7 @@ import {
   worldgenTileBudgetForQuality,
 } from '../kernel/tile-budgets';
 import type { WorldgenTileOutput } from '../kernel/tile-generate';
+import { withVergeGround } from '../kernel/verge-ground';
 import {
   createTileBuildingIndex,
   type TileBuildingIndex,
@@ -186,6 +193,14 @@ import type { WorldgenGenerateRequest, WorldgenGenerator } from './worker-bridge
 const FOOTPRINT_SIZE_RATIO = 1.6;
 /** Share of the plant scatter a compact scene keeps (see `compact`). */
 const COMPACT_SCATTER_KEEP = 0.5;
+/**
+ * How far balanced quality draws each level of a closed wood, against high's. At high's distances the
+ * Amazon seen from 600 m took 11.5 ms of an M4 Max's GPU at 1080p, where its single trees had taken 6.5
+ * (60 m, 160 m and 2.7 km cost about what they had). At this reach that view draws 4.9 million triangles,
+ * as its single trees did; at high's distances it drew 9.2.
+ */
+const BALANCED_STAND_REACH = 0.62;
+
 /**
  * Balanced quality's turf: two thirds of High's reach and six tenths of its tufts, about a third
  * of the triangles on an open lawn.
@@ -488,6 +503,12 @@ export interface WorldgenRendererOptions {
    */
   nearPlants?: NearPlacementOptions | false;
   /**
+   * Whether closed woods whose scatter rule has a `stand` are drawn from it: the same crowns at every
+   * distance (see worldgen's client/stands.ts). Default true where the models' material can; `false`
+   * draws them as single trees, as it does on WebGPU.
+   */
+  stands?: boolean;
+  /**
    * How tufts of grass stand around the view camera on the ground that grows it (lawns, meadows,
    * verges, airfields): every one within `full` meters, thinning out to `radius` (see
    * `TurfOptions`). Balanced quality draws them over a shorter reach and thinner unless this says
@@ -554,9 +575,14 @@ export interface WorldgenBuildingHit {
   outlines: [number, number][][];
   /** World X/Z `[minX, minZ, maxX, maxZ]`. */
   bounds: [number, number, number, number];
-  /** World units. */
+  /** What the map says, in world units; absent where it says nothing, and for a landmark. */
   height?: number;
   levels?: number;
+  /**
+   * World Y of the highest point worldgen drew there, mapped height or not: the roof of the
+   * building or of its highest part once generated, the top of a landmark's model.
+   */
+  top?: number;
   /** World units from the point to its outline; 0 inside. */
   distance: number;
   /** For a building a host placed: the id of the map override it came with. */
@@ -596,12 +622,13 @@ export interface WorldgenBuildingInterior {
 /**
  * What a tile's generation recorded about one mapped building (its base identity, `f:<id>`): the
  * identities of its pieces with a use or rooms (`f:<id>|poly:1`, `f:<id>|remainder:0`), the use
- * argued for it and the land it stands on.
+ * argued for it, the land it stands on and the world Y its highest piece reaches.
  */
 interface RecordedBuilding {
   identities?: string[];
   use?: string;
   land?: string;
+  top: number;
 }
 
 /**
@@ -892,13 +919,13 @@ export function regionalLandColors(
   host: Readonly<Record<string, string>> | undefined,
 ): Record<string, string> {
   const own: Record<string, string> = { open_ground: surface.default, ...surface.colors };
-  if (host === undefined) return own;
+  if (host === undefined) return withVergeGround(own);
   const colors = { ...own, ...host };
   for (const label of surface.fixed ?? []) {
     const color = own[label];
     if (color !== undefined) colors[label] = color;
   }
-  return colors;
+  return withVergeGround(colors);
 }
 
 /** Renderers for the classification and human-feature layers of a terrain package. */
@@ -959,6 +986,8 @@ export function createWorldgenSemanticRenderers(
     /** Its model in the tile, and the model origin's resolved height (see structureFrames). */
     object?: THREE.Object3D;
     elevation?: number;
+    /** World Y of its model's highest point. */
+    top?: number;
   }
   interface SharedFootprints {
     footprints: readonly StructureFootprint[];
@@ -1089,6 +1118,8 @@ export function createWorldgenSemanticRenderers(
               semantics: tileHash(request.tile),
               geometry: request.geom,
               ...(request.yardsAround !== undefined ? { yards: request.yardsAround } : {}),
+              // Staged beside the tile, not in its content.
+              ...(request.water !== undefined ? { water: request.water } : {}),
               ...(request.landmarkGround !== undefined
                 ? { landmarks: request.landmarkGround }
                 : {}),
@@ -1188,6 +1219,24 @@ export function createWorldgenSemanticRenderers(
     const around = asksAround(tile, geom) ? await yardsAround(context, geom) : undefined;
     const landmarks = features.scatter ? await landmarkGround(tile, context) : undefined;
     if (context.signal.aborted) return undefined;
+    const surfaces = features.buildings
+      ? floatingWaterSurfaces(
+          tile,
+          geom.size,
+          (polygon, feature, at) =>
+            terrainWaterStageOf(polygon) &&
+            terrainWaterSurfaceHeight(
+              polygon,
+              context,
+              EARTH_WATER_OFFSET,
+              0,
+              undefined,
+              feature.class,
+              at,
+            ),
+          (polygon) => terrainWaterStageOf(polygon)?.flow !== undefined,
+        )
+      : [];
     const input: WorldgenGenerateRequest = {
       tile,
       geom,
@@ -1204,6 +1253,7 @@ export function createWorldgenSemanticRenderers(
         ...worldgenTileBudgetForQuality(preset, geom.levelBelowMax, {
           compactBuildings: options.compact === true,
         }),
+        ...(models?.drawsStands === true && options.stands !== false ? {} : { maxStands: 0 }),
         ...options.budgets,
       },
       features: {
@@ -1216,6 +1266,7 @@ export function createWorldgenSemanticRenderers(
       ...(context.priority !== undefined ? { priority: context.priority } : {}),
       ...(focused !== undefined ? { focus: focused } : {}),
       ...(around !== undefined ? { yardsAround: around } : {}),
+      ...(surfaces.length > 0 ? { water: { surfaces } } : {}),
       ...(landmarks !== undefined ? { landmarkGround: landmarks } : {}),
     };
     // Buildings chosen round a viewer are theirs alone: the next step chooses again, so a cached
@@ -1422,6 +1473,53 @@ export function createWorldgenSemanticRenderers(
     // Held, not drawn (a few hundred of them are): bytes only, not `props`.
     stats.geometryBytes += near.data.byteLength + near.model.byteLength + near.start.byteLength;
     return object;
+  }
+
+  /**
+   * A tile's closed woods, drawn from their stands (`createStand`): the same crowns at every
+   * distance, as whole trees round the view camera and as shared meshes of a patch of them beyond.
+   * No tree stands on ground `open` says is opened.
+   */
+  async function closedWoods(
+    stands: readonly StandSet[],
+    context: TerrainPyramidTileLayerContext,
+    name: string,
+    open: GroundOpenings | undefined,
+  ): Promise<THREE.Object3D[]> {
+    const objects: THREE.Object3D[] = [];
+    if (models === undefined) return objects;
+    for (const set of stands) {
+      const parts = await prepareStand(models, set, (ref, error) => {
+        if (context.signal.aborted || warnedModels.has(ref)) return;
+        warnedModels.add(ref);
+        console.warn(`[molen] worldgen model "${ref}": ${error.message}`);
+      });
+      if (context.signal.aborted) return objects;
+      if (parts === undefined) continue;
+      const bytes = set.data.byteLength + set.masks.byteLength + (set.ground?.byteLength ?? 0);
+      const build = (): THREE.Object3D =>
+        createStand(
+          set,
+          parts,
+          {
+            ...(options.lodPolicy !== undefined ? { policy: options.lodPolicy } : {}),
+            ...(open !== undefined ? { open } : {}),
+            ...(quality === 'high' ? {} : { reach: BALANCED_STAND_REACH }),
+          },
+          `${name}:${set.setId}`,
+        );
+      objects.push(
+        context.admission
+          ? await context.admission.run(build, {
+              signal: context.signal,
+              label: 'prop-assembly',
+              bytes,
+            })
+          : build(),
+      );
+      stats.geometryBytes += bytes;
+    }
+    return objects;
   }
 
   /**
@@ -1770,8 +1868,8 @@ export function createWorldgenSemanticRenderers(
   }
 
   /**
-   * The structures `group` holds a loaded model for, with each model's world X/Z extent and, for
-   * a `replaceFootprint` model, its ground footprint.
+   * The structures `group` holds a loaded model for, with each model's world X/Z extent, its
+   * highest point and, for a `replaceFootprint` model, its ground footprint.
    */
   function placedStructures(
     group: THREE.Object3D,
@@ -1781,19 +1879,22 @@ export function createWorldgenSemanticRenderers(
     return structures.flatMap((entry) => {
       const object = group.getObjectByName(`structure:${entry.id}`);
       if (object === undefined) return [];
-      const extent =
-        (object.userData.structureExtent as THREE.Vector3 | undefined) ??
-        new THREE.Box3().setFromObject(object).getSize(new THREE.Vector3());
+      // About the model's origin, turned and scaled as it stands; else measured where it stands.
+      const own = object.userData.structureBounds as THREE.Box3 | undefined;
+      const bounds = own ?? new THREE.Box3().setFromObject(object);
+      const extent = bounds.getSize(new THREE.Vector3());
       const footprint =
         entry.replaceFootprint && !entry.buildingCutout
           ? structureFootprint(object, group, context.origin)
           : undefined;
       const cutoutMask = structureBuildingCutoutMask(entry, metersPerUnit);
       const elevation = object.userData.structureElevation as number | undefined;
+      const top = own === undefined ? bounds.max.y : (elevation ?? 0) + own.max.y;
       return [
         {
           entry,
           size: [extent.x, extent.z] as const,
+          ...(Number.isFinite(top) ? { top } : {}),
           ...(footprint !== undefined ? { footprint } : {}),
           ...(cutoutMask !== undefined ? { cutoutMask } : {}),
           object,
@@ -2196,10 +2297,7 @@ export function createWorldgenSemanticRenderers(
             new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), entry.heading ?? 0),
             new THREE.Vector3(...(entry.scale ?? [1, 1, 1])),
           );
-          object.userData.structureExtent = prepared.bounds
-            .clone()
-            .applyMatrix4(placement)
-            .getSize(new THREE.Vector3());
+          object.userData.structureBounds = prepared.bounds.clone().applyMatrix4(placement);
         } else if (structureModels) {
           const prepared = await structureModels.acquire(entry.asset);
           held = true;
@@ -2370,8 +2468,8 @@ export function createWorldgenSemanticRenderers(
 
   /**
    * A tile's generated buildings by base identity: their pieces' identities (for their rooms), the
-   * use argued for any of them and the land they stand on. Buildings with none of those are left
-   * out; a piece with neither a use nor rooms adds no identity.
+   * use argued for any of them, the land they stand on and how high they reach. A piece with
+   * neither a use nor rooms adds no identity.
    */
   function recordUses(
     output: WorldgenTileOutput,
@@ -2380,11 +2478,12 @@ export function createWorldgenSemanticRenderers(
     for (const record of output.records) {
       const use = buildingUseOf(record.interiorLabels);
       const roomsOrUse = use !== undefined || record.interior !== undefined;
-      if (!roomsOrUse && record.context === undefined) continue;
       if (!record.identity.startsWith('f:')) continue;
       const base = record.identity.split('|')[0] as string;
       uses ??= new Map();
-      const entry = uses.get(base) ?? {};
+      const top = record.base + record.height;
+      const entry = uses.get(base) ?? { top };
+      entry.top = Math.max(entry.top, top);
       if (roomsOrUse) {
         entry.identities ??= [];
         entry.identities.push(record.identity);
@@ -2995,7 +3094,7 @@ export function createWorldgenSemanticRenderers(
               ...LAND_SITE_COLORS,
               ...(regionalSurface !== undefined
                 ? regionalLandColors(regionalSurface, hostColors)
-                : { ...packColors, ...hostColors }),
+                : withVergeGround({ ...packColors, ...hostColors })),
             };
       const meshOptions: TerrainSemanticMeshOptions = {
         ...(models !== undefined ? { maxTreesPerTile: 0 } : {}),
@@ -3083,6 +3182,10 @@ export function createWorldgenSemanticRenderers(
               ? await nearPlants(near, context, group.name, open)
               : undefined;
           if (plants !== undefined) group.add(plants);
+          const stands = generated.output.stands;
+          if (stands !== undefined && !context.signal.aborted)
+            for (const wood of await closedWoods(stands, context, group.name, open))
+              group.add(wood);
           // So does the grass: tufts on the ground this tile's land cover paints as growing it.
           const cover = generated.output.turf;
           const tufts =
@@ -3358,7 +3461,7 @@ export function createWorldgenSemanticRenderers(
             ...(resident.uses !== undefined ? { uses: resident.uses } : {}),
           });
         }
-        for (const { entry, size, footprint } of resident.placed) {
+        for (const { entry, size, footprint, top } of resident.placed) {
           const [cx, cz] = wgs84ToWorld(metersPerUnit, entry.anchor[0], entry.anchor[1]);
           const bounds: [number, number, number, number] =
             footprint !== undefined
@@ -3384,6 +3487,7 @@ export function createWorldgenSemanticRenderers(
               ],
             ],
             bounds,
+            ...(top !== undefined ? { top } : {}),
             distance,
             anchor: [entry.anchor[0], entry.anchor[1]],
             area: (bounds[2] - bounds[0]) * (bounds[3] - bounds[1]),
@@ -3391,8 +3495,8 @@ export function createWorldgenSemanticRenderers(
           });
         }
       }
-      // What worldgen made of each building: its use, its land, and its rooms when a walker can
-      // go in.
+      // What worldgen made of each building: its use, its land, how high it reaches, and its rooms
+      // when a walker can go in.
       const finished: WorldgenBuildingHit[] = [];
       for (const { level: _level, bases, uses, ...hit } of hits.values()) {
         // Its own records first, then its parts': a parted building's rooms and use are its
@@ -3405,6 +3509,7 @@ export function createWorldgenSemanticRenderers(
         if (use !== undefined) hit.use = use;
         const land = records.find((record) => record.land !== undefined)?.land;
         if (land !== undefined) hit.land = land;
+        if (records.length > 0) hit.top = Math.max(...records.map((record) => record.top));
         const identities = [
           ...(bases?.[0] !== undefined ? [bases[0]] : []),
           ...records.flatMap((record) => record.identities ?? []),

@@ -22,6 +22,9 @@ import * as THREE from 'three';
 import {
   applyFaceWeights,
   attachFaceMorphs,
+  blinkAmount,
+  easeFaceWeights,
+  FIGURE_BLINK_MS,
   FIGURE_FACE_CHANNELS,
   type FigureExpression,
   type FigureFaceChannel,
@@ -143,12 +146,6 @@ const SETTLED = 1000;
 const FOV = 28;
 const DEFAULT_YAW = -0.45;
 const THUMBS_PER_FRAME = 2;
-/** How long a blink takes, ms: closing, closed, opening. */
-const BLINK_CLOSE = 70;
-const BLINK_HOLD = 30;
-const BLINK_MS = 170;
-/** Time constant of the face easing toward an expression, ms. */
-const FACE_EASE_MS = 110;
 
 /** Camera target height and the span to fit, as fractions of standing height (and meters). */
 const FRAMES: Readonly<Record<FigurePreviewFraming, { y: number; span: number; width: number }>> = {
@@ -402,25 +399,13 @@ export function mountFigurePreview(
     if (!ensureFace(body)) return false;
     const elapsed = faceAt === 0 ? 16 : Math.min(100, Math.max(0, now - faceAt));
     faceAt = now;
-    const k = reduced() ? 1 : 1 - Math.exp(-elapsed / FACE_EASE_MS);
-    let moving = false;
-    for (const channel of FIGURE_FACE_CHANNELS) {
-      const next = face[channel] + (faceTarget[channel] - face[channel]) * k;
-      face[channel] = Math.abs(faceTarget[channel] - next) < 0.002 ? faceTarget[channel] : next;
-      if (face[channel] !== faceTarget[channel]) moving = true;
-      faceOut[channel] = face[channel];
-    }
+    let moving = easeFaceWeights(face, faceTarget, reduced() ? Number.POSITIVE_INFINITY : elapsed);
+    Object.assign(faceOut, face);
     if (blinkOn) {
       const e = now - blinkAt;
-      if (e >= BLINK_MS || e < 0) blinkAt = -1;
+      if (e >= FIGURE_BLINK_MS || e < 0) blinkAt = -1;
       else {
-        const closed =
-          e < BLINK_CLOSE
-            ? e / BLINK_CLOSE
-            : e < BLINK_CLOSE + BLINK_HOLD
-              ? 1
-              : 1 - (e - BLINK_CLOSE - BLINK_HOLD) / (BLINK_MS - BLINK_CLOSE - BLINK_HOLD);
-        faceOut.blink = Math.max(faceOut.blink, closed);
+        faceOut.blink = Math.max(faceOut.blink, blinkAmount(e));
         moving = true;
       }
     }

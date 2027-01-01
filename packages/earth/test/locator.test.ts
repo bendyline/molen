@@ -302,6 +302,73 @@ describe('EarthLocator', () => {
     expect(locator.locate(5000, 3000)).toEqual({});
   });
 
+  it('reads the labels around a place wherever the camera looks, not only those of what it draws', async () => {
+    const seattle = { class: 'locality', subclass: 'city', name: 'Seattle', population: 737015 };
+    const bellevue = { class: 'locality', subclass: 'city', name: 'Bellevue', population: 151854 };
+    const locator = new EarthLocator();
+    // On foot at the Space Needle, looking east: only the tile with Bellevue's label is drawn.
+    const drawn = empty();
+    drawn.places = [{ ...bellevue, point: [0.5, 0.5] }];
+    locator.observer.added(new THREE.Group(), drawn, context([13_000, 0], 1000));
+    expect(locator.locate(2500, 500).locality).toMatchObject({ name: 'Bellevue', within: false });
+
+    // Level 12 is 8 km tiles, level 8 is 128 km.
+    const around = empty();
+    around.places = [
+      { class: 'neighbourhood', subclass: 'suburb', name: 'Belltown', point: [0.35, 0.05] },
+      { ...seattle, point: [0.5, 0.25] },
+    ];
+    const wide = empty();
+    wide.places = [{ ...seattle, point: [4000 / 128_000, 2000 / 128_000] }];
+    const tiles: Record<string, TerrainSemanticTile | undefined> = {
+      '12/0/0': around,
+      '8/0/0': wide,
+    };
+    const asked: string[] = [];
+    const signals: AbortSignal[] = [];
+    locator.useLabels({
+      level: 12,
+      wideLevel: 8,
+      load: async (address, signal) => {
+        const key = `${address.level}/${address.x}/${address.z}`;
+        asked.push(key);
+        signals.push(signal);
+        if (key === '12/2/0') throw new Error('offline');
+        return tiles[key];
+      },
+    });
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+    // Until they load, it is in no settlement known, and near none for sure.
+    expect(locator.locate(2500, 500).locality).toBeUndefined();
+    await settle();
+    expect(locator.locate(2500, 500)).toMatchObject({
+      locality: { name: 'Seattle', within: true },
+      district: { name: 'Belltown', within: true },
+    });
+    // The settlement was among them: the coarse level was not needed, and nothing loads twice.
+    expect(asked).toEqual(['12/0/0']);
+
+    // Its outskirts, a tile without a settlement's label: the coarse level knows the city.
+    expect(locator.locate(12_000, 4000).locality).toMatchObject({ name: 'Bellevue' });
+    expect(locator.locate(4000, 12_000).locality).toBeUndefined();
+    await settle();
+    expect(locator.locate(4000, 12_000).locality).toBeUndefined();
+    await settle();
+    expect(locator.locate(4000, 12_000).locality).toMatchObject({ name: 'Seattle', within: true });
+    expect(asked.filter((key) => key.startsWith('8/'))).toEqual(['8/0/0']);
+
+    // In no settlement, once every level has answered (or failed): near the one there is.
+    const outside = () => locator.locate(18_000, 4000).locality;
+    outside();
+    await settle();
+    expect(outside()).toMatchObject({ name: 'Bellevue', within: true });
+    // Clearing cancels what is in flight, and forgets the rest.
+    locator.locate(60_000, 60_000);
+    locator.clear();
+    expect(signals.at(-1)?.aborted).toBe(true);
+    expect(locator.locate(2500, 500)).toEqual({});
+  });
+
   it('estimates a place’s extent from its kind and population', () => {
     expect(placeExtent('village', 990)).toBe(1200);
     expect(placeExtent('city', 737015)).toBeCloseTo(15 * Math.sqrt(737015), 6);

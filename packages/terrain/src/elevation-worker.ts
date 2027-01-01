@@ -28,6 +28,7 @@ import {
   roadSeparationTransfer,
 } from './road-separation';
 import type { TerrainSemanticPolygon } from './semantic-types';
+import { type TerrainWorkerErrorEvent, terrainWorkerLost } from './worker-errors';
 
 /**
  * Milliseconds of bridge grading before the worker lets its other work have a turn: a tile's
@@ -419,6 +420,8 @@ export function createTerrainElevationWorkerSource(
   let disposed = false,
     nextId = 0;
   let failure: Error | undefined;
+  /** The worker has answered something, so a later `error` is an exception, not a dead script. */
+  let answered = false;
   const pending = new Map<
     number,
     { resolve: (reply: PreparedReply) => void; reject: (error: Error) => void }
@@ -440,6 +443,7 @@ export function createTerrainElevationWorkerSource(
   const listener = ({ data }: { data?: unknown }): void => {
     const reply = data as Reply;
     if (disposed) return;
+    answered = true;
     if (reply.kind === 'cut') {
       const waiter = cuts.get(reply.id);
       cuts.delete(reply.id);
@@ -475,14 +479,19 @@ export function createTerrainElevationWorkerSource(
     }
   };
   worker.addEventListener('message', listener);
-  const onError = (event: { message?: string }): void => {
-    failure = new Error(event.message ?? 'Elevation worker failed');
-    for (const waiter of pending.values()) waiter.reject(failure);
-    pending.clear();
-    for (const waiter of cuts.values()) waiter.reject(failure);
-    cuts.clear();
-    for (const waiter of separations.values()) waiter.reject(failure);
-    separations.clear();
+  const onError = (event: TerrainWorkerErrorEvent): void => {
+    const error = new Error(event.message ?? 'Elevation worker failed');
+    const waiting = [pending, cuts, separations];
+    if (terrainWorkerLost(event, answered)) failure = error;
+    // Still running: what it was asked for is asked again, so the first asking is called off.
+    else
+      for (const waiters of waiting)
+        for (const id of waiters.keys()) worker.postMessage({ kind: 'cancel', id });
+    for (const waiters of waiting) {
+      const failed = [...waiters.values()];
+      waiters.clear();
+      for (const waiter of failed) waiter.reject(error);
+    }
   };
   worker.addEventListener('error', onError);
   worker.postMessage({

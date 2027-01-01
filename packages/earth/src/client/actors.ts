@@ -21,12 +21,15 @@ import {
   SWIM_DEPTH,
   WALK_PLACEMENT_RADIUS,
   WALK_SPEED,
+  WALK_STEP_RISE,
   WalkCollision,
   WalkController,
   type WalkInput,
 } from '@bendyline/molen-client/navigation';
 import {
   type FigureData,
+  type FigureExpression,
+  type FigureFaceWeights,
   type FigureStyle,
   resolveFigureDescriptor,
 } from '@bendyline/molen-figures/client';
@@ -83,8 +86,12 @@ export type EarthActorBehaviour =
       jogBeyond?: number;
       teleportBeyond?: number;
     }
-  /** Walk to a place; `arrived` within `arriveWithin` (default 1), then idle facing its heading. */
-  | { kind: 'goTo'; to: EarthPlace; arriveWithin?: number }
+  /**
+   * Walk to a place; `arrived` within `arriveWithin` (default 1), then idle facing its heading.
+   * `pace` is how fast, m/s (default a walk, 1.5; at most a run, 4): a guide with somebody running
+   * behind it. Faster than a walk, it jogs.
+   */
+  | { kind: 'goTo'; to: EarthPlace; arriveWithin?: number; pace?: number }
   /**
    * Walk to the door nearest the seat and sit: `seat` names one, otherwise the first free
    * `passenger` seat. `force` seats the actor at once from anywhere, moving or not; the host
@@ -145,8 +152,19 @@ export interface EarthActorPose {
   water?: 'wading' | 'swimming';
 }
 
-/** What an actor's head turns toward: a place, the viewer, another actor, or nothing. */
-export type EarthActorLookTarget = EarthPlace | 'viewer' | { actor: string } | null;
+/**
+ * What an actor's head turns toward: a place (at eye height over its ground, or `altitude` meters
+ * above the sea), the viewer, another actor, or nothing. Only what is within 30 m turns it: for a
+ * tower across town name a point nearer by on the way to it.
+ */
+export type EarthActorLookTarget =
+  | (EarthPlace & { altitude?: number })
+  | 'viewer'
+  | { actor: string }
+  | null;
+
+/** What an actor's face shows: a named expression, or weights per movement of the face, 0..1. */
+export type EarthActorExpression = FigureExpression | FigureFaceWeights;
 
 /** Figure-local goals (or bends) per limb for `setIk`: meters from the feet, +x left, +z ahead. */
 export type EarthActorIk = Partial<
@@ -165,6 +183,22 @@ export interface EarthActorChange {
   reason?: string;
 }
 
+/** What actors can do, for a host to feature-detect before a view exists. */
+export interface EarthActorFeatures {
+  /** `setExpression`, and `lookAt` a point at a height. */
+  expressions: boolean;
+  /** `goTo`'s `pace`. */
+  pace: boolean;
+  /** They step up ledges as high as this, meters: curbs, and a lawn's edge beside a pavement. */
+  stepRise: number;
+}
+
+export const EARTH_ACTOR_FEATURES: Readonly<EarthActorFeatures> = Object.freeze({
+  expressions: true,
+  pace: true,
+  stepRise: WALK_STEP_RISE,
+});
+
 /** Companions and NPCs: see the "Actors" section of the Earth view guide. */
 export interface EarthActors {
   /** Add an actor. Throws when the id is taken or the figure is invalid (or its type unknown). */
@@ -182,6 +216,13 @@ export interface EarthActors {
    * enough to be animated.
    */
   setIk(id: string, goals: EarthActorIk | null, bend?: EarthActorIk): void;
+  /**
+   * Show an expression (`'happy'`, `'worried'`, or weights per movement of the face), eased in over
+   * about a third of a second; the actor then also blinks now and then. `null` goes back to the
+   * face its body was built with. Drawn close to the camera only, on a body of its own (about
+   * 1 MB), so give it to whoever is being looked at, not to a crowd. Animals have none.
+   */
+  setExpression(id: string, expression: EarthActorExpression | null): void;
   setInteractable(id: string, on: boolean): void;
   /**
    * The actor's body as a figure descriptor (a copy): what `add` was given, a type's figure, or
@@ -375,6 +416,8 @@ interface Actor {
   look: EarthActorLookTarget;
   /** A host's hand goals and elbow bends over the gait (`setIk`): a gesture. */
   ik?: { goals: EarthActorIk; bend?: EarthActorIk };
+  /** What its face shows (`setExpression`); `{}` once it has shown something and was let go. */
+  expression?: EarthActorExpression;
   /** The geographic record, refreshed from the entity a few times a second. */
   geo: { latitude: number; longitude: number; altitude: number | undefined; heading: number };
   /** The seat it holds, also while unplaced (a re-anchor seats it again). */
@@ -462,6 +505,14 @@ export class EarthActorDirector {
         if (goals === null || Object.keys(goals).length === 0) delete actor.ik;
         else
           actor.ik = { goals: { ...goals }, ...(bend !== undefined ? { bend: { ...bend } } : {}) };
+      },
+      setExpression: (id, expression) => {
+        const actor = this.actors.get(id);
+        if (actor === undefined) return;
+        // Let go, the face eases back: the body keeps what it eases with until it leaves the picture.
+        if (expression !== null)
+          actor.expression = typeof expression === 'string' ? expression : { ...expression };
+        else if (actor.expression !== undefined) actor.expression = {};
       },
       setInteractable: (id, on) => {
         const actor = this.actors.get(id);
@@ -1280,7 +1331,12 @@ export class EarthActorDirector {
       this.emit(actor.id, 'arrived');
       return this.standing(actor);
     }
-    return { goal: [x, z], speed: Math.min(WALK_SPEED, Math.max(0.6, distance * 1.2)), run: false };
+    const pace = Math.min(RUN_SPEED, Math.max(0.5, behaviour.pace ?? WALK_SPEED));
+    return {
+      goal: [x, z],
+      speed: Math.min(pace, Math.max(0.6, distance * 1.2)),
+      run: pace > WALK_SPEED,
+    };
   }
 
   private wanderStep(
@@ -1631,7 +1687,7 @@ export class EarthActorDirector {
           : [other.pos[0], other.pos[1] + other.eyeHeight, other.pos[2]];
     } else {
       const [x, z] = this.host.toWorld(target.latitude, target.longitude);
-      point = [x, (this.host.groundHeight(x, z) ?? actor.pos[1]) + 1.6, z];
+      point = [x, target.altitude ?? (this.host.groundHeight(x, z) ?? actor.pos[1]) + 1.6, z];
     }
     if (point === undefined) return undefined;
     if (Math.hypot(point[0] - actor.pos[0], point[2] - actor.pos[2]) > LOOK_RANGE) return undefined;
@@ -1701,6 +1757,7 @@ export class EarthActorDirector {
               : {})),
         ...(water !== undefined ? { water } : {}),
         ...(look !== undefined ? { lookAt: look } : {}),
+        ...(actor?.expression !== undefined ? { face: actor.expression } : {}),
         ...(actor?.ik !== undefined && seated === undefined
           ? {
               ik: actor.ik.goals,

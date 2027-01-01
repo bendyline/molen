@@ -38,6 +38,7 @@ import {
 import type { TypeLibrary } from '@bendyline/molen-kernel/content';
 import { Glass, GlassState } from '@bendyline/molen-kernel/glass';
 import {
+  actuatorsSettled,
   Coupled,
   driveVehicle,
   IDLE_VEHICLE_INPUT,
@@ -2077,7 +2078,17 @@ export class EarthVehicles {
       );
     components.transform = { pos: [...position], rot: vehicleRotation(yaw, 0, 0) };
     if (components.boat) components.boatState = initialBoatState(yaw);
-    else components.vehicleState = initialVehicleState(yaw);
+    else {
+      const actuators = (vehicle.spec as VehicleSpec).actuators;
+      components.vehicleState = {
+        ...initialVehicleState(yaw),
+        // Doors, lights and wipers at rest, as a streamed parked car's (see `sync`): the car is
+        // dormant from its first tick, and `settleSpawned` stands it on the ground. Stepped once
+        // to set them, a car put at the height of the bare terrain met the pavement drawn above
+        // it as a road that had risen under its wheels, and took all of that on its springs.
+        ...(actuators ? { actuators: stepActuators(actuators, undefined, undefined, 0) } : {}),
+      };
+    }
     this.world.spawnRaw(components, id);
     this.spawned.add(id);
     this.retained.add(id);
@@ -2990,6 +3001,35 @@ export class EarthVehicles {
       });
       this.world.patch(id, VehicleState, { pitch, roll, vy: 0 });
     }
+    // The neighborhood is one car's at a time. Leave it with the car somebody has just got out
+    // of, which the kernel steps until it is at rest: with another spawned car's, far off, it
+    // had the bare terrain under it between two passes and the pavement at each, and bounced
+    // from one to the other for good.
+    for (const id of this.retained) {
+      if (id === this.mountedId || !this.settling(id)) continue;
+      const t = this.world.get(id, Transform);
+      if (t) this.collision.update(this.root, t.pos[0], t.pos[2], t.pos[1]);
+      break;
+    }
+  }
+  /** Whether a road vehicle nobody drives still moves: rolling, on its springs, or a door. */
+  private settling(id: string): boolean {
+    const state = this.world.get(id, VehicleState);
+    const spec = this.world.get(id, Vehicle)?.spec;
+    if (state === undefined || spec === undefined || spec.rail !== undefined) return false;
+    // The kernel brings a car's body exactly to rest, and leaves a cycle's all but there.
+    const still = spec.cycle === undefined ? 0 : 1e-5;
+    return (
+      state.speed !== 0 ||
+      Math.abs(state.bodyHeaveRate ?? 0) > still ||
+      Math.abs(state.bodyPitchRate ?? 0) > still ||
+      Math.abs(state.bodyRollRate ?? 0) > still ||
+      !actuatorsSettled(
+        spec.actuators,
+        state.actuators,
+        this.world.get(id, VehicleInput)?.actuators,
+      )
+    );
   }
   /** Move loaded models to their simulated poses and animate wheels and steering. */
   /**

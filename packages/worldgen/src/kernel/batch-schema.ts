@@ -295,6 +295,16 @@ const scatterRequest = z.strictObject({
     originX: z.number().finite().default(0),
     originZ: z.number().finite().default(0),
     unitsPerMeter: z.number().positive().default(1),
+    layoutUnitsPerMeter: z
+      .number()
+      .positive()
+      .describe("Frame units a rule's meters take when its cells are laid out.")
+      .optional(),
+    cell: z
+      .number()
+      .positive()
+      .describe('Edge of the cells closed woods are laid out on, frame units.')
+      .optional(),
   }),
   keep: z.number().gt(0).max(1).describe('Detail keep fraction in (0, 1].').default(1),
   turf: turfRequest

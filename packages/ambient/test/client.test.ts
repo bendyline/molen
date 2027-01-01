@@ -77,6 +77,37 @@ describe('proxy batches', () => {
     batches.end();
     expect(mesh.visible).toBe(false);
   });
+  it('leaves no rejection behind when what a batch waits for is cancelled', async () => {
+    const unhandled: unknown[] = [];
+    const listen = (reason: unknown): void => {
+      unhandled.push(reason);
+    };
+    process.on('unhandledRejection', listen);
+    try {
+      const reject: ((reason: Error) => void)[] = [];
+      const batches = new ProxyBatches(() => new Promise<void>((_, fail) => reject.push(fail)), 1);
+      batches.begin([0, 0, 0]);
+      for (const x of [0, 5, 10])
+        batches.add({
+          shape: 'car',
+          dims: { length: 4.6, width: 1.8, height: 1.45 },
+          pos: [x, 0, 0],
+          rot: [0, 0, 0, 1],
+          scale: 1,
+          color: new THREE.Color(1, 1, 1),
+        });
+      batches.end();
+      // The first batch and those it outgrew, body and shadow alike.
+      expect(reject.length).toBeGreaterThan(2);
+      batches.dispose();
+      for (const fail of reject) fail(new DOMException('Admission queue disposed', 'AbortError'));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(unhandled).toEqual([]);
+    } finally {
+      process.off('unhandledRejection', listen);
+    }
+  });
+
   it('draws a new kind of proxy once its shaders are prepared, and a grown batch at once', async () => {
     let finish = (): void => {};
     const prepared = new Promise<void>((resolve) => {

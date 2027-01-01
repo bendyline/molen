@@ -8,6 +8,7 @@ import { type FigureBody, figureBodyKey, generateFigureBody } from '../kernel/bo
 import { deriveRig, type FigureRig } from '../kernel/rig';
 import type { FigureTier } from '../kernel/skinned-mesh-builder';
 import type { ResolvedFigureDescriptor } from '../kernel/types';
+import { attachFaceMorphs } from './face-morphs';
 import { figureGeometry } from './upload';
 
 export interface CachedFigureGeometry {
@@ -45,13 +46,23 @@ export class FigureGeometryCache {
     return rig;
   }
 
-  /** Acquire (generating on a miss) the geometry of a descriptor at a tier. */
-  acquire(descriptor: ResolvedFigureDescriptor, tier: FigureTier): CachedFigureGeometry {
-    const key = figureBodyKey(descriptor, tier);
+  /**
+   * Acquire (generating on a miss) the geometry of a descriptor at a tier. `face` asks for one
+   * with its face as morph targets (`attachFaceMorphs`), kept apart from the plain one under a key
+   * of its own, so a crowd of the same body does not carry them.
+   */
+  acquire(
+    descriptor: ResolvedFigureDescriptor,
+    tier: FigureTier,
+    options: { face?: boolean } = {},
+  ): CachedFigureGeometry {
+    const face = options.face === true;
+    const key = `${figureBodyKey(descriptor, tier)}${face ? '|face' : ''}`;
     let entry = this.entries.get(key);
     if (entry === undefined) {
       const body = generateFigureBody(descriptor, tier, this.rigFor(descriptor));
       entry = { key, body, geometry: figureGeometry(body.buffers), refs: 0 };
+      if (face) attachFaceMorphs(entry.geometry, body);
       this.entries.set(key, entry);
       const rigKey = rigKeyOf(key);
       this.rigEntries.set(rigKey, (this.rigEntries.get(rigKey) ?? 0) + 1);

@@ -156,6 +156,55 @@ describe('mapped water banks', () => {
     expect(kindsOf(false).get('bank')).toBeGreaterThan(0);
     expect(kindsOf(true).has('beach')).toBe(false);
   });
+  it("leans a wood's bank out over an inland water, however tall, and never past its middle", () => {
+    // A river 60 m across from a shore 4 to 18 m up: most of that height is the trees'.
+    const outer: [number, number][] = [
+      [0.1, 0.2],
+      [0.8, 0.2],
+      [0.8, 0.8],
+      [0.1, 0.8],
+    ];
+    const built = (sea: boolean, wooded?: (x: number, z: number) => boolean) => {
+      const waters = [{ polygon: { outer }, height: 0.3, sea, class: sea ? 'sea' : 'river' }];
+      const kinds = new Set<TerrainBankKind>();
+      const geometry = buildTerrainWaterBanks(
+        waters,
+        context,
+        0.18,
+        new WaterShore(waters, context, 0.18, []),
+        (_x, _z, kind) => {
+          kinds.add(kind);
+          return new THREE.Color(0.1, 0.2, 0.1);
+        },
+        wooded,
+      );
+      if (!geometry) throw new Error('Expected visible banks');
+      geometry.computeBoundingBox();
+      const { min, max } = geometry.boundingBox as THREE.Box3;
+      const foot = Math.min(
+        ...Array.from({ length: geometry.getAttribute('position').count }, (_, i) => {
+          const [x, y, z] = new THREE.Vector3().fromBufferAttribute(
+            geometry.getAttribute('position'),
+            i,
+          );
+          // How far inside the mapped shore the bank's foot lies.
+          return y < 0.3 ? Math.min(35 - Math.abs(x - 45), 30 - Math.abs(z - 50)) : 99;
+        }),
+      );
+      geometry.dispose();
+      return { kinds, width: [min.x, max.x], foot };
+    };
+    const wood = built(false, () => true);
+    expect([...wood.kinds]).toEqual(['woods']);
+    // From the mapped shore out over the water, a little way.
+    expect(wood.width.map(Math.round)).toEqual([10, 80]);
+    expect(wood.foot).toBeGreaterThan(1);
+    expect(wood.foot).toBeLessThan(6);
+    // No wood, and a wood by the sea, whose shore is washed bare: walls, as before.
+    expect(built(false, () => false).foot).toBeCloseTo(0);
+    expect(built(false).kinds.has('woods')).toBe(false);
+    expect(built(true, () => true).kinds.has('woods')).toBe(false);
+  });
   it('lights a grown bank as the level ground over it, whichever way its ring runs', () => {
     const outer: [number, number][] = [
       [0.1, 0.2],
@@ -357,5 +406,49 @@ describe('mapped water banks', () => {
       expect(mouthTriangles > 0).toBe(hasBank);
       geometry.dispose();
     }
+  });
+  it('runs a river on into water a little lower over a low step, with no ground between', () => {
+    // The ground under both, 20 m and more over them here, was drawn as a wall across the river.
+    const gorge = (height: number, fall: number) => {
+      const upper = {
+        outer: [
+          [0.4, 0.2],
+          [0.6, 0.2],
+          [0.6, 0.5],
+          [0.4, 0.5],
+        ] as [number, number][],
+      };
+      const lower = {
+        outer: [
+          [0.4, 0.5],
+          [0.6, 0.5],
+          [0.6, 0.8],
+          [0.4, 0.8],
+        ] as [number, number][],
+      };
+      const geometry = buildTerrainWaterBanks(
+        [
+          { polygon: upper, height, heightAt: () => height },
+          { polygon: lower, height: height - fall, fixedStage: true },
+        ],
+        context,
+        0.18,
+      );
+      if (!geometry) throw new Error('Expected visible outer banks');
+      const position = geometry.getAttribute('position');
+      const across: number[] = [];
+      for (let i = 0; i < position.count; i += 3)
+        if ([i, i + 1, i + 2].every((j) => position.getZ(j) === 50))
+          across.push(position.getY(i), position.getY(i + 1), position.getY(i + 2));
+      geometry.dispose();
+      return across;
+    };
+    const step = gorge(-20, 0.6);
+    expect(step.length).toBeGreaterThan(0);
+    expect(Math.max(...step)).toBeCloseTo(-20, 5);
+    expect(Math.min(...step)).toBeCloseTo(-20.6 - 0.05, 5);
+    expect(gorge(-20, 0)).toEqual([]);
+    // A dam's ground stays: the waters are no longer one.
+    expect(Math.max(...gorge(-20, 8))).toBeGreaterThan(-10);
   });
 });

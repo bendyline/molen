@@ -7,12 +7,15 @@ import {
   type TerrainWaterMaterial,
   type TerrainWaterMaterialOptions,
 } from '../src/semantic-client';
+import { ROAD_SURFACE_LIFT, WATERWAY_SURFACE_LIFT } from '../src/transport-features';
 import {
   WATER_RIPPLE_AREA,
   WATER_RIPPLE_LAYERS,
   WATER_RIPPLE_SLOPE_VARIANCE,
   waterRippleTexture,
 } from '../src/water-ripples';
+import { WATER_CALM_LINE } from '../src/water-shore';
+import { WATERWAY_DISTANCE_LIFT } from '../src/water-surf';
 
 /** The explorer's floating origin over Seattle, in its metric frame. */
 const SEATTLE: [number, number] = [-9_178_687.42054881, -4_074_173.341827275];
@@ -43,6 +46,39 @@ function shaderUniforms(material: TerrainWaterMaterial): Map<string, THREE.IUnif
 }
 
 describe('terrain water rendering backends', () => {
+  it('lifts water mapped as a line with distance, and no other water, on both backends', async () => {
+    const material = createTerrainWaterMaterial();
+    const shader = {
+      uniforms: {},
+      vertexShader: '#include <begin_vertex>\n#include <project_vertex>',
+      fragmentShader: '',
+    } as THREE.WebGLProgramParametersWithUniforms;
+    material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    const threshold = /if \(waterCalm > ([\d.]+)\)\s+transformed\.y \+= ([\d.]+) \* length/.exec(
+      shader.vertexShader,
+    );
+    // Over still water's 1, under a line's mark; before three projects the vertex.
+    expect(Number(threshold?.[1])).toBeGreaterThan(1);
+    expect(Number(threshold?.[1])).toBeLessThan(WATER_CALM_LINE);
+    expect(Number(threshold?.[2])).toBe(WATERWAY_DISTANCE_LIFT);
+    expect(threshold?.index).toBeLessThan(shader.vertexShader.indexOf('#include <project_vertex>'));
+    // Never as much as half a pixel, 1,080 of them over a 45° view: it cannot be seen as height.
+    expect(WATERWAY_DISTANCE_LIFT).toBeLessThan((Math.PI / 4 / 1080) * 0.5);
+    // Up close the road over a creek stays over it.
+    expect(WATERWAY_SURFACE_LIFT + 300 * WATERWAY_DISTANCE_LIFT).toBeLessThan(ROAD_SURFACE_LIFT);
+    const node = await createTerrainWaterMaterialAsync({}, 'webgpu');
+    if (!('isMeshPhysicalNodeMaterial' in node)) throw new Error('Expected node water');
+    const values: unknown[] = [];
+    const types: unknown[] = [];
+    node.positionNode?.traverse((child: { value?: unknown; type?: unknown }) => {
+      values.push(child.value);
+      types.push(child.type);
+    });
+    expect(values).toContain(WATERWAY_DISTANCE_LIFT);
+    // A branch here left every other water without a position on WebGPU: nothing was drawn.
+    expect(types).not.toContain('ConditionalNode');
+    for (const each of [material, node]) each.dispose();
+  });
   it.each([
     'webgl',
     'webgpu',
@@ -61,7 +97,7 @@ describe('terrain water rendering backends', () => {
   it('gives still water a color of its own, read live by both backends', async () => {
     const stillColor = new THREE.Color('#5a4e3a');
     const material = createTerrainWaterMaterial({ stillColor });
-    expect(material.customProgramCacheKey()).toBe('terrain-water@11:still:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@13:still:[]');
     const uniform = shaderUniforms(material).get('terrainWaterStillColor');
     // The host's own object: a change to it is the next frame's color.
     expect(uniform?.value).toBe(stillColor);
@@ -79,7 +115,7 @@ describe('terrain water rendering backends', () => {
     const stillColor = new THREE.Color('#5a4e3a');
     const pondColor = new THREE.Color('#354732');
     const material = createTerrainWaterMaterial({ stillColor, pondColor });
-    expect(material.customProgramCacheKey()).toBe('terrain-water@11:still:pond:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@13:still:pond:[]');
     expect(shaderUniforms(material).get('terrainWaterPondColor')?.value).toBe(pondColor);
     const node = await createTerrainWaterMaterialAsync({ stillColor, pondColor }, 'webgpu');
     if (!('isMeshPhysicalNodeMaterial' in node)) throw new Error('Expected node water');
@@ -93,7 +129,7 @@ describe('terrain water rendering backends', () => {
   it('shows the sky it is given at a slant, read live by both backends', async () => {
     const sky = { horizon: new THREE.Color(0.4, 0.5, 0.7), zenith: new THREE.Color(0.1, 0.2, 0.5) };
     const material = createTerrainWaterMaterial({ sky });
-    expect(material.customProgramCacheKey()).toBe('terrain-water@11:sky:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@13:sky:[]');
     const uniforms = shaderUniforms(material);
     expect(uniforms.get('terrainWaterSkyHorizon')?.value).toBe(sky.horizon);
     expect(uniforms.get('terrainWaterSkyZenith')?.value).toBe(sky.zenith);
@@ -144,7 +180,7 @@ describe('terrain water rendering backends', () => {
   it('keeps the asynchronous default on the original WebGL material', async () => {
     const material = await createTerrainWaterMaterialAsync();
     expect(material).toBeInstanceOf(THREE.MeshPhysicalMaterial);
-    expect(material.customProgramCacheKey()).toBe('terrain-water@11:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@13:[]');
     material.dispose();
   });
 

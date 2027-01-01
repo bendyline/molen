@@ -2,7 +2,7 @@
  * Map features → edge drafts: world-metre polylines with a transport class, kind, width, lane
  * count and grade, clipped to their tile so neighbouring tiles never duplicate a road. Widths,
  * lane counts and surface lifts come from the terrain painter's rules, so simulated lanes sit on
- * painted lanes.
+ * painted lanes. An airfield's own roads make no drafts (airside.ts): they are returned apart.
  */
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
@@ -20,6 +20,7 @@ import {
   transportKind,
   transportWidth,
 } from '@bendyline/molen-terrain/kernel';
+import { splitAirside } from './airside';
 import type { RoadKind, TransportClass } from './types';
 
 export type Point2 = [number, number];
@@ -42,6 +43,8 @@ export interface EdgeDraft {
   link: boolean;
   speed?: number;
   name?: string;
+  /** A walk mapped as a street's sidewalk. */
+  sidewalk?: true;
   /**
    * Metres along each parking curb kept for cars (molen-terrain's `curbParkingReserve`): the
    * painter parks there, and the road's lanes keep to the rest of the carriageway.
@@ -249,6 +252,16 @@ function inPart(bounds: readonly [number, number, number, number], x: number, z:
 export interface TileDrafts {
   drafts: EdgeDraft[];
   runways: { a: Point2; b: Point2 }[];
+  /** Roads behind an airport's fence, which traffic keeps off (airside.ts). */
+  airside: Point2[][];
+}
+
+/** The kind of road cars drive a feature as, if they drive it at all. */
+function drivenKind(feature: TerrainTransportationFeature): RoadKind | undefined {
+  const classified = classifyFeature(feature);
+  return typeof classified === 'object' && classified.class === 'road'
+    ? classified.kind
+    : undefined;
 }
 
 /** A feature's draft fields and its joined lines in world metres, before any clipping. */
@@ -335,6 +348,7 @@ interface PreparedTile {
   tunnels: FeatureDraftOptions['tunnels'];
   features: PreparedFeature[];
   runways: { a: Point2; b: Point2 }[];
+  airside: Point2[][];
   /**
    * Feature positions by cell of a PART_CELLS x PART_CELLS grid over the tile (by their boxes,
    * edges clamped), made when a part first asks: every part of a dense tile tested every one of
@@ -366,7 +380,9 @@ function prepareTile(input: TileDraftInput, options: FeatureDraftOptions): Prepa
     line.map((p) => [origin[0] + p[0] * tileSize, origin[1] + p[1] * tileSize] as Point2);
   const features: PreparedFeature[] = [];
   const runways: { a: Point2; b: Point2 }[] = [];
-  for (const feature of groupTransportationFeatures(input.features)) {
+  // Before grouping: whether a road is closed to the public is not part of a group's likeness.
+  const landside = splitAirside(input.features, tileSize, drivenKind);
+  for (const feature of groupTransportationFeatures(landside.features)) {
     const classified = classifyFeature(feature);
     if (classified === undefined) continue;
     if (classified === 'runway') {
@@ -401,6 +417,9 @@ function prepareTile(input: TileDraftInput, options: FeatureDraftOptions): Prepa
       tunnel: feature.tunnel === true,
       link: isTransportLink(feature),
       ...(feature.name !== undefined ? { name: feature.name } : {}),
+      ...(classified.class === 'walk' && feature.subclass === 'sidewalk'
+        ? { sidewalk: true as const }
+        : {}),
       ...(parkingReserve > 0
         ? {
             parkingReserve,
@@ -422,7 +441,14 @@ function prepareTile(input: TileDraftInput, options: FeatureDraftOptions): Prepa
       }));
     features.push({ draft, source: feature });
   }
-  const prepared = { origin, tileSize, tunnels: options.tunnels, features, runways };
+  const prepared = {
+    origin,
+    tileSize,
+    tunnels: options.tunnels,
+    features,
+    runways,
+    airside: landside.airside.map(toWorld),
+  };
   preparedTiles.set(input.features, prepared);
   return prepared;
 }
@@ -558,7 +584,8 @@ export function featureDrafts(input: TileDraftInput, options: FeatureDraftOption
         });
     }
   }
-  return { drafts, runways };
+  const airside = prepared.airside.flatMap((line) => clipPolyline(line, minX, minZ, maxX, maxZ));
+  return { drafts, runways, airside };
 }
 
 /** POIs in world metres, filtered to the kinds agents care about. */

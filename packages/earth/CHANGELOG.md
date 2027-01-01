@@ -1,3 +1,9 @@
+## @bendyline/molen-earth [0.0.35](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.34...@bendyline/molen-earth@0.0.35) (2026-12-28)
+
+### Bug Fixes
+
+* Ignore paused time in earth-view load patience ([a85f666](https://github.com/bendyline/molen/commit/a85f6669422a8be0fc3a5836de22a3041a8a0763))
+
 ## @bendyline/molen-earth [0.0.34](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.33...@bendyline/molen-earth@0.0.34) (2026-12-28)
 
 ### Bug Fixes

@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maria_theresien_platz",
+  "kind": "static-structure",
+  "title": "Maria-Theresien-Platz",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maria_theresien_platz",
+        "output": "assets/places/u2/u2e/maria_theresien_platz/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ebe0a78f040db4f26cbde902282149375dc7628ac75c55bd6e27905e3a780210"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maria_theresien_platz",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json"
+    ]
+  }
+}

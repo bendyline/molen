@@ -1,16 +1,8 @@
 {
-  "format": "molen/structure-placement-review@1",
+  "format": "molen/structure-placement-report@1",
   "assetId": "molen.worldgen.structure.intrepid_museum",
-  "inputHash": "sha256:8710ed9f407aab15ea8a7fc2c33def6da634c13558457c00c59b1489ddee03a8",
-  "sourceHash": "sha256:0f250f499b4dee3568dcd622ffb2477cfd133520188f1e34bebe787252b6255e",
-  "runtimeHash": "sha256:a8e7d5a0a41e01f875b81113091646ecba362d970d33bc0881c11728d999ea34",
-  "placementHash": "sha256:4a27b7a62ec8a7df64a427896ff2bba97fa16c7ebac86c9e206902894a1d3066",
-  "reviewedOn": "2026-12-26",
-  "reviewedBy": "Codex",
-  "status": "passed",
-  "placementId": "intrepid.museum",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
+  "inputHash": "sha256:481eb8647f671d3f8bdc09682b7f315bd3e68804d160a9fca0ce6ca08c90c809",
+  "placementHash": "sha256:45eebcb0da6e15393558340c0ddff0b1da2abcc8049e4f7e8845f20c02386db2",
   "entry": {
     "id": "intrepid.museum",
     "title": "Intrepid Museum",
@@ -28,6 +20,51 @@
       "maxDistance": 80
     },
     "replaceFootprint": true,
+    "groundCutout": {
+      "outline": [
+        [
+          147,
+          -64.7
+        ],
+        [
+          146.8,
+          -19.4
+        ],
+        [
+          45.4,
+          -19.1
+        ],
+        [
+          -28.4,
+          -19
+        ],
+        [
+          -153.2,
+          -20.3
+        ],
+        [
+          -152.5,
+          -60.7
+        ],
+        [
+          -151.6,
+          -63.5
+        ],
+        [
+          -147.8,
+          -65.5
+        ],
+        [
+          -144.4,
+          -66.1
+        ],
+        [
+          34.2,
+          -63.4
+        ]
+      ],
+      "basis": "Pier 86, half a metre inside its mapped edge (way 35184522899404 of the tiles): the model lays the paved deck, and the surface elevation carries the ship as a hump across it."
+    },
     "buildingCutout": {
       "outline": [
         [
@@ -383,211 +420,99 @@
             103.8,
             -75.4
           ]
+        ],
+        [
+          [
+            153.5,
+            -67.2
+          ],
+          [
+            153.2,
+            -18.9
+          ],
+          [
+            134,
+            -18.9
+          ],
+          [
+            131.5,
+            -19.6
+          ],
+          [
+            62,
+            -19.6
+          ],
+          [
+            25.8,
+            -20.9
+          ],
+          [
+            23.4,
+            -32.6
+          ],
+          [
+            4,
+            -32.4
+          ],
+          [
+            -3.5,
+            -34.4
+          ],
+          [
+            -24,
+            -33.2
+          ],
+          [
+            -80.5,
+            -25.8
+          ],
+          [
+            -141.2,
+            -15.4
+          ],
+          [
+            -155.6,
+            -17.8
+          ],
+          [
+            -155,
+            -61.4
+          ],
+          [
+            -153.6,
+            -65.2
+          ],
+          [
+            -149,
+            -68
+          ],
+          [
+            -144.5,
+            -68.6
+          ],
+          [
+            34,
+            -65.9
+          ],
+          [
+            104.6,
+            -66.6
+          ]
         ]
       ],
       "minimumCoverage": 0.8,
-      "basis": "Round the mapped ship, the pavilion, the tent and the parts of the island, 1.5 m outside them, and round the mapped submarine, 1.5 m outside her; the visitor building and the stair towers on the pier stay."
+      "basis": "Round the mapped ship, the shuttle pavilion, the tent and the parts of the island, 1.5 m outside them; round the mapped submarine; and round Pier 86 with everything mapped on it: the visitor building, the shed, the shelter by the submarine and two parts of a building that is no longer there on the aerial survey."
     },
     "bounds": [
-      -74.0023374,
+      -74.0023485,
       40.7640212,
-      -73.9993164,
-      40.7654515
+      -73.9988536,
+      40.7659041
     ],
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/50603780",
-    "note": "Origin amidships, +X to the bow (east-south-east), +Z to starboard. The World stands its river 1.8 m above the real one. Nothing is graded. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Origin amidships, +X to the bow (east-south-east), +Z to starboard. The World stands its river 1.8 m above the real one, so the pier's deck lies 1.15 m over it, level with the avenue. Nothing is graded; the ground under the pier is opened. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "method": "Bounded fixture at the catalog transform using a resampled local planet grid and regional comparison. Includes site grades, staged water from the published polygons, HD road meshes with deck replacement and mapped linework on the plan. The extent is restricted to the sampled corridor on longer spans. No traffic or vegetation. Any supplementary low view outside the primary series is a dry ground check.",
-  "fixtureHash": "sha256:f11f8c81aeebd7058d80becf85e3aa3f786f4f133a647cb4a7672c27bf9a2469",
-  "inspectedFrames": [
-    {
-      "path": "plan.png",
-      "hash": "sha256:0cb9a17944ae62d71a091a6ac4756e8dbaba8b8a82689a0e9ce2d10ea6dfe066",
-      "camera": {
-        "eye": [
-          0,
-          802.15,
-          0
-        ],
-        "look": [
-          0,
-          21.31,
-          0
-        ]
-      }
-    },
-    {
-      "path": "south.png",
-      "hash": "sha256:6344900fe3b87f1f680c9fcaa856361fc08aa1c4781cefbbbcce3e95f2c800f7",
-      "camera": {
-        "eye": [
-          -55.55401709348989,
-          231.78259999999997,
-          527.003496229139
-        ],
-        "look": [
-          0,
-          21.31,
-          0
-        ]
-      }
-    },
-    {
-      "path": "north.png",
-      "hash": "sha256:b387a30a38a359459f40d3436e1d759caf1e675bf49f826168bfe1a1f72b8aea",
-      "camera": {
-        "eye": [
-          55.55401709348989,
-          231.78259999999997,
-          -527.003496229139
-        ],
-        "look": [
-          0,
-          21.31,
-          0
-        ]
-      }
-    },
-    {
-      "path": "mid.png",
-      "hash": "sha256:445fbb0f7f1018f5cd1f853ff383ba4bd1e834f90f63071d3a73df1a5c47d92c",
-      "camera": {
-        "eye": [
-          -118.02968781794868,
-          58.5,
-          214.69511590531718
-        ],
-        "look": [
-          0,
-          20.525,
-          0
-        ]
-      }
-    }
-  ],
-  "sourceTiles": [
-    {
-      "path": "hd-15-9648-12313",
-      "hash": "sha256:55f28ad95374a9fcb6b37a60c9128ad8331c86153615c3cd51da03ac653a42d0"
-    },
-    {
-      "path": "hd-15-9648-12314",
-      "hash": "sha256:074d0784a727b33aca5c23ddc129926ef5a3ae3b8df1a1c68bd4c4fdd00c8840"
-    },
-    {
-      "path": "world-13-2412-3078",
-      "hash": "sha256:f17c861540896ec41638d68dda95bfd27b02135b8035d2773042793c02b7fe6a"
-    },
-    {
-      "path": "terrarium-14-4824-6156",
-      "hash": "sha256:029751d90af85e49d75a8f939bdca0964df48e18d436f20bebcdf68fdbe9dc05"
-    },
-    {
-      "path": "terrarium-14-4824-6157",
-      "hash": "sha256:53ea69d686c9c031a9b9d220d14de99b6eca21b1e997c5560721dc894d1802c5"
-    }
-  ],
-  "gradedSettings": [],
-  "checks": {
-    "siteWidthMetres": 479,
-    "resolution": 257,
-    "planetBase": 2.15,
-    "regionalBase": 2.15,
-    "deepestCourse": {
-      "samples": 56,
-      "planetMaxGap": 5.384,
-      "regionalMaxGap": 4.807
-    },
-    "deepestCourseRule": "Distinct footprint samples within 4 mm of the lowest mesh vertex. Gap = model minus ground in metres. Negative values indicate embedment. Additional support and steps checked separately in the listed views. Where underwater, this is a bed comparison only. Support there is judged against the water plane.",
-    "cutoutAtAnchor": false,
-    "neighborFitUnits": "Adjacent placement, minimum model minus terrain height and vertex count within or below 1 cm of planet grade.",
-    "buildingFeatures": 45,
-    "bridgeLineFeatures": 164,
-    "roads": {
-      "joins": [],
-      "removed": 0,
-      "deckIds": []
-    },
-    "roadUnits": "Joins list feature ID, local X and Z and deck height in metres. Removed length in metres is summed across replaced line segments and lanes."
-  },
-  "sources": [
-    {
-      "url": "https://qualla.com/_data/tiles/hd/20261127/g3/dr5.pmtiles",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "used": "Plan, heading and nearby context against the open geometry in footprint.json and the HD map tiles.",
-      "readOn": "2026-12-26"
-    },
-    {
-      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/dr5.pmtiles",
-      "used": "Planet terrain",
-      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
-      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "readOn": "2026-12-26"
-    },
-    {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
-      "license": "Mapzen Terrain Tiles, public domain and source-specific open-data terms",
-      "used": "Regional terrain",
-      "readOn": "2026-12-26"
-    },
-    {
-      "url": "https://qualla.com/_data/tiles/archive-set.json",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "readOn": "2026-12-26",
-      "used": "Water outlines and stage probes using the published planet terrain."
-    }
-  ],
-  "notes": "The bow faces east-southeast toward Manhattan. The plan places the ship alongside the pier, with Growler on the other side and the separate aircraft retaining its offset. The hull extends below the sampled river surface. The pier and shore are generalized in the terrain tiles, so the dry carrier is assessed against water level rather than the submerged bed.",
-  "water": {
-    "snapshotHash": "sha256:280395b2afddc045fc7a45fb096b41eb846b84f9d809c6d22be2cb8c28e1da0b",
-    "tiles": [
-      {
-        "level": 15,
-        "x": 9648,
-        "z": 12313
-      },
-      {
-        "level": 15,
-        "x": 9648,
-        "z": 12314
-      }
-    ],
-    "heights": [
-      [
-        1,
-        2.15
-      ],
-      [
-        23895633,
-        2.15
-      ],
-      [
-        1,
-        2.15
-      ],
-      [
-        1,
-        2.15
-      ],
-      [
-        1,
-        2.15
-      ],
-      [
-        23895633,
-        2.15
-      ],
-      [
-        23895633,
-        2.15
-      ],
-      [
-        23895633,
-        2.15
-      ]
-    ],
-    "units": "Water feature ID and surface elevation in metres. Repeated IDs can refer to separate polygons or tile parts."
-  }
+  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
 }

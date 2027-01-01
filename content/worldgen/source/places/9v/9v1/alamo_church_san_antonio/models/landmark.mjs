@@ -44,13 +44,13 @@ const mapped = (o) => ({
 });
 
 const c = palette({
-  limestone: 'c8b6a0',
-  rough: 'c4aa94',
-  grey: '958b7e',
-  light: 'd8c7b3',
-  mortar: 'c9beb0',
-  ashlar: 'ddcdb9',
-  warm: 'b69c81',
+  limestone: 'e4d6c1',
+  rough: 'dfccb4',
+  grey: 'b3a99b',
+  light: 'efe2cf',
+  mortar: 'e2d9cb',
+  ashlar: 'f1e5d3',
+  warm: 'd0b99c',
   shadow: '53493e',
   oak: '49352a',
   wood: '6c5544',

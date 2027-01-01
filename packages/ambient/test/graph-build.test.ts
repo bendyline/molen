@@ -558,6 +558,29 @@ describe('transport graph', () => {
     expect(crossings).toBeGreaterThan(0);
   });
 
+  it('infers no sidewalks where one is mapped beside the street across a planting strip', () => {
+    // Walk lanes along the street itself: a 6 m street, and a way whose edge is 5 m behind its curb.
+    const inferred = (subclass: string): number => {
+      const net = new TransportNetwork();
+      const z = 0.5 + (3 + 5 + 1.2) / 400;
+      net.registerTile({
+        key: 't',
+        origin: [0, 0],
+        tileSize: 400,
+        features: [
+          streetFeature([0.1, 0.5], [0.9, 0.5]),
+          streetFeature([0.1, z], [0.9, z], { class: 'path', subclass }),
+        ],
+      });
+      return [...net.laneIds()].filter((id) => {
+        const lane = net.lane(id);
+        return lane?.class === 'walk' && net.edge(lane.edge)?.class === 'road';
+      }).length;
+    };
+    expect(inferred('sidewalk')).toBe(0);
+    expect(inferred('footway')).toBe(4);
+  });
+
   it('makes the arm with a stop or yield sign give way', () => {
     const net = new TransportNetwork();
     net.addDocument({

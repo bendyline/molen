@@ -10,6 +10,7 @@ import { addBrushGeometry, addClimberGeometry } from './brush-geometry';
 import {
   SCATTER_CARD_FILL,
   SCATTER_CARD_UVS,
+  SCATTER_FINE_CARD_UVS,
   SCATTER_MASS_UV,
   SCATTER_SOLID_UV,
   SCATTER_SPRAY_UVS,
@@ -38,6 +39,11 @@ const SCRATCH = new THREE.Vector3();
 
 /** Leaf cards' color gain, offsetting the leaf atlas's average tone below white. */
 const CARD_GAIN = 1.24;
+/**
+ * Past this reach (half extent, meters) a card shows the sprig of small leaves: a leaf of the
+ * coarse one is a fifth of the reach long, 0.4 m here and 1.7 m on a rainforest giant.
+ */
+const FINE_CARD_REACH = 2;
 
 /**
  * A far crown's tone against its foliage color. Up close a crown is leaf cards over a darker
@@ -1313,6 +1319,7 @@ function buildPlant(
             p.foliage,
             [tone * 0.8, tone],
             (i + k) % 4,
+            reach > FINE_CARD_REACH ? SCATTER_FINE_CARD_UVS : SCATTER_CARD_UVS,
           );
         }
         mesh.volume(start, [x, y, z], [reach, tall, reach], 0.5);

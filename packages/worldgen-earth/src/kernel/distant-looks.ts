@@ -24,6 +24,8 @@ import {
   unit01,
   type Vec2,
 } from '@bendyline/molen-worldgen/kernel';
+import { airportBuildingStyle } from './airport-buildings';
+import { airportBuildingKind } from './airport-tags';
 import { identityFor, streetIdentityFor } from './building-identity';
 import { applyDeclaredBuildingUse } from './building-use';
 import { buildingLabels, contextLabelAt } from './labels';
@@ -298,6 +300,17 @@ export function distantBuildingLooks(
         ];
       return style !== undefined ? distantBuildingLook(style, identity, request) : undefined;
     }
+    // An airport's building has the style of its kind, near by and far off.
+    const airside = airportBuildingKind(feature);
+    const airsideStyle =
+      airside === undefined ? undefined : airportBuildingStyle(airside, pack.archstyles);
+    if (airsideStyle !== undefined)
+      return lookOf(
+        airsideStyle,
+        area,
+        height !== undefined ? Math.max(1, Math.round(height / 3.2)) : levels,
+        unit01(hashString(`distant|${id}`), 0),
+      );
     const x = geom.originX + centroid[0] * size;
     const z = geom.originZ + centroid[1] * size;
     const cell = cellAt(x, z);

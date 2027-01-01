@@ -4,7 +4,9 @@
  * scatter polygons/exclusions with a world-anchored frame.
  */
 
+import { dmath } from '@bendyline/molen-kernel/determinism';
 import {
+  isTerrainCoverGridFeature,
   landcoverAppearance,
   polygonArea,
   polygonBounds,
@@ -14,7 +16,9 @@ import {
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
   transportKind,
+  WEB_MERCATOR_EARTH_RADIUS_METERS,
   waterwayWidth,
+  woodsOverParks,
 } from '@bendyline/molen-terrain/kernel';
 import {
   type ArchStyleDoc,
@@ -39,6 +43,10 @@ import {
   type WorldgenBudgets,
 } from '@bendyline/molen-worldgen/kernel';
 import { prepareAgricultureTile, withAgricultureRules } from './agriculture';
+import { airportHallRequests, applyAirportBuilding } from './airport-buildings';
+import { airportBuildingKind } from './airport-tags';
+import { airsideKit } from './airside-kit';
+import { divideBlocks, isBlockPlot } from './block-plots';
 import { identityFor, streetIdentityFor } from './building-identity';
 import {
   type BuildingInfillOptions,
@@ -111,10 +119,14 @@ import {
   analyzeTileEdge,
   analyzeWholeFootprint,
   buildingClipBuffer,
+  type EdgeDecision,
   PROTOMAPS_TILE_BUFFER,
+  seamEdgesOf,
 } from './tile-edges';
+import { townGroundPolygons } from './town-ground';
 import { CORE_SETTING, DOWNTOWN_SETTING, townSettings } from './town-setting';
 import { turfRequestFromTile } from './turf';
+import { withVergeGround } from './verge-ground';
 import { worshipCrowns, worshipLabels, worshipReligion } from './worship';
 
 export interface TileGeometry {
@@ -262,12 +274,18 @@ export const OPEN_GROUND_LABEL = 'open_ground';
  */
 export const BUILDING_FOCUS_RADIUS = 140;
 
-/** Build the scatter request: land polygons with labels plus road, water, and building exclusions. */
+/**
+ * Build the scatter request: land polygons with labels plus road, water, and building exclusions.
+ * `town` is ground to plant as a town's (town-ground.ts): it lies over the tile's unmapped ground
+ * and over a basemap's kilometer-scale classification, which draws the country's forest across the
+ * towns in it, and under every mapped polygon and the finer woods of a land-cover grid.
+ */
 export function scatterRequestFromTile(
   tile: TerrainSemanticTile,
   geom: TileGeometry,
   avoid: { roads: number; buildings: number; water: number },
   keep: number,
+  town: readonly ScatterPolygon[] = [],
 ): ScatterRequest {
   const size = geom.size;
   // Land no map polygon covers is still ground: verges, unmapped meadows, rough yards. A tile-wide
@@ -284,14 +302,21 @@ export function scatterRequestFromTile(
       ],
     },
   ];
+  const country: ScatterPolygon[] = [];
+  const extents: ScatterPolygon[] = [];
   const physicalCover: ScatterPolygon[] = [];
-  for (const feature of tile.landcover) {
+  // Trees stand on the ground the material paints: a park's woods, not the lawn mapped over them.
+  for (const feature of woodsOverParks(tile.landcover)) {
     if (isLandcoverDesignation(feature)) continue;
     const label = landcoverLabel(feature);
     // The class the ground material paints this polygon as, for `crowns` rules.
     const appearance = landcoverAppearance(feature);
     // A cemetery's administrative extent may overlay a patch of woodland or a garden.
-    const layer = isCemeteryOutline(feature) ? polygons : physicalCover;
+    const layer = isCemeteryOutline(feature)
+      ? extents
+      : feature.evidence === 'classified' && !isTerrainCoverGridFeature(feature)
+        ? country
+        : physicalCover;
     for (const polygon of feature.polygons) {
       const { outline, holes } = toMeters(polygon, size);
       layer.push({
@@ -349,7 +374,7 @@ export function scatterRequestFromTile(
     }
   }
   return {
-    polygons: polygons.concat(physicalCover),
+    polygons: polygons.concat(country, town, extents, physicalCover),
     exclusions,
     emitBounds: [0, 0, size, size],
     // global = (local - origin) * unitsPerMeter puts cells on the projected world grid.
@@ -357,9 +382,46 @@ export function scatterRequestFromTile(
       originX: -geom.originX,
       originZ: -geom.originZ,
       unitsPerMeter: 1 / geom.metersPerUnit,
+      ...layoutScale(geom),
+      ...standLattice(geom),
     },
     keep,
   };
+}
+
+/** Edge of the rows of ground whose plants are spaced alike, projected units: a zoom-8 tile's. */
+const LAYOUT_ROW = (2 * dmath.PI * WEB_MERCATOR_EARTH_RADIUS_METERS) / 2 ** 8;
+
+/**
+ * Projected units a scatter rule's meters take here (`ScatterFrame.layoutUnitsPerMeter`): those of
+ * the row of zoom-8 tiles the ground is in, true to its latitude within about 2%. The world's own
+ * scale is that of the latitude its view was opened at, and spaced by it a garden grew other plants
+ * for a view opened a street away. Every tile that draws plants lies in one row, so all levels
+ * agree; rows meet at a zoom-8 tile's edge. None in a local package, which is metric already.
+ */
+function layoutScale(geom: TileGeometry): { layoutUnitsPerMeter?: number } {
+  if (geom.metersPerUnit === 1) return {};
+  const row = Math.floor((geom.originZ + geom.size / 2) / geom.metersPerUnit / LAYOUT_ROW);
+  const northing = ((row + 0.5) * LAYOUT_ROW) / WEB_MERCATOR_EARTH_RADIUS_METERS;
+  return { layoutUnitsPerMeter: (dmath.exp(northing) + dmath.exp(-northing)) / 2 };
+}
+
+/** The widest cell closed woods are laid out on, projected units: 38 m on a web-mercator pyramid. */
+const STAND_CELL = 54;
+/** The most of them across a finest tile: past that, whole trees would be asked for as patches. */
+const STAND_CELLS = 32;
+
+/**
+ * The lattice of closed woods (`ScatterFrame.cell`): a finest tile halved until its cells are a few
+ * crowns across, so that each tile's patches end where it does, whatever its level. None where the
+ * finest tiles are so large (over 1.2 km) that a patch there would hold many cells.
+ */
+function standLattice(geom: TileGeometry): { cell?: number } {
+  const finest = geom.size / geom.metersPerUnit / 2 ** geom.levelBelowMax;
+  if (!(finest > 0) || !Number.isFinite(finest)) return {};
+  let cells = 1;
+  while (finest / cells > STAND_CELL) cells *= 2;
+  return cells <= STAND_CELLS ? { cell: finest / cells } : {};
 }
 
 /**
@@ -640,7 +702,9 @@ function splitStandIns(
   let clipped = 0;
   for (let at = cut; at < ranked.length; at++) {
     const { piece } = ranked[at] as (typeof ranked)[number];
-    const decision = analyzeTileEdge(piece.polygon, buffer);
+    const decision: EdgeDecision = isBlockPlot(piece.feature)
+      ? { mode: 'whole' }
+      : analyzeTileEdge(piece.polygon, buffer);
     if (decision.mode === 'skip') {
       skipped++;
       continue;
@@ -718,10 +782,18 @@ export function semanticTileToBatch(
   const coreStoreys = coreGuessStoreys(options, middle[0], middle[1], regionalStoreys);
   const storeyCeiling = guessCeiling(tile, geom.size, regionalStoreys);
   const coreCeiling = Math.max(storeyCeiling, coreStoreys);
-  tile = withDistrictLevels(tile, [geom.originX, geom.originZ], geom.size, coreStoreys);
-  const infillById = new Map(inferred.map((feature) => [feature.id, feature.infill]));
   const buffer = buildingClipBuffer(tile, geom.level, options.buffer ?? PROTOMAPS_TILE_BUFFER);
   const size = geom.size;
+  // A block of an old town mapped as one outline is its houses (block-plots.ts).
+  if (options.features?.buildings !== false)
+    tile = divideBlocks(tile, {
+      size,
+      buffer,
+      settingAt: townSettings(mappedTile, geom),
+      storeyCeiling: coreCeiling,
+    });
+  tile = withDistrictLevels(tile, [geom.originX, geom.originZ], size, coreStoreys);
+  const infillById = new Map(inferred.map((feature) => [feature.id, feature.infill]));
   const tileBounds: [number, number, number, number] = [
     geom.originX,
     geom.originZ,
@@ -769,11 +841,16 @@ export function semanticTileToBatch(
     const mapped = pieces.some((piece) => isMapOverrideFeature(piece.feature))
       ? pieces.filter((piece) => !isMapOverrideFeature(piece.feature))
       : pieces;
+    // An airport's own buildings are known for what they are; a terminal's shops and offices do
+    // not turn it into one of theirs.
+    const occupied = mapped.some((piece) => airportBuildingKind(piece.feature) !== undefined)
+      ? mapped.filter((piece) => airportBuildingKind(piece.feature) === undefined)
+      : mapped;
     const businesses =
       geom.levelBelowMax === 0 && !tile.buildingsGeneralized && options.places !== undefined
         ? associateBusinesses(
             tile,
-            mapped.filter((piece) => piece.feature.tags?.['molen:inferred'] === undefined),
+            occupied.filter((piece) => piece.feature.tags?.['molen:inferred'] === undefined),
             options.places.businesses,
           )
         : new Map();
@@ -783,7 +860,7 @@ export function semanticTileToBatch(
         : new Map();
     const finest = geom.levelBelowMax === 0 && !tile.buildingsGeneralized;
     const buildingUses: ReadonlyMap<BuildingPiece, BuildingUseEvidence> = finest
-      ? associateBuildingUses(tile, mapped, size, (piece) =>
+      ? associateBuildingUses(tile, occupied, size, (piece) =>
           contextLabelForPolygon(piece.polygon, ringCentroid(piece.polygon.outer), tile.landcover),
         )
       : new Map();
@@ -811,7 +888,7 @@ export function semanticTileToBatch(
         : new Set();
     // Houses moored out on the water, read before any use or tenant: a floating home with an
     // office or a shop on it is still a houseboat.
-    const floatingHomes = associateFloatingHomes(tile, mapped, size, ground, options.water);
+    const floatingHomes = associateFloatingHomes(tile, occupied, size, ground, options.water);
     const floatingStyle =
       options.pack.archstyles[FLOATING_HOME_STYLE] !== undefined ? FLOATING_HOME_STYLE : undefined;
     // The roads near each footprint, which what its style builds out from the walls (verandas,
@@ -827,13 +904,25 @@ export function semanticTileToBatch(
       const { feature, labels, polygon: source, polygonIndex } = piece;
       const host = isMapOverrideFeature(feature);
       // Every tile a host's footprint reaches holds all of it: its center's tile renders it.
-      const decision = host ? analyzeWholeFootprint(source) : analyzeTileEdge(source, buffer);
+      // Nor are a divided block's plots judged one by one: their tile owns the block.
+      const decision: EdgeDecision = host
+        ? analyzeWholeFootprint(source)
+        : isBlockPlot(feature)
+          ? { mode: 'whole' }
+          : analyzeTileEdge(source, buffer);
       if (decision.mode === 'skip') {
         skippedByOwnership++;
         continue;
       }
       const polygon = decision.mode === 'clipped' ? decision.polygon : source;
       if (decision.mode === 'clipped') clippedPieces++;
+      // The half of a divided block the next tile draws stands against its plots here.
+      const seamEdges =
+        decision.mode === 'clipped'
+          ? decision.seamEdges
+          : isBlockPlot(feature)
+            ? seamEdgesOf(polygon.outer)
+            : [];
       const { outline, holes } = toMeters(polygon, size);
       if (outline.length < 3) continue;
       const centroidUv = ringCentroid(polygon.outer);
@@ -869,12 +958,8 @@ export function semanticTileToBatch(
         ...(height !== undefined && height > (feature.minHeight ?? 0) ? { height } : {}),
         ...(levels !== undefined && levels > 0 ? { levels } : {}),
         ...(feature.minHeight !== undefined ? { minHeight: feature.minHeight } : {}),
-        ...(decision.mode === 'clipped'
-          ? {
-              clipped: true,
-              ...(decision.seamEdges.length > 0 ? { seamEdges: decision.seamEdges } : {}),
-            }
-          : {}),
+        ...(decision.mode === 'clipped' ? { clipped: true } : {}),
+        ...(seamEdges.length > 0 ? { seamEdges } : {}),
         ...(host ? hostBuildingChoices(feature, options.pack.archstyles) : {}),
       };
       // A building raised off the ground (a skybridge) has nothing at street level to keep back.
@@ -920,6 +1005,12 @@ export function semanticTileToBatch(
       if (walls !== undefined) {
         request.partyEdges = walls.edges;
         if (attached) request.labels = [...request.labels, ATTACHED_LABEL];
+      }
+      const airside = host ? undefined : airportBuildingKind(feature);
+      if (airside !== undefined) {
+        applyAirportBuilding(request, airside, options.pack.archstyles);
+        buildings.push(request);
+        continue;
       }
       const floating = floatingHomes.get(piece);
       if (floating !== undefined) {
@@ -1100,6 +1191,7 @@ export function semanticTileToBatch(
           ...(levelsFromHeight ? { levelsFromHeight } : {}),
         });
     }
+    buildings.push(...airportHallRequests(tile, geom, options.pack.archstyles));
     // A tower's stages and a church's parts are each one building (building-stacks.ts).
     const regions = options.regions;
     joinBuildingStacks(
@@ -1157,7 +1249,13 @@ export function semanticTileToBatch(
   });
   let scatter: ScatterRequest | undefined;
   if (options.features?.scatter !== false && scatterDoc !== undefined) {
-    scatter = scatterRequestFromTile(tile, geom, scatterDoc.defaults.avoid, options.keep ?? 1);
+    scatter = scatterRequestFromTile(
+      tile,
+      geom,
+      scatterDoc.defaults.avoid,
+      options.keep ?? 1,
+      options.environment?.hasEcology === true ? townGroundPolygons(tile, size) : [],
+    );
     scatter.exclusions.push(...yards.exclusions);
     for (const polygon of options.landmarkGround ?? []) {
       const { outline, holes } = toMeters(polygon, size);
@@ -1194,7 +1292,7 @@ export function semanticTileToBatch(
       const turf = turfRequestFromTile(
         tile,
         size,
-        { open_ground: scatterDoc.surface.default, ...scatterDoc.surface.colors },
+        withVergeGround({ open_ground: scatterDoc.surface.default, ...scatterDoc.surface.colors }),
         scatter.exclusions,
         options.environment?.hasEcology === true,
       );
@@ -1247,7 +1345,12 @@ export function semanticTileToBatch(
       // Stand-in boxes are drawn with the buildings, so that pass alone asks for them; so are the
       // models a host (a map override) places by ref.
       ...(options.features?.buildings !== false
-        ? [...landSiteProps(tile, geom), ...yards.props, ...overridePropRequests(tile, geom)]
+        ? [
+            ...landSiteProps(tile, geom),
+            ...yards.props,
+            ...airsideKit(tile, geom),
+            ...overridePropRequests(tile, geom),
+          ]
         : []),
     ],
     ...(scatter !== undefined ? { scatter } : {}),

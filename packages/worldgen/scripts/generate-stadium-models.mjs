@@ -40,7 +40,6 @@ import { velodromeStudy } from './velodrome-model.mjs';
 import { volgogradStudy } from './volgograd-stadium-model.mjs';
 import { volksparkStudy } from './volkspark-stadium-model.mjs';
 import { warsawStudy } from './warsaw-stadium-model.mjs';
-import { wembleyStudy } from './wembley-model.mjs';
 
 const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '../../..');
 const check = process.argv.includes('--check');
@@ -61,7 +60,6 @@ const studies = [
   ...stadiumStudies,
   bernabeuStudy,
   allianzStudy,
-  wembleyStudy,
   stadeFranceStudy,
   birdsNestStudy,
   fnbStudy,

@@ -122,8 +122,9 @@ function worker() {
       handler?.({ data: requests.shift() });
       listeners.get('message')?.({ data: replies.shift() });
     },
-    fail() {
-      listeners.get('error')?.({ message: 'worker crashed' });
+    /** An exception nothing in the worker caught, or with `lost`, the worker gone. */
+    fail(lost = false) {
+      listeners.get('error')?.({ message: 'worker crashed', ...(lost ? { lost } : {}) });
     },
   };
 }
@@ -343,8 +344,23 @@ describe('land-cover worker', () => {
     thread.run();
     expect(thread.requests).toHaveLength(0);
     const failed = bridge.generate(tile, context, {});
+    const waiting = bridge.generate(tile, context, {});
     thread.fail();
     await expect(failed).rejects.toThrow('worker crashed');
+    // The worker goes on after an exception: it still has the failed job, whose answer is late.
+    expect(thread.requests).toHaveLength(2);
+    thread.run();
+    thread.run();
+    const built = await waiting;
+    expect(built).toBeDefined();
+    if (built) disposeTerrainSurfaceObject(built);
+    // Lost, it fails what waits and what comes after: not a tile without land cover.
+    const last = bridge.generate(tile, context, {});
+    const lastWaiting = bridge.generate(tile, context, {});
+    thread.fail(true);
+    await expect(last).rejects.toThrow('worker crashed');
+    await expect(lastWaiting).rejects.toThrow('worker crashed');
+    await expect(bridge.generate(tile, context, {})).rejects.toThrow('worker crashed');
     bridge.dispose();
   });
   it('starts the queued tile the view needs soonest, as ranked when the worker frees', async () => {

@@ -36,6 +36,8 @@ type LandcoverPatch = {
    * ordinary grey broken rock.
    */
   rock?: 'broken' | 'smooth';
+  /** `crisp` ends the cover on its outline: a parterre or a court, not a meadow. */
+  edge?: 'crisp';
   vegetation?: { kind: 'wood' | 'authored' } | { kind: 'orchard'; crop: string; rowAngle: number };
   /** Named trees already drawn by authored geometry inside the patch. */
   suppressTreeIds?: readonly (number | string)[];
@@ -194,6 +196,7 @@ export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches
       (patch.overlapClasses !== undefined &&
         (!Array.isArray(patch.overlapClasses) ||
           !patch.overlapClasses.every((name) => typeof name === 'string' && label.test(name)))) ||
+      (patch.edge !== undefined && patch.edge !== 'crisp') ||
       (treeIds !== undefined &&
         (vegetation?.kind !== 'authored' ||
           !Array.isArray(treeIds) ||
@@ -237,6 +240,7 @@ export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches
         : { validFrom: patch.validFrom, validUntil: patch.validUntil }),
       ...(patch.overlapClasses === undefined ? {} : { overlapClasses: patch.overlapClasses }),
       ...(patch.rock === undefined ? {} : { rock: patch.rock }),
+      ...(patch.edge === undefined ? {} : { edge: patch.edge }),
       ...(vegetation === undefined ? {} : { vegetation }),
       ...(treeIds === undefined ? {} : { suppressTreeIds: treeIds }),
     };
@@ -247,6 +251,43 @@ export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches
     ...(doc.nativePalettes === undefined
       ? {}
       : { nativePalettes: readNativePalettes(doc.nativePalettes, ids) }),
+  };
+}
+
+/**
+ * A style's land-cover colors, for everywhere and for each of its biomes, with the reviewed
+ * patches' own colors under both: a biome's palette stands in place of the style's, so a patch
+ * in a desert lost its color to one that only the other palette knew.
+ */
+export function earthLandcoverPalettes(
+  patches: Pick<EarthLandcoverPatches, 'colors'> | undefined,
+  style:
+    | {
+        landcover?: Readonly<Record<string, string>>;
+        landcoverByBiome?: ReadonlyArray<{
+          biomes: readonly number[];
+          landcover: Readonly<Record<string, string>>;
+        }>;
+      }
+    | undefined,
+): {
+  landcoverColors?: Readonly<Record<string, string>>;
+  landcoverColorsByBiome?: ReadonlyArray<{
+    biomes: readonly number[];
+    colors: Readonly<Record<string, string>>;
+  }>;
+} {
+  const landcoverColors = patches ? { ...patches.colors, ...style?.landcover } : style?.landcover;
+  return {
+    ...(landcoverColors === undefined ? {} : { landcoverColors }),
+    ...(style?.landcoverByBiome === undefined
+      ? {}
+      : {
+          landcoverColorsByBiome: style.landcoverByBiome.map(({ biomes, landcover }) => ({
+            biomes,
+            colors: { ...patches?.colors, ...landcover },
+          })),
+        }),
   };
 }
 
@@ -270,14 +311,14 @@ export function withEarthLandcoverPatches(
         isStructureViewingDateInRange(viewingDate, validFrom, validUntil),
     )
     .filter(({ vegetation }) => layer === 'landcover' || vegetation !== undefined)
-    .map(({ id, cover, outline, overlapClasses, rock, vegetation, suppressTreeIds }) => {
+    .map(({ id, cover, outline, overlapClasses, rock, edge, vegetation, suppressTreeIds }) => {
       const ring = outline.map(([lon, lat]) => wgs84ToWorld(metersPerUnit, lon, lat));
       return {
         id: `earth-cover:${id}`,
         cover,
         overlap: new Set(overlapClasses),
         rock,
-        rockColor: rock && catalog?.colors[cover],
+        edge,
         vegetation,
         treeIds: layer === 'landcover' && suppressTreeIds?.length ? new Set(suppressTreeIds) : null,
         anchor: outline[0],
@@ -308,7 +349,7 @@ export function withEarthLandcoverPatches(
       cover,
       overlap,
       rock,
-      rockColor,
+      edge,
       vegetation,
       treeIds,
       anchor,
@@ -349,23 +390,25 @@ export function withEarthLandcoverPatches(
       // Native vector outlines can share a boundary with the patch to within rounding error.
       polygons = validClippedPolygons(polygons).filter(reachesTile);
       if (!polygons.length) continue;
+      const color = catalog?.colors[cover];
       extra.push({
         id,
         class: vegetation?.kind === 'authored' ? 'barren' : (vegetation?.kind ?? 'barren'),
         subclass: cover,
         evidence: 'reviewed',
         polygons,
-        ...(rock === undefined || rockColor === undefined
+        ...(rock === undefined || color === undefined
           ? {}
           : {
               landcoverPaletteAreas: [
                 {
                   bounds: [left, top, right, bottom] as const,
-                  colors: { [cover]: rockColor, [STEEP_APPEARANCE]: rockColor },
+                  colors: { [cover]: color, [STEEP_APPEARANCE]: color },
                   detail: { [cover]: ROCK_DETAIL[rock], [STEEP_APPEARANCE]: ROCK_DETAIL[rock] },
                 },
               ],
             }),
+        ...(edge === undefined ? {} : { edge }),
         ...(vegetation?.kind === 'orchard'
           ? {
               crop: vegetation.crop,
@@ -374,6 +417,7 @@ export function withEarthLandcoverPatches(
                 source: 'earth-landcover-patches',
                 rowAngle: vegetation.rowAngle,
                 anchor,
+                ...(color === undefined ? {} : { color }),
               },
             }
           : {}),

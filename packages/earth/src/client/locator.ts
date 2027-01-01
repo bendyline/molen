@@ -3,7 +3,8 @@
  * the district of that settlement, read from map tiles the view streams anyway. It backs
  * `EarthView.locate`, a reverse geocoder with no service behind it.
  *
- * The locator observes the human-features layer (as the audio terrain does) and keeps two things:
+ * The locator observes the human-features layer (as the audio terrain does) and keeps two things
+ * of what the view draws:
  * - per rendered tile, the roads that have a name or a route number, as references to the decoded
  *   features (nothing copied), dropped when the stream evicts the tile;
  * - the place labels of every tile (`TerrainSemanticTile.places`: cities, towns, villages and
@@ -20,6 +21,15 @@
  * on the semantic worker. Until a place's tile arrives, or where that level has no roads, the
  * rendered tiles answer, at the finest level holding the place.
  *
+ * What the view draws is only what the camera looks at, and a settlement's label is one point of
+ * it: on foot at the Space Needle facing away from downtown, the tile holding Seattle's label was
+ * never loaded, and the nearest label known was Bellevue's. So the locator also loads the labels
+ * around the place it is asked about (`useLabels`: molen-terrain's feature tiles, labels alone).
+ * It reads the tiles within LABEL_REACH at a level holding every settlement and district, then,
+ * where none of those settlements holds the place, the tiles of a coarse level within the largest
+ * extent, for a city labelled farther off. Until they have loaded, a place in no known settlement
+ * is in none: which one it is near is not known yet.
+ *
  * A label is a point, not an outline. A settlement's extent is estimated from its kind and
  * population (`placeExtent`). The settlement a place is in is the one whose label is nearest
  * relative to that extent (downtown Bellevue is Bellevue, not Seattle ten kilometres away); a place
@@ -28,7 +38,8 @@
  * Costs: a lookup reads only tiles within reach of the place and skips any road whose bounds
  * cannot come nearer than the nearest found (bounds are measured once per decoded line), then
  * scans the label list; well under a millisecond in a dense city. A street tile loads once per
- * tile the place enters (about a kilometre on a side at zoom 15). It is still for a slow poll (a
+ * tile the place enters (about a kilometre on a side at zoom 15), a label tile once per 7-10 km
+ * (25-150 KB each; 180 KB for the four around downtown Seattle). It is still for a slow poll (a
  * HUD refreshed every second or so), not every frame; pass `street: false` where no street is
  * wanted (in the air), so a fast aircraft loads no street tiles.
  */
@@ -91,7 +102,8 @@ export interface EarthLocation {
   street?: EarthStreet;
   /**
    * The settlement the place is in, or else the one whose estimated edge is nearest (within three
-   * of its extents and 10 km).
+   * of its extents and 10 km). The labels around a new place load as it is first asked about; one
+   * in no settlement known by then has no `locality` until they have.
    */
   locality?: EarthLocality;
   /** The district the place is in, when the map labels one around it. */
@@ -134,6 +146,28 @@ export interface EarthStreetSource {
   load(address: TileAddress, signal: AbortSignal): Promise<TerrainSemanticTile | undefined>;
 }
 
+/**
+ * Place labels around a point, loaded a tile at a time for lookups: the view wires the package's
+ * feature tiles here (molen-terrain's `OpenTerrainPackageSemanticSidecar.labels`).
+ */
+export interface EarthLabelSource {
+  /** The level read around the place: one that labels every settlement and district. */
+  level: number;
+  /** A coarser level that labels the cities and towns, read for those labelled farther off. */
+  wideLevel?: number;
+  load(address: TileAddress, signal: AbortSignal): Promise<TerrainSemanticTile | undefined>;
+}
+
+/** A tile of the pyramid as a lookup reads it. */
+interface TileAt {
+  address: TileAddress;
+  key: string;
+  origin: [number, number];
+  tileSize: number;
+  /** Whether it holds the place itself. */
+  here: boolean;
+}
+
 /** A tile's named, street-like roads, where it lies in the world. */
 interface StreetTile {
   level: number;
@@ -160,6 +194,10 @@ interface Label {
 
 /** Street-source tiles kept: the few around a walker or a car, and the way back. */
 const MAX_STREET_TILES = 16;
+/** Label-source tiles kept: those around the viewer, and a few other places asked about. */
+const MAX_LABEL_TILES = 32;
+/** Meters around a place whose labels are read: past a town's or a district's usual radius. */
+const LABEL_REACH = 3_000;
 /** Meters past `streetRadius` a tile may lie and still be searched (wide roads' half widths). */
 const REACH_SLACK = 50;
 /** Labels kept for the session; a dense city region holds a few hundred. */
@@ -295,6 +333,69 @@ function nearestSegment(
   return { distance, across };
 }
 
+/** A tile's place labels in world coordinates. */
+function labelsOf(
+  tile: TerrainSemanticTile,
+  origin: readonly [number, number],
+  tileSize: number,
+): Label[] {
+  return (tile.places ?? []).map((place) => {
+    const kind = placeKind(place);
+    return {
+      x: origin[0] + place.point[0] * tileSize,
+      z: origin[1] + place.point[1] * tileSize,
+      name: place.name,
+      ...(place.nameLatin !== undefined ? { nameLatin: place.nameLatin } : {}),
+      kind,
+      ...(place.population !== undefined ? { population: place.population } : {}),
+      settlement: !isDistrict(place),
+      extent: placeExtent(kind, place.population),
+    };
+  });
+}
+
+/** The settlement and district a place is in, or the settlement it is near, read label by label. */
+class LabelSearch {
+  /** Inside: the most central for its size (downtown Bellevue is Bellevue, though Seattle's reach
+   * holds it too). */
+  inside: Label | undefined;
+  /** Outside every one: the nearest edge (2 km past a village is near the village, not near the
+   * city 16 km away whose estimated edge is 6 km off). */
+  near: Label | undefined;
+  district: Label | undefined;
+  private insideScore = Infinity;
+  private nearGap = Infinity;
+  private districtScore = Infinity;
+
+  constructor(
+    private readonly x: number,
+    private readonly z: number,
+  ) {}
+
+  read(labels: Iterable<Label>): void {
+    for (const label of labels) {
+      const score = Math.hypot(label.x - this.x, label.z - this.z) / label.extent;
+      if (!label.settlement) {
+        if (score <= 1 && score < this.districtScore) {
+          this.district = label;
+          this.districtScore = score;
+        }
+      } else if (score <= 1) {
+        if (score < this.insideScore) {
+          this.inside = label;
+          this.insideScore = score;
+        }
+      } else if (score <= NEAR_EXTENTS) {
+        const gap = (score - 1) * label.extent;
+        if (gap <= NEAR_GAP && gap < this.nearGap) {
+          this.near = label;
+          this.nearGap = gap;
+        }
+      }
+    }
+  }
+}
+
 /** Meters from (x, z) to the tile's square: 0 inside it. */
 function outsideTile(tile: StreetTile, x: number, z: number): number {
   const { origin, tileSize } = tile;
@@ -315,6 +416,10 @@ export class EarthLocator {
   /** Street-source tiles by address, most recently used last. */
   private readonly streetTiles = new Map<string, StreetSourceTile>();
   private loads = new AbortController();
+  private labelSource: EarthLabelSource | undefined;
+  /** Label-source tiles by address, most recently used last. */
+  private readonly labelTiles = new Map<string, readonly Label[] | 'loading'>();
+  private labelLoads = new AbortController();
 
   readonly observer: SemanticTileObserver = {
     added: (object, tile, context) => this.add(object, tile, context),
@@ -335,6 +440,17 @@ export class EarthLocator {
     this.streets = source;
   }
 
+  /**
+   * Read the labels around each place asked about from `source`, besides those of the rendered
+   * tiles; undefined stops. Each lookup loads the source's tiles around its place, once.
+   */
+  useLabels(source: EarthLabelSource | undefined): void {
+    this.labelLoads.abort();
+    this.labelLoads = new AbortController();
+    this.labelTiles.clear();
+    this.labelSource = source;
+  }
+
   private add(
     object: THREE.Object3D,
     tile: TerrainSemanticTile,
@@ -349,23 +465,11 @@ export class EarthLocator {
       tileSize,
       ...streetsOf(tile.transportation),
     });
-    for (const place of tile.places ?? []) {
-      const x = origin[0] + place.point[0] * tileSize;
-      const z = origin[1] + place.point[1] * tileSize;
-      const kind = placeKind(place);
-      const key = `${place.name}|${kind}|${Math.round(x / 100)}|${Math.round(z / 100)}`;
+    for (const label of labelsOf(tile, origin, tileSize)) {
+      const key = `${label.name}|${label.kind}|${Math.round(label.x / 100)}|${Math.round(label.z / 100)}`;
       // Seen again: moved to the end, so the oldest labels go first.
       this.labels.delete(key);
-      this.labels.set(key, {
-        x,
-        z,
-        name: place.name,
-        ...(place.nameLatin !== undefined ? { nameLatin: place.nameLatin } : {}),
-        kind,
-        ...(place.population !== undefined ? { population: place.population } : {}),
-        settlement: !isDistrict(place),
-        extent: placeExtent(kind, place.population),
-      });
+      this.labels.set(key, label);
     }
     while (this.labels.size > MAX_LABELS)
       this.labels.delete(this.labels.keys().next().value as string);
@@ -381,36 +485,18 @@ export class EarthLocator {
       options.street === false
         ? undefined
         : this.street(x, z, options.heading, options.streetRadius ?? STREET_RADIUS);
-    // Inside: the most central for its size (downtown Bellevue is Bellevue, though within
-    // Seattle's reach). Outside every one: the nearest edge (2 km past a village is near the
-    // village, not near the city 16 km away whose estimated edge is 6 km off).
-    let inside: Label | undefined;
-    let insideScore = Infinity;
-    let near: Label | undefined;
-    let nearGap = Infinity;
-    let district: Label | undefined;
-    let districtScore = Infinity;
-    for (const label of this.labels.values()) {
-      const score = Math.hypot(label.x - x, label.z - z) / label.extent;
-      if (!label.settlement) {
-        if (score <= 1 && score < districtScore) {
-          district = label;
-          districtScore = score;
-        }
-      } else if (score <= 1) {
-        if (score < insideScore) {
-          inside = label;
-          insideScore = score;
-        }
-      } else if (score <= NEAR_EXTENTS) {
-        const gap = (score - 1) * label.extent;
-        if (gap <= NEAR_GAP && gap < nearGap) {
-          near = label;
-          nearGap = gap;
-        }
-      }
+    const search = new LabelSearch(x, z);
+    search.read(this.labels.values());
+    let known = true;
+    const source = this.labelSource;
+    if (source !== undefined) {
+      known = this.readLabels(source, source.level, x, z, LABEL_REACH, search);
+      // In none of the settlements around it: perhaps in a city labelled farther off.
+      if (known && search.inside === undefined && source.wideLevel !== undefined)
+        known = this.readLabels(source, source.wideLevel, x, z, MAX_EXTENT, search);
     }
-    const locality = inside ?? near;
+    const { district } = search;
+    const locality = search.inside ?? (known ? search.near : undefined);
     const located = (label: Label): LocatedLabel => {
       const { settlement: _settlement, ...rest } = label;
       const distance = Math.hypot(label.x - x, label.z - z);
@@ -476,15 +562,51 @@ export class EarthLocator {
   }
 
   /**
-   * The street source's loaded tiles within `reach` of (x, z), when the one holding the place has
-   * roads; undefined while it loads, where the source has none, or without a source (the rendered
-   * tiles answer then). Starts loading any tile in reach not yet asked for.
+   * Have `search` read the label source's tiles within `reach` of (x, z) at `level`, starting to
+   * load any not yet asked for. Whether they have all loaded (or have none to give).
    */
-  private sourceTiles(x: number, z: number, reach: number): StreetTile[] | undefined {
-    const source = this.streets;
+  private readLabels(
+    source: EarthLabelSource,
+    level: number,
+    x: number,
+    z: number,
+    reach: number,
+    search: LabelSearch,
+  ): boolean {
+    let known = true;
+    for (const { address, key, origin, tileSize } of this.tilesAround(level, x, z, reach)) {
+      let labels = this.labelTiles.get(key);
+      this.labelTiles.delete(key);
+      if (labels === undefined) {
+        labels = 'loading';
+        const signal = this.labelLoads.signal;
+        const settle = (loaded: readonly Label[]): void => {
+          // Cleared, or evicted while it loaded: nobody is waiting for it.
+          if (!signal.aborted && this.labelTiles.get(key) === 'loading')
+            this.labelTiles.set(key, loaded);
+        };
+        source.load(address, signal).then(
+          (tile) => settle(tile === undefined ? [] : labelsOf(tile, origin, tileSize)),
+          () => settle([]),
+        );
+      }
+      this.labelTiles.set(key, labels);
+      if (labels === 'loading') known = false;
+      else search.read(labels);
+    }
+    while (this.labelTiles.size > MAX_LABEL_TILES)
+      this.labelTiles.delete(this.labelTiles.keys().next().value as string);
+    return known;
+  }
+
+  /**
+   * The pyramid's tiles at `level` within `reach` of (x, z), never past the 3 × 3 around it, so a
+   * wide radius cannot flush the tiles in use; none before a rendered tile has said where the
+   * pyramid lies.
+   */
+  private tilesAround(level: number, x: number, z: number, reach: number): TileAt[] {
     const pyramid = this.pyramid;
-    if (source === undefined || pyramid === undefined) return undefined;
-    const { level } = source;
+    if (pyramid === undefined) return [];
     const count = 2 ** level;
     const size = pyramid.rootSize / count;
     const column = (value: number, start: number) =>
@@ -492,35 +614,46 @@ export class EarthLocator {
     const [originX, originZ] = pyramid.origin;
     const hereX = column(x, originX);
     const hereZ = column(z, originZ);
-    let here: StreetSourceTile | undefined;
-    const found: StreetTile[] = [];
-    // The place's tile and the neighbours `reach` touches: at most three others at street radii,
-    // and never past the 3 × 3 around it, so a wide radius cannot flush the tiles in use.
     const fromZ = Math.max(hereZ - 1, column(z - reach, originZ));
     const toZ = Math.min(hereZ + 1, column(z + reach, originZ));
     const fromX = Math.max(hereX - 1, column(x - reach, originX));
     const toX = Math.min(hereX + 1, column(x + reach, originX));
-    for (let tz = fromZ; tz <= toZ; tz++) {
-      for (let tx = fromX; tx <= toX; tx++) {
-        const key = `${tx}/${tz}`;
-        let tile = this.streetTiles.get(key);
-        if (tile === undefined) {
-          tile = 'loading';
-          this.load(
-            source,
-            { level, x: tx, z: tz },
-            key,
-            [originX + tx * size, originZ + tz * size],
-            size,
-          );
-        } else {
-          // Used again: moved to the end, so the least recently used goes first.
-          this.streetTiles.delete(key);
-          this.streetTiles.set(key, tile);
-        }
-        if (tx === hereX && tz === hereZ) here = tile;
-        if (tile !== null && tile !== 'loading') found.push(tile);
+    const tiles: TileAt[] = [];
+    for (let tz = fromZ; tz <= toZ; tz++)
+      for (let tx = fromX; tx <= toX; tx++)
+        tiles.push({
+          address: { level, x: tx, z: tz },
+          key: `${level}/${tx}/${tz}`,
+          origin: [originX + tx * size, originZ + tz * size],
+          tileSize: size,
+          here: tx === hereX && tz === hereZ,
+        });
+    return tiles;
+  }
+
+  /**
+   * The street source's loaded tiles within `reach` of (x, z), when the one holding the place has
+   * roads; undefined while it loads, where the source has none, or without a source (the rendered
+   * tiles answer then). Starts loading any tile in reach not yet asked for.
+   */
+  private sourceTiles(x: number, z: number, reach: number): StreetTile[] | undefined {
+    const source = this.streets;
+    if (source === undefined) return undefined;
+    let here: StreetSourceTile | undefined;
+    const found: StreetTile[] = [];
+    // The place's tile and the neighbours `reach` touches: at most three others at street radii.
+    for (const at of this.tilesAround(source.level, x, z, reach)) {
+      let tile = this.streetTiles.get(at.key);
+      if (tile === undefined) {
+        tile = 'loading';
+        this.load(source, at.address, at.key, at.origin, at.tileSize);
+      } else {
+        // Used again: moved to the end, so the least recently used goes first.
+        this.streetTiles.delete(at.key);
+        this.streetTiles.set(at.key, tile);
       }
+      if (at.here) here = tile;
+      if (tile !== null && tile !== 'loading') found.push(tile);
     }
     return here !== undefined && here !== null && here !== 'loading' ? found : undefined;
   }
@@ -574,6 +707,7 @@ export class EarthLocator {
 
   clear(): void {
     this.useStreets(undefined);
+    this.useLabels(undefined);
     this.tiles.clear();
     this.labels.clear();
     this.pyramid = undefined;

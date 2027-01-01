@@ -4,6 +4,7 @@ import {
   type DioramaDefinition,
   DioramaDirector,
   type DioramaLoader,
+  type DioramaMoment,
   type DioramaMount,
   type DioramaPose,
   type DioramaStatus,
@@ -11,6 +12,7 @@ import {
 import type { JsonObject, Vec3 } from '@bendyline/molen-schema';
 import type { WorldgenStructureFrame } from '@bendyline/molen-worldgen-earth/client';
 import type * as THREE from 'three';
+import type { EarthClipScene } from './clip';
 import type { EarthContent } from './content';
 
 /**
@@ -110,6 +112,16 @@ export interface EarthDioramas {
    * `scenes` resolver answers are the host's own and are not listed.
    */
   scenes(): readonly string[];
+}
+
+/** What `EarthDioramaDirector` needs of a frame of the view. */
+export interface EarthDioramaFrame {
+  root: THREE.Object3D;
+  camera: THREE.Camera;
+  position: Vec3;
+  timeMs: number;
+  toWorld: (latitude: number, longitude: number) => [number, number];
+  groundHeight: (x: number, z: number) => number | undefined;
 }
 
 /** Earth policy: retain geographic registrations across terrain re-anchors. */
@@ -257,16 +269,31 @@ export class EarthDioramaDirector implements EarthDioramas {
     };
   }
 
-  update(frame: {
-    root: THREE.Object3D;
-    camera: THREE.Camera;
-    position: Vec3;
-    dt: number;
-    timeMs: number;
-    toWorld: (latitude: number, longitude: number) => [number, number];
-    groundHeight: (x: number, z: number) => number | undefined;
-  }): void {
-    if (this.disposed) return;
+  update(frame: EarthDioramaFrame & { dt: number }): void {
+    this.anchor(frame)?.update(frame.position, frame.dt, frame.timeMs);
+  }
+
+  /** A playback's update: the scenes near the camera at the moments a clip recorded. */
+  present(
+    frame: EarthDioramaFrame,
+    momentOf: (id: string, tickRate: number) => DioramaMoment | undefined,
+  ): void {
+    this.anchor(frame)?.present(frame.position, frame.timeMs, momentOf);
+  }
+
+  /** The scenes drawn now and the moment each stands at, for a recording. */
+  moments(): EarthClipScene[] {
+    return this.director?.moments() ?? [];
+  }
+
+  /** Scenes loading now. */
+  get loading(): number {
+    return this.director?.loading ?? 0;
+  }
+
+  /** Stand the scenes in reach on this frame's ground; the director that plays them. */
+  private anchor(frame: EarthDioramaFrame): DioramaDirector | undefined {
+    if (this.disposed) return undefined;
     if (this.root !== frame.root) {
       this.director?.dispose();
       this.root = frame.root;
@@ -325,7 +352,7 @@ export class EarthDioramaDirector implements EarthDioramas {
         this.anchors.set(spec.id, position);
       }
     }
-    director.update(frame.position, frame.dt, frame.timeMs);
+    return director;
   }
 
   dispose(): void {

@@ -14,6 +14,9 @@ export type {
 export {
   applyFaceWeights,
   attachFaceMorphs,
+  blinkAmount,
+  easeFaceWeights,
+  FIGURE_BLINK_MS,
   FIGURE_EXPRESSIONS,
   FIGURE_FACE_CHANNELS,
   faceMorphDeltas,

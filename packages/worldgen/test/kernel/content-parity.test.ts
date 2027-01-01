@@ -22,22 +22,23 @@ function digest(value: unknown): string {
 describe('worldgen content parity', () => {
   it('keeps the landmark catalog hash', () => {
     expect(LANDMARKS.hash).toBe(
-      'sha256:24c7ba6c6b0e73a699d9d8f6d5c64beec23d4415944a6d44aefd9b8b7bbcb791',
+      'sha256:3dc413e3125f1ed8c4109f97b86b86e8b393da046f2cdcd0dc2c6e8301a8f6b3',
     );
   });
 
   it('keeps the landmark definitions, sign designs and interior catalog', () => {
-    expect(Object.keys(LANDMARKS.definitions)).toHaveLength(79);
+    expect(Object.keys(LANDMARKS.definitions)).toHaveLength(109);
     expect(Object.keys(LANDMARKS.signDesigns)).toHaveLength(57);
     expect({
       definitions: digest(LANDMARKS.definitions),
       signs: digest(LANDMARKS.signDesigns),
       interiors: digest(validateInteriorCatalog(INTERIORS)),
     }).toEqual({
-      // 79 since 2026-12-09: casino, hotel, nightlife and theatre signs joined the 75 (75 since
-      // 2026-12-02, when 14 park, market, sport, pool and farm props joined the 61). The street
-      // lamps' lenses are lit parts since 2026-12-12.
-      definitions: 'd88b8dd64d4fd1af',
+      // 109 since 2026-12-29: 30 airside models (jet bridges, a control tower, ground vehicles)
+      // joined the 79, which are as they were. 79 since 2026-12-09: casino, hotel, nightlife and
+      // theatre signs joined the 75 (75 since 2026-12-02, when 14 park, market, sport, pool and farm
+      // props joined the 61). The street lamps' lenses are lit parts since 2026-12-12.
+      definitions: '7d26faeb7c59a2ab',
       signs: 'c26da085edff959a',
       interiors: '34ea2d69750909d9',
     });

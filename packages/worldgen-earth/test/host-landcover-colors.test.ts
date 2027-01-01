@@ -44,6 +44,8 @@ describe('regional land colors under a host palette', () => {
       sports_turf: '#a2a29e',
       forest: '#406047',
       park: '#647e5a',
+      // Cut grass beside a country road, a step from the grass the host chose toward straw.
+      verge: '#6e8060',
     });
   });
 
@@ -51,6 +53,7 @@ describe('regional land colors under a host palette', () => {
     expect(regionalLandColors(surface, undefined)).toEqual({
       open_ground: '#7e807f',
       ...surface.colors,
+      verge: '#7f8a66',
     });
   });
 
@@ -59,6 +62,7 @@ describe('regional land colors under a host palette', () => {
     expect(regionalLandColors(plain, host)).toEqual({
       ...plain.colors,
       ...host,
+      verge: '#6e8060',
     });
   });
 

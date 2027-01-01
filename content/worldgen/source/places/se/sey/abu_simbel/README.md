@@ -31,9 +31,13 @@ The two rock temples of Ramesses II above Lake Nasser, each in the face of a hil
 - https://commons.wikimedia.org/wiki/File:Derrière_du_grand_temple_Abou_Simbel.JPG: Rémih, CC BY-SA 3.0, 2009-06-11. The back of the great hill with its door and steps.
 - https://commons.wikimedia.org/wiki/File:Derrière_petit_temple_Abou_Simbel.JPG: Rémih, CC BY-SA 3.0, 2009-06-11. The back of the small hill with its door.
 - https://commons.wikimedia.org/wiki/File:Abu_Simbel,_Nefertari_Temple,_Lake_Nasser,_Egypt,_Oct_2004.jpg: Przemyslaw "Blueshade" Idzkiewicz, CC BY-SA 2.0, 2004-10. The small hill with the lake: how far the rock stands from the shore.
+- https://commons.wikimedia.org/wiki/File:Abu_Simbel_Tempel_05.jpg: Olaf Tausch, CC BY 3.0, 2019-10-24. Both hills from the lake at mid-morning: pale pinkish-tan sandstone in uneven beds with long level cracks, flat tops with ragged edges, sand and fallen blocks along the foot, a palm between the temples, an acacia, a palm and a wooden shelter right of the small one.
+- https://commons.wikimedia.org/wiki/File:Abu_Simbel_Tempel_06.jpg: Olaf Tausch, CC BY 3.0, 2019-10-24. The same from farther south: the saddle between the hills, the even slope of the great hill to the right.
+- https://commons.wikimedia.org/wiki/File:Abu_Simbel_Tempel_07.jpg: Olaf Tausch, CC BY 3.0, 2019-10-26. The same at sunrise: the colour of the rock in low light.
 
 ## Limitations
 
 - The inner halls are not modelled; the doors are dark openings.
 - Reliefs and hieroglyphs are bold marks, not a copy of the texts; the carved bodies are simplified.
 - The hills are shaped from photographs, the mapped foot of the rock and smoothed terrain, so their outline behind is approximate to a few metres.
+- The beds, cracks and fallen blocks are placed by rule after the photographs. The trees and the shelter of the court stand where the photographs from the lake show them, within about 5 m.

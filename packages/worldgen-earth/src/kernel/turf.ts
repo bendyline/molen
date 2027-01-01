@@ -6,12 +6,19 @@
  */
 
 import {
+  createStreetFrontage,
+  frontageStretches,
+  frontageThreshold,
   landcoverAppearance,
+  landcoverColorLabel,
   orderLandcover,
   TERRAIN_AIRFIELD_GROUND_CLASSES,
+  TERRAIN_VERGE_CLASS,
   type TerrainSemanticTile,
+  type TerrainStreetFrontage,
   type TerrainTransportationFeature,
   terrainAirfieldPaving,
+  terrainLinePath,
   transportKind,
   transportWidth,
 } from '@bendyline/molen-terrain/kernel';
@@ -22,6 +29,7 @@ import type {
   Vec2,
 } from '@bendyline/molen-worldgen/kernel';
 import { isLandcoverDesignation } from './labels';
+import { vergeGrows } from './verge-ground';
 
 type Sward = Pick<TurfSward, 'height' | 'density'>;
 
@@ -29,6 +37,8 @@ type Sward = Pick<TurfSward, 'height' | 'density'>;
 const LAWN: Sward = { height: 0.15, density: 2.6 };
 /** An airfield's grass: cut, but to a hand's height rather than a lawn's. */
 const AIRFIELD: Sward = { height: 0.26, density: 2.2 };
+/** A country road's verge: cut a few times a year, and not as close as a lawn. */
+const VERGE: Sward = { height: 0.22, density: 2.2 };
 /** Unmown ground between other things: verges, vacant land, the edge of a town. */
 const ROUGH: Sward = { height: 0.34, density: 1.7 };
 /** Standing grass: meadows and open grassland. */
@@ -110,6 +120,8 @@ const CLEAR_BESIDE: Readonly<Record<ReturnType<typeof transportKind>, number>> =
   service: 0.8,
   path: 0.5,
 };
+/** The same for a street out of town, which has a verge and no sidewalk (terrain's roadsides.ts). */
+const CLEAR_COUNTRY_STREET = 0.5;
 /** A runway's and a taxiway's width where the map gives none, as the airside painter draws them. */
 const RUNWAY_WIDTH = 30;
 const TAXIWAY_WIDTH = 18;
@@ -142,13 +154,21 @@ export function turfRequestFromTile(
 ): TurfRequest | undefined {
   const swards: TurfSward[] = [];
   const indexOf = new Map<string, number | undefined>();
-  const swardFor = (appearance: string): number | undefined => {
-    if (indexOf.has(appearance)) return indexOf.get(appearance);
-    const sward =
-      GRASS[appearance] ?? (green(colors?.[appearance]) ? WHERE_GREEN[appearance] : undefined);
-    const index =
-      sward === undefined ? undefined : swards.push({ label: appearance, ...sward }) - 1;
-    indexOf.set(appearance, index);
+  // `label` is the ground's color there, which the tufts take.
+  const swardFor = (
+    appearance: string,
+    label: string = appearance,
+    verge = false,
+  ): number | undefined => {
+    const key = verge ? `verge:${label}` : label;
+    if (indexOf.has(key)) return indexOf.get(key);
+    const sward = verge
+      ? vergeGrows(colors)
+        ? VERGE
+        : undefined
+      : (GRASS[appearance] ?? (green(colors?.[appearance]) ? WHERE_GREEN[appearance] : undefined));
+    const index = sward === undefined ? undefined : swards.push({ label, ...sward }) - 1;
+    indexOf.set(key, index);
     return index;
   };
   const ground: TurfRequest['ground'] = [];
@@ -173,7 +193,11 @@ export function turfRequestFromTile(
     const sward =
       feature.cultivation !== undefined || isLandcoverDesignation(feature)
         ? undefined
-        : swardFor(landcoverAppearance(feature));
+        : swardFor(
+            landcoverAppearance(feature),
+            landcoverColorLabel(feature, colors),
+            feature.class === TERRAIN_VERGE_CLASS,
+          );
     for (const polygon of feature.polygons)
       ground.push({
         ring: polygon.outer.map((point): Vec2 => [point[0] * size, point[1] * size]),
@@ -198,6 +222,9 @@ export function turfRequestFromTile(
     // A road's line is measured below; a ring of that kind is an inferred lot's drive or path.
     else if (exclusion.ring !== undefined) clear.push({ ...exclusion, radius: CLEAR_DRIVE });
   }
+  const verges = tile.landcover.some((feature) => feature.class === TERRAIN_VERGE_CLASS);
+  let built: TerrainStreetFrontage | undefined;
+  const frontage = (): TerrainStreetFrontage => (built ??= createStreetFrontage(tile, size));
   for (const feature of tile.transportation) {
     if (feature.tunnel === true) continue;
     const air = airside(feature);
@@ -206,13 +233,21 @@ export function turfRequestFromTile(
       air !== undefined
         ? (feature.width ?? (air === 'runway' ? RUNWAY_WIDTH : TAXIWAY_WIDTH))
         : transportWidth(feature, kind);
-    const radius = air !== undefined ? CLEAR_AIRSIDE : CLEAR_BESIDE[kind];
-    for (const line of feature.lines)
+    const threshold = frontageThreshold(feature.subclass ?? feature.class);
+    for (const line of feature.lines) {
+      // Out of town a street has no sidewalk, and its verge's grass grows up to the asphalt.
+      const country =
+        verges &&
+        kind === 'street' &&
+        !frontageStretches(terrainLinePath(line, size), frontage(), threshold).any;
+      const radius =
+        air !== undefined ? CLEAR_AIRSIDE : country ? CLEAR_COUNTRY_STREET : CLEAR_BESIDE[kind];
       clear.push({
         polyline: line.map((point): Vec2 => [point[0] * size, point[1] * size]),
         width,
         radius,
       });
+    }
   }
   clear.push(...airfieldPavingClear(tile, size));
   return { swards, ground, clear };

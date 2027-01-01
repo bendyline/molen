@@ -145,6 +145,7 @@ const OUTSTANDING: readonly (keyof Omit<PlaybackReadiness, 'ready'>)[] = [
   'admission',
   'structures',
   'models',
+  'scenes',
 ];
 function outstanding(readiness: PlaybackReadiness): Set<string> {
   return new Set(OUTSTANDING.filter((key) => readiness[key] > 0));

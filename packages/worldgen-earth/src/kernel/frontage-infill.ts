@@ -6,6 +6,7 @@ import {
   type TerrainBuildingFeature,
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
+  transportWidth,
   WEB_MERCATOR_EARTH_RADIUS_METERS,
   waterwayWidth,
 } from '@bendyline/molen-terrain/kernel';
@@ -75,9 +76,17 @@ type Segment = {
   a: Vec2;
   b: Vec2;
   width: number;
+  /**
+   * Width the surface draws it at, where that is less: `width` goes by the basemap's broad class
+   * (12 m for a secondary street drawn 8 m wide). Lots keep their distance by `width`, while
+   * front paths and driveways run on to the curb that is drawn.
+   */
+  drawn: number;
   street: boolean;
   /** A street of the neighbourhood itself (LOCAL_STREETS), not a lane or a road through. */
   local: boolean;
+  /** A way houses face in a packed quarter alone (LANES). */
+  lane: boolean;
   walkable: boolean;
   key: string;
   /** Position in key order, for sorting neighborhoods without comparing key strings. */
@@ -93,6 +102,11 @@ type Obstacle = {
 type Lot = {
   id: string;
   rank: number;
+  /**
+   * Whose lots are placed first: those on a street (0, or absent), on a lane (1), and then the
+   * rows behind them, nearest first. A lot never takes the place of one of a lower turn.
+   */
+  turn?: number;
   parcel: TerrainSemanticPolygon;
   features: InferredBuildingFeature[];
 };
@@ -135,6 +149,8 @@ function oneStoreyChance(upper: number | undefined, lean: number): number {
 }
 /** A row's setback is measured from the back of the footway a street carries beside it, m. */
 const ROW_WALK = 1.9;
+/** A lane has no footway, only this much more than its drawn width between wall and wall. */
+const LANE_WALK = 1;
 /**
  * The shallowest a lot's building can be, m, by the depths laid out below: a house in a yard
  * (13 and up), a compact one (17 and up; a shop is 19), and how far a row house's rear may step
@@ -144,6 +160,20 @@ const ROW_WALK = 1.9;
 const YARD_DEPTH = 13;
 const COMPACT_DEPTH = 17;
 const ROW_DEPTH_STEP = 1.2;
+/**
+ * Rows of houses behind the street's own, by the share of ground the evidence has built that the
+ * map has not. A walled quarter is houses round courts from lane to lane, and its blocks are 60 to
+ * 120 m deep: with a row to each street and nothing behind it, the old towns of Yazd, Kashan and
+ * Isfahan (33 to 43% built by satellite, 2 to 6% on the map, December 2026) were rings of houses
+ * round bare ground. Only blocks of rows have them; a suburb's back gardens stay gardens.
+ */
+const BACK_ROWS: readonly { missing: number; rows: number }[] = [
+  { missing: 0.35, rows: 3 },
+  { missing: 0.27, rows: 2 },
+  { missing: 0.2, rows: 1 },
+];
+/** The court between a row and the one behind it, m. */
+const BACK_COURT = { min: 3, max: 6 };
 const HALO = 64;
 const STREETS = new Set([
   'minor_road',
@@ -173,6 +203,13 @@ const STREETS = new Set([
  */
 const LOCAL_STREETS = new Set(['minor_road', 'residential', 'living_street']);
 const THROUGH_WEIGHT = 1 / 3;
+/**
+ * Ways too narrow or too private to be streets, which houses face all the same where a quarter was
+ * built before cars: in one zoom-15 tile of Fez the map has 27 km of footways and pedestrian lanes
+ * and 5 km of streets, in one of Beijing's hutongs 14 km of service lanes. They have houses only
+ * where the rows behind a street do (BACK_ROWS): a suburb's paths run between back fences.
+ */
+const LANES = new Set(['footway', 'pedestrian', 'alley', 'service']);
 const OPEN = new Set(['residential', 'urban_area', 'neighbourhood', 'commercial', 'retail']);
 const DEFAULT_PLANS: LotPlanChoice[] = [
   { shape: 'cottage', weight: 3 },
@@ -275,6 +312,8 @@ export function inferBuildingFootprints(
     street: boolean,
     walkable = false,
     local = false,
+    lane = false,
+    drawn = width,
   ): void => {
     for (let i = 1; i < line.length; i++) {
       let a = metric(line[i - 1] as Vec2),
@@ -288,9 +327,10 @@ export function inferBuildingFootprints(
       if (known) {
         // The same segment mapped twice: local if either says so, whichever came first.
         if (local) known.local = true;
+        if (lane) known.lane = true;
         continue;
       }
-      const s = { a, b, width, street, local, walkable, key, rank: 0 };
+      const s = { a, b, width, drawn, street, local, lane, walkable, key, rank: 0 };
       all.set(key, s);
       segments.add(s, [
         Math.min(a[0], b[0]) - width,
@@ -302,17 +342,20 @@ export function inferBuildingFootprints(
   };
   for (const r of tile.transportation) {
     if (r.tunnel) continue;
-    const street =
-      !r.bridge &&
-      !r.link &&
-      (r.layer ?? 0) === 0 &&
-      !r.service &&
-      STREETS.has(r.subclass ?? r.class);
+    const ground = !r.bridge && !r.link && (r.layer ?? 0) === 0;
+    const street = ground && !r.service && STREETS.has(r.subclass ?? r.class);
+    const lane =
+      evidence !== undefined &&
+      ground &&
+      (!r.service || r.service === 'alley') &&
+      LANES.has(r.subclass ?? r.class);
     const walkable =
       r.class === 'path' &&
       ['sidewalk', 'footway', 'crossing', 'cycleway'].includes(r.subclass ?? '');
     const local = street && LOCAL_STREETS.has(r.subclass ?? r.class);
-    for (const line of r.lines) addLine(line, roadWidth(r.class, r.width), street, walkable, local);
+    const width = roadWidth(r.class, r.width);
+    const drawn = street || lane ? Math.min(width, transportWidth(r)) : width;
+    for (const line of r.lines) addLine(line, width, street, walkable, local, lane, drawn);
   }
   for (const w of tile.water)
     for (const line of w.lines ?? []) addLine(line, waterwayWidth(w.class, w.width) + 8, false);
@@ -361,7 +404,9 @@ export function inferBuildingFootprints(
     }
     return near.sort((a, b) => a.rank - b.rank);
   };
-  for (const road of ordered.filter((r) => r.street)) {
+  // Streets first, so a lot both a street and a lane would lay out is the street's.
+  const fronted = [...ordered.filter((r) => r.street), ...ordered.filter((r) => r.lane)];
+  for (const road of fronted) {
     const dx = road.b[0] - road.a[0],
       dz = road.b[1] - road.a[1],
       length = dmath.hypot(dx, dz),
@@ -392,6 +437,11 @@ export function inferBuildingFootprints(
         const compact = pattern?.compact === true;
         // A block is rows or houses in yards as a whole: one street, one pattern.
         const row = pattern?.rows !== undefined && unit01(blockHash, 6) < pattern.rows;
+        // How much of the ground here is built that the map does not show, which is what lines
+        // lanes and stands rows behind a street.
+        const missing = row ? (evidence?.missing(anchor[0] / size, anchor[1] / size) ?? 0) : 0;
+        const behind = BACK_ROWS.find((step) => missing >= step.missing)?.rows ?? 0;
+        if (road.lane && behind === 0) continue;
         const rowBack = pattern?.setback ?? ROW_SETBACK;
         // Derive metric offsets from the geographic location, not the camera's latitude scale.
         const northing = (anchor[1] + geom.originZ) / scale / WEB_MERCATOR_EARTH_RADIUS_METERS;
@@ -399,7 +449,9 @@ export function inferBuildingFootprints(
         let front =
           (road.width / 2 +
             (row
-              ? ROW_WALK + rowBack.min + unit01(blockHash, 1) * (rowBack.max - rowBack.min)
+              ? (road.lane ? LANE_WALK : ROW_WALK) +
+                rowBack.min +
+                unit01(blockHash, 1) * (rowBack.max - rowBack.min)
               : compact
                 ? 1.5
                 : 2.5 + unit01(blockHash, 1) * 2) +
@@ -424,6 +476,8 @@ export function inferBuildingFootprints(
           }
         }
         const setback = front - (road.width / 2) * metricScale;
+        /** Where front paths and driveways start: just inside the curb, as the house's z. */
+        const curb = (road.drawn / 2) * metricScale - front + 0.02;
         const at = (x: number, z: number): Vec2 => [
           anchor[0] + ux * x + nx * (front + z),
           anchor[1] + uz * x + nz * (front + z),
@@ -499,11 +553,13 @@ export function inferBuildingFootprints(
         }
         const mapped =
           context === 'residential' || context === 'commercial' || context === 'retail';
+        // The streets round a lane say little about it: there are few in a quarter of lanes.
         if (
-          mapped
+          !road.lane &&
+          (mapped
             ? streetLength < 300 * observed
             : localLength + THROUGH_WEIGHT * (streetLength - localLength) < 650 * observed ||
-              !hasNetwork(neighborhood, center)
+              !hasNetwork(neighborhood, center))
         )
           continue;
         const style = styleAt?.(center, use, blockId);
@@ -526,28 +582,6 @@ export function inferBuildingFootprints(
           const deep = pattern.depth ?? ROW_DEPTH;
           const blockDepth = deep.min + unit01(blockHash, 3) * (deep.max - deep.min);
           const tall = rowStyle?.lots?.levels ?? pattern.levels ?? ROW_LEVELS;
-          const units = Array.from({ length: count }, (_, k) => {
-            const unitHash = hashString(`${id}:u${k}`);
-            return {
-              k,
-              x0: -slot / 2 + (slot * k) / count,
-              x1: -slot / 2 + (slot * (k + 1)) / count,
-              // Rear walls step a little from house to house; fronts hold the street line.
-              depth:
-                (commercial
-                  ? Math.max(blockDepth, 12)
-                  : blockDepth + (unit01(unitHash, 3) - 0.5) * 2.4) * scale,
-              levels: Math.max(
-                1,
-                Math.round(
-                  tall.min +
-                    (tall.max - tall.min) *
-                      (0.55 * unit01(blockHash, 4) + 0.45 * unit01(unitHash, 4)),
-                ),
-              ),
-            };
-          });
-          const depthMax = Math.max(...units.map((unit) => unit.depth));
           const ring = (x0: number, z0: number, x1: number, z1: number): Vec2[] =>
             [
               [x0, z0],
@@ -555,94 +589,135 @@ export function inferBuildingFootprints(
               [x1, z1],
               [x0, z1],
             ].map(([x, z]) => at(x as number, z as number));
-          const parcel: TerrainSemanticPolygon = {
-            outer: ring(-slot / 2 + 0.5, -setback + 0.65, slot / 2 - 0.5, depthMax + 0.9),
-          };
-          const bounds = polygonBounds(parcel);
-          if (
-            obstacles
-              .query([bounds[0] - 1, bounds[1] - 1, bounds[2] + 1, bounds[3] + 1])
-              .some((o) => polygonsNear(parcel, o.polygon, 0.6, o.extent))
-          )
-            continue;
-          const envelope: TerrainSemanticPolygon = {
-            outer: ring(-slot / 2, 0, slot / 2, depthMax),
-          };
-          const envelopeExtent = polygonExtent(envelope);
-          const localRoads = segments.query([
-            bounds[0] - 20,
-            bounds[1] - 20,
-            bounds[2] + 20,
-            bounds[3] + 20,
-          ]);
-          if (
-            localRoads.some((r) =>
-              lineNearPolygon(r.a, r.b, envelope, r.width / 2 + 0.7, envelopeExtent),
-            )
-          )
-            continue;
-          const doors = units.map((unit) => (unit.x0 + unit.x1) / 2);
-          if (
-            doors.some((x) => {
-              const path = corridor(at(x, -setback + 0.65), at(x, 0), 1.2),
-                pathExtent = polygonExtent(path);
-              return localRoads.some(
-                (r) =>
-                  !r.walkable &&
-                  r.key !== road.key &&
-                  lineNearPolygon(r.a, r.b, path, r.width / 2, pathExtent),
-              );
-            })
-          )
-            continue;
-          if (ground) {
-            const samples = [...parcel.outer, ...envelope.outer];
-            const heights = samples.map((p) => ground.sampleHeight(...p));
+          /**
+           * The slot's houses in the `nth` row from the street (0 is the street's own), their
+           * fronts `near` meters back, with `apron` meters before them kept clear. Returns how far
+           * back they reach.
+           */
+          const layRow = (nth: number, near: number, apron: number): number => {
+            const lotId = nth ? `${id}:b${nth}` : id;
+            const units = Array.from({ length: count }, (_, k) => {
+              const unitHash = hashString(`${lotId}:u${k}`);
+              return {
+                k,
+                x0: -slot / 2 + (slot * k) / count,
+                x1: -slot / 2 + (slot * (k + 1)) / count,
+                // Rear walls step a little from house to house; fronts hold the street line.
+                back:
+                  near +
+                  (commercial
+                    ? Math.max(blockDepth, 12)
+                    : blockDepth + (unit01(unitHash, 3) - 0.5) * 2.4) *
+                    scale,
+                levels: Math.max(
+                  1,
+                  Math.round(
+                    tall.min +
+                      (tall.max - tall.min) *
+                        (0.55 * unit01(blockHash, 4) + 0.45 * unit01(unitHash, 4)),
+                  ),
+                ),
+              };
+            });
+            const back = Math.max(...units.map((unit) => unit.back));
+            const parcel: TerrainSemanticPolygon = {
+              outer: ring(-slot / 2 + 0.5, near - apron, slot / 2 - 0.5, back + 0.9),
+            };
+            const bounds = polygonBounds(parcel);
             if (
-              heights.some((h) => !Number.isFinite(h)) ||
-              Math.max(...heights) - Math.min(...heights) > 3 ||
-              samples.some(
-                (p) => !Number.isFinite(ground.slopeAt(...p)) || ground.slopeAt(...p) > 0.3,
+              obstacles
+                .query([bounds[0] - 1, bounds[1] - 1, bounds[2] + 1, bounds[3] + 1])
+                .some((o) => polygonsNear(parcel, o.polygon, 0.6, o.extent))
+            )
+              return back;
+            const envelope: TerrainSemanticPolygon = {
+              outer: ring(-slot / 2, near, slot / 2, back),
+            };
+            const envelopeExtent = polygonExtent(envelope);
+            const localRoads = segments.query([
+              bounds[0] - 20,
+              bounds[1] - 20,
+              bounds[2] + 20,
+              bounds[3] + 20,
+            ]);
+            if (
+              localRoads.some((r) =>
+                lineNearPolygon(r.a, r.b, envelope, r.width / 2 + 0.7, envelopeExtent),
               )
             )
-              continue;
-          }
-          lots.set(id, {
-            id,
-            rank: hash,
-            parcel,
-            features: units.map((unit, index): InferredBuildingFeature => {
-              const outline = ring(unit.x0, 0, unit.x1, unit.depth);
-              const door = doors[index] as number;
-              return {
-                id: `${id}:u${unit.k}`,
-                class: use,
-                levels: unit.levels,
-                tags: {
-                  'molen:inferred': 'street-frontage-v3',
-                  'molen:lot-plan': 'row',
-                  'molen:lot': id,
-                },
-                polygons: [{ outer: outline.map(([x, z]): Vec2 => [x / size, z / size]) }],
-                infill: {
-                  lotId: id,
-                  shape: 'compact',
-                  part: 'home',
-                  parcel,
-                  groundOutline: outline,
-                  access: {
-                    from: at(door, -setback + 0.02),
-                    to: at(door, 0),
-                    width: 1.2,
-                    lift: 0.25,
+              return back;
+            const doors = units.map((unit) => (unit.x0 + unit.x1) / 2);
+            if (
+              doors.some((x) => {
+                const path = corridor(at(x, near - apron), at(x, near), 1.2),
+                  pathExtent = polygonExtent(path);
+                return localRoads.some(
+                  (r) =>
+                    !r.walkable &&
+                    r.key !== road.key &&
+                    lineNearPolygon(r.a, r.b, path, r.width / 2, pathExtent),
+                );
+              })
+            )
+              return back;
+            if (ground) {
+              const samples = [...parcel.outer, ...envelope.outer];
+              const heights = samples.map((p) => ground.sampleHeight(...p));
+              if (
+                heights.some((h) => !Number.isFinite(h)) ||
+                Math.max(...heights) - Math.min(...heights) > 3 ||
+                samples.some(
+                  (p) => !Number.isFinite(ground.slopeAt(...p)) || ground.slopeAt(...p) > 0.3,
+                )
+              )
+                return back;
+            }
+            lots.set(lotId, {
+              id: lotId,
+              rank: hash,
+              turn: nth ? nth + 1 : road.lane ? 1 : 0,
+              parcel,
+              features: units.map((unit, index): InferredBuildingFeature => {
+                const outline = ring(unit.x0, near, unit.x1, unit.back);
+                const door = doors[index] as number;
+                return {
+                  id: `${lotId}:u${unit.k}`,
+                  class: use,
+                  levels: unit.levels,
+                  tags: {
+                    'molen:inferred': 'street-frontage-v3',
+                    'molen:lot-plan': 'row',
+                    'molen:lot': lotId,
                   },
-                  // The side walls stand against the next house of the row.
-                  partyEdges: [1, 3],
-                  ...(rowStyle ? { style: rowStyle.id } : {}),
-                },
-              };
-            }),
-          });
+                  polygons: [{ outer: outline.map(([x, z]): Vec2 => [x / size, z / size]) }],
+                  infill: {
+                    lotId,
+                    shape: 'compact',
+                    part: 'home',
+                    parcel,
+                    groundOutline: outline,
+                    access: {
+                      from: at(door, nth ? near - 1 * scale : curb),
+                      to: at(door, near),
+                      width: 1.2,
+                      lift: 0.25,
+                    },
+                    // The side walls stand against the next house of the row.
+                    partyEdges: [1, 3],
+                    ...(rowStyle ? { style: rowStyle.id } : {}),
+                  },
+                };
+              }),
+            });
+            return back;
+          };
+          let back = layRow(0, 0, setback - 0.65);
+          for (let k = 1; k <= behind; k++) {
+            const court =
+              BACK_COURT.min + unit01(blockHash, 10 + k) * (BACK_COURT.max - BACK_COURT.min);
+            // The next row's apron keeps half of the court, this one's yard the rest.
+            back = layRow(k, back + court * scale, (court - 1.8) * scale);
+          }
           continue;
         }
         const shape = choosePlan(
@@ -748,7 +823,7 @@ export function inferBuildingFootprints(
               halfLot: (PITCH * scale) / 2 - 0.7,
               front: Math.max(-setback + 0.9, fenceFront - front),
               back: depth + 0.65,
-              curb: -setback + 0.02,
+              curb,
               hasGarage: plan.garage !== undefined,
               at,
               entrances: [
@@ -799,7 +874,7 @@ export function inferBuildingFootprints(
             groundOutline: envelope.outer,
             access: {
               ...access(entrance, garage),
-              from: at(entrance[0], -setback + 0.02),
+              from: at(entrance[0], curb),
               lift: garage ? 0.28 : 0.25,
             },
             ...(!garage && yard ? { yard } : {}),
@@ -822,7 +897,9 @@ export function inferBuildingFootprints(
   const occupied = new InfillBins<TerrainSemanticPolygon>(size),
     accepted: Lot[] = [];
   let built = 0;
-  for (const lot of [...lots.values()].sort((a, b) => a.rank - b.rank || (a.id < b.id ? -1 : 1))) {
+  for (const lot of [...lots.values()].sort(
+    (a, b) => (a.turn ?? 0) - (b.turn ?? 0) || a.rank - b.rank || (a.id < b.id ? -1 : 1),
+  )) {
     const extent = polygonExtent(lot.parcel);
     if (
       occupied

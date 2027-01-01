@@ -555,6 +555,94 @@ Label-keyed deterministic prop placement (density, clustering, slope and clearan
             "maximum": 100,
             "description": "Height in meters of the rule's taller plants as authored. Where the host observes how tall the trees stand (ScatterSampleInput.canopyHeightAt) plants scale by the ratio, 0.3 to 1.35 of their size, low ones with relatively wide crowns and closer together. Omitted: plants keep their size."
           },
+          "stand": {
+            "type": "object",
+            "properties": {
+              "spacing": {
+                "type": "number",
+                "minimum": 3,
+                "maximum": 20,
+                "description": "Meters from one crown to the next, about."
+              },
+              "gaps": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Share of the crowns missing, where a tree has fallen."
+              },
+              "crowns": {
+                "minItems": 1,
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "pattern": "^(builtin:[a-z][a-z0-9_.]*|[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+)$",
+                      "description": "Asset id or builtin:<name> of the tree."
+                    },
+                    "weight": {
+                      "default": 1,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "width": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 60
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 60
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "Least and greatest crown width, meters."
+                    },
+                    "height": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 3
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 3
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "Least and greatest height, as shares of the rule's standHeight."
+                    }
+                  },
+                  "required": [
+                    "model",
+                    "width",
+                    "height"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "The kinds of crown, weighted."
+              }
+            },
+            "required": [
+              "spacing",
+              "crowns"
+            ],
+            "additionalProperties": false,
+            "description": "Draw this ground as a closed canopy: patches of crowns that meet, the same crowns at every detail tier and distance, in place of densityPerHectare single trees. Needs standHeight, and a host with a lattice (ScatterFrame.cell) and room for patches (maxStands); elsewhere the rule plants its populations. Clustering, rows and edges do not apply to it."
+          },
           "edges": {
             "type": "object",
             "properties": {
@@ -622,6 +710,11 @@ Label-keyed deterministic prop placement (density, clustering, slope and clearan
               "max": {
                 "type": "number",
                 "description": "Highest ground height in meters."
+              },
+              "fade": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Meters of height, centered on each limit, over which plants thin to none."
               }
             },
             "additionalProperties": false
@@ -792,6 +885,11 @@ Label-keyed deterministic prop placement (density, clustering, slope and clearan
                     "max": {
                       "type": "number",
                       "description": "Highest ground height in meters."
+                    },
+                    "fade": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Meters of height, centered on each limit, over which plants thin to none."
                     }
                   },
                   "additionalProperties": false,

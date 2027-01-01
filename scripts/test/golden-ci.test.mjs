@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { goldenBuildPlan, linkTree } from '../build-golden.mjs';
+import { linkTree } from '../../examples/shared/link-public.mjs';
+import { goldenBuildPlan } from '../build-golden.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const wrapper = join(root, 'scripts/run-golden-diagnostics.mjs');

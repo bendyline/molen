@@ -61,6 +61,8 @@ export interface BuiltUpGate {
   any: boolean;
   /** Whether buildings may be invented at a tile-unit point; points outside read the nearest block. */
   allows(u: number, v: number): boolean;
+  /** Share of the nearest block's ground the evidence has built beyond the footprints, never below 0. */
+  missing(u: number, v: number): number;
 }
 
 const overlap = (a0: number, a1: number, b0: number, b1: number): number =>
@@ -153,6 +155,11 @@ export function createBuiltUpGate(
     open.push(allowed);
     any ||= allowed;
   }
+  const blockAt = (u: number, v: number): number => {
+    const column = Math.min(columns - 1, Math.max(0, Math.floor((u - u0) / blockU)));
+    const row = Math.min(rows - 1, Math.max(0, Math.floor((v - v0) / blockV)));
+    return row * columns + column;
+  };
   return {
     columns,
     rows,
@@ -160,10 +167,10 @@ export function createBuiltUpGate(
     evidence: Array.from(evidence),
     mapped: Array.from(mapped),
     any,
-    allows(u, v) {
-      const column = Math.min(columns - 1, Math.max(0, Math.floor((u - u0) / blockU)));
-      const row = Math.min(rows - 1, Math.max(0, Math.floor((v - v0) / blockV)));
-      return open[row * columns + column] === true;
+    allows: (u, v) => open[blockAt(u, v)] === true,
+    missing(u, v) {
+      const block = blockAt(u, v);
+      return Math.max(0, (evidence[block] as number) - (mapped[block] as number));
     },
   };
 }

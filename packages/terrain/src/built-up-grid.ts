@@ -13,6 +13,11 @@
  * level, run-length encoded whole percents, small enough to fetch with the tiles they inform. This
  * module is pure (no fetch): built-up-client.ts loads the documents.
  *
+ * A tile's cells do not say whether its houses are a village or the edge of a city, so it also
+ * carries how built up the country round it is (`TerrainBuiltUpCoverage.surroundings`, from
+ * `terrainBuiltUpSurroundings`), read from the whole document. Street widths follow it
+ * (road-setting.ts).
+ *
  * Related files: built-up-client.ts (retrieval and the tile enricher), agriculture-grid.ts (the
  * same shape for crops), package-semantic-client.ts (where a package's grid is attached), and
  * worldgen-earth's frontage-infill.ts (the reader).
@@ -21,11 +26,14 @@
  * - A coverage's cells need not line up with the tile: `box` may reach past the unit square. Pick
  *   a grid whose cells nest in the tiles (a power-of-two resolution) to avoid cells cut by tile
  *   edges, for which a tile knows only its own part of the footprints.
+ * - Surroundings near the edge of a document are the mean of what lies within it, so two tiles on
+ *   either side of a document's edge may differ a little there; any other neighbors agree.
  * - Shares are of projected area, the same in the tile's units as on the ground.
  * - Attach evidence with `withTerrainBuiltUp`, not by spreading a tile yourself: it keeps the
  *   tile's packet, without which the tile is cloned whole to every worker (30 to 80 ms of main
  *   thread for a town tile).
  */
+import { WEB_MERCATOR_EARTH_RADIUS_METERS } from './geospatial';
 import type { TerrainPyramidTileAddress } from './pyramid-types';
 import { deriveBuiltUpTerrainSemanticTilePacket } from './semantic-packet';
 import {
@@ -213,6 +221,68 @@ export function terrainBuiltUpCoverage(
     ],
     values,
   };
+}
+
+/** Edge of the square of ground a point of a tile's `surroundings` is the mean of, meters. */
+const SURROUNDINGS_EDGE = 2500;
+/** Grid cells between the points of a tile's `surroundings`, and the most steps across a tile. */
+const SURROUNDINGS_STEP = 4;
+const MAX_SURROUNDINGS = 32;
+
+/** Sums of a document's cells north and west of each cell corner, kept for the tiles under it. */
+const sums = new WeakMap<Uint8Array, Uint32Array>();
+function cornerSums(cells: Uint8Array, n: number): Uint32Array {
+  let out = sums.get(cells);
+  if (out === undefined) {
+    const across = n + 1;
+    out = new Uint32Array(across * across);
+    for (let row = 1; row <= n; row++) {
+      let line = 0;
+      for (let column = 1; column <= n; column++) {
+        line += cells[(row - 1) * n + column - 1] as number;
+        out[row * across + column] = (out[(row - 1) * across + column] as number) + line;
+      }
+    }
+    sums.set(cells, out);
+  }
+  return out;
+}
+
+/**
+ * How built up the country round a tile is (`TerrainBuiltUpCoverage.surroundings`), from the
+ * document the tile lies in and its decoded cells.
+ */
+export function terrainBuiltUpSurroundings(
+  address: TerrainPyramidTileAddress,
+  grid: TerrainShareGrid,
+  cells: Uint8Array,
+): { size: number; values: number[] } {
+  const n = grid.resolution,
+    across = 2 ** grid.level,
+    factor = 2 ** (address.level - grid.level);
+  const north = Math.PI * (1 - (2 * (grid.z + 0.5)) / across);
+  const cell = (2 * Math.PI * WEB_MERCATOR_EARTH_RADIUS_METERS) / Math.cosh(north) / across / n;
+  const half = SURROUNDINGS_EDGE / 2 / cell;
+  const size = Math.max(1, Math.min(MAX_SURROUNDINGS, Math.round(n / factor / SURROUNDINGS_STEP)));
+  const corners = cornerSums(cells, n);
+  const at = (row: number, column: number): number => corners[row * (n + 1) + column] as number;
+  /** The cells within `half` of a place, first and past the last: one at least. */
+  const span = (place: number): [number, number] => {
+    const from = Math.min(n - 1, Math.max(0, Math.round(place - half)));
+    return [from, Math.max(from + 1, Math.min(n, Math.round(place + half)))];
+  };
+  const places = (tile: number, origin: number): [number, number][] =>
+    Array.from({ length: size + 1 }, (_, i) =>
+      span(((tile - origin * factor + i / size) * n) / factor),
+    );
+  const columns = places(address.x, grid.x);
+  const values: number[] = [];
+  for (const [z0, z1] of places(address.z, grid.z))
+    for (const [x0, x1] of columns) {
+      const percents = at(z1, x1) - at(z0, x1) - at(z1, x0) + at(z0, x0);
+      values.push(Math.round((percents / (z1 - z0) / (x1 - x0)) * 10) / 1000);
+    }
+  return { size, values };
 }
 
 /** Evidence that nothing is built over a tile: a covered area with no document. */

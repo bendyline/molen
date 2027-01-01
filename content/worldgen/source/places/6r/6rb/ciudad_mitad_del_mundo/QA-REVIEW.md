@@ -1,6 +1,6 @@
 # Ciudad Mitad del Mundo review
 
-The Equator monument in San Antonio de Pichincha, with a tapering ochre stone tower, cardinal markers, viewing ledge and dark bronze globe. [Overview](preview.png)
+The Equator monument in San Antonio de Pichincha: a tapering tower of grey-brown andesite with cardinal letters, plaques and a dark bronze globe, on a stepped base whose four corner blocks each carry a small pier. [Overview](preview.png)
 
 Six GLBs passed glTF validation with zero errors, warnings or embedded images. Skyline and district total 65,888 bytes. [QA record](qa.json)
 

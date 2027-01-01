@@ -45,6 +45,11 @@ export interface TerrainLandcoverFeature {
   polygons: TerrainSemanticPolygon[];
   /** Reviewed display overrides supplied by the host. They do not classify the feature. */
   landcoverPaletteAreas?: readonly TerrainLandcoverPaletteArea[];
+  /**
+   * `crisp`: laid out to a line (a clipped parterre, a raked court), so it is not drawn into the
+   * ground round it the way natural covers are. Absent: by its class (`crispLandcover`).
+   */
+  edge?: 'crisp';
   /** Optional normalized vegetation/decorator density multiplier. */
   density?: number;
   /**
@@ -81,6 +86,8 @@ export interface TerrainAgricultureObservation {
   /** Local crop calendar from the source, when available (no hemisphere shift). */
   sowingMonth?: number;
   harvestMonth?: number;
+  /** The planting's own color here (sRGB hex), in place of its crop's one for the world. */
+  color?: string;
 }
 
 export interface TerrainCultivation {
@@ -144,6 +151,11 @@ export interface TerrainTransportationFeature extends TerrainStructureIdentity {
   link?: boolean;
   /** Source service subtype, for example parking_aisle or driveway. */
   service?: string;
+  /**
+   * Who may use the way (OSM `access`: no, private, permissive, …). Traffic reads it to tell an
+   * airfield's own roads from public ones; it never changes how a way is drawn.
+   */
+  access?: string;
   /** Grade separation; different layers do not form junctions. */
   layer?: number;
   lines: TerrainSemanticLine[];
@@ -404,6 +416,14 @@ export interface TerrainBuiltUpCoverage {
   box: [number, number, number, number];
   /** Share of each cell's ground under buildings, 0..1, row-major north to south. */
   values: number[];
+  /**
+   * How built up the country round each place is: a village is a built cell in open fields, and a
+   * suburb as thinly built is not. The mean share of the ground for a kilometer or so round each
+   * point of a lattice laid corner to corner over the tile's unit square, `size` steps each way,
+   * `(size + 1)²` values row-major north to south. Neighboring tiles hold the same values along
+   * the edge they share. Absent when the evidence does not say (built-up-grid.ts).
+   */
+  surroundings?: { size: number; values: number[] };
 }
 
 function assertFinite(value: number, path: string): void {
@@ -614,6 +634,8 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
           observation.rowAngle >= 180)
       )
         throw new Error('agriculture/rowAngle must be 0..<180');
+      if (observation.color !== undefined && !/^#[0-9a-f]{6}$/i.test(observation.color))
+        throw new Error('agriculture/color must be a six-digit hex color');
       if (
         observation.anchor &&
         (observation.anchor.length !== 2 ||
@@ -731,6 +753,7 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
       'shieldText',
       'junctionRef',
       'maxspeed',
+      'access',
     ] as const)
       if (feature[key] !== undefined) assertClass(feature[key], `/transportation/${index}/${key}`);
     if (feature.lanes !== undefined && (!Number.isSafeInteger(feature.lanes) || feature.lanes <= 0))
@@ -791,6 +814,16 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
       !(box[3] > box[1])
     )
       throw new Error(`${name} must be a grid of shares 0..1 over a tile-unit box`);
+    const { surroundings } = coverage;
+    if (
+      surroundings !== undefined &&
+      (!Number.isSafeInteger(surroundings.size) ||
+        surroundings.size < 1 ||
+        !Array.isArray(surroundings.values) ||
+        surroundings.values.length !== (surroundings.size + 1) ** 2 ||
+        surroundings.values.some((value) => !(value >= 0 && value <= 1)))
+    )
+      throw new Error(`${name}/surroundings must be a lattice of shares 0..1`);
   }
   if (tile.canopy?.heights !== undefined) {
     const { columns, rows, box, values } = tile.canopy.heights;

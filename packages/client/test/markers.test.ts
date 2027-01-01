@@ -4,6 +4,7 @@ import { composeMarkerImage } from '../src/markers/marker-image';
 import {
   createMarkerLayer,
   type MarkerHost,
+  type MarkerLayerOptions,
   type MarkerSpec,
   projectWorldToScreen,
 } from '../src/markers/marker-layer';
@@ -43,6 +44,11 @@ function marker(id: string, x: number, z: number, patch: Partial<MarkerSpec> = {
   return { id, x, z, image, ...patch };
 }
 
+/** How high a marker at world X/Z 0 stands: its sprite is on the line from the eye to there. */
+function heightAt0(sprite: THREE.Sprite, [, eye, away]: readonly [number, number, number]): number {
+  return eye + ((sprite.position.y - eye) * away) / (away - sprite.position.z);
+}
+
 describe('world-to-screen projection', () => {
   it('maps the look target to the viewport center through a rebased origin', () => {
     const rebased = host([1_000_000, 0, -2_000_000]);
@@ -71,7 +77,7 @@ describe('marker layer', () => {
     ground = 12;
     layer.update([0, 50, 200]);
     expect(sprite.visible).toBe(true);
-    expect(sprite.position.y).toBe(14);
+    expect(heightAt0(sprite, [0, 50, 200])).toBeCloseTo(14, 9);
     const perPixel = (2 * Math.tan(Math.PI / 6)) / VIEW[1];
     expect(sprite.scale.y).toBeCloseTo(40 * perPixel, 9);
     expect(sprite.center.y).toBe(0);
@@ -96,7 +102,7 @@ describe('marker layer', () => {
       ground = 5;
       now += 16;
       layer.update([0, 50, 200]);
-      expect(sprite.position.y).toBe(5);
+      expect(heightAt0(sprite, [0, 50, 200])).toBeCloseTo(5, 9);
       // Grounded: the next reads wait out the interval, and the marker keeps its height meanwhile.
       ground = 9;
       for (let frame = 0; frame < 10; frame++) {
@@ -104,11 +110,11 @@ describe('marker layer', () => {
         layer.update([0, 50, 200]);
       }
       expect(reads).toHaveBeenCalledTimes(3);
-      expect(sprite.position.y).toBe(5);
+      expect(heightAt0(sprite, [0, 50, 200])).toBeCloseTo(5, 9);
       now += 100;
       layer.update([0, 50, 200]);
       expect(reads).toHaveBeenCalledTimes(4);
-      expect(sprite.position.y).toBe(9);
+      expect(heightAt0(sprite, [0, 50, 200])).toBeCloseTo(9, 9);
       // A moved marker reads its new ground at once.
       layer.set([marker('a', 10, 0)]);
       now += 16;
@@ -369,6 +375,15 @@ describe('marker occlusion', () => {
     expect(layer.screenPosition('pin')).toMatchObject({ visible: true, occluded: true });
     expect(layer.pick(400, 280)).toBeUndefined();
 
+    // Off screen nothing is measured, and the last answer says nothing of where it is now.
+    view.look([0, 0, 100], [0, 0, 200]);
+    layer.update([0, 0, 100]);
+    expect(layer.screenPosition('pin')).toMatchObject({ visible: false });
+    expect(layer.screenPosition('pin')?.occluded).toBeUndefined();
+    view.look([0, 0, 100], [0, 0, 0]);
+    layer.update([0, 0, 100]);
+    expect(layer.screenPosition('pin')?.occluded).toBe(true);
+
     // The next draw measures again with the same query; a passing sample shows it again.
     samples.delete(query);
     draw(sprite, renderer, view.camera);
@@ -443,6 +458,312 @@ describe('marker occlusion', () => {
     draw(plain, { isOccluded: () => true }, view.camera);
     expect(flat.screenPosition('pin')?.occluded).toBeUndefined();
     flat.dispose();
+  });
+});
+
+describe('markers the scene hides', () => {
+  type DrawHook = (renderer: unknown, scene: THREE.Scene, camera: THREE.Camera) => void;
+
+  /** A street seen frame by frame: `hidden` names what stands behind a building. */
+  function street(options: MarkerLayerOptions = {}) {
+    let now = 1_000;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => now);
+    const view = host();
+    view.look([0, 0, 100], [0, 0, 0]);
+    const layer = createMarkerLayer(view, { declutter: true, fadeMs: 0, ...options });
+    const hidden = new Set<string>();
+    const answers = new Map<object, number>();
+    let drawing = '';
+    const gl = {
+      ANY_SAMPLES_PASSED: 1,
+      QUERY_RESULT: 2,
+      QUERY_RESULT_AVAILABLE: 3,
+      createQuery: () => ({}),
+      deleteQuery: () => undefined,
+      beginQuery: (_target: number, query: object) =>
+        answers.set(query, hidden.has(drawing) ? 0 : 1),
+      endQuery: () => undefined,
+      getQueryParameter: (query: object, name: number) => (name === 3 ? true : answers.get(query)),
+    };
+    const renderer = { isWebGLRenderer: true, getContext: () => gl };
+    const sprites = () => layer.object.children as THREE.Sprite[];
+    const frame = (ms = 16): void => {
+      now += ms;
+      layer.update([0, 0, 100]);
+      for (const sprite of sprites()) {
+        if (!sprite.visible) continue;
+        drawing = sprite.userData.markerId as string;
+        const scene = new THREE.Scene();
+        (sprite.onBeforeRender as unknown as DrawHook)(renderer, scene, view.camera);
+        (sprite.onAfterRender as unknown as DrawHook)(renderer, scene, view.camera);
+      }
+    };
+    return {
+      layer,
+      hidden,
+      frame,
+      frames: (count: number) => {
+        for (let index = 0; index < count; index++) frame();
+      },
+      /** What has room, whether or not a building stands before it. */
+      standing: () =>
+        layer
+          .ids()
+          .filter((id) => layer.screenPosition(id)?.visible)
+          .sort(),
+      /** Drawn without color. */
+      probes: () =>
+        sprites()
+          .filter((sprite) => sprite.visible && !sprite.material.colorWrite)
+          .map((sprite) => sprite.userData.markerId as string),
+      end: () => {
+        layer.dispose();
+        clock.mockRestore();
+      },
+    };
+  }
+
+  const pin = (id: string, x: number, patch: Partial<MarkerSpec> = {}): MarkerSpec =>
+    marker(id, x, 0, { y: 0, size: 60, ...patch });
+
+  it('give their room to one in sight, and are still watched without being seen', () => {
+    const { layer, hidden, frame, frames, standing, probes, end } = street();
+    try {
+      layer.set([pin('far', 0, { z: -200 }), pin('near', 1, { priority: -1 })]);
+      frames(3);
+      expect(standing()).toEqual(['far']);
+      // A building comes between: for a moment it keeps its room, then the other has it.
+      hidden.add('far');
+      frames(10);
+      expect(standing()).toEqual(['far']);
+      frames(15);
+      expect(standing()).toEqual(['near']);
+      expect(layer.screenPosition('far')).toMatchObject({ visible: false, occluded: true });
+      expect(layer.pick(400, 290)).toBe('near');
+      const probed = new Set<string>();
+      for (let index = 0; index < 4; index++) {
+        frame();
+        for (const id of probes()) probed.add(id);
+      }
+      expect([...probed]).toEqual(['far']);
+      // Nobody in the way, it has its room again, in color; out from behind, it is as it was.
+      layer.set([pin('far', 0, { z: -200 })]);
+      frames(2);
+      expect(standing()).toEqual(['far']);
+      expect(probes()).toEqual([]);
+      hidden.clear();
+      frames(3);
+      expect(layer.screenPosition('far')).toMatchObject({ visible: true, occluded: false });
+    } finally {
+      end();
+    }
+  });
+
+  it('take it back from one of lower priority once they stay in sight, and never flicker', () => {
+    const { layer, hidden, frame, frames, standing, end } = street();
+    try {
+      layer.set([pin('story', 0, { priority: 1 }), pin('place', 1)]);
+      frames(3);
+      expect(standing()).toEqual(['story']);
+      // At a roof's edge the verdict flips from frame to frame: nothing changes hands.
+      for (let index = 0; index < 60; index++) {
+        if (index % 2 === 0) hidden.add('story');
+        else hidden.clear();
+        frame();
+        expect(standing()).toEqual(['story']);
+      }
+      hidden.add('story');
+      frames(25);
+      expect(standing()).toEqual(['place']);
+      for (let index = 0; index < 60; index++) {
+        if (index % 3 === 0) hidden.clear();
+        else hidden.add('story');
+        frame();
+        expect(standing()).toEqual(['place']);
+      }
+      hidden.clear();
+      frames(3);
+      expect(layer.screenPosition('story')).toMatchObject({ visible: false, occluded: false });
+      frames(30);
+      expect(standing()).toEqual(['story']);
+      // Of two alike, the one that stands there stays.
+      layer.set([pin('story', 0), pin('place', 1)]);
+      hidden.add('story');
+      frames(25);
+      expect(standing()).toEqual(['place']);
+      hidden.clear();
+      frames(40);
+      expect(standing()).toEqual(['place']);
+    } finally {
+      end();
+    }
+  });
+
+  it('stay drawn where they take no one’s room, and leave the budget to those in sight', () => {
+    const { layer, hidden, frames, standing, probes, end } = street({ maxVisible: 2 });
+    try {
+      hidden.add('a').add('b');
+      layer.set([pin('a', -40, { priority: 2 }), pin('b', 0, { priority: 2 }), pin('c', 40)]);
+      frames(6);
+      // One place left over: a hidden marker has it, in color, so it comes into view as it is.
+      expect(standing()).toHaveLength(2);
+      expect(standing()).toContain('c');
+      expect(probes()).not.toContain('c');
+    } finally {
+      end();
+    }
+  });
+
+  it('take turns being watched when there are many', () => {
+    const { layer, hidden, frame, frames, standing, probes, end } = street();
+    try {
+      const crowd = Array.from({ length: 90 }, (_, index) => `h${index}`);
+      for (const id of crowd) hidden.add(id);
+      layer.set([
+        pin('seen', 0),
+        ...crowd.map((id, index) => pin(id, index / 100, { priority: 1 })),
+      ]);
+      // All of them go first, and all are hidden: known in a few frames, not one after another.
+      frames(12);
+      expect(standing()).toEqual(['seen']);
+      const probed = new Set<string>();
+      let most = 0;
+      for (let index = 0; index < 12; index++) {
+        frame();
+        most = Math.max(most, probes().length);
+        for (const id of probes()) probed.add(id);
+      }
+      expect(most).toBeLessThanOrEqual(24);
+      expect(probed.size).toBe(90);
+    } finally {
+      end();
+    }
+  });
+
+  it('are not taken to be in sight by a WebGPU renderer that has not drawn them lately', () => {
+    const view = host();
+    view.look([0, 0, 100], [0, 0, 0]);
+    const layer = createMarkerLayer(view, { fadeMs: 0 });
+    layer.set([pin('pin', 0)]);
+    const sprite = layer.object.children[0] as THREE.Sprite;
+    let list = new Set<object>([sprite]);
+    const webgpu = { isOccluded: (object: object) => list.has(object) };
+    const draw = (): void =>
+      (sprite.onAfterRender as unknown as DrawHook)(webgpu, new THREE.Scene(), view.camera);
+    const occluded = () => layer.screenPosition('pin')?.occluded;
+    layer.update([0, 0, 100]);
+    draw();
+    expect(occluded()).toBe(true);
+    // Passes that left it out: the next answers are about them, and do not name it.
+    for (let index = 0; index < 5; index++) layer.update([0, 0, 100]);
+    list = new Set();
+    draw();
+    expect(occluded()).toBe(true);
+    for (let index = 0; index < 3; index++) {
+      layer.update([0, 0, 100]);
+      draw();
+    }
+    expect(occluded()).toBe(false);
+    layer.dispose();
+  });
+});
+
+describe('a raised marker as the camera nears', () => {
+  const height = (away: number, eye: number, patch: Partial<MarkerSpec> = {}): number => {
+    const view = host();
+    view.look([0, eye, away], [0, 0, 0]);
+    const layer = createMarkerLayer(view, { groundHeight: () => 10 });
+    layer.set([
+      marker('pin', 0, 0, { elevation: 18, approach: { elevation: 4, angle: 12 }, ...patch }),
+    ]);
+    layer.update([0, eye, away]);
+    return heightAt0(layer.object.children[0] as THREE.Sprite, [0, eye, away]) - 10;
+  };
+
+  it('comes down to stay in the picture, and no lower than it may', () => {
+    // Eye height on the same ground: full height from across town, lower across the street.
+    expect(height(400, 12)).toBeCloseTo(18, 9);
+    expect(height(50, 12)).toBeCloseTo(2 + 50 * Math.tan(Math.PI / 15), 6);
+    expect(height(3, 12)).toBeCloseTo(4, 9);
+    // Uphill it may not sink into the slope.
+    expect(height(50, -40)).toBeCloseTo(4, 9);
+    // From above, and with no `approach`, nothing changes.
+    expect(height(5, 200)).toBeCloseTo(18, 9);
+    expect(height(3, 12, { approach: undefined })).toBeCloseTo(18, 9);
+    // One that stands lower than that anyway stays where it is.
+    expect(height(3, 12, { elevation: 2 })).toBeCloseTo(2, 9);
+  });
+});
+
+describe('a marker before a wall', () => {
+  const SIZE = 56;
+  const PLACE: [number, number, number] = [0, 28, 0];
+  /** How far from the camera (view depth, m) the marker's top draws, and a pole's there. */
+  function seenFrom(eye: [number, number, number], target: [number, number, number]) {
+    const view = host();
+    view.look(eye, target);
+    const layer = createMarkerLayer(view);
+    layer.set([marker('pin', 0, 0, { y: PLACE[1], size: SIZE })]);
+    layer.update(eye);
+    const sprite = layer.object.children[0] as THREE.Sprite;
+    const depthOf = (at: THREE.Vector3): number =>
+      -at.clone().applyMatrix4(view.camera.matrixWorldInverse).z;
+    const at = projectWorldToScreen(view, PLACE);
+    // Up the pole until it reaches as high on the screen as the image.
+    let [low, high] = [0, 2_000];
+    for (let step = 0; step < 60; step++) {
+      const up = (low + high) / 2;
+      const { x: _x, y } = projectWorldToScreen(view, [0, PLACE[1] + up, 0]);
+      if (at.y - y < SIZE && depthOf(new THREE.Vector3(0, PLACE[1] + up, 0)) > 0) low = up;
+      else high = up;
+    }
+    const drawn = projectWorldToScreen(view, sprite.position.toArray());
+    return {
+      moved: Math.hypot(drawn.x - at.x, drawn.y - at.y),
+      place: depthOf(new THREE.Vector3(...PLACE)),
+      image: depthOf(sprite.position),
+      pole: depthOf(new THREE.Vector3(0, PLACE[1] + low, 0)),
+      reported: layer.screenPosition('pin')?.distance,
+    };
+  }
+
+  it('draws as near as the top of an upright one, and in the same place on the screen', () => {
+    for (const [eye, target] of [
+      [[0, 240, 420], PLACE], // in the middle of the picture
+      [
+        [0, 240, 420],
+        [0, 0, 200],
+      ], // near its top
+      [
+        [0, 240, 420],
+        [0, 0, -500],
+      ], // near its foot
+      [
+        [300, 180, 300],
+        [-80, 0, 40],
+      ], // off to one side
+      [[0, 60, 60], PLACE],
+    ] as [[number, number, number], [number, number, number]][]) {
+      const { moved, place, image, pole, reported } = seenFrom(eye, target);
+      expect(moved).toBeLessThan(1e-6);
+      expect(image).toBeLessThan(place - 1);
+      expect(image).toBeCloseTo(pole, 4);
+      expect(reported).toBeCloseTo(Math.hypot(eye[0], eye[1] - PLACE[1], eye[2]), 6);
+    }
+  });
+
+  it('stays at its place for a level eye or one below, and comes no nearer than that from overhead', () => {
+    for (const eye of [
+      [0, 28, 50],
+      [0, 2, 50],
+    ] as [number, number, number][]) {
+      const { place, image } = seenFrom(eye, PLACE);
+      expect(image).toBe(place);
+    }
+    const { moved, place, image } = seenFrom([0, 500, 0.01], PLACE);
+    expect(moved).toBeLessThan(1e-3);
+    expect(image).toBeLessThan(place);
+    expect(image).toBeGreaterThan(place * 0.8);
   });
 });
 

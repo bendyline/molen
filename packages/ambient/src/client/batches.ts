@@ -169,9 +169,10 @@ export class ProxyBatches {
     this.group.add(mesh);
     const prepared = this.prepare?.(mesh);
     // A new kind of proxy waits for its shaders, as figures do: drawn at once, the first aircraft
-    // proxy built them mid-frame (90 ms). A grown batch shares its predecessor's.
-    if (prepared !== undefined && previous?.ready !== true) {
-      batch.ready = false;
+    // proxy built them mid-frame (90 ms). A grown batch shares its predecessor's, and its own
+    // preparation is still settled here: a disposed renderer rejects what waits.
+    if (prepared !== undefined) {
+      if (previous?.ready !== true) batch.ready = false;
       const show = (): void => {
         batch.ready = true;
       };

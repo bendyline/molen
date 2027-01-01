@@ -69,7 +69,8 @@ The recorder captures, 30 times a second (`clip.sampleRate`), everything in the 
 vehicles, aircraft and traffic share: the player and what they ride, parked and driven cars,
 boats, aircraft, trains, actors, the weather, and ambient traffic and pedestrians. Each rendered
 frame adds what the world does not hold: the camera, the figures drawn (the player's own body,
-actors), wildlife, and the sky clock (`setSkyClock`). The player's body is kept even while the
+actors), wildlife, the sky clock (`setSkyClock`), and the moment each scene (`view.dioramas`, a map
+override's, a landmark's) and cableway stood at. The player's body is kept even while the
 view does not draw it (first person, a cockpit), listed hidden, so a replay's outside cameras
 have someone to watch. It costs a fraction of a millisecond a sample: a component that did not
 change is not copied again, and traffic is kept as packed poses (about half a megabyte a second
@@ -81,9 +82,25 @@ Re-anchoring (a long trip that moves the view to a new frame) starts the recordi
 never spans two frames. What was held is kept as `recorder.last` until the new recording is as
 long, and `recorder.restarts` counts the restarts.
 
+A scene is a small simulation of its own, and the same one gives the same motion, so the recording
+keeps its tick rather than its parts: a Ferris wheel, a carousel, a chairlift. Every five seconds it
+also keeps the scene's whole state, so a playback that jumps there need not run the scene from its
+start. The playback view runs the scenes itself, at exactly the ticks that were drawn, forward,
+backward or frame by frame: give it the placements the recorded view had (its `dioramas`,
+`overrides` and content), as it draws only scenes it was given. Cableways come with the clip. A
+scene the player was too far off to have drawn is taken to have run on from when it last was, for
+ten seconds. An export waits for the scenes in a frame to load. `EARTH_REPLAY_FEATURES.scenes` says
+this molen does all that; clips recorded before it did play as they always have, their scenes at
+rest.
+
+The aircraft standing at an airport's stands that nobody can board, and the scenes that load some of
+them, are planned from the content, the same on every visit, so a playback plans them again rather
+than reading them from the clip. The ones that were spawned near the player are vehicles like any
+other and come with it; the stand of one the player took stays empty.
+
 > [!NOTE]
-> Not recorded yet: the parachute, harbor boats under way, dioramas, doors and lifts, and the
-> phases of traffic signals. In a replay they are absent or at rest.
+> Not recorded yet: the parachute, harbor boats under way, courses and emitters, doors and lifts, and
+> the phases of traffic signals. In a replay they are absent or at rest.
 
 ## Playing a clip back
 

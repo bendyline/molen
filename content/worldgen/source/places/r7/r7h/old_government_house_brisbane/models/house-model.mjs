@@ -20,15 +20,15 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.36, metallic: 0.06 },
 };
 const colors = {
-  wall: rgb('cbb49f'),
-  trim: rgb('e0d2bf'),
-  roof: rgb('9b9e96'),
-  iron: rgb('71564e'),
-  base: rgb('9a8c79'),
+  wall: rgb('efe3d5'),
+  trim: rgb('fbf2e7'),
+  roof: rgb('c6c9ca'),
+  iron: rgb('765a52'),
+  base: rgb('a1927e'),
   glass: rgb('475251'),
 };
 const { nativeRing: ring, foundationBottom, mainFloor, upperFloor, eave, backBreak } = plan;
-const tintBack = rgb('b1a293');
+const tintBack = rgb('d6c7b2');
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const vec = ([x, z], y) => [x, y, z];
 const block = (o, k, x0, y0, z0, x1, y1, z1, c = colors[k]) =>

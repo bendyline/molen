@@ -27,6 +27,11 @@ const range = (what: string): z.ZodObject<{ min: z.ZodNumber; max: z.ZodNumber }
 const altitude = z.strictObject({
   min: z.number().finite().describe('Lowest ground height in meters.').optional(),
   max: z.number().finite().describe('Highest ground height in meters.').optional(),
+  fade: z
+    .number()
+    .positive()
+    .describe('Meters of height, centered on each limit, over which plants thin to none.')
+    .optional(),
 });
 
 const avoid = z.strictObject({
@@ -231,6 +236,34 @@ export const scatterRuleSchema: z.ZodType<ScatterRule> = z.strictObject({
       "Height in meters of the rule's taller plants as authored. Where the host observes how tall the trees stand (ScatterSampleInput.canopyHeightAt) plants scale by the ratio, 0.3 to 1.35 of their size, low ones with relatively wide crowns and closer together. Omitted: plants keep their size.",
     )
     .optional(),
+  stand: z
+    .strictObject({
+      spacing: z.number().min(3).max(20).describe('Meters from one crown to the next, about.'),
+      gaps: unit.describe('Share of the crowns missing, where a tree has fallen.').optional(),
+      crowns: z
+        .array(
+          z.strictObject({
+            model: z
+              .string()
+              .regex(MODEL_REF_RE, "must be 'builtin:<name>' or a namespaced asset id")
+              .describe('Asset id or builtin:<name> of the tree.'),
+            weight: z.number().positive().default(1),
+            width: z
+              .tuple([z.number().positive().max(60), z.number().positive().max(60)])
+              .describe('Least and greatest crown width, meters.'),
+            height: z
+              .tuple([z.number().positive().max(3), z.number().positive().max(3)])
+              .describe("Least and greatest height, as shares of the rule's standHeight."),
+          }),
+        )
+        .min(1)
+        .max(6)
+        .describe('The kinds of crown, weighted.'),
+    })
+    .describe(
+      'Draw this ground as a closed canopy: patches of crowns that meet, the same crowns at every detail tier and distance, in place of densityPerHectare single trees. Needs standHeight, and a host with a lattice (ScatterFrame.cell) and room for patches (maxStands); elsewhere the rule plants its populations. Clustering, rows and edges do not apply to it.',
+    )
+    .optional(),
   edges: z
     .strictObject({
       within: z
@@ -418,6 +451,13 @@ export function validateScatter(data: unknown): ValidationIssue[] {
         path: `${path}/rows`,
         code: 'row_spacing',
         message: 'Row spacing after jitter must respect minSpacing',
+      });
+    }
+    if (rule.stand !== undefined && rule.standHeight === undefined) {
+      issues.push({
+        path: `${path}/stand`,
+        code: 'stand_height',
+        message: "a stand's crowns are as tall as shares of standHeight, which the rule lacks",
       });
     }
     if (ids.has(rule.id)) {

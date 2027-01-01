@@ -378,9 +378,10 @@ export function completeAircraftArticulation(root, spec, profile = {}, modelSign
           canopy,
           'canopy',
           // The Mustang's and Harrier's canopies slide aft; the F-16's hood hinges 5 m behind
-          // its nose and opens about 30 degrees; the Gripen's swings over to port.
+          // its nose and opens about 30 degrees; the Gripen's swings over to port and the Rafale's
+          // to starboard.
           ['p-51', 'av-8b'].includes(slug) ? 'position' : 'rotation',
-          ['p-51', 'av-8b', 'gripen-c'].includes(slug) ? 'z' : 'x',
+          ['p-51', 'av-8b', 'gripen-c', 'rafale-c'].includes(slug) ? 'z' : 'x',
           slug === 'p-51'
             ? -1.15
             : slug === 'av-8b'
@@ -389,9 +390,11 @@ export function completeAircraftArticulation(root, spec, profile = {}, modelSign
                 ? 0.85
                 : slug === 'gripen-c'
                   ? -1.9
-                  : slug === 'f-16b'
-                    ? -0.55
-                    : -0.85,
+                  : slug === 'rafale-c'
+                    ? 1.1
+                    : slug === 'f-16b'
+                      ? -0.55
+                      : -0.85,
         ),
       );
       if (slug === 'f-35a') shatterCanopy(canopy, additions);
@@ -694,7 +697,7 @@ function extractAircraftCanopy(root, target, spec, slug) {
   if (stations.length < 2) return 0;
   // Where the opening canopy meets the fixed windscreen bow (photos of each type open). The F-22's
   // one-piece bubble lifts whole; elsewhere a cut 0.4 m ahead of the eye split the glass.
-  const canopyFront = { 'f-22a': Infinity, typhoon: 5.47, 'rafale-c': 4.67, 'gripen-c': 3.82 };
+  const canopyFront = { 'f-22a': Infinity, typhoon: 5.47, 'gripen-c': 3.82 };
   const z0 = stations[0].z,
     z1 =
       slug === 'f-35a'
@@ -893,8 +896,8 @@ const jetExhausts = {
     [-0.86, 1.62, -6.69, 0.44],
   ],
   'rafale-c': [
-    [0.61, 1.92, -5.94, 0.4],
-    [-0.61, 1.92, -5.94, 0.4],
+    [0.61, 1.92, -5.79, 0.3],
+    [-0.61, 1.92, -5.79, 0.3],
   ],
   typhoon: [
     [0.52, 1.82, -5.76, 0.35],

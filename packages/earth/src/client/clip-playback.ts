@@ -159,6 +159,8 @@ export interface PlaybackReadiness {
   structures: number;
   /** Vehicle and aircraft models loading. */
   models: number;
+  /** Scenes (`view.dioramas`, an override's, a landmark's) loading near the camera. */
+  scenes: number;
 }
 
 /**

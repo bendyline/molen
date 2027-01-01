@@ -12,6 +12,8 @@ Original medium-fi main-block exterior. Current relief construction uses exact n
 
 Current restored main building only. Later East/Garden/Paradise/Valley/Ocatilla wings, separate conference halls, cottages, villas, pools and broader grounds are excluded. Connected boundary clipping is an explicit scope decision.
 
+Roof materials, the lobby roof, the length of the guest-room block and the place of the north-east wing follow the USDA NAIP aerial of September 2023 (public domain); heights there are estimates.
+
 Upper-room setbacks, heights, service-side roofs and exact window positions are photo-derived approximations. Original plans guide massing but do not claim that every 1929 interior survives.
 
 Geometric textile-block relief uses the published18by13.5inch module.72modules in one lower south-tower band now have three stepped angular ribs with real tops/sides joined to the underlying wall. The rest retains simplified original relief. Profiles, depth and exact mold/current condition remain estimates; no exact mold replica, photographic pixels, readable signage or interiors are embedded.
@@ -20,4 +22,4 @@ Veranda rafters are trimmed where they meet existing solid tower walls, removing
 
 Independent terrain rises across the footprint and is not flattened; the foundation extends below the south approach datum. Another host DEM can change exact ground contact.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=arizona_biltmore`. Add `--check` to verify exact regeneration. 64000 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=arizona_biltmore`. Add `--check` to verify exact regeneration. 62448 triangles; 5 materials; no embedded photographs.

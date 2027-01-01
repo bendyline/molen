@@ -422,6 +422,16 @@ describe('glass tints and facade rhythms', () => {
     expect(onWarmWalls).toBeGreaterThan(onCoolWalls);
   });
 
+  it('keeps to the tints a style lists, whatever its walls', () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const tone = glassTone('grid', [0.8, 0.6, 0.5], seed, ['blue-grey', 'green-grey']);
+      expect(tone[0]).toBeLessThan(tone[2]);
+    }
+    expect(glassTone('grid', [0.8, 0.6, 0.5], 7, [])).toEqual(
+      glassTone('grid', [0.8, 0.6, 0.5], 7),
+    );
+  });
+
   it('gives grid facades more than one rhythm, each close to a curtain wall of glass', () => {
     const doc = towerStyle([]);
     const piers = new Set<number>();

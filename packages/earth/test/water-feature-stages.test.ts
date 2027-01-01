@@ -14,6 +14,7 @@ import {
 import { type Mesh, Raycaster, Vector3 } from 'three';
 import { expect, it } from 'vitest';
 import {
+  authoredWaterHeights,
   earthWaterMeshOptions,
   excludesAutomaticWaterStage,
   readEarthWaterFeatures,
@@ -355,6 +356,48 @@ it('clips a supplemental shoreline across tiles at a common height', async () =>
   }
   expect(tile.water).toEqual([]);
   expect(await renderer.createEmptyTile?.(context(200))).toBeUndefined();
+});
+
+it("holds a split's levels inside its outline, and leaves the river past it to its own", () => {
+  // A dam across a mapped river at the origin: its pool to the north, 100 units of tailwater.
+  const outline = (
+    [
+      [-50, -100],
+      [50, -100],
+      [50, 100],
+      [-50, 100],
+    ] as [number, number][]
+  ).map(([x, z]) => worldToWgs84(1, x, z));
+  const stages = readEarthWaterFeatures({
+    format: 'molen/earth-water-features@1',
+    features: [
+      { id: 1, split: { anchor: [0, 0], heading: 0, negativeZ: 48, positiveZ: 23, outline } },
+    ],
+  });
+  const heightAt = authoredWaterHeights(stages);
+  const tile = {
+    origin: [-200, -200],
+    tileSize: 400,
+    pyramid: { metersPerUnit: 1 } as TerrainPyramidTileLayerContext['pyramid'],
+  } as const;
+  const at = (z: number): number | undefined =>
+    heightAt({ id: 1 }, { outer: [[0.5, (z + 200) / 400]] }, { ...tile, origin: [-200, -200] });
+  expect(at(-60)).toBe(48);
+  expect(at(60)).toBe(23);
+  expect(at(150)).toBeUndefined();
+  // Not the two keys side by side: releases before the outline refuse the whole document over it.
+  expect(() =>
+    readEarthWaterFeatures({
+      format: 'molen/earth-water-features@1',
+      features: [
+        {
+          id: 1,
+          split: { anchor: [0, 0], heading: 0, negativeZ: 48, positiveZ: 23 },
+          stageOutline: outline,
+        },
+      ],
+    }),
+  ).toThrow(/invalid/i);
 });
 
 it('joins a supplemental shoreline to the matching stage without drawing an interior bank', async () => {

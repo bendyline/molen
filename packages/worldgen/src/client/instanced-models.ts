@@ -10,9 +10,11 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { generateLandmarkModel, landmarkLamps } from '../kernel/landmark-models';
 import type { LandmarkDefinitions, LandmarkLamp } from '../kernel/landmark-types';
 import { isSoftPlant, type PlantPreset } from '../kernel/plant-types';
+import type { StandSet } from '../kernel/stands';
 import { packedColorAttribute } from './color-attribute';
 import { createPlantModel } from './plant-geometry';
 import { createScatterMaterial, setScatterCanopy, setScatterFinish } from './scatter-material';
+import { type StandCrownLook, StandGeometries } from './stand-geometry';
 import { createVegetationGeometry } from './vegetation';
 
 /**
@@ -35,6 +37,30 @@ const BUILTIN_PLANTS: Readonly<Record<string, PlantPreset>> = {
     bark: '#5b4a39',
   },
 };
+
+/** Leaves of a stand's crown whose tree is not a procedural plant. */
+const STAND_LEAVES = '#445c41';
+const STAND_BARK = '#7d7263';
+/**
+ * What a bare crown is from too far off to see its branches apart, and how much of it that is, beside
+ * its trunk's bark: a gray-brown haze of twigs with the floor of the wood showing through. In the
+ * bark's own color a birch was a white ball, and a wood of them pebbles.
+ */
+const STAND_TWIGS = new THREE.Color('#3f4331');
+const STAND_TWIG_SHARE = 0.9;
+
+/** Whether a plant's own crown is leaves all over from above; an umbrella's is a few fans of them. */
+function isFullFromAbove({ family, form }: PlantPreset): boolean {
+  return family === 'conifer' || (family === 'broadleaf' && form !== 'umbrella');
+}
+
+/** A tree as a stand's meshes draw it: near by, the level `StandObject` draws last round the camera. */
+function standPlant(plant: PlantPreset, detail: ModelDetail = true): THREE.BufferGeometry {
+  const { geometry } = createPlantModel(plant, detail);
+  setScatterCanopy(geometry, true);
+  geometry.computeBoundingBox();
+  return geometry;
+}
 
 export interface PreparedModel {
   ref: string;
@@ -235,6 +261,7 @@ export class ModelLibrary {
   private readonly prepared = new Map<string, PreparedModel>();
   private readonly pending = new Map<string, Promise<PreparedModel>>();
   private readonly references = new Map<string, number>();
+  private readonly stands = new Map<string, StandGeometries>();
   private readonly material: THREE.Material;
   private readonly ownsMaterial: boolean;
 
@@ -307,6 +334,52 @@ export class ModelLibrary {
       this.pending.set(key, pending);
     }
     return pending;
+  }
+
+  /** The material every plant and builtin is drawn with. */
+  get sharedMaterial(): THREE.Material {
+    return this.material;
+  }
+
+  /** Whether closed woods can be drawn as stands with these models (not on WebGPU: `./stands.ts`). */
+  get drawsStands(): boolean {
+    return (this.material as { isNodeMaterial?: boolean }).isNodeMaterial !== true;
+  }
+
+  /** What a stand's crown takes from the tree under it: a plant's leaves and where they begin. */
+  standLook(ref: string): StandCrownLook {
+    const plant = this.plants[ref] ?? BUILTIN_PLANTS[ref];
+    const bare = plant?.leafless === true;
+    const color = new THREE.Color(plant?.foliage ?? STAND_LEAVES);
+    if (bare) color.set(plant?.bark ?? STAND_BARK).lerp(STAND_TWIGS, STAND_TWIG_SHARE);
+    return {
+      color,
+      crownBase: plant?.crownBase ?? 0.4,
+      bark: new THREE.Color(plant?.bark ?? STAND_BARK),
+      stem: (plant?.stemRadius ?? 0.3) / Math.max(1, plant?.height ?? 20),
+      form:
+        plant?.family === 'conifer'
+          ? 'spire'
+          : plant === undefined || plant.family === 'broadleaf'
+            ? 'dome'
+            : 'fronds',
+      ...(plant !== undefined && (bare || isFullFromAbove(plant))
+        ? { plant: standPlant(plant) }
+        : {}),
+      ...(plant !== undefined && bare ? { branches: standPlant(plant, 'distant') } : {}),
+    };
+  }
+
+  /** The meshes of a stand's crowns, kept while the library is: a wood's batches all share them. */
+  standGeometries({ stand, standHeight, across }: StandSet): StandGeometries {
+    const key = JSON.stringify([stand, standHeight, across]);
+    let made = this.stands.get(key);
+    if (made === undefined) {
+      const looks = stand.crowns.map((crown) => this.standLook(crown.model));
+      made = new StandGeometries(stand, looks, standHeight, across);
+      this.stands.set(key, made);
+    }
+    return made;
   }
 
   /** Hold a prepared model while a consumer uses its geometry. */
@@ -431,6 +504,8 @@ export class ModelLibrary {
       model.trunk?.dispose();
     }
     this.prepared.clear();
+    for (const stand of this.stands.values()) stand.dispose();
+    this.stands.clear();
     if (this.ownsMaterial) this.material.dispose();
   }
 }

@@ -97,6 +97,18 @@ const TURF_CELLS: Record<WorldgenQualityPreset, number> = {
   high: 768 * 768,
 };
 
+/**
+ * Patches of closed wood (`ScatterRule.stand`) a tile may place: a 1.2 km tile has 32 by 32 cells of
+ * them, the next level as many blocks of four and the one after as many squares of sixteen, so three
+ * levels draw the same crowns with a thousand instances each. None at Economy, whose woods stay
+ * single trees.
+ */
+const STANDS: Record<WorldgenQualityPreset, readonly number[]> = {
+  economy: [0],
+  balanced: [1024, 1024, 1024],
+  high: [1024, 1024, 1024],
+};
+
 function byLevel(table: readonly number[], levelBelowMax: number): number {
   return table[Math.max(0, levelBelowMax)] ?? 0;
 }
@@ -145,6 +157,7 @@ export function worldgenTileBudgetForQuality(
     ),
     maxNearInstances: finest ? NEAR_INSTANCES : 0,
     maxTurfCells: finest ? TURF_CELLS[quality] : 0,
+    maxStands: byLevel(STANDS[quality], levelBelowMax),
   };
   switch (quality) {
     case 'economy':

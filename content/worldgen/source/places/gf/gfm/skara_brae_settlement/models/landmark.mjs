@@ -11,7 +11,8 @@ import {
 import site from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {
-  turf: { slot: 'foundation', graph: 'earth_rammed', roughness: 0.98 },
+  // Plain: rammed earth browned the green, and the mound stood out olive in its meadow.
+  turf: { slot: 'foundation', localRef: 'palette:#ffffff', roughness: 0.98 },
   soil: { slot: 'foundation', graph: 'earth_rammed', roughness: 0.98 },
   wall: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.95 },
   paving: { slot: 'foundation', graph: 'stone_sandstone_raw', roughness: 0.88 },
@@ -19,8 +20,9 @@ export const surfaces = {
   slab: { slot: 'trim', graph: 'stone_granite', roughness: 0.92 },
 };
 
-const moss = rgb('738956');
-const mossSoft = rgb('6d8250');
+// The mown turf over the midden, in the meadow's own green as the World draws it in summer daylight.
+const moss = rgb('465e42');
+const mossSoft = rgb('40573d');
 const soil = rgb('7d745b');
 const bedding = rgb('a89b82');
 const dressed = rgb('aca18c');

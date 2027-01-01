@@ -90,6 +90,41 @@ describe('pavement surface detail', () => {
     mesh.geometry.dispose();
   });
 
+  it('marks the stretches of a road without curbs beside its lanes and wear', () => {
+    const builder = new TerrainSurfaceMeshBuilder(context());
+    builder.ensureAttribute('surfaceDetail', 4);
+    const line = [
+      [0.1, 0.5],
+      [0.9, 0.5],
+    ] as [number, number][];
+    appendTerrainLineBand(
+      builder,
+      terrainLinePath(line, 100),
+      {
+        width: 7,
+        color: '#404040',
+        surface: TERRAIN_SURFACE_KIND.road,
+        lanes: 2,
+        wear: 3,
+        uncurbed: (distance) => distance > 40,
+      },
+      { spacing: 10 },
+    );
+    const mesh = builder.mesh('road');
+    if (!mesh) throw new Error('expected a road mesh');
+    const detail = mesh.geometry.getAttribute('surfaceDetail');
+    const index = mesh.geometry.index;
+    const count = index ? index.count : detail.count;
+    // Every triangle is one or the other whole, so the packed number is never between two.
+    for (let i = 0; i < count; i += 3) {
+      const corners = [0, 1, 2].map((k) => (index ? index.getX(i + k) : i + k));
+      const along = corners.reduce((sum, v) => sum + detail.getX(v), 0) / 3;
+      for (const v of corners)
+        expect(detail.getW(v)).toBeCloseTo(3.5 + 3 * 16 + (along > 40 ? 64 : 0), 6);
+    }
+    mesh.geometry.dispose();
+  });
+
   it('packs the surface beneath paint, which a line fades into once it is under a pixel', () => {
     const path = terrainLinePath(
       [

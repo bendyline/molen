@@ -7,7 +7,13 @@ import type { DioramaDefinition, DioramaPlayback } from './types';
 
 export { validateDioramaBounds } from './playback';
 export { applyDioramaConfig, DIORAMA_CONFIG_ENTITY, dioramaHasScripts } from './scene-kind';
-export type { DioramaBounds, DioramaDefinition, DioramaPlayback } from './types';
+export type {
+  DioramaBounds,
+  DioramaDefinition,
+  DioramaMoment,
+  DioramaPlayback,
+  DioramaSeek,
+} from './types';
 
 /**
  * A diorama is a normal scene world in local meters. It owns its RNG, entity ids, timers,
@@ -19,8 +25,9 @@ export type { DioramaBounds, DioramaDefinition, DioramaPlayback } from './types'
 export function createDiorama(definition: DioramaDefinition): DioramaPlayback {
   if (!dioramaHasScripts(definition.scene)) return createDataDiorama(definition);
   const prepared = prepareDiorama(definition);
-  const world = buildWorld(prepared.scene, undefined, {
-    capabilities: [(w) => ({ figures: figuresScriptApi(installFigures(w)) })],
-  });
-  return playDiorama(world, prepared);
+  const build = () =>
+    buildWorld(prepared.scene, undefined, {
+      capabilities: [(w) => ({ figures: figuresScriptApi(installFigures(w)) })],
+    });
+  return playDiorama(build, prepared);
 }

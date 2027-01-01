@@ -50,7 +50,7 @@ const coolRoofs = [
 // middling greys, eight in ten within six points of L* 59 beside the same land in the World, and
 // one in ten is white. Bright and near-black ones by the dozen, as these were, made every town
 // there a chequerboard from the air.
-const northernRoofs = [
+export const northernRoofs = [
   ['#e2e3df', 2],
   ['#c0c1bd', 3],
   ['#b9bab7', 4],

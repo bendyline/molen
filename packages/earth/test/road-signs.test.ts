@@ -69,6 +69,15 @@ describe('Earth road-sign conventions', () => {
     expect(at(-99.13, 19.43)).toBe(at(13.4, 52.52));
     expect(at(-140, 0)).toBe(at(13.4, 52.52));
   });
+  it('gives roads laid out in wide reserves wide verges', () => {
+    const signs = createEarthRoadSigns({ catalog, atlas }, 1);
+    const at = (lon: number, lat: number) => signs.roadsidesAt(...wgs84ToWorld(1, lon, lat)).id;
+    expect(at(-98, 40.82)).toBe('wide@1');
+    expect(at(147.2, -33.4)).toBe('wide@1');
+    expect(at(5.5, 52.6)).toBe('wide@1');
+    expect(at(2.65, 49.6)).toBe('common@1');
+    expect(at(-140, 0)).toBe('common@1');
+  });
   it('loads sign content without architectural styles, fonts or model downloads', async () => {
     const readJson = vi.fn(json),
       readBytes = vi.fn();

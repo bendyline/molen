@@ -172,6 +172,7 @@ export {
   createTerrainPackageSemanticLayers,
   type TerrainPackageSemanticLayerStyle,
   type TerrainPackageSemanticLayers,
+  type TerrainRoadsideOptions,
   type TerrainStreetFitOptions,
 } from './package-semantic-client';
 export type {
@@ -433,6 +434,7 @@ export {
   type TerrainShareGrid,
   terrainBuiltUpCoverage,
   terrainBuiltUpCovers,
+  terrainBuiltUpSurroundings,
   withTerrainBuiltUp,
 } from './built-up-grid';
 export { createCanopyTileEnricher } from './canopy-client';
@@ -492,6 +494,7 @@ export { createGroundToneTileEnricher } from './ground-tone-client';
 export {
   decodeGroundToneGrid,
   sampleTerrainGroundTone,
+  TERRAIN_FIELD_TONE_SHARE,
   TERRAIN_GROUND_TONE,
   type TerrainGroundTone,
   type TerrainGroundToneGrid,
@@ -581,11 +584,14 @@ export {
 export type { TerrainBankKind } from './water-shoreline';
 export {
   createTerrainWaterStages,
+  inheritTerrainWaterStage,
   isTerrainStandingWater,
+  type TerrainInlandSea,
   type TerrainWaterStage,
   type TerrainWaterStageSamples,
   type TerrainWaterStages,
   type TerrainWaterStagesOptions,
+  terrainReefInSea,
   terrainWaterStageFromSamples,
   terrainWaterStageOf,
 } from './water-stages';

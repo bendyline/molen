@@ -99,6 +99,70 @@ it('uses mapped woodland inside the outline of a cemetery for scatter', () => {
   expect(tile.landcover.map((f) => f.class)).toEqual(['forest', 'cemetery', 'grave_yard']);
 });
 
+it('plants the woods mapped on a park, not the lawn of its outline', () => {
+  const tile = createEmptyTerrainSemanticTile();
+  const polygon = {
+    outer: [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 1],
+    ] as [number, number][],
+  };
+  // A national park that is all forest, the outline drawn last.
+  tile.landcover.push(
+    { class: 'wood', polygons: [polygon] },
+    { class: 'grass', polygons: [polygon] },
+    { class: 'park', polygons: [polygon] },
+  );
+  const request = scatterRequestFromTile(
+    tile,
+    geometryAt(105.6, 20.32),
+    { roads: 2, buildings: 2, water: 1 },
+    1,
+  );
+  expect(request.polygons.map((p) => p.label)).toEqual(['open_ground', 'park', 'wood', 'grass']);
+});
+
+it('plants a town over the country round it, and under every wood somebody mapped or saw', () => {
+  const tile = createEmptyTerrainSemanticTile();
+  const polygon = {
+    outer: [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 1],
+    ] as [number, number][],
+  };
+  tile.landcover.push(
+    // A basemap's zoom-7 classification, a 10 m land-cover grid's, and an outline on the map.
+    { id: 'basemap:7', class: 'forest', evidence: 'classified', polygons: [polygon] },
+    { id: 'cover:forest', class: 'forest', evidence: 'classified', polygons: [polygon] },
+    { class: 'park', polygons: [polygon] },
+    { class: 'cemetery', polygons: [polygon] },
+  );
+  const ring: [number, number][] = [
+    [0, 0],
+    [10, 0],
+    [10, 10],
+  ];
+  const request = scatterRequestFromTile(
+    tile,
+    geometryAt(-75.57, 6.25),
+    { roads: 2, buildings: 2, water: 1 },
+    1,
+    [{ label: 'residential', ground: false, density: 0, ring }],
+  );
+  expect(request.polygons.map((p) => p.label)).toEqual([
+    'open_ground',
+    'forest',
+    'residential',
+    'cemetery',
+    'forest',
+    'park',
+  ]);
+});
+
 it('reads a named neighbourhood outline as a place, not as ground or a land use', () => {
   const polygon = {
     outer: [

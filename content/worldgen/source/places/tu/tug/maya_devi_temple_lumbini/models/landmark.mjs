@@ -12,7 +12,8 @@ import {
 import site from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {
-  masonry: { slot: 'wall', graph: 'brick_longformat', roughness: 0.97 },
+  // White-painted masonry: the long brick's own clay showed through its tint as pink.
+  masonry: { slot: 'wall', graph: 'plaster_lime', roughness: 0.94 },
   plaster: { slot: 'trim', graph: 'plaster_lime', roughness: 0.92 },
   base: { slot: 'foundation', graph: 'stone_limestone_weathered', roughness: 0.96 },
   coping: { slot: 'roof', graph: 'tile_flat', roughness: 0.88 },
@@ -20,9 +21,9 @@ export const surfaces = {
   finial: { slot: 'trim', graph: 'metal_bronze_cast', roughness: 0.54 },
   glazing: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.41 },
 };
-const white = ['d8d3c4', 'ddd7c9', 'd6d4c9', 'e0dacf'].map(rgb);
-const lime = rgb('e3ddd0'),
-  trim = rgb('c6bdb0'),
+const white = ['f1f0ec', 'f4f2ee', 'efefec', 'f5f4f0'].map(rgb);
+const lime = rgb('f4f2ed'),
+  trim = rgb('dcd9d2'),
   shadow = rgb('a29c8e');
 const base = rgb('847c6d'),
   tile = rgb('8b5342'),

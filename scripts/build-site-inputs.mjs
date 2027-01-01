@@ -2,6 +2,10 @@
 // What `pnpm docs:site:build` stages, each part built once: the packages, the content packs, then
 // the examples. A plain `pnpm -r build` would also build the site itself, which the command does
 // next, and would run the content pack build again for each example that serves the packs.
+//
+// The packs are gigabytes and are written here once: the examples' builds hard-link them into their
+// dists (examples/shared/link-public.mjs), and staging the site writes the core packs only
+// (docs-site/scripts/stage-content-packs.mjs). Five copies of them once filled the CI runner.
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

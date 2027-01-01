@@ -556,7 +556,52 @@ function low(out, detail) {
   }
 }
 
+/**
+ * The hedge maze of 2015 on the forecourt, and the white wall that holds its terrace: center lines traced on the USDA NAIP
+ * aerial (0.6 m), metres east and north of 40.38258 N 105.51921 W. The hedges are about waist high and 0.85 m thick.
+ */
+const MAZE_OUTER = [
+  [[-25, 15.2], [-5.3, 14], [-5.3, 10.3], [-1.5, 10.2], [-1.7, -2.5], [0.5, -5], [4.5, -5], [6.5, -2.5], [6.4, 10], [10.8, 10], [10.8, 13.4], [30, 12.6]],
+  [[-23, 2.6], [-11.3, 2.4], [-10.6, -1], [-10, -5], [-7.8, -8.5]],
+  [[29.5, 3.5], [26.5, 0.8], [15, 0.8], [15, -2.5], [13.5, -6.5], [10.5, -9]],
+];
+const MAZE_INNER = [
+  [[-23, 12.8], [-19.4, 12.8]], [[-17.6, 13], [-17.6, 5], [-13, 5], [-13, 13], [-17.6, 13]], [[-15.3, 12.6], [-15.3, 8.6]],
+  [[-11.6, 12.7], [-7.2, 12.3], [-7, 9.5], [-4, 9], [-3.8, 2.5], [-6, 2.3], [-6.2, 7], [-11.6, 7]], [[-11.5, 4.3], [-8.5, 4.3], [-8.3, -1.5]],
+  [[-6.3, 0.5], [-4, 0.3], [-4, -3]], [[-8.8, -3.2], [-6, -6]], [[-23.5, 11], [-19.6, 5.4]], [[-23.2, 8], [-20.8, 4.8]], [[-21.5, 11.2], [-19.3, 8]],
+  [[12.2, 11.2], [19, 10.8]], [[8.2, 2.5], [8.2, 7.5], [12, 8], [12, 9.8]], [[14, 9], [14, 6]], [[16, 9], [18.5, 9], [18.5, 5], [15.6, 5], [15.6, 7]],
+  [[10.5, 5.5], [13, 5.5], [13, 3], [10.5, 2.5], [10.5, -3]], [[14.6, 2.8], [19, 2.8]], [[24, 10.5], [21.2, 10.5], [20.6, 8], [24, 6.5], [23.5, 3.6], [20.2, 3.2]],
+  [[25.6, 10.8], [30, 10.8]], [[30, 8], [26, 8], [26, 5], [28, 5]], [[8, 0.5], [8, -3.5], [10, -6]],
+];
+const TERRACE_WALL = [
+  [[-21.5, -0.5], [-13.5, -0.5], [-12.8, -4], [-11, -9]],
+  [[12, -13], [16, -8.5], [17.2, -2], [30, -2.5], [30.5, 0.5], [33, 2.6], [41, 2.6]],
+];
+const HEDGE = [rgb('4d5a34'), rgb('556238'), rgb('465330')];
+/** East and north of the traced point, in the model's frame (heading -0.045379, the anchor 33.34 m farther north). */
+const HEADING = -0.045379;
+const onSite = ([e, n]) => { const s = 33.34 - n; return [e * Math.cos(HEADING) - s * Math.sin(HEADING), e * Math.sin(HEADING) + s * Math.cos(HEADING)]; };
+/** A wall of rectangular section along a center line, its corners overlapped by half its width. */
+function hedge(out, slot, line, half, low, high, colorOf) {
+  const pts = line.map(onSite);
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [a, b] = [pts[i], pts[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], w = [-d[1] * half, d[0] * half];
+    const lift = (i % 2) * 0.02; // one run's top never lies in the plane of the next
+    const at = (p, along, side, y) => [p[0] + d[0] * along + w[0] * side, y, p[1] + d[1] * along + w[1] * side];
+    const box = [at(a, -half, -1, 0), at(b, half, -1, 0), at(b, half, 1, 0), at(a, -half, 1, 0)], c = colorOf(i), up = ([x, , z]) => [x, high + lift, z], down = ([x, , z]) => [x, low, z];
+    quad4(out, slot, up(box[3]), up(box[2]), up(box[1]), up(box[0]), c);
+    for (let k = 0; k < 4; k++) { const [p, q] = [box[k], box[(k + 1) % 4]]; quad4(out, slot, down(q), down(p), up(p), up(q), c); }
+  }
+}
+function maze(out, detail) {
+  if (!detail) return;
+  for (const line of MAZE_OUTER) hedge(out, 'trim', line, 0.45, -0.5, 1.3, (i) => HEDGE[i % 3]);
+  if (detail > 1) for (const [n, line] of MAZE_INNER.entries()) hedge(out, 'trim', line, 0.42, -0.5, 1.2, (i) => HEDGE[(i + n) % 3]);
+  for (const line of TERRACE_WALL) hedge(out, 'trim', line, 0.22, DEEP, 0.75, () => FRAME);
+}
+
 function build(out, detail) {
+  maze(out, detail);
   wings(out, detail);
   middle(out, detail);
   veranda(out, detail);

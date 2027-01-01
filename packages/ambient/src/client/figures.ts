@@ -3,18 +3,26 @@
  * host never loads the script host): gait comes from each agent's speed and the distance it has
  * walked, which keeps feet planted across lane changes. Meshes are pooled per body key, detail
  * tiers follow distance with hysteresis, and pose evaluation is budgeted per frame. A walker can
- * also be seated (`mode: 'sit'`, `anchor: 'eye'` for a vehicle seat) or turn its head toward a
- * point (`lookAt`), which is how a host draws its own characters with the same bodies.
+ * also be seated (`mode: 'sit'`, `anchor: 'eye'` for a vehicle seat), turn its head toward a
+ * point (`lookAt`) or show an expression (`face`), which is how a host draws its own characters
+ * with the same bodies.
  */
 
 import { MOVING_CASTERS } from '@bendyline/molen-client/instancing';
 import {
+  applyFaceWeights,
   applyPose,
+  blinkAmount,
   createFigureMaterial,
   descriptorKey,
+  easeFaceWeights,
   evaluatePose,
+  FIGURE_BLINK_MS,
   FIGURE_STROKE_LENGTH,
   type FigureData,
+  type FigureExpression,
+  type FigureFaceChannel,
+  type FigureFaceWeights,
   FigureGeometryCache,
   type FigureMesh,
   type FigurePose,
@@ -22,6 +30,7 @@ import {
   type FigureStateData,
   type FigureStyle,
   type FigureTier,
+  faceWeightsOf,
   figureBodyToSkinnedMesh,
   figureSeed,
   figureStrideRate,
@@ -91,6 +100,12 @@ export interface WalkerView {
   ikBend?: Readonly<
     Partial<Record<'hand.l' | 'hand.r' | 'foot.l' | 'foot.r', readonly [number, number, number]>>
   >;
+  /**
+   * What its face shows: a named expression or channel weights, eased in, with a blink now and
+   * then. Drawn at the near detail tier only, on a body of its own with morph targets (about 1 MB),
+   * so give it to the few someone is looking at; absent, the face is as the body was built.
+   */
+  face?: FigureExpression | FigureFaceWeights;
 }
 
 /** How far a walker has gone from standing to swimming, 0..1. */
@@ -143,7 +158,19 @@ interface Active {
   seen: number;
   /** The body's own culling bounds, kept while a swimmer's stand in for them. */
   standing?: THREE.Sphere;
+  /** The face as shown, where the body carries morph targets for one (see `WalkerView.face`). */
+  face?: {
+    weights: Record<FigureFaceChannel, number>;
+    at: number;
+    /** When the blink under way, or the next one, began or begins (clock ms). */
+    blinkAt: number;
+    blinks: number;
+  };
 }
+
+/** Between blinks, ms. */
+const BLINK_EVERY = 2_500;
+const BLINK_SPREAD = 3_500;
 
 export interface FigureBudget {
   /** Skinned (animated) figures at most. */
@@ -227,8 +254,9 @@ export class AmbientFigures {
   private acquire(
     descriptor: ResolvedFigureDescriptor,
     tier: FigureTier,
+    face: boolean,
   ): { key: string; mesh: FigureMesh } {
-    const cached = this.cache.acquire(descriptor, tier);
+    const cached = this.cache.acquire(descriptor, tier, { face });
     const pooled = this.pool.get(cached.key)?.pop();
     if (pooled !== undefined) {
       this.pooled--;
@@ -342,10 +370,15 @@ export class AmbientFigures {
         if (next !== undefined && descriptorKey(next) !== current.body) refigured = true;
         else if (next !== undefined) current.figure = w.figure;
       }
+      // A face to show needs the body that has one; once there it stays until the detail changes.
+      const faced = tier === 0 && (w.face !== undefined || current?.face !== undefined);
       // A few new bodies a frame, nearest first: a larger budget (a quality step) or a crowd
       // coming into range built every body in one frame. The rest keep what they show, or wait.
       if (
-        (current === undefined || current.tier !== tier || refigured) &&
+        (current === undefined ||
+          current.tier !== tier ||
+          refigured ||
+          faced !== (current.face !== undefined)) &&
         switches < MAX_SWITCHES_PER_FRAME
       ) {
         const descriptor = this.resolve(w.figure);
@@ -358,14 +391,15 @@ export class AmbientFigures {
           this.dropOutgoing(current.outgoing);
           outgoing = { key: current.key, mesh: current.mesh, retired: refigured };
         }
-        const { key, mesh } = this.acquire(descriptor, tier);
+        const { key, mesh } = this.acquire(descriptor, tier, faced);
+        const seed = figureSeed(descriptor.seed, w.id);
         current = {
           figure: w.figure,
           descriptor,
           body: descriptorKey(descriptor),
           outgoing,
           rig: this.cache.rigFor(descriptor),
-          seed: figureSeed(descriptor.seed, w.id),
+          seed,
           tier,
           key,
           mesh,
@@ -374,6 +408,16 @@ export class AmbientFigures {
           last: current?.last,
           distance,
           seen: this.frame,
+          ...(faced
+            ? {
+                face: current?.face ?? {
+                  weights: faceWeightsOf(undefined),
+                  at: (tick * 1000) / tickRate,
+                  blinkAt: (tick * 1000) / tickRate + 600 + ((seed >>> 0) % 1_000),
+                  blinks: 0,
+                },
+              }
+            : {}),
         };
         this.active.set(w.id, current);
       }
@@ -417,6 +461,28 @@ export class AmbientFigures {
         this.active.delete(id);
       }
     this.pose(walkers, tick, tickRate);
+    this.faces(walkers, (tick * 1000) / tickRate);
+  }
+
+  /** Ease the faces that show something toward it, and have them blink. */
+  private faces(walkers: readonly WalkerView[], now: number): void {
+    for (const walker of walkers) {
+      const entry = this.active.get(walker.id);
+      const face = entry?.face;
+      if (entry === undefined || face === undefined) continue;
+      // The clock starts over with a new terrain frame.
+      const elapsed = Math.max(0, Math.min(200, now - face.at));
+      if (now < face.at - 1_000) face.blinkAt = now;
+      face.at = now;
+      easeFaceWeights(face.weights, faceWeightsOf(walker.face), elapsed);
+      if (now >= face.blinkAt + FIGURE_BLINK_MS) {
+        face.blinks++;
+        const draw = figureSeed(undefined, `${entry.seed}:blink:${face.blinks}`) >>> 0;
+        face.blinkAt = now + BLINK_EVERY + (draw % BLINK_SPREAD);
+      }
+      const blink = Math.max(face.weights.blink, blinkAmount(now - face.blinkAt));
+      applyFaceWeights(entry.mesh.mesh, { ...face.weights, blink });
+    }
   }
 
   private pose(walkers: readonly WalkerView[], tick: number, tickRate: number): void {

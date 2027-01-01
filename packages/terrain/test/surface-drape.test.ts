@@ -11,6 +11,7 @@ import { buildChunkGeometry } from '../src/mesh';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import { createTerrainSemanticObject, disposeTerrainSemanticObject } from '../src/semantic-client';
 import { createEmptyTerrainSemanticTile, type TerrainSemanticPolygon } from '../src/semantic-types';
+import { ROAD_SURFACE_LIFT, WATERWAY_SURFACE_LIFT } from '../src/transport-features';
 
 function context(
   resolution: number,
@@ -147,6 +148,65 @@ describe('surface draping over hills and valleys', () => {
     for (let x = 2.3; x < 100; x += 7.1)
       for (let z = 3.7; z < 100; z += 8.3)
         expect(height(land, x, z) - height(terrain, x, z)).toBeCloseTo(0.18, 4);
+    disposeTerrainSemanticObject(object);
+    terrain.geometry.dispose();
+  });
+
+  it.each([
+    3, 5, 9,
+  ])('lays a creek in the grass and under the road across it on grid %i', (resolution) => {
+    const ctx = context(resolution),
+      terrain = ground(ctx);
+    const tile = createEmptyTerrainSemanticTile();
+    tile.landcover = [{ class: 'grassland', polygons: [footprint] }];
+    // Straight across the hollow, then back on itself past a hairpin.
+    tile.water = [
+      {
+        class: 'canal',
+        width: 5,
+        lines: [
+          [
+            [0, 0.3],
+            [0.9, 0.3],
+            [0.1, 0.36],
+          ],
+        ],
+      },
+    ];
+    tile.transportation = [
+      {
+        class: 'residential',
+        width: 12,
+        lines: [
+          [
+            [0.5, 0],
+            [0.5, 1],
+          ],
+        ],
+      },
+    ];
+    const object = createTerrainSemanticObject(tile, ctx, {
+      renderBuildings: false,
+      maxTreesPerTile: 0,
+      // An area's own lift, which stands on its level rather than the ground, moves no creek.
+      waterOffset: 0.65,
+      surfaces: { style: 'minimal', details: { inferParking: false } },
+    });
+    const creek = object.getObjectByName('semantic:waterways') as THREE.Mesh;
+    const land = object.getObjectByName('semantic:landcover') as THREE.Mesh;
+    const road = object.getObjectByName('semantic:transportation') as THREE.Mesh;
+    // Between its corners too: a ribbon placed only at its samples hung over the hollow.
+    for (let x = 1.3; x < 88; x += 3.1)
+      for (const z of [28, 30.1, 32]) {
+        const y = height(creek, x, z);
+        expect(y - height(terrain, x, z)).toBeCloseTo(WATERWAY_SURFACE_LIFT, 4);
+        expect(y).toBeGreaterThan(height(land, x, z) + 0.05);
+      }
+    for (const x of [46.3, 50.2, 53.7])
+      expect(height(road, x, 30.1) - height(creek, x, 30.1)).toBeCloseTo(
+        ROAD_SURFACE_LIFT - WATERWAY_SURFACE_LIFT,
+        4,
+      );
     disposeTerrainSemanticObject(object);
     terrain.geometry.dispose();
   });

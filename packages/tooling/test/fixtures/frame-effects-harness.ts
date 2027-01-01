@@ -36,6 +36,11 @@ export interface FrameEffectsOptions {
   pin?: boolean;
   /** Two sheets of leaves, one close behind the other, in front of the back wall. */
   leaves?: boolean;
+  /**
+   * On the open ground, a third of a meter up: a sheet of paving with nothing under its edges, as a
+   * world drapes a taxiway over grass, or a slab with sides.
+   */
+  laid?: 'sheet' | 'slab';
   /** The ground a dark mirror with no block on it, and a map of the sky that is dull blue. */
   mirror?: boolean;
   reflections?: ScreenReflectionSettings;
@@ -109,6 +114,7 @@ window.frameEffectsQA = async ({
   sun = 0,
   pin = false,
   leaves = false,
+  laid,
   mirror = false,
   reflections,
   street,
@@ -158,6 +164,14 @@ window.frameEffectsQA = async ({
     lamp,
   );
   if (!mirror) renderer.worldRoot.add(block('#9a9a9a', [1.2, 0, 1], [1.2, 0.4, 0.4]));
+  if (laid !== undefined) {
+    const paving = block('#9a9a9a', [3.5, 0, 2.5], [3, 0.33, 2]);
+    if (laid === 'sheet') {
+      paving.geometry = new THREE.PlaneGeometry(3, 2).rotateX(-Math.PI / 2);
+      paving.position.y = 0.33;
+    }
+    renderer.worldRoot.add(paving);
+  }
   if (leaves) renderer.worldRoot.add(sheet(-4, 0), sheet(-4.3, 0.4));
   if (pin) {
     const marker = new THREE.Sprite(new THREE.SpriteMaterial({ color: '#ffffff', fog: false }));

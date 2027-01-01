@@ -28,6 +28,9 @@
  * host asks for a larger `maxBytes` for long takes. A restart, a detach or a failure ends a span
  * the same way. Spans cost nothing until the window would have trimmed them.
  *
+ * Scenes (a turning Ferris wheel) and cableways are kept as the moment each was drawn at, with a
+ * state of the scene every few seconds (`DioramaInstance.moment`), counted in `bytes`.
+ *
  * Related: clip.ts (the clip), clip-ambient.ts (the ambient lane), packages/kernel/src/tape.ts.
  */
 
@@ -38,15 +41,19 @@ import {
   type World,
   type WorldTape,
 } from '@bendyline/molen-kernel/world';
+import type { Keyframe } from '@bendyline/molen-schema';
 import {
   type EarthClip,
+  type EarthClipCableway,
   type EarthClipCamera,
   type EarthClipEnvironment,
   type EarthClipFigure,
   type EarthClipFrame,
+  type EarthClipScene,
   type EarthClipWildlife,
   type RecordedFrame,
   recordedClip,
+  sceneStateBytes,
 } from './clip';
 import { AmbientTape, ambientBlockBytes } from './clip-ambient';
 
@@ -75,6 +82,10 @@ export interface EarthRecorderFrame {
   wildlife?: EarthClipWildlife;
   /** The sky and weather clocks this frame was drawn at. */
   environment?: EarthClipEnvironment;
+  /** The scenes drawn this frame. */
+  scenes?: readonly EarthClipScene[];
+  /** The cableways standing this frame. */
+  cableways?: readonly EarthClipCableway[];
 }
 
 /** The last seconds of an Earth view. */
@@ -177,6 +188,9 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
   const ambient = new AmbientTape();
   let frames: RecordedFrame[] = [];
   let frameHead = 0;
+  /** The scenes' kept states the frames refer to, and the last frame that does. */
+  const sceneStates = new Map<Keyframe, { until: number; bytes: number }>();
+  let sceneBytes = 0;
   let lastAt: number | undefined;
   let paused = false;
   let failed = false;
@@ -208,7 +222,8 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
   };
 
   const frameCount = (): number => frames.length - frameHead;
-  const heldBytes = (): number => (tape?.bytes ?? 0) + ambient.bytes + frameCount() * FRAME_BYTES;
+  const heldBytes = (): number =>
+    (tape?.bytes ?? 0) + ambient.bytes + frameCount() * FRAME_BYTES + sceneBytes;
 
   /** Keep the window, and the byte cap by shortening it. */
   const trim = (): void => {
@@ -254,6 +269,12 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
       frames = frames.slice(frameHead);
       frameHead = 0;
     }
+    const from = (frames[frameHead] as RecordedFrame | undefined)?.at ?? tick;
+    for (const [state, { until, bytes }] of sceneStates) {
+      if (until >= from) continue;
+      sceneStates.delete(state);
+      sceneBytes -= bytes;
+    }
   };
 
   const system: System = (w, ctx) => {
@@ -280,6 +301,8 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
     ambient.clear();
     frames = [];
     frameHead = 0;
+    sceneStates.clear();
+    sceneBytes = 0;
     lastAt = undefined;
   };
 
@@ -336,7 +359,23 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
           figures: sample.figures,
           wildlife: sample.wildlife,
           environment: sample.environment === undefined ? undefined : { ...sample.environment },
+          ...(sample.scenes !== undefined && sample.scenes.length > 0
+            ? { scenes: sample.scenes }
+            : {}),
+          ...(sample.cableways !== undefined && sample.cableways.length > 0
+            ? { cableways: sample.cableways }
+            : {}),
         });
+        for (const { moment } of sample.scenes ?? []) {
+          if (moment.from === undefined) continue;
+          const known = sceneStates.get(moment.from);
+          if (known !== undefined) known.until = at;
+          else {
+            const bytes = sceneStateBytes(moment.from);
+            sceneStates.set(moment.from, { until: at, bytes });
+            sceneBytes += bytes;
+          }
+        }
       } catch (error) {
         fail(error);
       }

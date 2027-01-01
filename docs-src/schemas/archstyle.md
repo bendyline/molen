@@ -2456,6 +2456,20 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                 "none"
               ],
               "description": "Ground floor treatment."
+            },
+            "glass": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "blue-grey",
+                  "green-grey",
+                  "bronze",
+                  "silver"
+                ]
+              },
+              "description": "Tints this style draws its glass from; without it any of them, by window rhythm and wall."
             }
           },
           "required": [

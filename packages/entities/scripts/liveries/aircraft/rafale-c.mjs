@@ -4,16 +4,42 @@
  * photographs. National markings and unit art are original vector drawings; the model itself
  * carries no national markings.
  *
- * Model frame: +Z nose, +X the aircraft's left, +Y up. One fin in the x = 0 plane, 5 to 15 cm
- * thick: root y 2.64 (leading edge z -1.2) to the tip at y 4.95; the rudder behind the hinge
- * line (y 2.66, z -5.04) to (4.91, -6.25) is its own slot. Upper fuselage shoulder at the wing
- * root: x 1.3 to 1.6, y 2.0 to 2.2 (z -1 to 1); nose side x 0.68 (z 3.5 to 4).
+ * Model frame: +Z nose, +X the aircraft's left, +Y up. The fin and the wings are placed from the
+ * model's own shape (aircraft/rafale-c-shape.mjs). Marks on the French aircraft sit where rays
+ * from a photograph's solved camera meet the model (Commons, "133 118-GL", CC BY 2.0); the others
+ * are scaled off the photographs referenced below, good to about 10 cm.
  */
+import {
+  finLead,
+  FIN as SHAPE,
+  WING_ROOT,
+  wingAt,
+  wingHalf,
+} from '../../aircraft/rafale-c-shape.mjs';
 import { leanLivery, stripesH, textGraphic } from '../art-fighters-b.mjs';
 
-// Paint slots: the existing ones without the catch-all 'body' slot (it overlaps them all).
-export function slots(existing) {
-  return Object.fromEntries(Object.entries(existing).filter(([name]) => name !== 'body'));
+const PARTS = [
+  'airframe',
+  'rudder',
+  'canopy',
+  ...['left', 'right'].flatMap((side) => [
+    `elevon-${side}-0`,
+    `elevon-${side}-1`,
+    `slat-${side}`,
+    `canard-${side}`,
+    `door-${side}`,
+    `nose-door-${side}`,
+  ]),
+];
+const slotOf = (part) => `body-Rafale-${part}-Rafale-gray`;
+// Everything in the airframe's gray; the radome keeps its own, as on every scheme here.
+export function slots() {
+  return Object.fromEntries(
+    PARTS.map((part) => [
+      slotOf(part),
+      { materials: ['Rafale-gray'], node: `Rafale-${part}-Rafale-gray` },
+    ]),
+  );
 }
 
 const GRAY = '#858e94', // Rafale gray (French Air Force)
@@ -24,15 +50,13 @@ const GRAY = '#858e94', // Rafale gray (French Air Force)
   RED = '#cf1f2e',
   BLACK = '#141414';
 
-const AIRFRAME = 'body-Rafale-airframe-Rafale-gray',
-  RUDDER = 'body-Rafale-rudder-Rafale-gray';
-// The fin's art canvas: z from -1.2 (root leading edge) aft to -6.5, y from 2.62 to 5.0.
-const FIN = { z0: -1.2, z1: -6.5, y0: 2.62, y1: 5.0 };
+const AIRFRAME = slotOf('airframe'),
+  RUDDER = slotOf('rudder');
+// The fin's art canvas, from the front of its root fillet aft past the rudder, and from the spine
+// up to the fairing across its tip.
+const FIN = { z0: -1.5, z1: -6.75, y0: 2.62, y1: 4.64 };
 const finW = FIN.z0 - FIN.z1,
   finH = FIN.y1 - FIN.y0;
-/** Fin leading edge z at height y (the straight swept part above the root fillet). */
-const leadingZ = (y) =>
-  y < 3.3 ? -1.2 - ((y - 2.64) / 0.66) * 2.0 : -3.2 - ((y - 3.3) / 1.65) * 2.4;
 
 /**
  * A canvas in fin coordinates (x aft from the root leading edge, y up from the root), mirrored
@@ -90,34 +114,44 @@ export default function design({ kit: k, space, slots: all, bounds }) {
         depth,
       });
   };
-  // Fin: the whole fin (fixed part and rudder) as one canvas, plus lettering spots.
-  const finCenter = [0.06, (FIN.y0 + FIN.y1) / 2, (FIN.z0 + FIN.z1) / 2];
-  pair('fin-panel', AIRFRAME, ...finCenter, finW, finH, [1, 0, 0], 0.3);
-  pair('rudder-panel', RUDDER, ...finCenter, finW, finH, [1, 0, 0], 0.3);
-  pair('fin-badge', AIRFRAME, 0.06, 3.78, -4.55, 0.42, 0.46, [1, 0, 0], 0.3);
-  pair('fin-title', AIRFRAME, 0.07, 2.95, -3.95, 1.5, 0.16, [1, 0, 0], 0.3);
-  pair('fin-number', AIRFRAME, 0.06, 3.55, -4.55, 0.7, 0.26, [1, 0, 0], 0.3);
-  pair('fin-flag', AIRFRAME, 0.05, 4.35, -5.15, 0.46, 0.3, [1, 0, 0], 0.3);
-  pair('fin-top', AIRFRAME, 0.05, 4.72, -5.7, 0.7, 0.1, [1, 0, 0], 0.3);
-  pair('fin-solo-title', AIRFRAME, 0.07, 2.88, -3.3, 1.3, 0.26, [1, 0, 0], 0.3);
-  // Fuselage: code on the nose, national roundel on the shoulder above the wing root.
-  pair('nose-code', AIRFRAME, 0.68, 1.95, 3.7, 1.15, 0.26, [1, 0, 0], 0.5);
-  pair('roundel', AIRFRAME, 1.46, 2.1, 0.45, 0.5, 0.5, [0.85, 0.53, 0], 0.6);
-  // Rear fuselage sides for long art (tiger stripes), aft of the wing root.
-  pair('aft-side', AIRFRAME, 1.25, 2.2, -2.6, 5.0, 0.9, [1, 0, 0], 0.9);
-  // Wings: roundels above and below, outboard.
+  // Fin marks reach from its centre plane out past the thickest skin, so neither face shows the
+  // other's.
+  const onFin = (name, slot, y, z, w, h) => pair(name, slot, 0.075, y, z, w, h, [1, 0, 0], 0.14);
+  // The whole fin (fixed part and rudder) as one canvas, plus lettering spots.
+  for (const [name, slot] of [
+    ['fin-panel', AIRFRAME],
+    ['rudder-panel', RUDDER],
+  ])
+    onFin(name, slot, (FIN.y0 + FIN.y1) / 2, (FIN.z0 + FIN.z1) / 2, finW, finH);
+  onFin('fin-badge', AIRFRAME, 3.54, -4.79, 0.4, 0.44);
+  onFin('fin-title', AIRFRAME, 2.785, -4.15, 1.45, 0.16);
+  onFin('fin-top', AIRFRAME, 4.497, -5.775, 0.3, 0.12);
+  onFin('fin-horse', AIRFRAME, 3.45, -4.56, 0.64, 0.7);
+  onFin('fin-flag-top', AIRFRAME, 4.14, -5.29, 0.43, 0.28);
+  onFin('fin-flag', AIRFRAME, 3.66, -5.08, 0.4, 0.26);
+  onFin('fin-number', AIRFRAME, 3.05, -4.57, 0.42, 0.22);
+  onFin('fin-solo-title', AIRFRAME, 2.87, -3.6, 1.25, 0.25);
+  // Fuselage: the code low on the nose ahead of the intake, the national roundel on the shoulder
+  // just behind the canard.
+  pair('nose-code', AIRFRAME, 0.515, 1.682, 3.82, 1.06, 0.26, [0.85, -0.53, 0], 0.3);
+  pair('roundel', AIRFRAME, 1.358, 2.139, 1.177, 0.46, 0.46, [0.62, 0.78, 0.04], 0.3);
+  // Rear shoulders for long art (tiger stripes), above the wing.
+  pair('aft-side', AIRFRAME, 1.2, 2.18, -2.3, 5.0, 0.95, [0.5, 0.86, 0], 0.9);
+  // Wings: roundels above and below, outboard, each on its own skin.
+  const [wingX, wingZ] = [4.0, -2.9],
+    lean = (wingAt(3).y - wingAt(5).y) / 2;
   for (const side of [1, -1])
-    for (const [face, y] of [
-      ['upper', 1.8],
-      ['lower', 1.74],
+    for (const [face, up] of [
+      ['upper', 1],
+      ['lower', -1],
     ])
       anchors[`wing-${face}-${side}`] = space.anchor(AIRFRAME, {
-        center: [side * 4.0, y, -3.05],
-        facing: [0, face === 'upper' ? 1 : -1, 0],
+        center: [side * wingX, wingAt(wingX).y + up * (wingHalf(wingX, wingZ) + 0.04), wingZ],
+        facing: [up * side * lean, up, 0],
         up: [0, 0, 1],
         width: 0.62,
         height: 0.62,
-        depth: 0.25,
+        depth: 0.1,
       });
 
   const text = (label, w, h, color, opts) => textGraphic(k, label, w, h, color, opts);
@@ -165,12 +199,12 @@ export default function design({ kit: k, space, slots: all, bounds }) {
   graphics['roundel-qatar'] = roundelArt(QATAR, qatarWidths, 0.5, 'Qatari roundel');
 
   // Lettering.
-  graphics['title-armee'] = text("ARMÉE DE L'AIR", 1.5, 0.16, INK, { fill: 0.78 });
-  graphics['code-30-GT'] = text('30-GT', 1.15, 0.26, INK, { fill: 0.82 });
-  graphics['code-113-GU'] = text('113-GU', 1.15, 0.26, '#e07a1f', { fill: 0.82 });
-  graphics['code-QA219'] = text('QA219', 1.15, 0.26, INK, { fill: 0.82 });
-  graphics['fin-top-141'] = text('141', 0.7, 0.1, INK, { fill: 0.8 });
-  graphics['number-412'] = text('412', 0.7, 0.26, INK, { fill: 0.84 });
+  graphics['title-armee'] = text("ARMÉE DE L'AIR", 1.45, 0.16, INK, { fill: 0.78 });
+  graphics['code-30-GT'] = text('30-GT', 1.06, 0.26, INK, { fill: 0.82 });
+  graphics['code-113-GU'] = text('113-GU', 1.06, 0.26, '#e07a1f', { fill: 0.82 });
+  graphics['code-QA219'] = text('QA219', 1.06, 0.26, INK, { fill: 0.82 });
+  graphics['fin-top-141'] = text('141', 0.3, 0.12, INK, { fill: 0.84 });
+  graphics['number-412'] = text('412', 0.42, 0.22, INK, { fill: 0.84 });
 
   // Normandie-Niemen badge (low visibility): a shield with two passant leopards, simplified.
   graphics['badge-normandie'] = (() => {
@@ -267,18 +301,27 @@ export default function design({ kit: k, space, slots: all, bounds }) {
     ]);
     // Black stripes sweeping back from the leading edge.
     for (let i = 0; i < 8; i++) {
-      const y = 0.3 + i * 0.27;
-      const z = leadingZ(FIN.y0 + y) - 0.03;
+      const y = 0.22 + i * 0.25;
+      const z = finLead(FIN.y0 + y) - 0.03;
       const [x] = c.at(z, 0);
       stripe(c, BLACK, x, y, 1.3 + (i % 3) * 0.35, 0.2, -0.32 - (i % 2) * 0.1, 0.22);
     }
     // Stripes rising from the root and in from the trailing edge.
-    for (let i = 0; i < 4; i++) stripe(c, BLACK, 2.6 + i * 0.55, 0, 0.8, 0.18, 1.2, -0.3);
+    for (let i = 0; i < 4; i++) stripe(c, BLACK, 2.4 + i * 0.5, 0, 0.8, 0.18, 1.2, -0.3);
     for (let i = 0; i < 4; i++)
-      stripe(c, BLACK, finW - 0.05, 0.5 + i * 0.4, 0.9, 0.18, Math.PI + 0.15, 0.25);
+      stripe(
+        c,
+        BLACK,
+        c.at(SHAPE.trail(FIN.y0 + 0.4 + i * 0.4), 0)[0],
+        0.4 + i * 0.4,
+        0.9,
+        0.18,
+        Math.PI + 0.15,
+        0.25,
+      );
     // White zigzag across the lower fin.
     const zig = [];
-    for (let i = 0; i <= 8; i++) zig.push([0.6 + i * 0.6, 0.35 + (i % 2) * 0.22]);
+    for (let i = 0; i <= 8; i++) zig.push([0.9 + i * 0.5, 0.35 + (i % 2) * 0.22]);
     for (let i = 0; i < zig.length - 1; i++) {
       const [a, b] = [zig[i], zig[i + 1]];
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -315,8 +358,9 @@ export default function design({ kit: k, space, slots: all, bounds }) {
   // Solo Display 2025: diagonal blue, white and red bands parallel to the fin leading edge.
   // Bands are chord fractions that narrow toward the tip, as photographed: [root, tip].
   const soloFin = finArt('solo-fin', (c) => {
-    const le = (y) => -3.2 - (y - 3.3) * (2.4 / 1.65),
-      te = (y) => -5.8 - (y - 2.8) * 0.35;
+    const straight = (finLead(4.6) - finLead(3.3)) / 1.3,
+      le = (y) => finLead(3.3) + (y - 3.3) * straight,
+      te = SHAPE.trail;
     const at = (f, y) => c.at(le(y) + (te(y) - le(y)) * f, y)[0];
     const band = (color, [r0, t0], [r1, t1]) =>
       c.add(color, [
@@ -333,45 +377,72 @@ export default function design({ kit: k, space, slots: all, bounds }) {
     band('#a3192b', [0.79, 0.62], [1.4, 1.4]);
   });
   graphics['solo-title'] = (() => {
-    const c = new k.Canvas(1.3, 0.26);
-    c.text(WHITE, "ARMÉE DE L'AIR", { x: 0.65, y: 0.18, height: 0.085 });
-    c.text(WHITE, "& DE L'ESPACE", { x: 0.62, y: 0.06, height: 0.07, face: 'regular' });
+    const c = new k.Canvas(1.25, 0.25);
+    c.text(WHITE, "ARMÉE DE L'AIR", { x: 0.625, y: 0.18, height: 0.085 });
+    c.text(WHITE, "& DE L'ESPACE", { x: 0.61, y: 0.06, height: 0.07, face: 'regular' });
     return c.graphic("ARMÉE DE L'AIR & DE L'ESPACE");
   })();
-  // Navy underside: the fuselage below 1.86 m, and each wing's lower skin below a plane
-  // sloped with the wing between its upper (1.89 to 1.77 m) and lower (1.78 to 1.74 m) skins.
-  const underside = (slot) => [
-    {
-      color: NAVY,
-      planes: [
-        space.below(slot, 1.86),
-        space.plane(slot, [-1, 0, 0], [1.6, 0, 0]),
-        space.plane(slot, [1, 0, 0], [-1.6, 0, 0]),
-      ],
-    },
-    ...[1, -1].map((side) => ({
-      color: NAVY,
-      planes: [
-        space.plane(slot, [side, 0, 0], [side * 1.6, 0, 0]),
-        space.plane(slot, [side * -0.032, -1, 0], [side * 2, 1.835, 0]),
-      ],
-    })),
+  const inboard = (slot, x) => [
+    space.plane(slot, [-1, 0, 0], [x, 0, 0]),
+    space.plane(slot, [1, 0, 0], [-x, 0, 0]),
   ];
+  // Navy underside: the body below the intakes' lower corners, and everything under the middle of
+  // each wing, which drops toward the tip.
+  const lowerWing = (slot, side) =>
+    space.plane(slot, [-side * lean, -1, 0], [side * 3, wingAt(3).y, 0]);
+  const soloParts = Object.fromEntries(
+    PARTS.filter((part) => /^(slat|elevon|door|nose-door)/.test(part)).map((part) => {
+      const slot = slotOf(part);
+      if (part.includes('door')) return [slot, { color: NAVY }];
+      const side = part.includes('left') ? 1 : -1;
+      return [slot, { color: WHITE, zones: [{ color: NAVY, planes: [lowerWing(slot, side)] }] }];
+    }),
+  );
   const soloPaint = paints(WHITE, {
+    ...soloParts,
     [AIRFRAME]: {
       color: WHITE,
       zones: [
-        ...underside(AIRFRAME),
+        // The blue nose, running down and aft over the intakes to the wing root.
+        {
+          color: BLUE,
+          planes: [
+            space.sideLine(AIRFRAME, [4.4, 2.62], [0.4, 1.9], -1),
+            space.ahead(AIRFRAME, 0.4),
+            space.below(AIRFRAME, 2.62),
+          ],
+        },
+        {
+          color: NAVY,
+          planes: [space.below(AIRFRAME, 1.46), ...inboard(AIRFRAME, WING_ROOT)],
+        },
+        ...[1, -1].map((side) => ({
+          color: NAVY,
+          planes: [
+            space.plane(AIRFRAME, [side, 0, 0], [side * WING_ROOT, 0, 0]),
+            lowerWing(AIRFRAME, side),
+          ],
+        })),
         {
           color: RED,
           planes: [
-            space.below(AIRFRAME, 1.86),
-            space.above(AIRFRAME, 1.66),
-            space.behind(AIRFRAME, 2.5),
-            space.plane(AIRFRAME, [-1, 0, 0], [1.62, 0, 0]),
-            space.plane(AIRFRAME, [1, 0, 0], [-1.62, 0, 0]),
+            space.below(AIRFRAME, 1.66),
+            space.above(AIRFRAME, 1.4),
+            space.behind(AIRFRAME, 2.2),
+            ...inboard(AIRFRAME, WING_ROOT),
           ],
         },
+        // The refuelling probe stays gray, and so does the fairing across the fin, under a red crest.
+        {
+          color: GRAY,
+          planes: [
+            space.plane(AIRFRAME, [-1, 0, 0], [-0.36, 0, 0]),
+            space.above(AIRFRAME, 2.33),
+            space.ahead(AIRFRAME, 5.2),
+          ],
+        },
+        { color: GRAY, planes: [space.above(AIRFRAME, 4.641)] },
+        { color: RED, planes: [space.above(AIRFRAME, 4.905)] },
       ],
     },
   });
@@ -434,17 +505,30 @@ export default function design({ kit: k, space, slots: all, bounds }) {
         label: 'EC 1/7 Provence, Tiger Meet 2014 (113-GU)',
         provenance: {
           kind: 'inspired',
-          note: 'Rafale C 142 in the NATO Tiger Meet 2014 scheme from the referenced photograph: red fin with sweeping black tiger stripes and a white zigzag, black tiger stripes on the rear fuselage over an orange band, 113-GU in orange on the nose and French roundels. The photographic tiger face on the fin, the event titles and the painted drop tanks are not reproduced; stripes are original vector art.',
+          note: 'Rafale C 142 in the NATO Tiger Meet 2014 scheme from the referenced photograph: red fin with sweeping black tiger stripes and a white zigzag, black tiger stripes over orange on the rear shoulders, the fin’s red carried down onto the spine, 113-GU in orange on the nose and French roundels. The photographic tiger face on the fin, the event titles and the painted drop tanks are not reproduced; stripes are original vector art.',
           references: [references.tiger],
         },
         paints: paints(GRAY, {
           [AIRFRAME]: {
             color: '#6f7a80',
             zones: [
+              // Orange over the rear shoulders, and the fin's red running down onto the spine.
               {
                 color: '#d9762a',
-                planes: [space.behind(AIRFRAME, 0.6), space.above(AIRFRAME, 1.98)],
+                planes: [
+                  space.sideLine(AIRFRAME, [1.0, 1.9], [-0.3, 2.62], -1),
+                  space.above(AIRFRAME, 1.88),
+                  ...inboard(AIRFRAME, WING_ROOT),
+                ],
               },
+              {
+                color: '#c8261f',
+                planes: [
+                  space.sideLine(AIRFRAME, [0.6, 2.58], [-4.6, 2.3], 1),
+                  space.behind(AIRFRAME, 0.2),
+                ],
+              },
+              { color: '#6f7a80', planes: [space.above(AIRFRAME, 4.641)] },
             ],
           },
           [RUDDER]: { color: '#c8261f' },
@@ -461,7 +545,7 @@ export default function design({ kit: k, space, slots: all, bounds }) {
         label: 'Rafale Solo Display, 2025',
         provenance: {
           kind: 'inspired',
-          note: 'The 2025 Rafale Solo Display scheme from the referenced photograph: white upper surfaces, a dark navy underside with a red band along the lower rear fuselage (slats and elevons stay white), and blue, white and red bands parallel to the fin leading edge with ARMÉE DE L’AIR & DE L’ESPACE in white. Band widths and the underside pattern are approximations.',
+          note: 'The 2025 Rafale Solo Display scheme from the referenced photograph: white upper surfaces, a blue nose below the canopy running aft over the intakes, a dark navy underside with a red band along the lower rear fuselage, and blue, white and red bands parallel to the fin leading edge under a gray fairing and red crest, with ARMÉE DE L’AIR & DE L’ESPACE in white. Band widths and the underside pattern are approximations.',
           references: [references.solo],
         },
         paints: soloPaint,
@@ -482,8 +566,8 @@ export default function design({ kit: k, space, slots: all, bounds }) {
         paints: qatarPaint,
         markings: [
           ...nationalMarks('roundel-qatar'),
-          ...both('fin-flag', 'flag-qatar', true),
-          ...both('fin-badge', 'qatar-horse', true),
+          ...both('fin-flag-top', 'flag-qatar', true),
+          ...both('fin-horse', 'qatar-horse', true),
           ...both('nose-code', 'code-QA219'),
         ],
       },

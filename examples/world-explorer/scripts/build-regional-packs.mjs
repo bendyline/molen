@@ -107,7 +107,11 @@ export async function removeSupersededArchives(outDir, id, keep, { since = Date.
   return removed.sort();
 }
 
-/** Build worldgen's small style core plus lazily opened geographic model archives. */
+/**
+ * Build worldgen's small style core plus lazily opened geographic model archives. With
+ * `modelArchives: false` only the core is written and indexed: the same bytes as beside its
+ * archives, since its routes name them by content hash, without gigabytes passing through `outDir`.
+ */
 export async function buildRegionalPacks(
   sourceDir,
   {
@@ -123,6 +127,7 @@ export async function buildRegionalPacks(
     // Build without the models whose files are not on this machine: each keeps its metadata in the
     // core and gets no route, so a viewer that asks for one keeps what the map has there.
     allowMissingModels = false,
+    modelArchives = true,
     onBuilt = () => {},
   } = {},
 ) {
@@ -227,6 +232,7 @@ export async function buildRegionalPacks(
       paths,
       size: shard.size,
       maxBytes: shard.maxArchiveBytes ?? maxShardBytes,
+      describeOnly: !modelArchives,
       cached: [
         { directory: target, entry: index.packs[shard.id] },
         { directory: reuseFromDir, entry: reuseIndex?.packs[shard.id] },
@@ -246,8 +252,9 @@ export async function buildRegionalPacks(
     onBuilt: (at, { entry, hashes }) => {
       const { id } = shards[at];
       for (const [path, hash] of hashes) modelHashes.set(path, hash);
-      entries[id] = entry;
       routes.archives[id] = { contentHash: entry.contentHash };
+      if (!modelArchives) return;
+      entries[id] = entry;
       onBuilt(id, entry);
     },
   });

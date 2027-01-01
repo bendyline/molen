@@ -6,7 +6,9 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
     ],
     "models": [
       {
@@ -14,7 +16,17 @@
         "assetId": "molen.worldgen.structure.great_mosque_of_kairouan",
         "output": "assets/places/sn/snr/great_mosque_of_kairouan/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:71d2c8f9d8a7899542d84c2edb7f1a097d62543af3fae8afe84577c753beaaad"
+        "sha256": "sha256:139b3f6163b94d5b5b9bb3d80066f31e44cf7da4fb847edcbbda42847830b090"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_mosque_of_kairouan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
       }
     ],
     "scripts": [],
@@ -22,21 +34,10 @@
     "sounds": [],
     "documents": [
       "README.md",
-      "preview.png",
-      "map-frame.json",
-      "review-scope.json",
-      "pmtiles-fit.json",
-      "reference-metadata.json",
-      "surface-means.json",
-      "terrain-review.terrain.json",
-      "terrain-review.height.png",
       "import-report.json",
       "placement-report.json",
       "capture-report.json",
-      "shared-capture-report.json",
-      "qa.json",
-      "QA-REVIEW.md",
-      "medium-fi-report.json"
+      "preview.png"
     ]
   }
 }

@@ -82,6 +82,33 @@ describe('seeded building infill', () => {
     expect(tile).toEqual(before);
   });
 
+  it('runs front paths and driveways to the curb the surface draws, moving no house', () => {
+    // The basemap's broad classes are wider than the streets drawn for them: 12 m for a secondary
+    // street drawn 8 m wide, 8 m for a residential one drawn 6 m wide.
+    for (const [road, subclass, lots, drawn] of [
+      ['major_road', 'secondary', 12, 8],
+      ['minor_road', 'residential', 8, 6],
+    ] as const) {
+      const tile = streets();
+      const grid = tile.transportation.map((street) => ({ ...street, class: road, subclass }));
+      tile.transportation = grid;
+      const homes = infer(tile);
+      const starts = homes.flatMap((home) =>
+        [home.infill.access.from, home.infill.yard?.driveway?.from].filter((p) => p !== undefined),
+      );
+      expect(starts.length).toBeGreaterThan(homes.length);
+      const lines = [0.15, 0.35, 0.55, 0.75, 0.95].map((n) => n * geom.size);
+      for (const p of starts)
+        expect(
+          Math.min(...lines.flatMap((at) => [Math.abs(p[0] - at), Math.abs(p[1] - at)])),
+        ).toBeCloseTo(drawn / 2 + 0.02, 1);
+      // Lots stand where a street mapped at its class's whole width has them.
+      tile.transportation = grid.map((street) => ({ ...street, width: lots }));
+      const wide = infer(tile);
+      expect(homes.map((home) => home.polygons)).toEqual(wide.map((home) => home.polygons));
+    }
+  });
+
   it('fills long suburban frontages without placing inaccessible rows inside blocks', () => {
     const large = { ...geom, size: 960 };
     const tile = createEmptyTerrainSemanticTile();

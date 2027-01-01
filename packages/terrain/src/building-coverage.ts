@@ -343,6 +343,78 @@ export const TERRAIN_URBAN_GROUND_RAMPS: Readonly<Record<string, TerrainUrbanGro
 };
 
 /**
+ * The worn ground round houses (`TerrainUrbanGround.yards`): for each land-cover appearance that
+ * has it, the building coverage from which it shows and by which it covers what it ever will
+ * (`ramps`), and how much of the ground that is (`share`; the rest stays lawn). Yards are not
+ * paving: a drive, a patio, a trodden path and thin grass between them are a little lighter than
+ * the lawn and a warm neutral, where a palette's paving is much paler, so they take a color of
+ * their own.
+ *
+ * Fitted to satellites (December 2026): the share ESA WorldCover 2021 calls built of the ground
+ * that no tree, building or road covers, against this coverage (`terrainUrbanGroundCoverage`), on
+ * 1,401 zoom-15 tiles in and round the towns of every ecoregion group (about 25 each):
+ *
+ * | Coverage | Residential | Unmapped | Industrial* | Commercial* | School* |
+ * | --- | --- | --- | --- | --- | --- |
+ * | 0-2% | 1% | 1% | 27% | 21% | 7% |
+ * | 2-5% | 7% | 5% | 35% | 21% | 14% |
+ * | 5-10% | 22% | 13% | 50% | 48% | 20% |
+ * | 10-15% | 46% | 29% | 63% | 63% | 33% |
+ * | 15-20% | 67% | 51% | 70% | 77% | 51% |
+ * | 20-25% | 81% | 70% | 80% | 89% | 64% |
+ * | 25-30% | 90% | 84% | 89% | 92% | 77% |
+ * | 30-40% | 94% | 93% | 94% | 97% | 84% |
+ *
+ * (*) Built or bare: a gravel yard, a quarry's floor, an earthen playground.
+ *
+ * The towns differ little: at 10-15%, residential ground is 39-60% built from Illinois to France,
+ * Java and Peru, and only the Sahel's earthen towns (10%) and Madagascar's south (22%) stay well
+ * under. Copernicus Sentinel-2 sees that ground neutral wherever it lies (CIELAB a -4 to 2, b 4 to
+ * 10 in the growing season; the lawns and gardens beside it a -14 to -4, b 8 to 18). On the paving
+ * ramp alone (`TERRAIN_URBAN_GROUND_RAMPS`, from 27%) most of these towns stood in lawn.
+ *
+ * `share` is half of what the table says on purpose. A satellite's cell is 10 m across, and one it
+ * calls built is a roof's edge, a drive and a good part of a garden together; regional lawn colors
+ * read from the same cells hold some of that already. At the full share a Danish churchyard and the
+ * gardens round it, seen from a roof's height, stood in brown dead grass.
+ */
+export const TERRAIN_YARD_GROUND: Readonly<{
+  ramps: Readonly<Record<string, Readonly<TerrainUrbanGroundRamp>>>;
+  share: number;
+}> = {
+  ramps: { residential: { from: 0, full: 0.28 }, open_ground: { from: 0.02, full: 0.33 } },
+  share: 0.45,
+};
+
+/**
+ * Working land (`TerrainUrbanGround.working`): how much of the open ground of a mapped works,
+ * shopping center, campus or base is a hard surface. `least` of it is with nothing built near (a
+ * quarry's floor, a storage yard), rising to all of it at a building coverage of `full`; the rest
+ * is a town's ground (the palette's `residential`). From the table at `TERRAIN_YARD_GROUND`. A
+ * palette gives these classes a paving color, which is their yards': drawn whole, a radio observatory's valley or a
+ * refinery's fields were one slab of concrete.
+ */
+export const TERRAIN_WORKING_GROUND: Readonly<
+  Record<string, Readonly<{ least: number; full: number }>>
+> = {
+  industrial: { least: 0.25, full: 0.3 },
+  commercial: { least: 0.15, full: 0.27 },
+  retail: { least: 0.15, full: 0.27 },
+  civic: { least: 0.15, full: 0.27 },
+  hospital: { least: 0.15, full: 0.27 },
+  university: { least: 0.15, full: 0.27 },
+  school: { least: 0.05, full: 0.36 },
+  military: { least: 0, full: 0.28 },
+};
+
+/** The hard share of working land's open ground at this building coverage; 1 for other land. */
+export function terrainWorkingGround(appearance: string, coverage: number): number {
+  if (!Object.hasOwn(TERRAIN_WORKING_GROUND, appearance)) return 1;
+  const { least, full } = TERRAIN_WORKING_GROUND[appearance] as { least: number; full: number };
+  return least + (1 - least) * terrainUrbanGroundPaved(coverage, 0, full);
+}
+
+/**
  * The paving ramp of land-cover appearance `appearance` (as `landcoverAppearance` names it):
  * its own in `options.ramps` (default `TERRAIN_URBAN_GROUND_RAMPS`), else `options.from` and
  * `options.full` (default `TERRAIN_URBAN_GROUND_COVERAGE`). Undefined is unmapped ground. Every

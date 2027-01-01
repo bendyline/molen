@@ -7,9 +7,10 @@
  * Channels are small, combinable movements (`smile`, `frown`, `browsUp`, `browsDown`,
  * `browsInnerUp`, `blink`), each weighted 0..1; `FIGURE_EXPRESSIONS` names useful mixes
  * (`happy`, `delighted`, `sad`, `surprised`, `cross`, `worried`, `neutral`). The designer preview
- * uses them (`setExpression`, `blink`, a thumbnail's `expression`); a host drawing a body itself
+ * uses them (`setExpression`, `blink`, a thumbnail's `expression`), and so do the Earth view's
+ * actors (`view.actors.setExpression`, through ambient's figures); a host drawing a body itself
  * calls `attachFaceMorphs` on the geometry before it builds the mesh and `applyFaceWeights` per
- * frame.
+ * frame, with `easeFaceWeights` and `blinkAmount` for the movement.
  *
  * Cosmetic and client-only: no kernel state, no determinism (plain `Math`). Each channel is
  * a smooth field over the face in head units (`x` head widths, `t` chin to crown), gated to the
@@ -87,6 +88,40 @@ export function faceWeightsOf(
     out[channel] = typeof w === 'number' && Number.isFinite(w) ? Math.min(1, Math.max(0, w)) : 0;
   }
   return out;
+}
+
+/** Time constant of a face easing toward an expression, ms. */
+const FACE_EASE_MS = 110;
+/** How long a blink takes, ms: closing, closed, opening. */
+const BLINK_CLOSE = 70;
+const BLINK_HOLD = 30;
+export const FIGURE_BLINK_MS = 170;
+
+/** How far the lids are down `elapsed` ms into a blink: 0 before and after, 1 while closed. */
+export function blinkAmount(elapsed: number): number {
+  if (!(elapsed >= 0 && elapsed < FIGURE_BLINK_MS)) return 0;
+  if (elapsed < BLINK_CLOSE) return elapsed / BLINK_CLOSE;
+  if (elapsed < BLINK_CLOSE + BLINK_HOLD) return 1;
+  return 1 - (elapsed - BLINK_CLOSE - BLINK_HOLD) / (FIGURE_BLINK_MS - BLINK_CLOSE - BLINK_HOLD);
+}
+
+/**
+ * Move `face` toward `target` by `elapsed` ms (in place): most of the way in about a third of a
+ * second. True while it is still on its way.
+ */
+export function easeFaceWeights(
+  face: Record<FigureFaceChannel, number>,
+  target: Readonly<Record<FigureFaceChannel, number>>,
+  elapsed: number,
+): boolean {
+  const k = 1 - Math.exp(-Math.max(0, elapsed) / FACE_EASE_MS);
+  let moving = false;
+  for (const channel of FIGURE_FACE_CHANNELS) {
+    const next = face[channel] + (target[channel] - face[channel]) * k;
+    face[channel] = Math.abs(target[channel] - next) < 0.002 ? target[channel] : next;
+    if (face[channel] !== target[channel]) moving = true;
+  }
+  return moving;
 }
 
 const g = (d: number): number => Math.exp(-d * d);

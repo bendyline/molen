@@ -1,39 +1,35 @@
 # Great Mosque of Kairouan
 
-![Molen preview](preview.png)
+The Mosque of Uqba in Kairouan as it stands today: an irregular quadrangle of tawny brick, 127 m long, held up by some forty buttresses of every size and by gate porches with horseshoe arches, two of them under white ribbed domes; the battered three-stage minaret of 31.5 m with its parapets of round-headed merlons; the great court, white marble with a band of tan flags on the north, between arcades on paired antique columns, with its rain collector, cistern heads and sundial; the prayer hall's front of thirteen arches; and behind it a field of whitewashed terraces crossed by the raised central nave between two ribbed domes, one over the entrance and one over the mihrab.
 
-Individual medium-fi Great Mosque of Kairouan:three-stage square minaret/ribbed top,large pale open court,low horseshoe arcades with selected paired columns,larger prayer portal/stepped drum/ribbed ochre dome and separate pale mihrab dome over the deep prayer range. Current mapped whole,court and minaret remain fixed. Five existing shared256² graphs,seven merged groups,four authored browser levels. Fine inscriptions,carved/spolia details,precise parapet motifs,unseen roofs/rooms,current finish and exact access/terrain joins omitted or unverified.
+## Dimensions and sources
 
-## Evidence and reconstruction
+- Mapped outline 127.2 by 73.7 m with its court, and the minaret as a part of 31.5 m (OpenStreetMap relation 1369784, tiles of 2026-11-27) (footprint.json)
+- Walls, buttresses, porches, piers of the arcades, the tilt of the prayer hall against the court and the places of both domes, scaled 0.0803 m per unit along and 0.0772 m across to fit the mapped outline (https://commons.wikimedia.org/wiki/File:Plan_grande_mosquee_kairouan_vect.svg)
+- Minaret 31.5 m high on a base of 10.7 m; walls 1.9 m thick; sides of 127.6, 125.2, 72.7 and 78 m; prayer hall 70.6 by 37.5 m with seventeen naves; thirteen arches on its front (https://en.wikipedia.org/wiki/Great_Mosque_of_Kairouan)
+- Stages of the minaret, drums and domes, the raised nave and transept in proportion to the minaret, read off the axonometric drawing (https://commons.wikimedia.org/wiki/File:3D_computer_modeling_of_the_Great_mosquee_of_Kairouan-blank.jpg)
 
-Published dimensions and reconstructed details are separated in spec.json. Primary references:
+## References
 
-- [Reference](https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_Minaret.jpg)
-- [Reference](https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Great_Mosque_of_Kairouan.jpg)
+- https://commons.wikimedia.org/wiki/File:Plan_grande_mosquee_kairouan_vect.svg: CC BY-SA 2.5. Measured plan with a scale bar: outer walls, every buttress and porch, piers and columns of the arcades, the places of the two large domes, the platforms and drain in the court.
+- https://commons.wikimedia.org/wiki/File:3D_computer_modeling_of_the_Great_mosquee_of_Kairouan-blank.jpg: Public domain. Axonometric drawing from the north-west with details of the south side and the minaret: which buttresses slope and which stand straight, the raised nave and transept with its props, porches and domes, terraces and their joints, stage heights of the minaret.
+- https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_de_la_Grande_Mosqu%C3%A9e_de_Kairouan_-_aerial_view_of_Kairouan%27s_Great_Mosque.jpg: CC BY-SA 2.0, 1964. The whole from the east: whitewashed terraces in long panels, white marble court with a tan band on the north, sundial and cistern heads, sloping buttresses of the east side, open earth to the north.
+- https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_-_view_from_above.jpg: CC BY 2.0, 2010-08-27. West side from a roof: sloping buttresses with dark weathered slopes and drip courses, the crenellated porch, the minaret's court face with three barred windows, arcades of the north and east sides.
+- https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_de_Kairouan,_vue_d%27ensemble.jpg: CC BY-SA 2.0, 2010-04-15. North-west corner from a roof: corner buttresses, the domed west porch with its ruddy ribbed dome, terraces, the minaret's three stages.
+- https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_de_Kairouan,_toit_en_terrasse_et_coupoles.jpg: CC BY 2.0, 2010-10-29. The hall's terraces, the raised transept with its sloping props, both domes on their drums, straight piers of the west side.
+- https://commons.wikimedia.org/wiki/File:Roofs_with_domes,_Great_Mosque_of_Kairouan.jpg: CC BY-SA 2.0, 2006-11-06. Entrance dome: square base with three arches a side and red shutters, sixteen-sided drum, fine ribs; white dome of Bab Lalla Rihana.
+- https://commons.wikimedia.org/wiki/File:%C3%89l%C3%A9vation_du_minaret_de_la_Grande_Mosqu%C3%A9e_de_Kairouan.jpg: CC BY-SA 4.0, 2025-01-26. The minaret from the court: door, three barred windows under relieving arches, merlons with slots, blind arches of the second stage, open arch of the lantern, big reused blocks at the foot.
+- https://commons.wikimedia.org/wiki/File:Mur_et_contreforts_du_c%C3%B4t%C3%A9_est_de_la_Grande_Mosqu%C3%A9e_de_Kairouan.jpg: Tab59, CC BY-SA 2.0, 2012-12-27. East side: sloping buttresses with low rubble aprons between them.
+- https://commons.wikimedia.org/wiki/File:South_wall_of_the_Great_Mosque_of_Kairouan.jpg: Tab59, CC BY-SA 2.0, 2012-12-27. Qibla wall: high plain brick with straight piers, the corner tower standing above it, a low terrace at its foot, the mihrab dome's square base over the wall.
+- https://commons.wikimedia.org/wiki/File:Part_of_the_southern_facade_of_the_Great_Mosque_of_Kairouan.jpg: Colin Hepburn, CC BY-SA 2.0, 2010-10-01. The mihrab dome with broad ribs on an eight-sided drum and a square base with blind arches and a lobed oculus; the imam's porch before the wall.
+- https://commons.wikimedia.org/wiki/File:Bab_Lalla_Rihana,_Grande_Mosqu%C3%A9e_de_Kairouan.jpg: CC BY-SA 2.0. Bab Lalla Rihana: open porch with a tall horseshoe arch on marble columns and a smaller one on each flank, a frieze of blind arches, saw-tooth merlons and a white ribbed dome.
 
-Five existing shared256² sandstone,limestone,lime plaster,plain wood and cast bronze graphs;seven merged groups with metric UVs/linear tints. Warm stone court ranges,pale column/paving tints,ochre ribbed entrance/minaret domes and pale rear dome. No embedded images,baked lighting/weathering or copied calligraphy.
+## Limitations
 
-## Model and axes
-
-21,631 triangles; 64,893 vertices; 7 material groups; 2,600,076 bytes. Native bounds: -63.514, -3.244, -36.912 to 63.717, 34.221, 36.881. Source hash: `sha256:71d2c8f9d8a7899542d84c2edb7f1a097d62543af3fae8afe84577c753beaaad`.
-
-{"x":"retained longest whole axis,approximately southeast;deep prayer range at+X,minaret in-X range","y":"up","z":"retained perpendicular axis;no global rescale"}
-
-Standard viewer DEM datum 65.801678 m. Working floor 2.721 m is maximum bilinear whole-footprint sample at2 m spacing plus0.25 m;not surveyed paving. Relative footprint DEM -2.98..2.47 m. Raw DEM retained without cutout/flattening;footings adapt beneath it and cross Y=0. Exact entrance/terrace/threshold/court/terrain joins and walking remain unverified.
-
-## Reproduce
-
-Run `node packages/worldgen/scripts/generate-additional-landmarks.mjs --ids=great_mosque_of_kairouan` (or add `--check`). The generator preserves manually edited masters by checking their baseline hashes. Import through the standard authored-model workflow with optimization disabled; then capture all QA cameras, including shared-surface views.
-
-## Pending work
-
-- Retained exact relation/1369784 / Q1255269 matches current whole 52776559503032 (3*2^44+1369784) and the named Great Mosque of Kairouan POI on that encoded relation. Original anchor [10.103954139,35.681603084] and heading -1.024882613773 rad remain unchanged. Current whole has five outer/five court points; separate four-point minaret 35185275952167 occupies the northwestern range. Earlier six-point outer/six-point court plan is retained separately. Deep prayer range lies at +X, minaret at -X; source pictures guide the prayer portal and minaret court-facing fronts. No horizontal rescale or forced centred tower. Exact doorway and surrounding approach joins remain unverified.
-- Current minaret control has height 31.5 m and layer 1; preserve its full ground-to-finial envelope. Whole control has no height/min_height. Retained facts have no height statements and unqualified 85 m width / 125 m length statements; do not rescale the roughly127.2 x73.7 m current outline. Working gallery roof6.8 m, arches4.8 m, portal crest9.2 m/front dome15.6 m, rear mihrab dome17.4 m, and estimated low prayer-roof ridges9.3 m are picture-based estimates. Estimated minaret stages20.2/25.5/29.5 m, ribbed cap31.2 m and finial31.5 m partition the mapped height. Untagged heights/roof forms/column cadence and facing are approximate within about2 m/4 degrees. Unseen roofs,interiors and exact access are unverified.
-- Standard viewer DEM datum 65.801678 m. Working floor 2.721 m is maximum bilinear whole-footprint sample at2 m spacing plus0.25 m;not surveyed paving. Relative footprint DEM -2.98..2.47 m. Raw DEM retained without cutout/flattening;footings adapt beneath it and cross Y=0. Exact entrance/terrace/threshold/court/terrain joins and walking remain unverified.
-- Two inspected pictures guide the tapered three-stage square minaret,vertical shaft windows,blind/upper fields,parapet crest and ribbed cap;horseshoe court arcades on selected paired columns;larger prayer portal/stepped drum/ochre ribbed dome and pale rear dome. Main roof/gables and low court well mouths are visualization estimates;small distant ancillary cap is omitted. Skyline retains the low roof ridges,coarsens arcade cadence/domes and omits crest/columns/recesses;district adds coarse fields/crest;near adds selected paired columns/arch bands/ribs. Gallery bays close on masonry backs,portal on wood doors,and minaret fields close on shallow backing;no navigable interiors. Fine carvings/inscriptions,exact spolia/cadence/rib/merlon profiles,current finish,unseen roofs/rooms/stairs and precise threshold/terrain joins,walking,engineering and physical-device performance unverified.
-
-This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately. Hash-bound visual acceptance is recorded separately after capture inspection.
-
-## Additional geographic data
-
-©OpenStreetMap contributors;Protomaps;Mapzen/USGS terrain tiles.
+- Heights are scaled from photographs and the axonometric drawing against the minaret's 31.5 m, not surveyed; walls and roofs may be half a metre off.
+- The mapped outline is a plain rectangle; the crooked plan follows the measured drawing fitted to it, so a wall may stand up to about 1 m from its true line.
+- The minaret stands where the measured plan has it, 3 m west of its place on the map, which is drawn from a leaning picture of the tower.
+- Interiors are left out: behind the arcades stand a second row of columns, a plain wall and plain doors. Capitals, inscriptions, tiles and the lattice of the windows are omitted, and reused columns are drawn in five tones.
+- The court is flat; its slight fall toward the drain is left out. The joints between roof panels follow the seventeen naves in a regular pattern.
+- Thirty-one mapped houses in the lanes beside the mosque are drawn with it on their mapped outlines, one or two storeys high by a repeatable rule, with a court in the larger ones; which house has how many storeys, its door and its colour are not known.
+- The site is graded level; the elevation data under the old town is noisy by several metres.

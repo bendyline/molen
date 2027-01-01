@@ -90,6 +90,20 @@ const CLIMB_OUT_GROUND = 0.75;
 const CLIMB_OUT_LAYERS = 8;
 /** After a push finds nothing to climb, steps before it looks again (a tenth of a second). */
 const CLIMB_OUT_RETRY_STEPS = 12;
+/**
+ * The tallest step taken on foot without jumping, meters: a curb, a doorstep, a lawn's edge (a map's
+ * surfaces are draped at heights of their own, a sidewalk 25 cm over the lawn beside it). A bench,
+ * at 45 cm, is jumped onto.
+ */
+export const WALK_STEP_RISE = 0.35;
+/** Of it the body is lifted this much each fixed step, so the eye rises rather than jumps, meters. */
+const STEP_LIFT = 0.025;
+/** How far past the body's own edge the top of a step is looked for, meters. */
+const STEP_REACH = 0.08;
+/** Between two lifts the body is free for a fixed step or so: still on its way up for this many. */
+const STEP_HOLD = 4;
+/** Less than this of the way one would have walked in a fixed step is being held up by something. */
+const HELD_UP = 0.8;
 const DOWN = new THREE.Vector3(0, -1, 0);
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -161,6 +175,8 @@ export class WalkController {
   /** The horizontal normal of the wall the body last touched, cleared each step. */
   private readonly wall = new THREE.Vector2();
   private touchingWall = false;
+  /** Steps left of being lifted up something: on the ground, though nothing is right under the feet. */
+  private stepping = 0;
   /** Steps left before a push into a bank looks for a ledge again. */
   private climbWait = 0;
   private readonly capsule = new Capsule();
@@ -446,8 +462,10 @@ export class WalkController {
       const follow = inWater ? 1 - Math.exp(-STEP / WATER_GLIDE) : 1;
       const vx = this.drift.x + (forwardX * speed - this.drift.x) * follow;
       const vz = this.drift.y + (forwardZ * speed - this.drift.y) * follow;
-      const nextX = this.feet.x + vx * STEP;
-      const nextZ = this.feet.z + vz * STEP;
+      const fromX = this.feet.x;
+      const fromZ = this.feet.z;
+      const nextX = fromX + vx * STEP;
+      const nextZ = fromZ + vz * STEP;
       const water = this.sampleWaterHeight?.(nextX, nextZ);
       const depth = water != null ? this.sampleWaterDepth?.(nextX, nextZ) : undefined;
       // A missing tile is not a bottomless pit. Resume as soon as coverage is resident.
@@ -532,7 +550,53 @@ export class WalkController {
         !this.climbOut(-this.wall.x, -this.wall.y, collision, sampleHeight, CLIMB_OUT_PUSH_RISE)
       )
         this.climbWait = CLIMB_OUT_RETRY_STEPS;
+      // Held up by something on land (a low edge and the ground together push back without any one
+      // of them being a wall): it may be low enough to step onto.
+      const held =
+        moving &&
+        water == null &&
+        (this.grounded || this.stepping > 0) &&
+        (this.feet.x - fromX) * forwardX + (this.feet.z - fromZ) * forwardZ <
+          HELD_UP * speed * STEP;
+      const square = this.touchingWall && forwardX * this.wall.x + forwardZ * this.wall.y < 0;
+      const ahead = Math.hypot(forwardX, forwardZ);
+      const lifted =
+        held &&
+        (square
+          ? this.stepUp(-this.wall.x, -this.wall.y, collision)
+          : this.stepUp(forwardX / ahead, forwardZ / ahead, collision));
+      this.stepping = lifted ? STEP_HOLD : Math.max(0, this.stepping - 1);
+      if (this.stepping > 0) this.grounded = true;
     }
+  }
+
+  /**
+   * On foot against something low, that way: lift the body a little up its face, when its top is no more
+   * than `WALK_STEP_RISE` above the feet, level enough to stand on, and has room for the body. The last ten
+   * centimeters the capsule's round foot climbs by itself. True when the body was lifted.
+   */
+  private stepUp(dirX: number, dirZ: number, { octree, origin }: WalkCollision): boolean {
+    const reach = BODY_RADIUS + STEP_REACH;
+    const x = this.feet.x + dirX * reach - origin.x;
+    const z = this.feet.z + dirZ * reach - origin.z;
+    const feet = this.feet.y - origin.y;
+    const hit = octree.rayIntersect(
+      new THREE.Ray(new THREE.Vector3(x, feet + WALK_STEP_RISE, z), DOWN),
+    );
+    if (!hit) return false;
+    const top = hit.position.y;
+    if (top <= feet + 0.01 || hit.triangle.getNormal(new THREE.Vector3()).y < FLOOR_NORMAL)
+      return false;
+    const room = new Capsule(
+      new THREE.Vector3(x, top + BODY_RADIUS + 0.02, z),
+      new THREE.Vector3(x, top + BODY_HEIGHT - BODY_RADIUS + 0.02, z),
+      BODY_RADIUS,
+    );
+    const overlap = octree.capsuleIntersect(room);
+    if (overlap && (overlap.normal.y < FLOOR_NORMAL || overlap.depth > 0.15)) return false;
+    this.feet.y = Math.min(this.feet.y + STEP_LIFT, top + origin.y);
+    this.velocity.y = 0;
+    return true;
   }
 
   /** Swimming, or wading deep enough to haul out onto a deck or a boat rather than jump. */

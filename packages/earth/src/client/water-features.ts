@@ -1,12 +1,12 @@
 import {
   clipTerrainPolygonToTile,
+  inheritTerrainWaterStage,
   partitionTerrainPolygon,
   subtractTerrainPolygon,
   type TerrainPyramidTileLayerContext,
   type TerrainSemanticMeshOptions,
   type TerrainSemanticTileRenderer,
   type TerrainWaterFeatureStyle,
-  terrainWaterSurfaceHeight,
   unionTerrainPolygons,
 } from '@bendyline/molen-terrain/client';
 import {
@@ -32,6 +32,12 @@ interface WaterStageSplit {
   heading: number;
   negativeZ: number;
   positiveZ: number;
+  /**
+   * The split's two levels hold inside this outline only: a mapped river goes on past the dam's
+   * tailwater, falling. Read as the entry's `stageOutline`, and kept in here because molen-earth
+   * 0.0.35 and older refuse a document whose entry has both.
+   */
+  outline?: TerrainSemanticRing;
 }
 
 type EarthWaterFeature = TerrainWaterFeatureStyle & {
@@ -50,14 +56,13 @@ export type EarthWaterFeatures = ReadonlyMap<string, EarthWaterFeature>;
 
 // A tile can contain both sides of a pool boundary under the same source feature ID.
 const insideStageOutline = new WeakMap<TerrainSemanticPolygon, boolean>();
-const outsideSource = new WeakMap<TerrainSemanticPolygon, TerrainSemanticPolygon>();
 
 const finite = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value);
 
 function readStageSplit(value: unknown): WaterStageSplit {
   if (!value || typeof value !== 'object') throw new Error('Invalid water stage split');
-  const { anchor, heading, negativeZ, positiveZ } = value as Record<string, unknown>;
+  const { anchor, heading, negativeZ, positiveZ, outline } = value as Record<string, unknown>;
   if (
     !Array.isArray(anchor) ||
     anchor.length !== 2 ||
@@ -70,7 +75,13 @@ function readStageSplit(value: unknown): WaterStageSplit {
     !finite(positiveZ)
   )
     throw new Error('Invalid water stage split');
-  return { anchor: [anchor[0], anchor[1]], heading, negativeZ, positiveZ };
+  return {
+    anchor: [anchor[0], anchor[1]],
+    heading,
+    negativeZ,
+    positiveZ,
+    ...(outline === undefined ? {} : { outline: readShoreline(outline) }),
+  };
 }
 
 function readShoreline(value: unknown): TerrainSemanticRing {
@@ -145,12 +156,14 @@ export function readEarthWaterFeatures(value: unknown): EarthWaterFeatures {
       styles.has(String(id))
     )
       throw new Error(`Invalid or duplicate Earth water feature ${id}`);
+    const sides = split === undefined ? undefined : readStageSplit(split);
+    const region = stageOutline === undefined ? sides?.outline : readShoreline(stageOutline);
     styles.set(String(id), {
       ...(elevation === undefined ? {} : { elevation }),
       ...(hideLines === true ? { hideLines } : {}),
       ...(hidePolygons === true ? { hidePolygons } : {}),
-      ...(split === undefined ? {} : { split: readStageSplit(split) }),
-      ...(stageOutline === undefined ? {} : { stageOutline: readShoreline(stageOutline) }),
+      ...(sides === undefined ? {} : { split: sides }),
+      ...(region === undefined ? {} : { stageOutline: region }),
       ...(preserveOutsideStage === true ? { preserveOutsideStage } : {}),
       ...(shoreline === undefined ? {} : { shoreline: readShoreline(shoreline) }),
       ...(exclude === undefined ? {} : { exclude: readShoreline(exclude) }),
@@ -212,6 +225,21 @@ export function excludesAutomaticWaterStage(
   return style !== undefined && !style.preserveOutsideStage;
 }
 
+/** Each outline in the tile it was last asked about: staging asks for it point by point. */
+const projectedOutlines = new WeakMap<
+  TerrainSemanticRing,
+  { x: number; z: number; size: number; outline: TerrainSemanticPolygon }
+>();
+function outlineIn(ring: TerrainSemanticRing, context: WaterTile): TerrainSemanticPolygon {
+  const [x, z] = context.origin;
+  const size = context.tileSize;
+  const known = projectedOutlines.get(ring);
+  if (known?.x === x && known.z === z && known.size === size) return known.outline;
+  const outline = projectWaterOutline(ring, context);
+  projectedOutlines.set(ring, { x, z, size, outline });
+  return outline;
+}
+
 /** The authored height of a polygon of water, by which side of a split or outline it lies on. */
 function waterStage(
   style: EarthWaterFeature | undefined,
@@ -219,17 +247,17 @@ function waterStage(
   context: WaterTile,
 ): number | undefined {
   if (style?.stageOutline) {
-    const inRegion = insideStageOutline.get(polygon);
-    if (inRegion !== undefined) return inRegion ? style.elevation : undefined;
-    // Observers of decoded water can use the polygon's representative position.
-    const ring = polygon.outer;
-    const [x, z] = ring.reduce(([x, z], [u, v]) => [x + u, z + v], [0, 0]);
-    return pointInPolygon(
-      [x / ring.length, z / ring.length],
-      projectWaterOutline(style.stageOutline, context),
-    )
-      ? style.elevation
-      : undefined;
+    let inRegion = insideStageOutline.get(polygon);
+    if (inRegion === undefined) {
+      // Observers of decoded water can use the polygon's representative position.
+      const ring = polygon.outer;
+      const [x, z] = ring.reduce(([x, z], [u, v]) => [x + u, z + v], [0, 0]);
+      inRegion = pointInPolygon(
+        [x / ring.length, z / ring.length],
+        outlineIn(style.stageOutline, context),
+      );
+    }
+    if (!inRegion) return undefined;
   }
   if (!style?.split) return style?.elevation;
   // One map relation may contain different bodies on opposite sides of a dam.
@@ -419,9 +447,16 @@ export function withEarthWaterShorelines(
         const stage = stages.get(id);
         const preserve = stage !== undefined && waterFeatures?.get(id)?.preserveOutsideStage;
         if (!mask && !stage) return feature;
+        // What is left of a cut polygon keeps the level its water was staged at.
+        const inherited = (area: TerrainSemanticPolygon, polygon: TerrainSemanticPolygon) => {
+          inheritTerrainWaterStage(polygon, area);
+          return area;
+        };
         const remaining =
           mask && feature.polygons
-            ? feature.polygons.flatMap((polygon) => subtractTerrainPolygon(polygon, mask))
+            ? feature.polygons.flatMap((polygon) =>
+                subtractTerrainPolygon(polygon, mask).map((area) => inherited(area, polygon)),
+              )
             : feature.polygons;
         const polygons =
           stage && remaining
@@ -433,8 +468,7 @@ export function withEarthWaterShorelines(
                 const unstaged = outside.map((area) => {
                   const originalLevel = area === polygon ? { ...area } : area;
                   insideStageOutline.set(originalLevel, false);
-                  if (preserve) outsideSource.set(originalLevel, polygon);
-                  return originalLevel;
+                  return inherited(originalLevel, polygon);
                 });
                 return [...inside, ...unstaged];
               })
@@ -484,27 +518,12 @@ export function earthWaterMeshOptions(
     waterFeatureStyle: (feature, surface) => {
       const style = feature.id === undefined ? undefined : waterFeatures.get(String(feature.id));
       if (style?.shoreline) return { elevation: style.elevation };
-      if (style?.stageOutline) {
-        // A clipped remnant no longer carries the automatic stage. Read the uncut polygon
-        // with the Earth renderer's ordinary surface offset before applying the local edit.
-        const original = surface && outsideSource.get(surface.polygon);
-        if (original && surface && style.preserveOutsideStage)
-          return {
-            ...style,
-            elevation: terrainWaterSurfaceHeight(
-              original,
-              surface.context,
-              0.65,
-              terrain.surface?.seaLevel ?? 0,
-              undefined,
-              feature.class,
-            ),
-          };
+      // Past its outline it has no authored height: the water there keeps the level it was staged at.
+      if (style?.stageOutline)
         return {
           ...style,
           elevation: surface ? waterStage(style, surface.polygon, surface.context) : undefined,
         };
-      }
       if (!style?.split || !surface) return style;
 
       return { ...style, elevation: waterStage(style, surface.polygon, surface.context) };

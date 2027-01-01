@@ -10,6 +10,12 @@
  * (plus a small buffer, as decoders keep); buildings and points are kept by the descendant that
  * holds their anchor, so each appears exactly once.
  *
+ * The same serves a tile the sidecar lacks at a level it does carry. An archive cut to an area
+ * keeps every tile that touches it, so its coarse tiles reach past the edge and their finer
+ * descendants there do not exist (a regional extract's zoom-12 tile runs kilometers beyond its
+ * box). Read as tiles with nothing in them, they replaced the coarse tile's water, land cover and
+ * roads with bare ground as the camera came near.
+ *
  * A descendant is cut from the whole ancestor, and sixteen descendants two levels down each read
  * all of it, on the page as well as in workers. So nothing is allocated for geometry a descendant
  * does not keep: points are rescaled as numbers and only kept ones become arrays. Rescaling every
@@ -19,7 +25,7 @@
 
 import { polygonBounds } from './polygon';
 import { clipPolygonToBox } from './polygon-box-clip';
-import type { TerrainPyramidTileAddress } from './pyramid-types';
+import { type TerrainPyramidTileAddress, terrainPyramidAncestor } from './pyramid-types';
 import { deriveOverzoomTerrainSemanticTilePacket } from './semantic-packet';
 import type {
   TerrainSemanticLine,
@@ -390,17 +396,30 @@ export interface TerrainSemanticTileLoader {
   ): Promise<TerrainSemanticTile | undefined>;
 }
 
+export interface TerrainSemanticOverzoomSourceOptions extends TerrainSemanticOverzoomOptions {
+  /** Decoded ancestors kept (default 32). */
+  cacheSize?: number;
+  /**
+   * The source's coarsest level. With it, a tile the source lacks at any level is served from the
+   * nearest coarser tile it has, down to this one. Without it only levels past `maxLevel` are
+   * overzoomed, and a tile the source lacks stays missing.
+   */
+  minLevel?: number;
+}
+
 /**
  * Wrap a semantic source so levels above `maxLevel` load their `maxLevel` ancestor and overzoom
- * it. Recently decoded ancestors are kept (`cacheSize`, default 32), since a camera refining one
+ * it, and (with `minLevel`) so a tile the source lacks is overzoomed from the nearest ancestor it
+ * has. Recently decoded ancestors are kept (`cacheSize`, default 32), since a camera refining one
  * ancestor asks for its descendants within moments of each other.
  */
 export function createOverzoomTerrainSemanticSource(
   source: TerrainSemanticTileLoader,
   maxLevel: number,
-  options: TerrainSemanticOverzoomOptions & { cacheSize?: number } = {},
+  options: TerrainSemanticOverzoomSourceOptions = {},
 ): TerrainSemanticTileLoader {
   const cacheSize = options.cacheSize ?? 32;
+  const minLevel = Math.min(maxLevel, options.minLevel ?? maxLevel);
   // Ancestors are shared by several descendants, so no single caller's signal may cancel them.
   const shared = new AbortController().signal;
   const cache = new Map<string, Promise<TerrainSemanticTile | undefined>>();
@@ -422,19 +441,27 @@ export function createOverzoomTerrainSemanticSource(
   };
   return {
     async load(address, signal) {
-      if (address.level <= maxLevel) return source.load(address, signal);
-      const scale = 2 ** (address.level - maxLevel);
-      const ancestor = {
-        level: maxLevel,
-        x: Math.floor(address.x / scale),
-        z: Math.floor(address.z / scale),
-      };
-      const tile = await ancestorTile(ancestor);
-      if (tile === undefined || signal.aborted) return undefined;
-      const overzoomed = overzoomTerrainSemanticTile(tile, ancestor, address, options);
-      // Workers rebuild it from the ancestor's packet; caches key it by the ancestor's hash.
-      deriveOverzoomTerrainSemanticTilePacket(tile, overzoomed, ancestor, address, options.buffer);
-      return overzoomed;
+      if (address.level <= maxLevel) {
+        const own = await source.load(address, signal);
+        if (own !== undefined || signal.aborted) return own;
+      }
+      for (let level = Math.min(maxLevel, address.level - 1); level >= minLevel; level--) {
+        const ancestor = terrainPyramidAncestor(address, level);
+        const tile = await ancestorTile(ancestor);
+        if (signal.aborted) return undefined;
+        if (tile === undefined) continue;
+        const overzoomed = overzoomTerrainSemanticTile(tile, ancestor, address, options);
+        // Workers rebuild it from the ancestor's packet; caches key it by the ancestor's hash.
+        deriveOverzoomTerrainSemanticTilePacket(
+          tile,
+          overzoomed,
+          ancestor,
+          address,
+          options.buffer,
+        );
+        return overzoomed;
+      }
+      return undefined;
     },
   };
 }

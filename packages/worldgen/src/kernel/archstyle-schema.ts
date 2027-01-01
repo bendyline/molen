@@ -490,6 +490,13 @@ const facade = z.strictObject({
       .enum(['same', 'storefront', 'none'])
       .describe('Ground floor treatment.')
       .default('same'),
+    glass: z
+      .array(z.enum(['blue-grey', 'green-grey', 'bronze', 'silver']))
+      .min(1)
+      .describe(
+        'Tints this style draws its glass from; without it any of them, by window rhythm and wall.',
+      )
+      .optional(),
   }),
   bands: z.strictObject({
     base: z.strictObject({ height: range('base band height in meters') }),

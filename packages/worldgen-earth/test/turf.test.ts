@@ -18,6 +18,7 @@ import { semanticTileToBatch, type TileGeometry } from '../src/kernel/semantic-a
 import { worldgenTileBudgetForQuality } from '../src/kernel/tile-budgets';
 import { generateWorldgenTile } from '../src/kernel/tile-generate';
 import { turfRequestFromTile } from '../src/kernel/turf';
+import { vergeGrows, withVergeGround } from '../src/kernel/verge-ground';
 import { loadDefaultPack } from './helpers/pack';
 
 const rect = (x0: number, z0: number, x1: number, z1: number): [number, number][] => [
@@ -141,6 +142,37 @@ describe('the grass a tile grows', () => {
     expect(turfRequestFromTile(tile, 500, GREEN, [], false)).toBeUndefined();
   });
 
+  it('mows the verge of a country road up to the asphalt, where the region grows grass', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    tile.landcover = [
+      { class: 'farmland', polygons: [{ outer: rect(0, 0, 1, 1) }] },
+      { class: 'verge', edge: 'crisp', polygons: [{ outer: rect(0, 0.49, 1, 0.51) }] },
+    ];
+    tile.transportation = [
+      {
+        class: 'major_road',
+        subclass: 'secondary',
+        width: 6,
+        lines: [
+          [
+            [0, 0.5],
+            [1, 0.5],
+          ],
+        ],
+      },
+    ];
+    const green = withVergeGround(GREEN);
+    const request = turfRequestFromTile(tile, 1000, green, [], false) as TurfRequest;
+    expect(labels(request)).toEqual(['verge']);
+    // Close to the road: it has no sidewalk to keep off.
+    const clear = request.clear.find((entry) => entry.polyline !== undefined);
+    expect(clear?.radius).toBeLessThan(1);
+    // Straw is grass too; the sand beside a desert road is not.
+    const grows = (grass: string): boolean =>
+      turfRequestFromTile(tile, 1000, withVergeGround({ ...DRY, grass }), [], false) !== undefined;
+    expect(grows('#71755b')).toBe(true);
+    expect(grows('#7d7265')).toBe(false);
+  });
   it('keeps grass off paving to the edge of what is paved beside it', () => {
     const tile = createEmptyTerrainSemanticTile();
     tile.landcover = [{ class: 'grass', polygons: [{ outer: rect(0, 0, 1, 1) }] }];
@@ -302,4 +334,18 @@ describe('turf cover of a generated tile', () => {
     expect(without.stats.placementsByModel).toEqual(high.stats.placementsByModel);
     // Six tiles' scatter: a few seconds on a busy machine.
   }, 30_000);
+});
+
+describe('the color of a verge', () => {
+  it("is the region's grass, a little nearer straw, unless the palette names one", () => {
+    const verge = withVergeGround({ grass: '#606e5c' }).verge as string;
+    const at = (from: number): number => Number.parseInt(verge.slice(from, from + 2), 16);
+    // Paler than the grass, and its red nearer its green.
+    expect(at(1)).toBeGreaterThan(0x60);
+    expect(at(3)).toBeGreaterThan(0x6e);
+    expect(at(3) - at(1)).toBeLessThan(0x6e - 0x60);
+    expect(withVergeGround({ grass: '#606e5c', verge: '#808080' }).verge).toBe('#808080');
+    expect(withVergeGround({ open_ground: '#606e5c' })).toEqual({ open_ground: '#606e5c' });
+    expect(vergeGrows(undefined)).toBe(true);
+  });
 });

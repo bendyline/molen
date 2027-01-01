@@ -25,17 +25,20 @@ const frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.met
 const { foundation, floor } = plan.dimensions;
 const outline = outwardRing(frame.geometry.outline);
 const courts = frame.geometry.holes;
+// A stone graph's own color multiplies the paint below, so the paints are lighter than the stone
+// they stand for: buff-gray limestone and gritstone walls. The lead roofs are plain: the metal graph
+// shone white in the sun.
 const surfaces = {
-  wall: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.96 },
+  wall: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.96 },
   stone: { slot: 'foundation', graph: 'stone_drywall', roughness: 0.95 },
   trim: { slot: 'trim', graph: 'stone_ashlar', roughness: 0.93 },
-  roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.89 },
+  roof: { slot: 'roof', localRef: 'palette:#ffffff', roughness: 0.9 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.7 },
 };
-const rubble = rgb('a59a83');
-const grit = rgb('b8a88b');
-const shade = rgb('8f8571');
-const lead = rgb('686b69');
+const rubble = rgb('d3cab6');
+const grit = rgb('dccdac');
+const shade = rgb('98937f');
+const lead = rgb('74787a');
 const glass = rgb('494e45');
 const oak = rgb('4d4438');
 const clamp = (t) => Math.max(0, Math.min(1, t));
@@ -347,7 +350,7 @@ export const model = {
     minimumCoverage: 0.9,
     basis: 'The mapped fortified manor footprint.',
   },
-  embeddedCanonicalGraphs: Object.values(surfaces).flatMap(({ graph }) => graph ?? []),
+  embeddedCanonicalGraphs: [...new Set(Object.values(surfaces).flatMap(({ graph }) => graph ?? []))],
   recipeDependencies: [
     'place-recipe-kit.mjs',
     'authored-structure-mesh.mjs',

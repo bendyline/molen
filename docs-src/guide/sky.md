@@ -309,8 +309,12 @@ frame looks a short way toward the sun for something in the way. `undefined` tur
 
 They take the sun's light and leave the sky's, so they are no darker than a cast shadow, and where a
 shadow map has put a shadow already they change nothing. What rises less than 4 to 8 cm over a
-surface casts none, so road paint is not outlined. There are none at night, and they show only what
-the picture shows: something outside the frame, or hidden behind something else, casts none.
+surface casts none, so road paint is not outlined. Nor does a flat sheet up to 0.4 m over ground that
+faces the same way: paving is draped a little over the grass only to keep the two apart, and shaded
+as a thing it had a dark line along its edge and seemed to float. A thing as low keeps its shadow
+from its sides, so a curb with a face, a tire or a blade of grass still casts one. There are none at
+night, and they show only what the picture shows: something outside the frame, or hidden behind
+something else, casts none.
 
 They come from the same passes as [ambient occlusion](#on-webgl), so with occlusion on they add no
 pass, 2 MB at 2528 × 1463 and no time that could be measured. They need what [bloom](#bloom) needs, and
