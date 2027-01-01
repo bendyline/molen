@@ -104,7 +104,11 @@ export type TerrainRoadGroundCorrection = (
   pyramid: TerrainPyramidDescriptor,
   bounds: ReferenceBounds,
   read?: { readOnly?: boolean },
-) => TerrainGroundCorrection | undefined;
+) =>
+  | TerrainGroundCorrection
+  | undefined
+  // A host that reads its corrections as they are needed.
+  | Promise<TerrainGroundCorrection | undefined>;
 /**
  * Work out ahead what `TerrainRoadGroundCorrection` would hand out for the same area, a slice of
  * the thread at a time, so that asking for it holds no frame. Resolves once that is done (or
@@ -644,7 +648,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         bounds,
         referenceLevel(pyramid, address.level),
         // Read along a few approaches only, here.
-        options.correctReferenceGround?.(pyramid, bounds, READ_ONLY),
+        await options.correctReferenceGround?.(pyramid, bounds, READ_ONLY),
       );
       if (!ground) return undefined;
       await breathe();
@@ -797,7 +801,9 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       await options.prepareReferenceGround(pyramid, bounds, signal);
       if (disposed || !wanted()) return undefined;
     }
-    const correction = options.correctReferenceGround?.(pyramid, bounds);
+    const asked = options.correctReferenceGround?.(pyramid, bounds);
+    const correction = asked instanceof Promise ? await asked : asked;
+    if (disposed || !wanted()) return undefined;
     const request = (): RoadSeparationRequest =>
       packer.request({
         address,
@@ -903,13 +909,14 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       const origin = terrainPyramidTileOrigin(pyramid, address);
       const reach = SEPARATION_REACH + ROAD_PROFILE_WINDOW + 12;
       const bounds = referenceBounds(origin, tileSize, reach);
-      const ground = await reference(
-        pyramid,
-        source,
-        bounds,
-        referenceLevel(pyramid, address.level),
-        solved.correction ?? options.correctReferenceGround?.(pyramid, bounds, READ_ONLY),
-      ).catch(() => undefined);
+      const ground = await (async () =>
+        reference(
+          pyramid,
+          source,
+          bounds,
+          referenceLevel(pyramid, address.level),
+          solved.correction ?? (await options.correctReferenceGround?.(pyramid, bounds, READ_ONLY)),
+        ))().catch(() => undefined);
       if (ground)
         solved.ground = (x, z, dx, dz) =>
           roadProfileHeight(ground, origin[0] + x, origin[1] + z, dx, dz);
@@ -1398,7 +1405,9 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         await options.prepareReferenceGround(pyramid, bounds, signal);
         if (signal.aborted) return heightfield;
       }
-      const correction = options.correctReferenceGround?.(pyramid, bounds);
+      const asked = options.correctReferenceGround?.(pyramid, bounds);
+      const correction = asked instanceof Promise ? await asked : asked;
+      if (signal.aborted) return heightfield;
       const lakes = (
         around.find((tile) => tile.dx === 0 && tile.dz === 0)?.roads.water ?? []
       ).flatMap((feature) => feature.polygons ?? []);

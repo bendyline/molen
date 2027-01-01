@@ -301,7 +301,8 @@ of everything placed on it run in meters along that line, from its first point.
 
 Powerhouses, intake towers and lock walls are separate volumes. The published terrain was measured with
 the dams standing, so it often rises as a slope right in front of the face. A dam then also needs a
-terrain grade that brings the valley floor back to its foot (`site-grades.json`).
+terrain grade that brings the valley floor back to its foot
+(`content/earth/source/site-grades/`, see its [GROUND.md](../../earth/source/GROUND.md)).
 
 ## Bridges
 

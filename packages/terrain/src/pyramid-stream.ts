@@ -376,11 +376,12 @@ export interface TerrainPyramidStreamOptions
   /** Optional separate surface cap at the finest level, for contact with nearby features. */
   finestSurfaceTileResolution?: number | undefined;
   /** Locally raise the surface budget on tiles where a coarse mesh would omit surveyed ground.
-   * The source grid is the upper limit. Layers and worker geometry use the same resolution. */
+   * The source grid is the upper limit. Layers and worker geometry use the same resolution.
+   * A tile waits for a promise, so a host can read which ground that is as it is needed. */
   minimumSurfaceResolution?: (
     pyramid: TerrainPyramidDescriptor,
     address: TerrainPyramidTileAddress,
-  ) => number | undefined;
+  ) => number | undefined | Promise<number | undefined>;
   maxConcurrentLoads: number;
   /** Independent ceiling for semantic tile decodes and mesh construction. */
   maxConcurrentLayerLoads?: number;
@@ -3754,15 +3755,19 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       address.level === this.descriptor.maxLevel
         ? (this.budget.finestSurfaceTileResolution ?? this.budget.maxSurfaceTileResolution)
         : this.budget.maxSurfaceTileResolution;
-    const minimum = this.options.minimumSurfaceResolution?.(this.descriptor, address);
-    const resolution =
-      minimum !== undefined && Number.isSafeInteger(minimum) && minimum > budgetResolution
-        ? Math.max(budgetResolution, Math.min(minimum, this.descriptor.tileResolution))
-        : budgetResolution;
+    let resolution = budgetResolution;
     const controller = new AbortController();
     this.pending.set(key, { address, controller });
     const request = loadTerrainTileWithTimeout<PreparedTile | undefined>(
       async (signal): Promise<PreparedTile | undefined> => {
+        const asked = this.options.minimumSurfaceResolution?.(this.descriptor, address);
+        const minimum = asked instanceof Promise ? await asked : asked;
+        if (signal.aborted) return undefined;
+        if (minimum !== undefined && Number.isSafeInteger(minimum) && minimum > budgetResolution)
+          resolution = Math.max(
+            budgetResolution,
+            Math.min(minimum, this.descriptor.tileResolution),
+          );
         const prepared = this.source.loadPrepared
           ? await this.source.loadPrepared(address, signal, resolution)
           : await this.source

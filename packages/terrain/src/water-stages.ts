@@ -149,6 +149,7 @@
  */
 import {
   type TerrainGroundCapWindow,
+  type TerrainGroundCorrection,
   terrainGroundCapsCorrection,
   terrainGroundCapsReader,
 } from './ground-caps';
@@ -306,7 +307,9 @@ export interface TerrainWaterStages {
    * roads beside them are graded on that ground rather than on the fill. Undefined over ground no
    * filled body reaches, where road grading keeps its own source.
    */
-  correctReferenceGround: TerrainRoadGroundCorrection;
+  correctReferenceGround(
+    ...asked: Parameters<TerrainRoadGroundCorrection>
+  ): TerrainGroundCorrection | undefined;
   /**
    * Road grading's `prepareReferenceGround`: works out the caps `correctReferenceGround` hands
    * out over the same box a slice of the thread at a time, so asking for them holds no frame.

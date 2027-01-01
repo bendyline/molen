@@ -110,7 +110,7 @@ These were found on the way and not changed, because they belong to the engine, 
    plain water keep the false plane.
 3. **A river has one water level per tile.** On a steep river the water cuts into one bank and hangs over the other, and a
    white wall of water marks the edge of the tile. For 142 waterfalls and dams, entries in
-   `content/earth/hydrology/water-features.json` hide this; a sloping river surface in the engine would solve it for every
+   `content/earth/source/water-features/` hide this; a sloping river surface in the engine would solve it for every
    river. In the same way, separate waters that share one map feature get one level: a lake and the river below its dam,
    or a chain of moats. A scan found 274 such features near the new models, most of them with their parts far from the model.
    Splitting them by level belongs in `packages/terrain/src/water-stages.ts`.
@@ -131,7 +131,7 @@ These were found on the way and not changed, because they belong to the engine, 
    of their rock. Three waterfalls keep their models, because nothing else in the app draws falling water: Niagara Falls,
    Angel Falls and Victoria Falls. Two places lost buildings with their slab and could come back as buildings only: the
    Red Clouds Golden Summit on Fanjingshan with its two halls, and the monastery cells of Skellig Michael.
-   Color patches (`content/earth/terrain/landcover-patches.json`) now lie over smaller mapped cover and over cover read
+   Color patches (`content/earth/source/landcover-patches/`) now lie over smaller mapped cover and over cover read
    from imagery, cross tile edges without a seam, and can name their rock as `broken` or `smooth`. Before, most of
    Uluṟu stayed the color of the plain.
 5. **The published ground contains buildings in dense city centers.** In Hong Kong, Santiago, Johannesburg, Guayaquil and
@@ -149,8 +149,8 @@ These were found on the way and not changed, because they belong to the engine, 
 9. **Terrain grades that ask for a finer mesh than the app can draw are skipped without a word.** `surfaceSpacing` below about
    9 m has no effect in `packages/earth/src/client/site-grades.ts`; many small pads ask for 5 m. They still level the
    ground, on the ordinary mesh of about 18 m.
-10. **`content/earth/terrain/site-grades.json` is one file of 28 MB** (53 MB before the slabs went). Every edit rewrites it and
-   the app loads it whole at the start. Splitting it by map cell, like the placements, would fix both.
+10. **Terrain grades in one 28 MB file: split (1 January 2027).** Each grade is now its own file in `content/earth/source/site-grades/`,
+   filed by map cell like the placements, and the app reads the cells near the camera instead of the whole file at the start.
 11. **`readPackSource` in `packages/pack/src/node.ts` opens every file of a pack at once.** With 12,543 model records that is
    more than Windows allows (`EMFILE`). A test that did the same now reads in groups; the function itself is unchanged.
 

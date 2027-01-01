@@ -14,6 +14,7 @@ import {
   structureSourceDirectory,
 } from '../../worldgen/scripts/structure-source-paths.mjs';
 import { collectionReadiness } from './collection-readiness.mjs';
+import { readGroundSources } from './ground-sources.mjs';
 import {
   hasHistoricalPlacementCapture,
   hasUsableStructurePlacement,
@@ -48,7 +49,7 @@ const geographic = await readJson('content/earth/structures/georeferencing.json'
 const identityReview = await readJson('content/earth/structures/identity-review.json');
 const placements = await readStructurePlacements();
 const mapRules = await readJson('content/earth/structures/map-rules.json');
-const waterFeatures = await readJson('content/earth/hydrology/water-features.json');
+const waterFeatures = (await readGroundSources('water-features')).map(({ record }) => record);
 const project = await readJson('content/worldgen/project.json');
 const geoById = new Map(geographic.candidates.map((entry) => [entry.candidateId, entry]));
 const reviewedById = new Map(identityReview.reviews.map((entry) => [entry.candidateId, entry]));
@@ -314,7 +315,7 @@ async function modelReadiness(candidate, geo) {
       spec,
       qa: waterSupplement ? supplement : qa,
       anchor: geo.referenceAnchor,
-      waterFeatures: waterFeatures.features,
+      waterFeatures,
       mapBytes: await bytes(`${sourceDirectory}/${nativeMap}`),
       previewBytes: await bytes(
         `${sourceDirectory}/${waterSupplement ? 'native-water-supplement.jpg' : 'native-preview.webp'}`,

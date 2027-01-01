@@ -2854,7 +2854,7 @@ export function withTerrainTunnels(
         const [ox, oz] = context.origin;
         const correction =
           options.correctReferenceGround && Number.isFinite(extent[0])
-            ? options.correctReferenceGround(
+            ? await options.correctReferenceGround(
                 context.pyramid,
                 [
                   ox + (extent[0] as number) * context.tileSize,
@@ -2866,6 +2866,7 @@ export function withTerrainTunnels(
                 { readOnly: true },
               )
             : undefined;
+        context.signal.throwIfAborted();
         const groundAt = (x: number, z: number): number | undefined => {
           const address = {
             level,

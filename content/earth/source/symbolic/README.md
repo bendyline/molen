@@ -19,6 +19,6 @@ When no exterior is documented, leave the site without an authored landmark.
 Records labelled "Landscape study shown by the live terrain" are models of mountains, craters, canyons and headlands. They
 were placed once and taken off the map, because the live terrain shows those places in finer detail and without edges.
 Do not place them again. Where the terrain itself is wrong, correct the ground instead: add a terrain grade to
-`content/earth/terrain/site-grades.json` and, for bare rock, a color patch to
-`content/earth/terrain/landcover-patches.json`. Name the grade after the place with `-ground` at the end, since a symbolic
+`content/earth/source/site-grades/` and, for bare rock, a color patch to
+`content/earth/source/landcover-patches/` (see [GROUND.md](../GROUND.md)). Name the grade after the place with `-ground` at the end, since a symbolic
 record and a grade cannot share a name, and say in its `basis` which terrain build it was checked against.

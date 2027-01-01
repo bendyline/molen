@@ -21,4 +21,4 @@ The water stages and spillway cross-sections are representative estimates. The o
 
 The model shows the gates closed and the spillway dry. Plant interiors and operating flow are outside this exterior scope.
 
-[Mapped site frame](map-frame.json) · [QA evidence](qa.json) · [Water feature settings](../../../../../../earth/hydrology/water-features.json)
+[Mapped site frame](map-frame.json) · [QA evidence](qa.json) · [Water feature settings](../../../../../../earth/source/water-features/)

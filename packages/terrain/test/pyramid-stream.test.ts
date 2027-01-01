@@ -4424,7 +4424,10 @@ describe('runtime terrain budgets', () => {
     }
   });
 
-  it('raises only the selected tile density and grades at the actual mesh resolution', async () => {
+  it.each([
+    ['told at once', (minimum: number | undefined) => minimum],
+    ['read as it is needed', async (minimum: number | undefined) => minimum],
+  ])('raises only the selected tile density and grades at the actual mesh resolution, %s', async (_how, answer) => {
     const d = descriptor({ tileResolution: 65, maxLevel: 1, skirts: false });
     const resolutions = new Map<string, number | undefined>();
     const stream = createTerrainPyramidStream(
@@ -4435,7 +4438,7 @@ describe('runtime terrain budgets', () => {
         maxScreenSpaceError: 1,
         maxSurfaceTileResolution: 17,
         minimumSurfaceResolution: (_, tile) =>
-          tile.level === 1 && !tile.x && !tile.z ? 129 : undefined,
+          answer(tile.level === 1 && !tile.x && !tile.z ? 129 : undefined),
         transformHeightfield: ({
           address,
           surfaceResolution,

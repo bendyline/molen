@@ -59,12 +59,14 @@ describe('placement source checks', () => {
       reason: 'Open chamber',
       formerPlacement: hall,
     };
-    const check = (entries, sites) =>
-      checkSymbolicLandmarks([[hall.id + '.json', record]], entries, sites, { [hall.asset]: {} });
+    const check = (entries, gradeIds) =>
+      checkSymbolicLandmarks([[hall.id + '.json', record]], entries, gradeIds, {
+        [hall.asset]: {},
+      });
     expect(() => check([], [])).not.toThrow();
     expect(() => check([{ ...hall, id: 'other', status: 'draft' }], [])).toThrow(/conflicts/);
     expect(() => check([{ ...hall, asset: 'other' }], [])).toThrow(/conflicts/);
-    expect(() => check([], [{ name: hall.id }])).toThrow(/conflicts/);
+    expect(() => check([], [hall.id])).toThrow(/conflicts/);
   });
 
   it('accepts source evidence the compiler drops', () => {

@@ -57,7 +57,8 @@ bundle.
    `node packages/worldgen/scripts/import-and-register-structures.mjs --ids=roter_sand`.
    After editing a placement or terrain, run
    `node packages/worldgen-earth/scripts/build-placement-catalogs.mjs` before capturing.
-   It checks the shared terrain files and validates the placements. For a bridge, keep each
+   It checks the shared terrain files, compiles the ground corrections
+   ([GROUND.md](../../earth/source/GROUND.md)) and validates the placements. For a bridge, keep each
    numeric OSM way ID together with its Protomaps ID (`way + 2 ** 45`) in the same deck's
    `bridgeFeatureIds` or `approachFeatureIds`. Update the recipe too if it supplies those IDs.
    For terrain formatting alone, run `pnpm exec biome check content/earth/terrain`.

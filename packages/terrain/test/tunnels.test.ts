@@ -503,6 +503,11 @@ describe('mapped tunnels', () => {
     expect(corrected[0]).toBeDefined();
     expect(corrected[1]).toBeCloseTo(corrected[0] as number);
     expect(Math.abs((corrected[0] as number) - (plain[0] as number))).toBeGreaterThan(1);
+    // A host may read its corrections as they are needed: the bore waits for them.
+    const read = await floors(async (_pyramid, [x]) =>
+      x < 30 ? (_x, _z, height) => height + 6 : undefined,
+    );
+    expect(read).toEqual(corrected);
   });
 
   it('omits incomplete clipped routes and leaves non-tunnel tiles on the ordinary renderer', async () => {

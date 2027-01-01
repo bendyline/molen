@@ -12,6 +12,8 @@ import {
   structurePlacementBounds,
   structureRegionBounds,
 } from '../dist/kernel.mjs';
+import { buildGroundCatalogs } from './build-ground-catalogs.mjs';
+import { groundSourceIds } from './ground-sources.mjs';
 import {
   earthRoot,
   placementCell,
@@ -89,10 +91,10 @@ export function checkPlacementSources(entries, describe = (entry) => entry.id) {
 
 /** Archived cross sections and exhibits are for standalone viewing only. Even a draft
  * placement can change the terrain or appear when the viewer enables draft models. */
-export function checkSymbolicLandmarks(records, entries, sites, assets) {
+export function checkSymbolicLandmarks(records, entries, gradeIds, assets) {
   const ids = new Set(entries.map((entry) => entry.id));
   const placed = new Set(entries.map((entry) => entry.asset));
-  const graded = new Set(sites.map((site) => site.name));
+  const graded = new Set(gradeIds);
   for (const [file, record] of records) {
     const p = record.formerPlacement;
     if (
@@ -257,8 +259,12 @@ export async function buildPlacementCatalogs({ check = false } = {}) {
     if (entry.hiddenByProposal && !proposals.has(entry.hiddenByProposal))
       throw new Error(`${entry.id}: unknown proposal ${entry.hiddenByProposal}`);
   }
-  const grades = JSON.parse(await readFile(resolve(earthRoot, 'terrain/site-grades.json'), 'utf8'));
-  checkSymbolicLandmarks(readSymbolicLandmarks(), catalog.entries, grades.sites, project.assets);
+  checkSymbolicLandmarks(
+    readSymbolicLandmarks(),
+    catalog.entries,
+    groundSourceIds('site-grades'),
+    project.assets,
+  );
   const nights = readNightSheets(catalog);
   const { files, directory } = compilePlacementCatalog(catalog, { nights });
   const cellsRoot = resolve(earthRoot, 'structures/placements/cells');
@@ -300,5 +306,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       'For formatting errors, run pnpm exec biome format --write <file> on the listed files.',
     );
     process.exitCode = 1;
-  } else await buildPlacementCatalogs({ check: process.argv.includes('--check') });
+  } else {
+    const check = process.argv.includes('--check');
+    await buildGroundCatalogs({ check });
+    await buildPlacementCatalogs({ check });
+  }
 }
