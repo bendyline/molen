@@ -1,7 +1,7 @@
 // Node-only pack helpers: open packs from files and source directories, build them, extract them.
 
 import { copyFile, mkdir, open, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
-import { basename, dirname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   PACK_MANIFEST_ENTRY,
@@ -69,13 +69,22 @@ function globToRegExp(glob: string): RegExp {
   return new RegExp(`^${pattern}$`);
 }
 
-async function walk(dir: string, root: string, out: string[]): Promise<void> {
-  for (const item of await readdir(dir, { withFileTypes: true })) {
+/** Add every file under `dir` (a path in `root`) to `out`, except in directories `skip` names. */
+async function walk(
+  root: string,
+  dir: string,
+  skip: (dir: string) => boolean,
+  out: string[],
+): Promise<void> {
+  const inside: string[] = [];
+  for (const item of await readdir(join(root, dir), { withFileTypes: true })) {
     if (item.name.startsWith('.') || item.name === 'node_modules') continue;
-    const full = join(dir, item.name);
-    if (item.isDirectory()) await walk(full, root, out);
-    else if (item.isFile()) out.push(relative(root, full).split(sep).join('/'));
+    const path = dir === '' ? item.name : `${dir}/${item.name}`;
+    if (item.isDirectory()) {
+      if (!skip(path)) inside.push(path);
+    } else if (item.isFile()) out.push(path);
   }
+  await Promise.all(inside.map((path) => walk(root, path, skip, out)));
 }
 
 export interface PackSource {
@@ -102,8 +111,13 @@ export async function listPackSource(dir: string): Promise<{
   const config = parsed.value;
   const include = config.include.map(globToRegExp);
   const exclude = config.exclude.map(globToRegExp);
+  // `source/**` leaves out all there is under `source`, so that directory is not read at all: the
+  // sources of a pack's models can be many times the files the pack holds.
+  const skipped = config.exclude
+    .filter((glob) => glob.endsWith('/**'))
+    .map((glob) => globToRegExp(glob.slice(0, -'/**'.length)));
   const paths: string[] = [];
-  await walk(root, root, paths);
+  await walk(root, '', (dir) => skipped.some((glob) => glob.test(dir)), paths);
   const selected = paths
     .filter((path) => path !== PACK_SOURCE_FILE)
     .filter((path) => include.some((glob) => glob.test(path)))
@@ -112,15 +126,40 @@ export async function listPackSource(dir: string): Promise<{
   return { dir: root, config, paths: selected };
 }
 
+/**
+ * Files read at once. A process may hold only so many open (8,192 on Windows, often 1,024 on Linux
+ * and 256 on macOS), and a pack can have more files than that.
+ */
+const READS_AT_ONCE = 64;
+
+/** Read `paths` under `dir`, in order, a bounded number at a time. */
+async function readFiles(dir: string, paths: readonly string[]): Promise<PackFile[]> {
+  const files = new Array<PackFile>(paths.length);
+  let next = 0;
+  const reader = async (): Promise<void> => {
+    while (next < paths.length) {
+      const index = next++;
+      const path = paths[index] as string;
+      try {
+        files[index] = {
+          path,
+          bytes: new Uint8Array(await readFile(join(dir, ...path.split('/')))),
+        };
+      } catch (error) {
+        // The read as a whole has failed: the other readers stop at the file they are on.
+        next = paths.length;
+        throw error;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(READS_AT_ONCE, paths.length) }, reader));
+  return files;
+}
+
 /** Read a pack's source directory: its settings file and every file it includes. */
 export async function readPackSource(dir: string): Promise<PackSource> {
   const source = await listPackSource(dir);
-  const files = await Promise.all(
-    source.paths.map(async (path) => ({
-      path,
-      bytes: new Uint8Array(await readFile(join(source.dir, ...path.split('/')))),
-    })),
-  );
+  const files = await readFiles(source.dir, source.paths);
   return { dir: source.dir, config: source.config, files };
 }
 

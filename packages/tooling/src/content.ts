@@ -81,25 +81,44 @@ export function envPackSources(): string[] {
     .filter((entry) => entry !== '');
 }
 
+/** One pack a project uses: a path relative to `base` or a URL, and its hash if it is pinned. */
+export interface ListedPackSource {
+  source: string;
+  base: string;
+  contentHash?: string;
+}
+
 /**
- * Every pack a project uses, in precedence order: project.json `packs` (paths relative to the
+ * Where a project's packs are, in precedence order: project.json `packs` (paths relative to the
  * project), then MOLEN_PACKS (relative to the working directory). Later packs win.
  */
+export function listedPackSources(
+  project: { dir: string; packs: readonly ProjectPackRef[] } | undefined,
+  cwd: string = process.cwd(),
+): ListedPackSource[] {
+  return [
+    ...(project?.packs ?? []).map(({ source, contentHash }) => ({
+      source,
+      base: project?.dir ?? '.',
+      ...(contentHash !== undefined ? { contentHash } : {}),
+    })),
+    ...envPackSources().map((source) => ({ source, base: cwd })),
+  ];
+}
+
+/** Every pack a project uses, opened, in the order of `listedPackSources`. */
 export async function openProjectPacks(
   project: { dir: string; packs: readonly ProjectPackRef[] } | undefined,
   options: OpenContentOptions & { cwd?: string } = {},
 ): Promise<PackSet> {
   const set = createPackSet();
-  for (const ref of project?.packs ?? []) {
+  for (const { source, base, contentHash } of listedPackSources(project, options.cwd)) {
     set.add(
-      await openContentPack(ref.source, project?.dir ?? '.', {
+      await openContentPack(source, base, {
         ...options,
-        ...(ref.contentHash !== undefined ? { contentHash: ref.contentHash } : {}),
+        ...(contentHash !== undefined ? { contentHash } : {}),
       }),
     );
-  }
-  for (const source of envPackSources()) {
-    set.add(await openContentPack(source, options.cwd ?? process.cwd(), options));
   }
   return set;
 }

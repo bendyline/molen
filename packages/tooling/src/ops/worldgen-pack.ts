@@ -34,7 +34,7 @@ import {
   type PlacesContent,
   type RegionAtlasDoc,
 } from '@bendyline/molen-worldgen-earth/kernel';
-import { openContentPack, openProjectPacks, packCacheDir } from '../content';
+import { listedPackSources, openContentPack, openProjectPacks, packCacheDir } from '../content';
 import { findProjectFile } from '../project';
 import { parseJson } from './build';
 
@@ -43,21 +43,26 @@ const MISSING_STYLE_PACK =
 const MISSING_ATLAS =
   'no region atlas: pass --atlas <pack.zip | pack directory | world.atlas.json>, or list a pack that provides "atlas" in project.json `packs` or MOLEN_PACKS';
 
-/** The content packs a worldgen op can draw on: the project's (found from `cwd`) and MOLEN_PACKS. */
-export async function contentPacksFor(
-  options: { projectPath?: string; cwd?: string } = {},
-): Promise<PackSet> {
+type PackOptions = { projectPath?: string; cwd?: string };
+
+/** The project a worldgen op runs in (named, or found from `cwd`) and the packs it lists. */
+async function projectFor(
+  options: PackOptions,
+): Promise<{ cwd: string; project?: { dir: string; packs: ProjectManifest['packs'] } }> {
   const cwd = resolve(options.cwd ?? process.cwd());
   const projectPath =
     options.projectPath !== undefined
       ? resolve(cwd, options.projectPath)
       : await findProjectFile(cwd);
-  let project: { dir: string; packs: ProjectManifest['packs'] } | undefined;
-  if (projectPath !== undefined) {
-    const parsed = validate('project', parseJson(await readFile(projectPath, 'utf8')));
-    if (!parsed.ok) throw new Error(parsed.formatted);
-    project = { dir: dirname(projectPath), packs: parsed.value.packs };
-  }
+  if (projectPath === undefined) return { cwd };
+  const parsed = validate('project', parseJson(await readFile(projectPath, 'utf8')));
+  if (!parsed.ok) throw new Error(parsed.formatted);
+  return { cwd, project: { dir: dirname(projectPath), packs: parsed.value.packs } };
+}
+
+/** The content packs a worldgen op can draw on: the project's (found from `cwd`) and MOLEN_PACKS. */
+export async function contentPacksFor(options: PackOptions = {}): Promise<PackSet> {
+  const { cwd, project } = await projectFor(options);
   return openProjectPacks(project, { cwd });
 }
 
@@ -97,6 +102,53 @@ async function openSourceDirectory(dir: string): Promise<SourceDirectory> {
 /** A content pack as the worldgen loaders read it. */
 type ContentPack = Pack | SourceDirectory;
 
+async function isSourceDirectory(dir: string): Promise<boolean> {
+  try {
+    return (await stat(join(dir, PACK_SOURCE_FILE))).isFile();
+  } catch {
+    return false;
+  }
+}
+
+/** The packs a project and MOLEN_PACKS list, earliest first. */
+type ListedPacks = () => Promise<readonly ContentPack[]>;
+
+/**
+ * The packs `contentPacksFor` would give, for reading a few documents: opened when first asked
+ * for and once, with a source directory read in place. Only one whose project pins its content
+ * hash is opened whole, since checking the hash takes every file.
+ */
+function listedPacks(options: PackOptions): ListedPacks {
+  const open = async (): Promise<readonly ContentPack[]> => {
+    const { cwd, project } = await projectFor(options);
+    const packs: ContentPack[] = [];
+    for (const { source, base, contentHash } of listedPackSources(project, cwd)) {
+      const dir = resolve(base, source);
+      packs.push(
+        contentHash === undefined && !isUrl(source) && (await isSourceDirectory(dir))
+          ? await openSourceDirectory(dir)
+          : await openContentPack(source, base, contentHash !== undefined ? { contentHash } : {}),
+      );
+    }
+    return packs;
+  };
+  let opened: Promise<readonly ContentPack[]> | undefined;
+  return () => {
+    opened ??= open();
+    return opened;
+  };
+}
+
+/** The last listed pack that provides `role`, and the last path it gives for it: later packs win. */
+async function listedRole(
+  role: string,
+  listed: ListedPacks,
+): Promise<{ pack: ContentPack; path: string } | undefined> {
+  return (await listed())
+    .flatMap((pack) => (pack.manifest.provides[role] ?? []).map((path) => ({ pack, path })))
+    .at(-1);
+}
+
 /**
  * A directory holding a pack's files: a pack source directory is used as it is; a built or
  * downloaded pack is extracted once into the cache, keyed by its content hash.
@@ -121,11 +173,7 @@ const isUrl = (path: string): boolean => /^https?:\/\//.test(path);
 /** A path that names a content pack (built file, URL, or source directory) rather than a document. */
 async function asContentPack(path: string): Promise<ContentPack | undefined> {
   if (isUrl(path) || path.endsWith('.zip')) return openContentPack(path, process.cwd());
-  let source = false;
-  try {
-    source = (await stat(join(path, PACK_SOURCE_FILE))).isFile();
-  } catch {}
-  return source ? openSourceDirectory(resolve(path)) : undefined;
+  return (await isSourceDirectory(path)) ? openSourceDirectory(resolve(path)) : undefined;
 }
 
 export interface LoadedStylePackFiles {
@@ -138,17 +186,15 @@ export interface LoadedStylePackFiles {
   landmarks?: LandmarkDocs;
 }
 
-type PackOptions = { projectPath?: string; cwd?: string };
-
 /** Where `role` comes from: the named pack when it provides it, else the project's packs. */
 async function providedBy(
   role: string,
   own: ContentPack | undefined,
-  options: PackOptions,
+  listed: ListedPacks,
 ): Promise<{ pack: ContentPack; path: string } | undefined> {
   const path = own?.manifest.provides[role]?.[0];
   if (own !== undefined && path !== undefined) return { pack: own, path };
-  return (await contentPacksFor(options)).provided(role).at(-1);
+  return listedRole(role, listed);
 }
 
 /** A landmark catalog and its model documents, read from a pack. */
@@ -165,10 +211,10 @@ async function landmarkDocs(source: { pack: ContentPack; path: string }): Promis
 async function withLandmarks(
   loaded: LoadedStylePackFiles,
   own: ContentPack | undefined,
-  options: PackOptions,
+  listed: ListedPacks,
 ): Promise<LoadedStylePackFiles> {
-  const source = await providedBy('landmarks', own, options);
-  const fontSource = await providedBy('fonts', own, options);
+  const source = await providedBy('landmarks', own, listed);
+  const fontSource = await providedBy('fonts', own, listed);
   const fonts = fontSource
     ? await loadFontLibrary(await fontSource.pack.readJson(fontSource.path), (path) =>
         fontSource.pack.readJson(
@@ -208,17 +254,17 @@ export async function loadStylePackFromDisk(
   packPath?: string,
   options: PackOptions = {},
 ): Promise<LoadedStylePackFiles> {
+  const listed = listedPacks(options);
   if (packPath !== undefined) {
     const content = await asContentPack(packPath);
-    if (content !== undefined) return withLandmarks(await stylePackIn(content), content, options);
+    if (content !== undefined) return withLandmarks(await stylePackIn(content), content, listed);
     let path = resolve(packPath);
     if ((await stat(path)).isDirectory()) path = resolve(path, 'stylepack.json');
-    return withLandmarks(await stylePackAt(path), undefined, options);
+    return withLandmarks(await stylePackAt(path), undefined, listed);
   }
-  const hits = (await contentPacksFor(options)).provided('stylepack');
-  const hit = hits[hits.length - 1];
+  const hit = await listedRole('stylepack', listed);
   if (hit === undefined) throw new Error(MISSING_STYLE_PACK);
-  return withLandmarks(await stylePackIn(hit.pack), hit.pack, options);
+  return withLandmarks(await stylePackIn(hit.pack), hit.pack, listed);
 }
 
 /**
@@ -232,7 +278,7 @@ export async function loadPlacesFromDisk(
 ): Promise<PlacesContent | undefined> {
   if (landmarks === undefined) return undefined;
   const atlasPack = atlasPath !== undefined ? await asContentPack(atlasPath) : undefined;
-  const source = await providedBy('businesses', atlasPack, options);
+  const source = await providedBy('businesses', atlasPack, listedPacks(options));
   if (source === undefined) return undefined;
   return createPlacesContent({ landmarks, businesses: await source.pack.readJson(source.path) });
 }
@@ -258,8 +304,7 @@ export async function loadRegionAtlasFromDisk(
       throw new Error(`pack ${content.manifest.id} does not provide an "atlas"`);
     return regionAtlasDoc(await content.readJson(entry));
   }
-  const hits = (await contentPacksFor(options)).provided('atlas');
-  const hit = hits[hits.length - 1];
+  const hit = await listedRole('atlas', listedPacks(options));
   if (hit === undefined) throw new Error(MISSING_ATLAS);
   return regionAtlasDoc(await hit.pack.readJson(hit.path));
 }
