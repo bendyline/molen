@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kakuda_space_center",
+  "kind": "static-structure",
+  "title": "Kakuda Space Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kakuda_space_center",
+        "output": "assets/places/xn/xnu/kakuda_space_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61b9691521168ed16c07309bc65e72914c689fb7924da4d34b91cdb4f824f61d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kakuda_space_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

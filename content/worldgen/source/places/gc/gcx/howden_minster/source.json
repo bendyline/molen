@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.howden_minster",
+  "kind": "static-structure",
+  "title": "Howden Minster",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.howden_minster",
+        "output": "assets/places/gc/gcx/howden_minster/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:29894bc72b19b37a418fe0ae7a0e6efcdbe9ea06a83bac3cedddc5c6bf2b8559"
+      }
+    ],
+    "generators": [
+      {
+        "id": "howden_minster",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

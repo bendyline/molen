@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sheringham_point_light",
+  "kind": "static-structure",
+  "title": "Sheringham Point Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sheringham_point_light",
+        "output": "assets/places/c0/c0x/sheringham_point_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8cd8e309f53c2b93c734af12a4504832847106870b6cfab5766ed38e3215b0b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sheringham_point_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

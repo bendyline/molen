@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rand_club",
+  "kind": "static-structure",
+  "title": "Rand Club",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rand_club",
+        "output": "assets/places/ke/ke7/rand_club/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0685eff2993bd7b6ec065e6fcbf26a8bb3fea0a5cf0f49d7163e5e224dcdb2f9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rand_club",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

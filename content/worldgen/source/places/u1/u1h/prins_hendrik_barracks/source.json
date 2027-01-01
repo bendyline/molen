@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.prins_hendrik_barracks",
+  "kind": "static-structure",
+  "title": "Prins Hendrik Barracks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.prins_hendrik_barracks",
+        "output": "assets/places/u1/u1h/prins_hendrik_barracks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d98eec2c60f0864974054ced47516287f8b35d93fa39e97ec401ad2f018dc213"
+      }
+    ],
+    "generators": [
+      {
+        "id": "prins_hendrik_barracks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

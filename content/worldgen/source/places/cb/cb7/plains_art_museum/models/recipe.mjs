@@ -86,7 +86,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d){
-  const brick=rgb('c29b72'),frame=rgb('614b3a'),glass=rgb('395762'),stone=rgb('dfc69f'),roof=rgb('585552');
+  const brick=rgb('cdb28a'),frame=rgb('614b3a'),glass=rgb('476681'),stone=rgb('dfc69f'),roof=rgb('585552');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
@@ -123,8 +123,8 @@ export function build(out,d){
   box('window',-23.04,-12.04,6.97,1.7,4,7.46,glass);
   for(let h of [3.96,7.35])box('roof',-23.04,-12.04,7,1.86,h,h+.31,roof);
   box('door',5.48,-19.22,2.55,.22,.03,3.5,glass);
-  box('roof',5.48,-20.81,3.77,1.87,3.33,3.67,frame);
-  for(const s of [-1,1])box('trim',5.48+s*3.46,-22,.093,.1,0,3.41,frame);
+  box('roof',5.48,-20.81,5.931,1.87,3.33,3.67,frame);
+  for(const s of [-1,1])box('trim',5.48+s*5.523,-22,.093,.1,0,3.41,frame);
   for(const [F,a] of walls(0,0,16.3,19.2)){
     const n=a>17?10:8,step=2*a/n;
     for(const h of [3.77,7.04])band('foundation',F,0,a+.03,h,h+.24,stone,.14);
@@ -156,6 +156,7 @@ export function build(out,d){
       }
     }
   }
+  if(d>1)for(let i=-8;i<=8;i++)box('trim',5.48+i*.671,-22.64,.062,.118,3.221,3.67,frame)
 }
 
 export const skyline = (out)=>build(out,0);

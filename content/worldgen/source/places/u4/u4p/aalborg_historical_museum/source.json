@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aalborg_historical_museum",
+  "kind": "static-structure",
+  "title": "Aalborg Historical Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aalborg_historical_museum",
+        "output": "assets/places/u4/u4p/aalborg_historical_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a44c0bb09f4c1f7e062aff5d952f3852074a31980639bdb63afd314b7e33070"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aalborg_historical_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

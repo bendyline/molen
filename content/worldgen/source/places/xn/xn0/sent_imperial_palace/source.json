@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sent_imperial_palace",
+  "kind": "static-structure",
+  "title": "Sento Imperial Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sent_imperial_palace",
+        "output": "assets/places/xn/xn0/sent_imperial_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bdb136794918819851e10782a4fc10f2ceb3359eae79dd90d6e44be1292ccf75"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sent_imperial_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

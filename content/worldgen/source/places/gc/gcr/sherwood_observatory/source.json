@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sherwood_observatory",
+  "kind": "static-structure",
+  "title": "Sherwood Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sherwood_observatory",
+        "output": "assets/places/gc/gcr/sherwood_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:510feab900af3cd195e3833cba94a87486eeb60f1e90f670466ad3176cb39b72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sherwood_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

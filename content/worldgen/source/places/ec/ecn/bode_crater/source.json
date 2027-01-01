@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bode_crater",
+  "kind": "static-structure",
+  "title": "Bode Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bode_crater",
+        "output": "assets/places/ec/ecn/bode_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:844e7b09fcf33666983adf7b5db008d37be95c7b71d35b947fa4ea452655abbc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bode_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

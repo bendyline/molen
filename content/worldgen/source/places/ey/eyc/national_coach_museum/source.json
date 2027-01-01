@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_coach_museum",
+  "kind": "static-structure",
+  "title": "National Coach Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_coach_museum",
+        "output": "assets/places/ey/eyc/national_coach_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8438a999a60d896886d4b245d3adf7bc0ef1608bb1e43aef98a58d4da799c929"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_coach_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mary_of_sak_zagac_cathedral_istanbul",
+  "kind": "static-structure",
+  "title": "St. Mary of Sakızağaç Cathedral, Istanbul",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mary_of_sak_zagac_cathedral_istanbul",
+        "output": "assets/places/sx/sxk/st_mary_of_sak_zagac_cathedral_istanbul/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a062f368005b4ab83f450f55408b44d5c5259c20c8364298fb6f01d491e418fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mary_of_sak_zagac_cathedral_istanbul",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

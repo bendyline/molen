@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museo_carmen_funes",
+  "kind": "static-structure",
+  "title": "Museo Carmen Funes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museo_carmen_funes",
+        "output": "assets/places/63/63n/museo_carmen_funes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13be1dcceb9f8f7312f7c0f92161c4dcc4e503e7abb09134b5ab7c96df6c8f20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museo_carmen_funes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

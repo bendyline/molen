@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jade_spring_hill",
+  "kind": "static-structure",
+  "title": "Jade Spring Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jade_spring_hill",
+        "output": "assets/places/wx/wx4/jade_spring_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:79af041f9af2a85dc2f4cbc2e2cd2ce0aeb28f7818326b7c888d2b9476dc27b9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jade_spring_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

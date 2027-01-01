@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gran_hotel_bali",
+  "kind": "static-structure",
+  "title": "Gran Hotel Bali",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gran_hotel_bali",
+        "output": "assets/places/ey/eyz/gran_hotel_bali/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4dbf4c5163c8f439db994028e944c2133df02bc2a31780dfbc52d7e56bf53e17"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gran_hotel_bali",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

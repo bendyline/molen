@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.llanerchaeron",
+  "kind": "static-structure",
+  "title": "Llanerchaeron",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.llanerchaeron",
+        "output": "assets/places/gc/gck/llanerchaeron/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f995e42c0bc4aab8156dea76b0df04ed2e597e1838b80e2799a5b48dfda2b00d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "llanerchaeron",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

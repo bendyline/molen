@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.first_church_of_christ_scientist_berkeley_california",
+  "kind": "static-structure",
+  "title": "First Church of Christ, Scientist (Berkeley)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.first_church_of_christ_scientist_berkeley_california",
+        "output": "assets/places/9q/9q9/first_church_of_christ_scientist_berkeley_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4060498d031511ce2db042af65ab266bde19db4af8ca31ccd9617b729e13bccd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "first_church_of_christ_scientist_berkeley_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

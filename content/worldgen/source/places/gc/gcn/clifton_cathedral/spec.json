@@ -1,0 +1,257 @@
+{
+  "id": "clifton_cathedral",
+  "title": "Clifton Cathedral",
+  "assetId": "molen.worldgen.structure.clifton_cathedral",
+  "quallaRank": 2929,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.61638024,
+    "latitude": 51.45971908
+  },
+  "visualBrief": "Clifton Cathedral. Interlocking concrete hexagons, low terrace, projecting stairs, layered lead roof and glazed sanctuary fleche with three separate ribbed blades and an open vertical cross.",
+  "referencePages": [
+    "https://qualla.com/a/clifton-cathedral-wp",
+    "https://commons.wikimedia.org/wiki/File:Clifton_Cathedral_exterior_plan.png",
+    "https://commons.wikimedia.org/wiki/File:Clifton_Cathedral_section.png",
+    "https://commons.wikimedia.org/wiki/File:Clifton_Cathedral_-_detail_of_spire_(600px).jpg",
+    "https://commons.wikimedia.org/wiki/File:Clifton_Cathedral_spire_-_geograph.org.uk_-_5445812.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clifton_Cathedral_from_north-2.jpg",
+    "https://historicengland.org.uk/listing/the-list/list-entry/1271209",
+    "https://www.openstreetmap.org/way/4315318",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8072/5451.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1.89,
+    "module": "content/worldgen/source/places/gc/gcn/clifton_cathedral/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.86
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Independent reconstruction of three nested roof stages and spire. Geometric estimates from open plans and section, fitted by rotation and scale to the mapped footprint. Stair risers and glazing subdivisions illustrative."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -33.66299819946289,
+      -0.5400000214576721,
+      -26.637453079223633
+    ],
+    "max": [
+      28.198999404907227,
+      41.6911506652832,
+      26.27971076965332
+    ]
+  },
+  "size": [
+    61.86199760437012,
+    42.231150686740875,
+    52.91716384887695
+  ],
+  "mesh": {
+    "triangles": 63990,
+    "vertices": 127962,
+    "materials": 4,
+    "bytes": 5377432,
+    "sha256": "sha256:d254f4ad0bf8e1151bfd116c04855a94f0a31ee3194eaa65d6a776aec34b7fe6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        34.45264812225696,
+        55.21829398036004,
+        60.470829277723546
+      ],
+      "lookAt": [
+        -2.731999397277832,
+        20.575575321912766,
+        -0.17887115478515625
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4.926109883710457,
+        36.041074723005295,
+        76.14678100328656
+      ],
+      "lookAt": [
+        -2.731999397277832,
+        20.575575321912766,
+        -0.17887115478515625
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        10.137354027967078,
+        108.41961192011833,
+        12.320032792743893
+      ],
+      "lookAt": [
+        -2.731999397277832,
+        20.575575321912766,
+        -0.17887115478515625
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.5400000214576721,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -2.731999397277832,
+        20.575575321912766,
+        -0.17887115478515625
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

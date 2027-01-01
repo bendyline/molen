@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_rungwe",
+  "kind": "static-structure",
+  "title": "Mount Rungwe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_rungwe",
+        "output": "assets/places/kw/kwr/mount_rungwe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:407f28df186a33c40d5a3e83f61a94acc242e953476c6b3552eefbf766ff41e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_rungwe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

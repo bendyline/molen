@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.constitution_square_historic_site",
+  "kind": "static-structure",
+  "title": "Constitution Square Historic Site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.constitution_square_historic_site",
+        "output": "assets/places/dn/dne/constitution_square_historic_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93e088650c8e59c1a2113fc92f10442a7395d52bb93f4fff80027e4c75c19a07"
+      }
+    ],
+    "generators": [
+      {
+        "id": "constitution_square_historic_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

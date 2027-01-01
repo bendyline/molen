@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.takada_castle",
+  "kind": "static-structure",
+  "title": "Takada Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.takada_castle",
+        "output": "assets/places/xn/xnd/takada_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:49772fda410bd7e39b8e66fe85949705eb7ea2c709d370a6436bce9f47f536a0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "takada_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

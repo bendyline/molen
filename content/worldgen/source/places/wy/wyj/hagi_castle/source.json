@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hagi_castle",
+  "kind": "static-structure",
+  "title": "Hagi Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hagi_castle",
+        "output": "assets/places/wy/wyj/hagi_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed5be2e906caecc241c32b5ffca540fb59344f265ff6d45d594fdb43ac167209"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hagi_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

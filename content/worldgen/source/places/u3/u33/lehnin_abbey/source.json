@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lehnin_abbey",
+  "kind": "static-structure",
+  "title": "Lehnin Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lehnin_abbey",
+        "output": "assets/places/u3/u33/lehnin_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c3d4cef77d554c0b8fa735cc8664896d8a4f01dd4990b28a6bab307dbcc36eee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lehnin_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

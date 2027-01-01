@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chaukhandi_tombs",
+  "kind": "static-structure",
+  "title": "Chaukhandi Tombs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chaukhandi_tombs",
+        "output": "assets/places/tk/tkr/chaukhandi_tombs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bded9b951baf69f02fe08aa3f86450e9008273c0b05917108d392b789eac8299"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chaukhandi_tombs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

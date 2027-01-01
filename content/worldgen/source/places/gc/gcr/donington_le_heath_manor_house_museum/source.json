@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.donington_le_heath_manor_house_museum",
+  "kind": "static-structure",
+  "title": "Donington le Heath Manor House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.donington_le_heath_manor_house_museum",
+        "output": "assets/places/gc/gcr/donington_le_heath_manor_house_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e665fea5cf15a9b32e2086fef011c2f8a6e148f56b5dc8df498d979d02f89e11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "donington_le_heath_manor_house_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

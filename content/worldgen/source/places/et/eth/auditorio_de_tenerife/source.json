@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auditorio_de_tenerife",
+  "kind": "static-structure",
+  "title": "Auditorio de Tenerife Adán Martín",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auditorio_de_tenerife",
+        "output": "assets/places/et/eth/auditorio_de_tenerife/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b71e80f2698479411791ed146bd004d57bbf2d4e3f2a99991d07dd133726ce65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auditorio_de_tenerife",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "qa.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

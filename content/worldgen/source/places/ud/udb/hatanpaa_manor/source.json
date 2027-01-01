@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hatanpaa_manor",
+  "kind": "static-structure",
+  "title": "Hatanpää Manor",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hatanpaa_manor",
+        "output": "assets/places/ud/udb/hatanpaa_manor/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:be4c88af475cb95134c4f0775f7d9b62fd64844a20e65ea769d4624a1bce2aeb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hatanpaa_manor",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leirfjord_church",
+  "kind": "static-structure",
+  "title": "Leirfjord Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leirfjord_church",
+        "output": "assets/places/u7/u79/leirfjord_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a49bb1eda03ecff92f06afec04f1edc5b4ce6a420c24802198ad28a2eb9c2912"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leirfjord_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

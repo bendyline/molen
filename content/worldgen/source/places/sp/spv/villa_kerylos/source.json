@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_kerylos",
+  "kind": "static-structure",
+  "title": "Villa Kerylos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_kerylos",
+        "output": "assets/places/sp/spv/villa_kerylos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b0a8bfe40f6a1def164968c182e8016f79a633524b1f16b8695d30c557a6655"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_kerylos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

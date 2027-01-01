@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bois_forte_heritage_center_and_cultural_museum",
+  "kind": "static-structure",
+  "title": "Bois Forte Heritage Center and Cultural Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bois_forte_heritage_center_and_cultural_museum",
+        "output": "assets/places/cb/cbw/bois_forte_heritage_center_and_cultural_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5905e44dfc40c74d44a2fad7b97fe2ba40ac6fd9e126181447063c76754ac2a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bois_forte_heritage_center_and_cultural_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

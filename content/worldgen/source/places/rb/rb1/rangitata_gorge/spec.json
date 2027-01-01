@@ -1,0 +1,171 @@
+{
+  "id": "rangitata_gorge",
+  "title": "Rangitata Gorge",
+  "assetId": "molen.worldgen.structure.rangitata_gorge",
+  "quallaRank": 5723,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 171.2101,
+    "latitude": -43.74833
+  },
+  "visualBrief": "Rangitata Gorge. A wide gravel river contracts between deeply cut grassy spurs. Pale exposed rock and sparsely vegetated steep faces enclose a narrow passage.",
+  "referencePages": [
+    "https://qualla.com/a/rangitata-gorge-wp",
+    "https://qualla.com/rangitata-gorge/",
+    "https://commons.wikimedia.org/wiki/File:Rangitata_Gorge._05.2013.1199.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=171.1742238,-43.7742464,171.2459762,-43.7224136",
+    "https://www.openstreetmap.org/#map=13/-43.748330/171.210100",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3995/2602.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3995/2603.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3996/2602.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3996/2603.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15983/10410.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rb/rb1/rangitata_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5770 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2885,
+      -243.25999450683594,
+      -2885
+    ],
+    "max": [
+      2885,
+      558.0247802734375,
+      2885
+    ]
+  },
+  "size": [
+    5770,
+    801.2847747802734,
+    5770
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:4f9cbe873cb695fd4529a8f9898ccc167223cc1bee94f7f3a3f2c0a3b1c9d083"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3411.549372614232,
+        4080.982392883301,
+        5691.325955189655
+      ],
+      "lookAt": [
+        0,
+        157.38239288330078,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        643.0630438019297,
+        1599.8823928833008,
+        7125.842614154217
+      ],
+      "lookAt": [
+        0,
+        157.38239288330078,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1188.6341307363832,
+        8350.7823928833,
+        1177.7443666808865
+      ],
+      "lookAt": [
+        0,
+        157.38239288330078,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -243.25999450683594,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        157.38239288330078,
+        0
+      ]
+    },
+    "cameraYaw": 0.09000000000000002
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.christ_church_spitalfields",
+  "kind": "static-structure",
+  "title": "Christ Church, Spitalfields",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.christ_church_spitalfields",
+        "output": "assets/places/gc/gcp/christ_church_spitalfields/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:00ecd988ba3deb770495dbd2dc60d7a09cac9ada4b316697382654c07f9f686f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "christ_church_spitalfields",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

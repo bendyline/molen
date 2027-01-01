@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taganrog_aviation_museum",
+  "kind": "static-structure",
+  "title": "Taganrog Aviation Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taganrog_aviation_museum",
+        "output": "assets/places/ub/ub7/taganrog_aviation_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8738d8d5d996d6e7e48e5679b036324b6ac0442b914c2f7c13f23208685c61d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "taganrog_aviation_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

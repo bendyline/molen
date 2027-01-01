@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kenkun_shrine",
+  "kind": "static-structure",
+  "title": "Kenkun Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kenkun_shrine",
+        "output": "assets/places/xn/xn0/kenkun_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:90e0ea13b0afa31bd2b838bfc7dd67ff674c183d7778a8bc043a6f2df7854771"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kenkun_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

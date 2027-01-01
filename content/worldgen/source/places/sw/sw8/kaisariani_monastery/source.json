@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaisariani_monastery",
+  "kind": "static-structure",
+  "title": "Kaisariani Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaisariani_monastery",
+        "output": "assets/places/sw/sw8/kaisariani_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b983e5e82b1184a5b60bdb8c6cf75cb5b516bc9154606e363285fa0e4dbc9366"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kaisariani_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

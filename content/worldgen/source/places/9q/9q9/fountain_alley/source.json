@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fountain_alley",
+  "kind": "static-structure",
+  "title": "Fountain Alley",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fountain_alley",
+        "output": "assets/places/9q/9q9/fountain_alley/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b318a43ae36d790dfe630f45573faef4822d83ec7fc8308e79c71a850e1dd91e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fountain_alley",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

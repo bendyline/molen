@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bartinney_castle",
+  "kind": "static-structure",
+  "title": "Bartinney Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bartinney_castle",
+        "output": "assets/places/gb/gbg/bartinney_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68144021c0487423bf1bc182db712889da1aa7a0a4b25c70795f8cf8c1417b87"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bartinney_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

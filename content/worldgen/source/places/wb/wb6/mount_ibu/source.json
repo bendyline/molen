@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_ibu",
+  "kind": "static-structure",
+  "title": "Mount Ibu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_ibu",
+        "output": "assets/places/wb/wb6/mount_ibu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9618ae6ab1b6e28508aab1c6b67f4e5f445b42fd70668f2adc2c1f49575ad791"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_ibu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

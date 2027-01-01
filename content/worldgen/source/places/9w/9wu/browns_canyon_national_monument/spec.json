@@ -1,0 +1,173 @@
+{
+  "id": "browns_canyon_national_monument",
+  "title": "Browns Canyon National Monument",
+  "assetId": "molen.worldgen.structure.browns_canyon_national_monument",
+  "quallaRank": 1863,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -106.06,
+    "latitude": 38.6119
+  },
+  "visualBrief": "Browns Canyon. Rocky bluffs enclosing the Arkansas River south of Buena Vista.",
+  "referencePages": [
+    "https://qualla.com/a/browns-canyon-national-monument-wp",
+    "https://www.openstreetmap.org/#map=15/38.6119/-106.06",
+    "https://qualla.com/browns-canyon-national-monument/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1681/3141.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1682/3141.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1683/3141.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1681/3142.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1682/3142.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1683/3142.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3365/6284.png",
+    "https://commons.wikimedia.org/wiki/File:My_Public_Lands_Roadtrip-_Colorado_(19847235736).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.99,
+    "module": "content/worldgen/source/places/9w/9wu/browns_canyon_national_monument/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.87
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel width, erosion, geology and ground cover interpolated from the terrain controls. The channel is wider at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2420,
+      -74,
+      -2470
+    ],
+    "max": [
+      2420,
+      322,
+      2470
+    ]
+  },
+  "size": [
+    4840,
+    396,
+    4940
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:9d984756c32ac328fbdd488427cf6c706dfbbeafb63e5360b52d2b8c9f78ca09"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3438.0639709864404,
+        3384.4,
+        4522.552059557186
+      ],
+      "lookAt": [
+        0,
+        124,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1216.968852718227,
+        1359,
+        6003.495829224309
+      ],
+      "lookAt": [
+        0,
+        124,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1122.1941307323327,
+        7138.799999999999,
+        890.5184405445538
+      ],
+      "lookAt": [
+        0,
+        124,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -74,
+    "scale": 35,
+    "focus": {
+      "center": [
+        0,
+        124,
+        0
+      ]
+    },
+    "cameraYaw": 0.2
+  }
+}

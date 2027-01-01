@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anchieta_palace_espirito_santo",
+  "kind": "static-structure",
+  "title": "Anchieta Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anchieta_palace_espirito_santo",
+        "output": "assets/places/7h/7h7/anchieta_palace_espirito_santo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7d0e33653a25372e065d1a15df8c37e0c36fc89691a7536b66c2a6017e4ffa8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anchieta_palace_espirito_santo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

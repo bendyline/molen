@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ryhope_engines_museum",
+  "kind": "static-structure",
+  "title": "Ryhope Engines Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ryhope_engines_museum",
+        "output": "assets/places/gc/gcz/ryhope_engines_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e378e1e5fa26848772d6f71a1b08a537a6cf5a36b322b2c795cfabae20c1deb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ryhope_engines_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

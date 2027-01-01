@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cistern_of_aetius",
+  "kind": "static-structure",
+  "title": "Cistern of Aetius",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cistern_of_aetius",
+        "output": "assets/places/sx/sxk/cistern_of_aetius/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e5f6c1353dfaefc289599d7c8bc516e8391e306b06c81f391224592c1774e91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cistern_of_aetius",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

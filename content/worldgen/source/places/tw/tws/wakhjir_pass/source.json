@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wakhjir_pass",
+  "kind": "static-structure",
+  "title": "Wakhjir Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wakhjir_pass",
+        "output": "assets/places/tw/tws/wakhjir_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96ebd86f40b3b053c475e1f1aba8235fff8c58225279a94fcdf46b0d3782655d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wakhjir_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

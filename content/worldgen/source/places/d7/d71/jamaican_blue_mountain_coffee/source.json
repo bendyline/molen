@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jamaican_blue_mountain_coffee",
+  "kind": "static-structure",
+  "title": "Jamaican Blue Mountain Coffee",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jamaican_blue_mountain_coffee",
+        "output": "assets/places/d7/d71/jamaican_blue_mountain_coffee/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dba077aaf625199130ebc3a4de84633a8f5a405df6c5d7c1743d31b227504bf1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jamaican_blue_mountain_coffee",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

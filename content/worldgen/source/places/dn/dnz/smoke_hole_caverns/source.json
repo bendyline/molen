@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.smoke_hole_caverns",
+  "kind": "static-structure",
+  "title": "Smoke Hole Caverns",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.smoke_hole_caverns",
+        "output": "assets/places/dn/dnz/smoke_hole_caverns/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2651c8b66ae918be4f76d9ec65dbd7be818692423f15d69ac82520649f60e25e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "smoke_hole_caverns",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

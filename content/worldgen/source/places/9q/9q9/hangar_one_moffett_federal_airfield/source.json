@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hangar_one_moffett_federal_airfield",
+  "kind": "static-structure",
+  "title": "Hangar One (Moffett Federal Airfield)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hangar_one_moffett_federal_airfield",
+        "output": "assets/places/9q/9q9/hangar_one_moffett_federal_airfield/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fad11fc857a2b6fab5cd81182cda694ab5b18d40d7ca18ee509692af36b804a9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hangar_one_moffett_federal_airfield",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

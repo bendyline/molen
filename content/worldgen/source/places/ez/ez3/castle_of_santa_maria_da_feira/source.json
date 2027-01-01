@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_santa_maria_da_feira",
+  "kind": "static-structure",
+  "title": "Castle of Santa Maria da Feira",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_santa_maria_da_feira",
+        "output": "assets/places/ez/ez3/castle_of_santa_maria_da_feira/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eaaa17a7af2ac4d58748dec6b854e6231613a9129332d90da26ecf9a7a45b05a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_santa_maria_da_feira",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

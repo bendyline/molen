@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tallahassee_museum",
+  "kind": "static-structure",
+  "title": "Tallahassee Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tallahassee_museum",
+        "output": "assets/places/dj/djk/tallahassee_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b6b4ff8b308e9c8fa732693e7d7096402557795b63a643e7215ffb09d7d73b0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tallahassee_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

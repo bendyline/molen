@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bolsover_castle",
+  "kind": "static-structure",
+  "title": "Bolsover Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bolsover_castle",
+        "output": "assets/places/gc/gcr/bolsover_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a6afdd079d742e4c31300da4a6057945832ab5a004ba0109c29e1caa06e2658b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bolsover_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lofoten_stockfish_museum",
+  "kind": "static-structure",
+  "title": "Lofoten Stockfish Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lofoten_stockfish_museum",
+        "output": "assets/places/uk/uk1/lofoten_stockfish_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd68a34b80336910616603cdc751c808df7fdc5e9dcb8a9cfa26ca01e5caf562"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lofoten_stockfish_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sooke_harbour_house",
+  "kind": "static-structure",
+  "title": "Sooke Harbour House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sooke_harbour_house",
+        "output": "assets/places/c2/c28/sooke_harbour_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9699bfda36b86dcd933e8d45fbb75ad7dc73e0f132a42e914d349eefd79ccdeb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sooke_harbour_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

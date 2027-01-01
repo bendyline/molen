@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_john_s_episcopal_church_richmond_virginia",
+  "kind": "static-structure",
+  "title": "St. John's Episcopal Church (Richmond, Virginia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_john_s_episcopal_church_richmond_virginia",
+        "output": "assets/places/dq/dq8/st_john_s_episcopal_church_richmond_virginia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a842f8b51f4161aff894e629a782790253a372c32af537f6c1650837aaa10416"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_john_s_episcopal_church_richmond_virginia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stag_inn_hastings",
+  "kind": "static-structure",
+  "title": "Stag Inn, Hastings",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stag_inn_hastings",
+        "output": "assets/places/u1/u10/stag_inn_hastings/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:331b664e464e0246558def5d6e441702fe51a73ad380735e634adec7faa880c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stag_inn_hastings",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

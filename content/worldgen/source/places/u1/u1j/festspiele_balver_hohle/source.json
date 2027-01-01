@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.festspiele_balver_hohle",
+  "kind": "static-structure",
+  "title": "Festspiele Balver Höhle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.festspiele_balver_hohle",
+        "output": "assets/places/u1/u1j/festspiele_balver_hohle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83a875d0dc6c7d5e2799945fdc2bf0d8f4edc4d5c0f2e4fad1a02bad4327be8a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "festspiele_balver_hohle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.by_bugaura",
+  "kind": "static-structure",
+  "title": "Byōbugaura",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.by_bugaura",
+        "output": "assets/places/xn/xnk/by_bugaura/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dde38e326eb03be35738452bc64ca7096932152335467ef6b4841e667f9d2639"
+      }
+    ],
+    "generators": [
+      {
+        "id": "by_bugaura",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

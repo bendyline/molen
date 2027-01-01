@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ambarawa_railway_museum",
+  "kind": "static-structure",
+  "title": "Ambarawa Railway Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ambarawa_railway_museum",
+        "output": "assets/places/qq/qqw/ambarawa_railway_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1497fb352c3344b3a8f8e22231de3183e7a318f60f4aedc6b7a91aee478ff581"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ambarawa_railway_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

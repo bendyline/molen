@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.balathandayuthapani_temple",
+  "kind": "static-structure",
+  "title": "Balathandayuthapani Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.balathandayuthapani_temple",
+        "output": "assets/places/w0/w0z/balathandayuthapani_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:29ab4ecb1def3e29fd5b9baca3839f4fd7296d5925eb5c44f443341747a4dc39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "balathandayuthapani_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

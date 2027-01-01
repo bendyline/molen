@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hung_temple",
+  "kind": "static-structure",
+  "title": "Hùng Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hung_temple",
+        "output": "assets/places/w7/w7f/hung_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cf77128ae187958d82b9dd3d8774804720da774fb6bb920c2724ee4a9a8f06bd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hung_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

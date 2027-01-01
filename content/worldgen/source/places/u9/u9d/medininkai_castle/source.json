@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.medininkai_castle",
+  "kind": "static-structure",
+  "title": "Medininkai Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.medininkai_castle",
+        "output": "assets/places/u9/u9d/medininkai_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a49f163d2ee94a4ed0412c638dc5dccda35a54fda03ef220d5f215a89f8ba4fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "medininkai_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

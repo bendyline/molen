@@ -40,4 +40,4 @@ it('lists the roads a bridge model replaces by their packed tile ids', () => {
   expect(unmatched).toEqual([]);
   expect(cut).toEqual([]);
   expect([...packed].filter((id) => id % 10 === 0).length / packed.size).toBeLessThan(0.25);
-}, 30_000); // Reads every placement, some 8,000 files, under full-suite load.
+}, 120_000); // Reads every placement, over 14,000 files: 9 s alone, 68 s in a full run on Windows.

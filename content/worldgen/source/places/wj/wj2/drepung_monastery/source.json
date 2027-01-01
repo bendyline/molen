@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.drepung_monastery",
+  "kind": "static-structure",
+  "title": "Drepung Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.drepung_monastery",
+        "output": "assets/places/wj/wj2/drepung_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f366335be3bf8d8e5b872c3b71b74defa8f2049721866a49ece89b5343be385"
+      }
+    ],
+    "generators": [
+      {
+        "id": "drepung_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

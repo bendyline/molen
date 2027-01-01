@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ledenhof",
+  "kind": "static-structure",
+  "title": "Ledenhof",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ledenhof",
+        "output": "assets/places/u1/u1m/ledenhof/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81d4b8b0b1d2b5fc2b535f46ff33e353521ae6667add019a92388c71729b99ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ledenhof",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

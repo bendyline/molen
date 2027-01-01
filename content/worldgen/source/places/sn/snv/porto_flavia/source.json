@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.porto_flavia",
+  "kind": "static-structure",
+  "title": "Porto Flavia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.porto_flavia",
+        "output": "assets/places/sn/snv/porto_flavia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b15b2d4acb9f75287efcf0a1b9be58b93a4e01b4f1bf61c8b72e69bb5adcece3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "porto_flavia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

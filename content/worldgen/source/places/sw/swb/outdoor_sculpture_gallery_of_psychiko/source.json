@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.outdoor_sculpture_gallery_of_psychiko",
+  "kind": "static-structure",
+  "title": "Outdoor Sculpture Gallery of Psychiko",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.outdoor_sculpture_gallery_of_psychiko",
+        "output": "assets/places/sw/swb/outdoor_sculpture_gallery_of_psychiko/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a3a690f76df95b04f408d5caf64b2052d6e23092efe9ce16028826e970b1f4c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "outdoor_sculpture_gallery_of_psychiko",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

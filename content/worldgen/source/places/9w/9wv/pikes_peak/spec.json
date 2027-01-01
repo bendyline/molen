@@ -1,0 +1,171 @@
+{
+  "id": "pikes_peak",
+  "title": "Pikes Peak",
+  "assetId": "molen.worldgen.structure.pikes_peak",
+  "quallaRank": 223,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -105.0442,
+    "latitude": 38.8405
+  },
+  "visualBrief": "The 14,115 ft summit plateau of Pikes Peak, with exposed upper crags above the Colorado timberline.",
+  "referencePages": [
+    "https://qualla.com/a/pikes-peak-wp",
+    "https://qualla.com/pikes-peak/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/852/1567.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/853/1567.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/852/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/853/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3411/6270.png",
+    "https://commons.wikimedia.org/wiki/File:Pikes_Peak_from_Garden_of_the_Gods.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.7,
+    "module": "content/worldgen/source/places/9w/9wv/pikes_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 4302 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4105,
+      -1647,
+      -4150
+    ],
+    "max": [
+      4105,
+      0,
+      4150
+    ]
+  },
+  "size": [
+    8210,
+    1647,
+    8300
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:fecb403d049f5bf559bec893dbac5326b7a4b69145a31343e7a0f3bc9566294a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4989.049600143142,
+        3824.5,
+        8137.346563057981
+      ],
+      "lookAt": [
+        0,
+        -823.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1027.4855241291557,
+        1251.5,
+        10240.58286904144
+      ],
+      "lookAt": [
+        0,
+        -823.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1726.676110795151,
+        10962.5,
+        1676.973049398627
+      ],
+      "lookAt": [
+        0,
+        -823.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1647,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        -823.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

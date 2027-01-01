@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.asiyan_museum",
+  "kind": "static-structure",
+  "title": "Aşiyan Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.asiyan_museum",
+        "output": "assets/places/sx/sxk/asiyan_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d7277b2fe55e4b0ae5b793318baf14f7f886915d984a095f998dd0ad9e62fc62"
+      }
+    ],
+    "generators": [
+      {
+        "id": "asiyan_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

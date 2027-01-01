@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_the_kings_of_majorca",
+  "kind": "static-structure",
+  "title": "Palace of the Kings of Majorca",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_the_kings_of_majorca",
+        "output": "assets/places/sp/spd/palace_of_the_kings_of_majorca/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc0e1bac5cf0b2d43362d1723c24c811274969f80524efb1f2366be92286da6f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_the_kings_of_majorca",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

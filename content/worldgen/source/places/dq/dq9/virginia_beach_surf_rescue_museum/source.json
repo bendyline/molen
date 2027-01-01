@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.virginia_beach_surf_rescue_museum",
+  "kind": "static-structure",
+  "title": "Virginia Beach Surf & Rescue Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.virginia_beach_surf_rescue_museum",
+        "output": "assets/places/dq/dq9/virginia_beach_surf_rescue_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a060e5b35277d2ee551aa9699baebf51a5727972b179c6026de12c1b0e2d3b0a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "virginia_beach_surf_rescue_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

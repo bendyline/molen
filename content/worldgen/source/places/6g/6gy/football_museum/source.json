@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.football_museum",
+  "kind": "static-structure",
+  "title": "Football Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.football_museum",
+        "output": "assets/places/6g/6gy/football_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:200dc13fc5419229d6ce29fda412b7742dfdc65194ff97b26f97f14fcdd8b929"
+      }
+    ],
+    "generators": [
+      {
+        "id": "football_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

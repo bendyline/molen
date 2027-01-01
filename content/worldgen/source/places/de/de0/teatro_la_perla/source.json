@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teatro_la_perla",
+  "kind": "static-structure",
+  "title": "Teatro La Perla",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teatro_la_perla",
+        "output": "assets/places/de/de0/teatro_la_perla/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0967e37c6eaf776787d34166cba7e4f6963f1690cca3622808231550ed930686"
+      }
+    ],
+    "generators": [
+      {
+        "id": "teatro_la_perla",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

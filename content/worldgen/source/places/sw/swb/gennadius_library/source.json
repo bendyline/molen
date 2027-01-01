@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gennadius_library",
+  "kind": "static-structure",
+  "title": "Gennadius Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gennadius_library",
+        "output": "assets/places/sw/swb/gennadius_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77d6b02b38beff85089d0e9e745f39ad998eda0f7b6032aa3b709eb17aaa8bd0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gennadius_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

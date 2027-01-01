@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stockholm_city_hall",
+  "kind": "static-structure",
+  "title": "Stockholm City Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stockholm_city_hall",
+        "output": "assets/places/u6/u6s/stockholm_city_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5b6547aabe43ae82c15e60e20cc748ee3b7299067b70acc430c7c3236ba9f5f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stockholm_city_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maungawhau_mount_eden",
+  "kind": "static-structure",
+  "title": "Maungawhau / Mount Eden",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maungawhau_mount_eden",
+        "output": "assets/places/rc/rck/maungawhau_mount_eden/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6f59236c047899798d616d77bb7a7ce003d1282612396abc1536df6e85a93dc0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maungawhau_mount_eden",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

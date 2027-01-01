@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thousand_buddha_mountain",
+  "kind": "static-structure",
+  "title": "Thousand Buddha Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thousand_buddha_mountain",
+        "output": "assets/places/ww/wwe/thousand_buddha_mountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3881b4d27d4098a0ff5ebbbb49bf48189adb330d26003ba915d6c34b668b0e1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thousand_buddha_mountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

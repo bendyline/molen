@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pairc_ui_chaoimh",
+  "kind": "static-structure",
+  "title": "Páirc Uí Chaoimh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pairc_ui_chaoimh",
+        "output": "assets/places/gc/gc4/pairc_ui_chaoimh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8247b56b0db17f4cdf7ded6caa74332496159a2634bfe375db818878401a3fbd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pairc_ui_chaoimh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

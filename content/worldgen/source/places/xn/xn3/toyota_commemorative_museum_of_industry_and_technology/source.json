@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.toyota_commemorative_museum_of_industry_and_technology",
+  "kind": "static-structure",
+  "title": "Toyota Commemorative Museum of Industry and Technology",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.toyota_commemorative_museum_of_industry_and_technology",
+        "output": "assets/places/xn/xn3/toyota_commemorative_museum_of_industry_and_technology/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8fcd0a45a23344ebb757e1575f0516317152423ed49c6eaf78247505c42f13cc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "toyota_commemorative_museum_of_industry_and_technology",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "id": "pine_bluff_arsenal",
+  "title": "Pine Bluff Arsenal",
+  "assetId": "molen.worldgen.structure.pine_bluff_arsenal",
+  "quallaRank": 2222,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -92.08666666666667,
+    "latitude": 34.3325
+  },
+  "visualBrief": "Low Mississippi plain and woods around the Pine Bluff story location. Regional landscape only.",
+  "referencePages": [
+    "https://qualla.com/a/pine-bluff-arsenal-wp",
+    "https://qualla.com/pine-bluff-arsenal/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/999/1631.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1000/1631.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/999/1632.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1000/1632.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4001/6526.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-92.1458449,34.2836319,-92.0274884,34.3813681"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9y/9yn/pine_bluff_arsenal/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "General landscape relief only. Forest and low wet ground are inferred. No facility details are depicted.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3815,
+      -16,
+      -4000
+    ],
+    "max": [
+      3815,
+      31.273082733154297,
+      4000
+    ]
+  },
+  "size": [
+    7630,
+    47.2730827331543,
+    8000
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:f4a8d43985fb52632795ae1c55a9f2dec18ee8cbdb923dc5c4a30944443983e8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -7263.434405147545,
+        4247.636541366577,
+        5646.460895297066
+      ],
+      "lookAt": [
+        0,
+        7.636541366577148,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -9700.416856158337,
+        2007.6365413665771,
+        2075.6475656428793
+      ],
+      "lookAt": [
+        0,
+        7.636541366577148,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1422.4310965783664,
+        11367.636541366577,
+        1832.781977073887
+      ],
+      "lookAt": [
+        0,
+        7.636541366577148,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -16,
+    "scale": 56,
+    "focus": {
+      "center": [
+        0,
+        7.636541366577148,
+        0
+      ]
+    },
+    "cameraYaw": -1.36
+  }
+}

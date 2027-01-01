@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wigmore_hall",
+  "kind": "static-structure",
+  "title": "Wigmore Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wigmore_hall",
+        "output": "assets/places/gc/gcp/wigmore_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3ce5c5bcbd75d0a1c4c02f68ac0b87ef4af7bca4c738b4fd0c4f2e5b0dcafd35"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wigmore_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

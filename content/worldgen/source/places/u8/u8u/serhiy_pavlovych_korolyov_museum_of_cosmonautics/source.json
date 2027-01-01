@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.serhiy_pavlovych_korolyov_museum_of_cosmonautics",
+  "kind": "static-structure",
+  "title": "Serhiy Pavlovych Korolyov Museum of Cosmonautics",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.serhiy_pavlovych_korolyov_museum_of_cosmonautics",
+        "output": "assets/places/u8/u8u/serhiy_pavlovych_korolyov_museum_of_cosmonautics/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1baf004638b9daf33f4ae4c5fea6e28f27cc2d3a8a42747a8e36256b1eff9f65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "serhiy_pavlovych_korolyov_museum_of_cosmonautics",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

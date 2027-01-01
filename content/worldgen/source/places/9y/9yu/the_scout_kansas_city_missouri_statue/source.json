@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_scout_kansas_city_missouri_statue",
+  "kind": "static-structure",
+  "title": "The Scout (Kansas City, Missouri statue)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_scout_kansas_city_missouri_statue",
+        "output": "assets/places/9y/9yu/the_scout_kansas_city_missouri_statue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:493f77d64d6135680c24a2f33d782d41e6497a04d99bc53761c3d2626055be9c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_scout_kansas_city_missouri_statue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -77,8 +77,8 @@ is also where the ODbL derivative data below is offered.
   Inyarrimanha Ilgari Bundara, the CSIRO Murchison Radio-astronomy Observatory; we acknowledge
   the Wajarri Yamaji People as the Traditional Owners and Native Title Holders of the site.
 
-**Site grades** (`terrain/site-grades.json`) sample these elevation models where an entry's
-`reference` names them:
+**Site grades** (`terrain/compiled/site-grades/**`) sample these elevation models where an entry's
+`reference` names them in its source record:
 
 - The Villa La Magia parterre stair contact grade uses the [Italy HRDM5m v1.3 national bare-earth elevation model](https://zenodo.org/records/24009736),
   by Mario Panza, Marina Muto, Mauro Rossi, Massimiliano Alvioli, Giulio Iovine and Ivan Marchesini under
@@ -195,8 +195,8 @@ is also where the ODbL derivative data below is offered.
 Hoogtebestand Nederland (AHN), Rijkswaterstaat and the Dutch water authorities, via PDOK, CC0 1.0
 (https://service.pdok.nl/rws/ahn/wcs/v1_0).
 
-**Land-cover patches and water features** (`terrain/landcover-patches.json`,
-`hydrology/water-features.json`): outlines from © OpenStreetMap contributors (ODbL 1.0), seven
+**Land-cover patches and water features** (`terrain/compiled/landcover-patches.json`,
+`terrain/compiled/water-features.json`): outlines from © OpenStreetMap contributors (ODbL 1.0), seven
 patch outlines from the ČÚZK orthophoto of the Czech Republic, © ČÚZK, CC BY 4.0, and one paving
 patch at Atrio in Bogotá traced from the Ortoimagen zona urbana de Bogotá D.C. 2025 (Secretaría
 Distrital de Planeación, Subsecretaría de Información; produced by SIGLA S.A.S., contract 1047

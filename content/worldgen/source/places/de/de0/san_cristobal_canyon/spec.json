@@ -1,0 +1,170 @@
+{
+  "id": "san_cristobal_canyon",
+  "title": "San Cristobal Canyon",
+  "assetId": "molen.worldgen.structure.san_cristobal_canyon",
+  "quallaRank": 2413,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -66.29156,
+    "latitude": 18.16913
+  },
+  "visualBrief": "San Cristóbal Canyon. A twisting stream below steep vegetated walls between Aibonito and Barranquitas.",
+  "referencePages": [
+    "https://qualla.com/a/san-cristobal-canyon-wp",
+    "https://www.openstreetmap.org/#map=15/18.16913/-66.29156",
+    "https://qualla.com/san-cristobal-canyon/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5174/7350.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5175/7350.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5174/7351.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5175/7351.png",
+    "https://commons.wikimedia.org/wiki/File:El_Anc%C3%B3n_Waterfall_in_San_Crist%C3%B3bal_Canyon,_Puerto_Rico.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.87,
+    "module": "content/worldgen/source/places/de/de0/san_cristobal_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel width, erosion, geology and ground cover interpolated from the terrain controls. The channel is wider at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -805,
+      -66,
+      -865
+    ],
+    "max": [
+      805,
+      267.1784973144531,
+      865
+    ]
+  },
+  "size": [
+    1610,
+    333.1784973144531,
+    1730
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:87f01ac3afe738c452842032d15a6888ae5c56059bb2242b2815b3f2ba195e60"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1695.2689096682575,
+        1242.3892486572265,
+        1041.2365600151568
+      ],
+      "lookAt": [
+        0,
+        100.58924865722656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1157.6186709441108,
+        533.0892486572266,
+        1806.045971918099
+      ],
+      "lookAt": [
+        0,
+        100.58924865722656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        479.1740992468401,
+        2557.1892486572265,
+        148.64411394663242
+      ],
+      "lookAt": [
+        0,
+        100.58924865722656,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -66,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        100.58924865722656,
+        0
+      ]
+    },
+    "cameraYaw": 0.5700000000000001
+  }
+}

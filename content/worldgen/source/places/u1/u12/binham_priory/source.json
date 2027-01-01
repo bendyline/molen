@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.binham_priory",
+  "kind": "static-structure",
+  "title": "Binham Priory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.binham_priory",
+        "output": "assets/places/u1/u12/binham_priory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b114c1212876d70c18a3a6b34d2425c5010b2472a90e9e030b59f02ce0ee8155"
+      }
+    ],
+    "generators": [
+      {
+        "id": "binham_priory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

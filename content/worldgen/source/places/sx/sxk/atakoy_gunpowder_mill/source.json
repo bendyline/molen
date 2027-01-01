@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.atakoy_gunpowder_mill",
+  "kind": "static-structure",
+  "title": "Ataköy Gunpowder Mill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.atakoy_gunpowder_mill",
+        "output": "assets/places/sx/sxk/atakoy_gunpowder_mill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b400a11317edcbb1311fba0c7569be0b0d235ecc07ebf29b02e23d02c957d08e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "atakoy_gunpowder_mill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

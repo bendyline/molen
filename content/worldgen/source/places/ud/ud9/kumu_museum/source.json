@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kumu_museum",
+  "kind": "static-structure",
+  "title": "Kumu (museum)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kumu_museum",
+        "output": "assets/places/ud/ud9/kumu_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:98f2568f506023f596aa5fcc4877515276f8d861224ac7ab34b9ebbf18e748f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kumu_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

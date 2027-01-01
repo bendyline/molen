@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_greble",
+  "kind": "static-structure",
+  "title": "Fort Greble",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_greble",
+        "output": "assets/places/dq/dqc/fort_greble/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:19b129428eca78c853736be59c9b981d3261f9773c3c74d7942483a5314ee0b4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_greble",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

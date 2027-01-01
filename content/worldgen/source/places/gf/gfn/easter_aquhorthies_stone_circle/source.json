@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.easter_aquhorthies_stone_circle",
+  "kind": "static-structure",
+  "title": "Easter Aquhorthies Stone Circle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.easter_aquhorthies_stone_circle",
+        "output": "assets/places/gf/gfn/easter_aquhorthies_stone_circle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6cae444928be3a50bd0270819da485bbb7459a3ca6a420b4b9ec9cf510b21e51"
+      }
+    ],
+    "generators": [
+      {
+        "id": "easter_aquhorthies_stone_circle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

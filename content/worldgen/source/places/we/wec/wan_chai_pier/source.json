@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wan_chai_pier",
+  "kind": "static-structure",
+  "title": "Wan Chai Pier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wan_chai_pier",
+        "output": "assets/places/we/wec/wan_chai_pier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b901f70d1c819ed588bba6fa5ade2f35a0e6680b9339e62940b2f14947925d0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wan_chai_pier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

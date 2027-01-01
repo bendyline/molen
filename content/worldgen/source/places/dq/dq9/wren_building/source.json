@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wren_building",
+  "kind": "static-structure",
+  "title": "Wren Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wren_building",
+        "output": "assets/places/dq/dq9/wren_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40f7b6c5c6b16c533b511b590b6cdf36f51f1c4378a3fb69e59cd8d67ab63929"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wren_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

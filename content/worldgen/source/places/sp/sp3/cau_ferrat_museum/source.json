@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cau_ferrat_museum",
+  "kind": "static-structure",
+  "title": "Cau Ferrat Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cau_ferrat_museum",
+        "output": "assets/places/sp/sp3/cau_ferrat_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bdb6591bd6c2c572ab61b40cefd1f1b9e6dfa6ffc58b7e3d2cbd4cb89c7813af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cau_ferrat_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

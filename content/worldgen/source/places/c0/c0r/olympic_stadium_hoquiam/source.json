@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.olympic_stadium_hoquiam",
+  "kind": "static-structure",
+  "title": "Olympic Stadium (Hoquiam)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.olympic_stadium_hoquiam",
+        "output": "assets/places/c0/c0r/olympic_stadium_hoquiam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:592c4580051c9ca46f09bd5b9b6c83b672d2a37941ebc37076d13e25ad58e5af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "olympic_stadium_hoquiam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_walhalla",
+  "kind": "static-structure",
+  "title": "Hotel Walhalla",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_walhalla",
+        "output": "assets/places/u1/u1m/hotel_walhalla/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f3ba6f2663781438fdeca4237f185ff74d5396fad2bb6fcc8fb8ed74ca21b925"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hotel_walhalla",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

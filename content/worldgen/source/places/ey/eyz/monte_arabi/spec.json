@@ -1,0 +1,173 @@
+{
+  "id": "monte_arabi",
+  "title": "Monte Arabí",
+  "assetId": "molen.worldgen.structure.monte_arabi",
+  "quallaRank": 3836,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.2825,
+    "latitude": 38.697222222222
+  },
+  "visualBrief": "Monte Arabí. A darker rock spine rises out of bright cultivated parcels. A blunt crag with a steep face stands above dry scrub and scattered pine.",
+  "referencePages": [
+    "https://qualla.com/a/monte-arabi-wp",
+    "https://qualla.com/monte-arabi/",
+    "https://commons.wikimedia.org/wiki/File:Arabi.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-1.2972904,38.6856789,-1.2677096,38.7087656",
+    "https://www.openstreetmap.org/#map=15/38.697222/-1.282500",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8132/6278.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8132/6279.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8133/6278.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8133/6279.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8134/6278.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8134/6279.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.13,
+    "module": "content/worldgen/source/places/ey/eyz/monte_arabi/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.99
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2570 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1285,
+      -314.79998779296875,
+      -1285
+    ],
+    "max": [
+      1285,
+      18.057392120361328,
+      1285
+    ]
+  },
+  "size": [
+    2570,
+    332.8573799133301,
+    2570
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:283401212aabffe81923722d7681540c3d61fc7ee77738a9ae58a9845bf50c2b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1812.0668560074835,
+        1599.2287021636964,
+        2334.8220401904623
+      ],
+      "lookAt": [
+        0,
+        -148.3712978363037,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2854.4125715251757,
+        494.1287021636963,
+        1417.0473215524712
+      ],
+      "lookAt": [
+        0,
+        -148.3712978363037,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -297.0835321467904,
+        3501.028702163696,
+        683.5301492452157
+      ],
+      "lookAt": [
+        0,
+        -148.3712978363037,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -314.79998779296875,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        -148.3712978363037,
+        0
+      ]
+    },
+    "cameraYaw": -1.11
+  }
+}

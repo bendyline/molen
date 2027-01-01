@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ben_franklin_px_15",
+  "kind": "static-structure",
+  "title": "Ben Franklin (PX-15)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ben_franklin_px_15",
+        "output": "assets/places/c2/c2b/ben_franklin_px_15/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e062492ea346cbfcfd2ff6f20196055f2d641851c1fcaa84e7d7b068dacbb734"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ben_franklin_px_15",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

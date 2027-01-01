@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shree_govindajee_temple",
+  "kind": "static-structure",
+  "title": "Shree Govindajee Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shree_govindajee_temple",
+        "output": "assets/places/wh/wh6/shree_govindajee_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6b9b4b11bcaa61481b82ba95e4446f141732a62a6fb8b0985e711200045a0744"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shree_govindajee_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.luffness_castle",
+  "kind": "static-structure",
+  "title": "Luffness Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.luffness_castle",
+        "output": "assets/places/gc/gcv/luffness_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6fbb1bf64f8c3d277a4258150bd1358bb761b6611c713ce19cf23f644083e663"
+      }
+    ],
+    "generators": [
+      {
+        "id": "luffness_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

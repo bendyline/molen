@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.club_fugazi",
+  "kind": "static-structure",
+  "title": "Club Fugazi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.club_fugazi",
+        "output": "assets/places/9q/9q8/club_fugazi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:23d52b2d6bd1e30709a4f5c32c05056b700723c9c4cfe96aeef51ec3d4762379"
+      }
+    ],
+    "generators": [
+      {
+        "id": "club_fugazi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

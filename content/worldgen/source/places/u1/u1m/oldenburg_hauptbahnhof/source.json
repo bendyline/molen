@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oldenburg_hauptbahnhof",
+  "kind": "static-structure",
+  "title": "Oldenburg Hauptbahnhof",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oldenburg_hauptbahnhof",
+        "output": "assets/places/u1/u1m/oldenburg_hauptbahnhof/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:879188b23db5ae4c21d1b0b40d05d87b475550e4abf22ac22ab5ba6046b75a1e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oldenburg_hauptbahnhof",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

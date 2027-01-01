@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.valentine_varian_house",
+  "kind": "static-structure",
+  "title": "Valentine–Varian House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.valentine_varian_house",
+        "output": "assets/places/dr/dr7/valentine_varian_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:598e05c850db6d4f305d94d9a70627529b4c2531b3d824758f4f1f8fbf1dd675"
+      }
+    ],
+    "generators": [
+      {
+        "id": "valentine_varian_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

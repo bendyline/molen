@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fox_theatre_redwood_city_california",
+  "kind": "static-structure",
+  "title": "Fox Theatre (Redwood City, California)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fox_theatre_redwood_city_california",
+        "output": "assets/places/9q/9q9/fox_theatre_redwood_city_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb248dcc6b3b7ce63eac844ac95103a8cae3105db0aaf35df66428b1f898c0de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fox_theatre_redwood_city_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

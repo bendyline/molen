@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.claypotts_castle",
+  "kind": "static-structure",
+  "title": "Claypotts Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.claypotts_castle",
+        "output": "assets/places/gf/gfj/claypotts_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:19275188cccc4f6e4394638400402829c5e710e4d0b4326b34b0ef1bff9917bb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "claypotts_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

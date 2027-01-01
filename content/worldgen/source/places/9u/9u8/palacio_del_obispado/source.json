@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_del_obispado",
+  "kind": "static-structure",
+  "title": "Palacio del Obispado",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_del_obispado",
+        "output": "assets/places/9u/9u8/palacio_del_obispado/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:228a3d31d67c40680987800e5d8338b2209e7df0b56864a9c494d9f99853b6b7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palacio_del_obispado",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

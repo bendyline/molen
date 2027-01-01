@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clatsop_spit",
+  "kind": "static-structure",
+  "title": "Clatsop Spit",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clatsop_spit",
+        "output": "assets/places/c0/c0p/clatsop_spit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b10f7e59457ca231a61bfe2b2c798b21dde3132e0e284cc2a56be82227da2696"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clatsop_spit",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_leavenworth",
+  "kind": "static-structure",
+  "title": "Fort Leavenworth",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_leavenworth",
+        "output": "assets/places/9y/9yu/fort_leavenworth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0fc9c44695cc2025c36ed089ad60ea22838b6391b20f72e34e0a253133c4c554"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_leavenworth",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

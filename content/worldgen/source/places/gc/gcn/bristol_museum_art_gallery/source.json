@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bristol_museum_art_gallery",
+  "kind": "static-structure",
+  "title": "Bristol Museum & Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bristol_museum_art_gallery",
+        "output": "assets/places/gc/gcn/bristol_museum_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:478b2e34db4d9d8eab034fd103e962481d447cbe3e0289593eb86cd45813f773"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bristol_museum_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

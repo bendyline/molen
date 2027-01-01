@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pazhou_pagoda",
+  "kind": "static-structure",
+  "title": "Pazhou Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pazhou_pagoda",
+        "output": "assets/places/ws/ws0/pazhou_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc21f77c2b3a320c056ab8cc6aa95957a786dfcca000b4597f6db80c9e04fdd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pazhou_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

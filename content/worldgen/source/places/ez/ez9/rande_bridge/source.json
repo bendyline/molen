@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rande_bridge",
+  "kind": "static-structure",
+  "title": "Rande Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rande_bridge",
+        "output": "assets/places/ez/ez9/rande_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a7c58e5d84b08d67c5c1179484f452ddf43ec1bbf2aff0bf7951d6289049355"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rande_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

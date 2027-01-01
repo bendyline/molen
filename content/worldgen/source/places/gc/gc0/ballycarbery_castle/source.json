@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ballycarbery_castle",
+  "kind": "static-structure",
+  "title": "Ballycarbery Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ballycarbery_castle",
+        "output": "assets/places/gc/gc0/ballycarbery_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:23d1e0a5e19415279fa71bdf6f97639ff8e64fa377be6be89fa437860a12a981"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ballycarbery_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

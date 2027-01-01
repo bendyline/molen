@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guj_hachiman_castle",
+  "kind": "static-structure",
+  "title": "Gujo Hachiman Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guj_hachiman_castle",
+        "output": "assets/places/xn/xn3/guj_hachiman_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee23132f5da551d6ac5c40ccffee88f3b7c4a11d519f75bcb9ea447dc5046ed7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "guj_hachiman_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

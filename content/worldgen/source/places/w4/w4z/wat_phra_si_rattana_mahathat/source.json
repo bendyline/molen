@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wat_phra_si_rattana_mahathat",
+  "kind": "static-structure",
+  "title": "Wat Phra Si Rattana Mahathat",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wat_phra_si_rattana_mahathat",
+        "output": "assets/places/w4/w4z/wat_phra_si_rattana_mahathat/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ae5b57d8902d4681d7022014b7e5b503601d63e7725706a4a3c01ad97c316308"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wat_phra_si_rattana_mahathat",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

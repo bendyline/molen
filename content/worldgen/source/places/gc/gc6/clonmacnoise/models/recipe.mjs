@@ -92,7 +92,7 @@ function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
 
 
 export function build(out,d) {
-  const stone=rgb('928c7d'),grey=rgb('706e65'),cap=rgb('b8b09d'),dark=rgb('373932');
+  const stone=rgb('827c73'),grey=rgb('706e65'),cap=rgb('b8b09d'),dark=rgb('373932');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
 
@@ -153,6 +153,19 @@ export function build(out,d) {
   if(d>=2)for(let j=0;j<7;j++)for(let k=0;k<6;k++){
     const x=-24+j*3.4+Math.sin(j+k),z=-17+k*4.1;
     box('trim',x,z,.36,.16,0,.96+.29*Math.cos(k*j),k%2===0?cap:stone);
+  }
+
+
+if(d>1){
+    const F=facade([10.1,32.51],[1,0]);
+    for(let j=-2;j<=2;j++){
+      const x=10.1+2.17*j;
+      lathe(out,'wall',[x,32.46],[[.16,.364,.364],[.441,.366,.366],[.537,.234,.234],[1.933,.25,.25],[2.037,.367,.367],[2.181,.383,.383]],12,cap,{capBottom:true});
+      if(j!==2)for(let k=0;k<16;k++){
+        let t=(k+.5)*Math.PI/16,Y=2.08+1.064*Math.sin(t);
+        band('trim',F,2.17*j+1.082+1.086*Math.cos(t),.127,Y,Y+.192,cap,.231,-.267);
+      }
+    }
   }
 }
 

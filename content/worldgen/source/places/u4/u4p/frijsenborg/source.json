@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.frijsenborg",
+  "kind": "static-structure",
+  "title": "Frijsenborg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.frijsenborg",
+        "output": "assets/places/u4/u4p/frijsenborg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ae4ac2f621e14d4ca6af5aa6bbd9bb4223b077b39c21b365cdadaca7ff1f41b7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "frijsenborg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

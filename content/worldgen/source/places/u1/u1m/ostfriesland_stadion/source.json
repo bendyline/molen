@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ostfriesland_stadion",
+  "kind": "static-structure",
+  "title": "Ostfriesland-Stadion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ostfriesland_stadion",
+        "output": "assets/places/u1/u1m/ostfriesland_stadion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0ab3019a2998e851d0548d72800a4428bdb89fb308fc88b5c8d306bcacb2e525"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ostfriesland_stadion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

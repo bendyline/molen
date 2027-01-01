@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uppsala_castle",
+  "kind": "static-structure",
+  "title": "Uppsala Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uppsala_castle",
+        "output": "assets/places/u6/u6s/uppsala_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dc1ecf69cede9008f4a2b6d4c69c70fde45dddda11492aa623ab1de475c5801f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uppsala_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

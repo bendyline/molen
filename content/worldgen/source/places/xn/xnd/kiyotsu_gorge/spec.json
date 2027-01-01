@@ -1,0 +1,169 @@
+{
+  "id": "kiyotsu_gorge",
+  "title": "Kiyotsu Gorge",
+  "assetId": "molen.worldgen.structure.kiyotsu_gorge",
+  "quallaRank": 4641,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.7552777777778,
+    "latitude": 36.95388888888889
+  },
+  "visualBrief": "Kiyotsu Gorge. The canyon forms a pale sinuous opening between green shoulders. Tall grey rock walls loom above the narrow watercourse seen from a tunnel.",
+  "referencePages": [
+    "https://qualla.com/a/kiyotsu-gorge-wp",
+    "https://qualla.com/kiyotsu-gorge/",
+    "https://commons.wikimedia.org/wiki/File:Kiyotsu_Gorge_2020-08-09_(1)_sa.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=138.7457789,36.9462981,138.7647767,36.9614797",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14506/6379.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14506/6380.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14507/6379.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14507/6380.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.35,
+    "module": "content/worldgen/source/places/xn/xnd/kiyotsu_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.41
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1690 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -845,
+      -197.72999572753906,
+      -845
+    ],
+    "max": [
+      845,
+      497.29998779296875,
+      845
+    ]
+  },
+  "size": [
+    1690,
+    695.0299835205078,
+    1690
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:faccbc3e577d57a707dbbf31d5dc4b5e07a8ae5f0a8ec4c42735104145610a68"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        592.8814599278325,
+        1298.984996032715,
+        1850.860293072884
+      ],
+      "lookAt": [
+        0,
+        149.78499603271484,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -292.426551048462,
+        572.2849960327148,
+        2075.0966416632023
+      ],
+      "lookAt": [
+        0,
+        149.78499603271484,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        260.3343556010249,
+        2549.5849960327146,
+        415.23972990767516
+      ],
+      "lookAt": [
+        0,
+        149.78499603271484,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -197.72999572753906,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        149.78499603271484,
+        0
+      ]
+    },
+    "cameraYaw": -0.14
+  }
+}

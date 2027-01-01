@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_culture_targu_mures",
+  "kind": "static-structure",
+  "title": "Palace of Culture (Târgu Mureș)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_culture_targu_mures",
+        "output": "assets/places/u8/u83/palace_of_culture_targu_mures/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2cfd464df1215813cd3eff56dba0cedd7a37cfbf436c3ac5f341d6323dbad9a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_culture_targu_mures",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tower_of_refuge",
+  "kind": "static-structure",
+  "title": "Tower of Refuge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tower_of_refuge",
+        "output": "assets/places/gc/gcs/tower_of_refuge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:14ce62d9fa0e5f6014963272489fdc6a41cb84036ce9fed22ab48df43734f9f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tower_of_refuge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

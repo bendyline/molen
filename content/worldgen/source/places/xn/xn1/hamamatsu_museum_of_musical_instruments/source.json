@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hamamatsu_museum_of_musical_instruments",
+  "kind": "static-structure",
+  "title": "Hamamatsu Museum of Musical Instruments",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hamamatsu_museum_of_musical_instruments",
+        "output": "assets/places/xn/xn1/hamamatsu_museum_of_musical_instruments/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce26aa6ac44d39705ae462ae72f4ae238b17e05d968e6cb6a35f55d33ec23595"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hamamatsu_museum_of_musical_instruments",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

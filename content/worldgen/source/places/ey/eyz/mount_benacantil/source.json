@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_benacantil",
+  "kind": "static-structure",
+  "title": "Mount Benacantil",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_benacantil",
+        "output": "assets/places/ey/eyz/mount_benacantil/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:82c922d4f896e6a09d20a6b9a86297714a326372cc2b5a8ff68c63d6f4149a72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_benacantil",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

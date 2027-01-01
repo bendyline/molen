@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stornoway_power_station",
+  "kind": "static-structure",
+  "title": "Stornoway Power Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stornoway_power_station",
+        "output": "assets/places/gf/gf7/stornoway_power_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:897406cfad5ec25161f2ec99db29fa8cba7c5224deab116063b2547139de8ab2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stornoway_power_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

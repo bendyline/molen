@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.balay_negrense",
+  "kind": "static-structure",
+  "title": "Balay Negrense",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.balay_negrense",
+        "output": "assets/places/w9/w9z/balay_negrense/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:23a21a512092e1f34823aa8b8fecc233e93eb7b0d0f0d659056c4b915901bcc1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "balay_negrense",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mary_s_cathedral_tuam",
+  "kind": "static-structure",
+  "title": "St Mary's Cathedral, Tuam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mary_s_cathedral_tuam",
+        "output": "assets/places/gc/gc9/st_mary_s_cathedral_tuam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80c8357fbcbdcbd0ff9c4a550b4b8a0525c653fe4f503b361ce14fb675128801"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mary_s_cathedral_tuam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.streamline_hotel",
+  "kind": "static-structure",
+  "title": "Streamline Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.streamline_hotel",
+        "output": "assets/places/dj/djn/streamline_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6f46cbbd29b195a71a024ef3eb9608937ddf00fa0add41c27f2fb42a5f8bb070"
+      }
+    ],
+    "generators": [
+      {
+        "id": "streamline_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

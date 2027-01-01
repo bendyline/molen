@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.flemish_parliament",
+  "kind": "static-structure",
+  "title": "Flemish Parliament",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.flemish_parliament",
+        "output": "assets/places/u1/u15/flemish_parliament/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81c7ecddedcfd577940a21286c55b341db927114dffbd5e6bf25cfa74af96568"
+      }
+    ],
+    "generators": [
+      {
+        "id": "flemish_parliament",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

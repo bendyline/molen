@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pass_of_drumochter",
+  "kind": "static-structure",
+  "title": "Pass of Drumochter",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pass_of_drumochter",
+        "output": "assets/places/gf/gfh/pass_of_drumochter/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:15bb99ae9f15bdcc70315fdda7dd0c808ca9cd2f6c13b845c4c82f62a5be8653"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pass_of_drumochter",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

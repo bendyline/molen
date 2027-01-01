@@ -1,0 +1,171 @@
+{
+  "id": "mystic_vale",
+  "title": "Mystic Vale",
+  "assetId": "molen.worldgen.structure.mystic_vale",
+  "quallaRank": 5037,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.303,
+    "latitude": 48.4606
+  },
+  "visualBrief": "Mystic Vale. A slender irregular band of dark woodland cuts through surrounding development. Thick deciduous growth arches over a damp shallow streambed.",
+  "referencePages": [
+    "https://qualla.com/a/mystic-vale-wp",
+    "https://qualla.com/mystic-vale/",
+    "https://commons.wikimedia.org/wiki/File:Mystic_vale_trees.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-123.3069962,48.4579500,-123.2990038,48.4632500",
+    "https://www.openstreetmap.org/#map=15/48.460600/-123.303000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5160/11327.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5160/11328.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5161/11327.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5161/11328.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2580/5663.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c2/c28/mystic_vale/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 590 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -295,
+      -37.54999923706055,
+      -295
+    ],
+    "max": [
+      295,
+      17.299999237060547,
+      295
+    ]
+  },
+  "size": [
+    590,
+    54.849998474121094,
+    590
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:3adcdb2651ab7b47a2cb43b998049643bbd3fef07e91373ef73c4475fd882715"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -264.22034525641936,
+        391.07500000000005,
+        624.9398844309575
+      ],
+      "lookAt": [
+        0,
+        -10.125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -549.6367444006381,
+        137.375,
+        482.8436695294529
+      ],
+      "lookAt": [
+        0,
+        -10.125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -25.568864466232828,
+        827.675,
+        169.17873143485684
+      ],
+      "lookAt": [
+        0,
+        -10.125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -37.54999923706055,
+    "scale": 5,
+    "focus": {
+      "center": [
+        0,
+        -10.125,
+        0
+      ]
+    },
+    "cameraYaw": -0.8500000000000001
+  }
+}

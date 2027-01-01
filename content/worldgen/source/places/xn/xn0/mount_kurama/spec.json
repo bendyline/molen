@@ -1,0 +1,169 @@
+{
+  "id": "mount_kurama",
+  "title": "Mount Kurama",
+  "assetId": "molen.worldgen.structure.mount_kurama",
+  "quallaRank": 1338,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.7713888888889,
+    "latitude": 35.12388888888889
+  },
+  "visualBrief": "Kurama ridge and the surrounding deeply wooded valleys north of Kyoto.",
+  "referencePages": [
+    "https://qualla.com/a/mount-kurama-wp",
+    "https://qualla.com/mount-kurama/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14370/6482.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14371/6482.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14370/6483.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14371/6483.png",
+    "https://commons.wikimedia.org/wiki/File:Mount_Kurama,_Okunoin_Maoden_shrine.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.63,
+    "module": "content/worldgen/source/places/xn/xn0/mount_kurama/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -975,
+      -349,
+      -995
+    ],
+    "max": [
+      975,
+      41.91908264160156,
+      995
+    ]
+  },
+  "size": [
+    1950,
+    390.91908264160156,
+    1990
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:69e32a69d91cbdea80b063ee53a0623bab9629e03ad81da3adec950804518fa2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1117.1936294915338,
+        483.25954132080085,
+        1997.2758057473015
+      ],
+      "lookAt": [
+        0,
+        -153.54045867919922,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2021.4371139395435,
+        343.9595413208008,
+        1415.2179176323941
+      ],
+      "lookAt": [
+        0,
+        -153.54045867919922,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -148.36118649696272,
+        2672.2595413208005,
+        557.7036563814275
+      ],
+      "lookAt": [
+        0,
+        -153.54045867919922,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -349,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        -153.54045867919922,
+        0
+      ]
+    },
+    "cameraYaw": -0.96
+  }
+}

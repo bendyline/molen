@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.moku_ula",
+  "kind": "static-structure",
+  "title": "Mokuʻula",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.moku_ula",
+        "output": "assets/places/8e/8e8/moku_ula/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c749fc89fe88be05859a6d0824ea264da2b5e0b4bec58590f45bbce20c70aa5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "moku_ula",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

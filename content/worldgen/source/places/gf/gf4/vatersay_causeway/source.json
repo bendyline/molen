@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vatersay_causeway",
+  "kind": "static-structure",
+  "title": "Vatersay Causeway",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vatersay_causeway",
+        "output": "assets/places/gf/gf4/vatersay_causeway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c4b739e66a4b7500f0d42fb6c8b7837652e8b2a510102a33fecf08fa0ed64e6f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vatersay_causeway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monemvasia_mosque",
+  "kind": "static-structure",
+  "title": "Monemvasia Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monemvasia_mosque",
+        "output": "assets/places/sw/sw8/monemvasia_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45818b8a52e9ecaba5080f3fe474ffdb10293d3b776b5ced98ecb702b9852757"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monemvasia_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

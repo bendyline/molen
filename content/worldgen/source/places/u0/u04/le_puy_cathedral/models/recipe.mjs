@@ -122,7 +122,7 @@ export function build(out,d) {
     fbox(out,'foundation',F,-11.22,11.22,0,9.6*(n-j)/n,j*20/n,(j+1)*20/n,stone,{bottom:true});
   for(const u of [-8.67,0,8.67]) {
     const r=u===0?3.74:2.64,h=u===0?10.12:8.16;
-    arch(F,u,9.57,r*2,h,d>=1,.62);
+    arch(F,u,9.57,r*2,h,d>=1,d===1?.34:.62);
     if(!d)continue;
     arch(F,u,u===0?21.4:18.72,u===0?3.27:2.26,u===0?5.81:3.27,d>=2,.7);
     if(d<2)continue;
@@ -133,6 +133,72 @@ export function build(out,d) {
       quad4(out,'trim',P(t,r-.03),P(t,r+.64),P(v,r+.64),P(v,r-.03),k%2?ash:pale);
     }
   }
+  // Three gables with alternating voussoirs and nested blind arcades.
+  const dark=rgb('3f393c'),pink=rgb('af8475')
+  const band=(x,y,r,w,z,n)=>{
+    const p=(i,b,l)=>F.P(x+b*Math.cos(i*Math.PI/n),y+b*Math.sin(i*Math.PI/n),l)
+    for(let i=0;i<n;i++){
+      const col=i%2?ash:pale
+      quad4(out,'trim',p(i,r,z),p(i,r+w,z),p(i+1,r+w,z),p(i+1,r,z),col)
+      if(d>=2){
+        quad4(out,'trim',p(i,r,z-.27),p(i,r,z),p(i+1,r,z),p(i+1,r,z-.27),col)
+        quad4(out,'trim',p(i,r+w,z),p(i,r+w,z-.27),p(i+1,r+w,z-.27),p(i+1,r+w,z),col)
+      }
+    }
+  }
+  const trim=(x,y,w,h,z,c)=>fbox(out,'trim',F,x-w/2,x+w/2,y,y+h,z-.23,z,c,{bottom:true})
+  for(const x of [-9.24,0,9.24]){
+    const central=x===0,a=central?5.94:3.27,b=central?29.71:22.26
+    if(!central)trim(x,b-.18,5.85,3.04,.37,stone)
+    const y=central?b:b+2.81
+    trim(x,y-.2,a*2,.24,.77,pale)
+    for(let k=0;k<(d<2?5:15);k++){
+      const n=d<2?5:15
+      trim(x,y+k*a*.66/n,2*a*(1-k/n),a*.66/n+.012,.44,k%2?stone:pink)
+    }
+    if(!d)continue
+    for(const s of [-1,1]){
+      const p=(u,r)=>F.P(x+s*a*u,y+.66*a*(1-u)+r,.84)
+      quad4(out,'trim',p(0,0),p(1,0),p(1,.26),p(0,.26),dark)
+    }
+    const R=central?1.55:1.06
+    band(x,y+.34,R,.41,.97,13)
+    if(d<2)continue
+    if(!central)arch(F,x,y-2.64,1.79,3.9,true,.58)
+    const count=central?5:3,step=1.81*a/count
+    for(let j=0;j<count;j++){
+      const u=x+(j-(count-1)/2)*step
+      if(!central||j!==2){
+        trim(u,b-3.69,step*.86,2.88,.41,pink)
+        band(u,b-1.44,step*.38,.29,.85,11)
+      }
+      for(const s of [-1,1]){
+        const X=u+s*step*.43
+        trim(X,b-3.93,.19,2.56,.84,ash)
+        trim(X,b-1.64,.31,.24,.94,pale)
+      }
+    }
+    if(d===3){
+      for(let k=0;k<11;k++)for(let j=-17;j<=17;j++){
+        if(Math.abs(j)>(11-k)*1.55)continue
+        const u=x+.319*j+.142*(k%2),v=y+.26*k
+        if(Math.abs(u-x)<R+.5||Math.abs(u-x)>a*(1-.26*k/(a*.66))-.12)continue
+        quad4(out,'trim',F.P(u-.105,v,.46),F.P(u,v+.113,.46),F.P(u+.105,v,.46),F.P(u,v-.113,.46),dark)
+      }
+    }
+  }
+  if(d>=2)for(const u of [-8.67,0,8.67]){
+    const r=u===0?3.74:2.64,h=u===0?10.12:8.16
+    for(let i=0;i<(d===3?4:2);i++)band(u,9.57+h-r,r-.09+.21*i,.205,1.16+.061*i,19)
+    if(d===3){
+      for(const sign of [-1,1])for(let i=0;i<3;i++)
+        trim(u+sign*(r+.19+i*.23),9.63,.19,h-r,1.14+i*.096,i===1?ash:pale)
+      for(let i=-3;i<=3;i++)trim(u+i*.52,10,.045,h-r+.86,1.04,dark)
+    }
+  }
+
+
+
   if(!d)return;
   for(let i=0;i<16;i++) {
     const y=9.88+i*1.24, a=y<22.35?12.7:5.89;
@@ -153,8 +219,13 @@ export function build(out,d) {
   }
 }
 
-export const skyline = outward((out)=>build(out,0),{maxTriangles:1000});
-export const district = outward((out)=>build(out,1),{maxTriangles:4000});
-export const street = outward((out)=>build(out,2),{maxTriangles:16000});
-export const closeup = outward((out)=>build(out,3),{maxTriangles:64000});
+// Adding depth at the facade exposes the rear of some reveals. Check the resulting surfaces again.
+const facing=(build,options)=>{
+  const first=outward(build,options)
+  return outward(out=>first({addQuad:out.addQuad,addTriangle:out.addTriangle,addConvexPolygon:out.addConvexPolygon}),options)
+}
+export const skyline = facing((out)=>build(out,0),{maxTriangles:1000});
+export const district = facing((out)=>build(out,1),{maxTriangles:4000});
+export const street = facing((out)=>build(out,2),{maxTriangles:16000});
+export const closeup = facing((out)=>build(out,3),{maxTriangles:64000});
 export const buildMaster = closeup;

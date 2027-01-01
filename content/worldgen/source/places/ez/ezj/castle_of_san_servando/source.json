@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_san_servando",
+  "kind": "static-structure",
+  "title": "Castle of San Servando",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_san_servando",
+        "output": "assets/places/ez/ezj/castle_of_san_servando/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:59a75292d56eaa539260daa17b833e648fd0dd352da87bc8cd7a68fd3df36fce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_san_servando",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

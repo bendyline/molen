@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tsukubasan_shrine",
+  "kind": "static-structure",
+  "title": "Tsukubasan Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tsukubasan_shrine",
+        "output": "assets/places/xn/xn7/tsukubasan_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74aebdbdec78b5f11b731358cf1ac6677e0be823f8cb87455e79ae87d73af02f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tsukubasan_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "whiteside_mountain",
+  "title": "Whiteside Mountain",
+  "assetId": "molen.worldgen.structure.whiteside_mountain",
+  "quallaRank": 3912,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -83.1382,
+    "latitude": 35.0809
+  },
+  "visualBrief": "Whiteside Mountain. A continuous exposed strip snakes along a dark, forested escarpment. Huge pale vertical slabs project from a densely wooded green and red face.",
+  "referencePages": [
+    "https://qualla.com/a/whiteside-mountain-wp",
+    "https://qualla.com/whiteside-mountain/",
+    "https://commons.wikimedia.org/wiki/File:Whiteside_Mountain_cliffs_2.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-83.1570809,35.0654490,-83.1193191,35.0963510",
+    "https://www.openstreetmap.org/#map=14/35.080900/-83.138200",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2203/3242.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2203/3243.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2204/3242.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2204/3243.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4408/6485.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.6,
+    "module": "content/worldgen/source/places/dn/dnh/whiteside_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.37
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3440 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1720,
+      -690.8300170898438,
+      -1720
+    ],
+    "max": [
+      1720,
+      63.22452926635742,
+      1720
+    ]
+  },
+  "size": [
+    3440,
+    754.0545463562012,
+    3440
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:5eb109346de3b2e8b946bb7e58055549e212a65b7c193cd8183f00953bd85d7b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1576.8985015063768,
+        2025.397256088257,
+        3628.1299750624894
+      ],
+      "lookAt": [
+        0,
+        -313.80274391174316,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3232.6532362860935,
+        546.1972560882568,
+        2783.0372642005796
+      ],
+      "lookAt": [
+        0,
+        -313.80274391174316,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -158.93584291837175,
+        4570.997256088257,
+        984.8579378955254
+      ],
+      "lookAt": [
+        0,
+        -313.80274391174316,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -690.8300170898438,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        -313.80274391174316,
+        0
+      ]
+    },
+    "cameraYaw": -0.86
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.japanese_folk_crafts_museum",
+  "kind": "static-structure",
+  "title": "Japanese Folk Crafts Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.japanese_folk_crafts_museum",
+        "output": "assets/places/xn/xn7/japanese_folk_crafts_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72d6a61b232901d1602b1f07471f0d45d790f5b3d36267cbd54daf1ba4a1049f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "japanese_folk_crafts_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

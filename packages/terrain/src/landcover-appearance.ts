@@ -111,10 +111,13 @@ export function woodsOverParks(
 /**
  * Broad uses under smaller physical cover, independent of vector source order. Imagery-classified
  * cover (`evidence: 'classified'`) lies under everything mapped, whatever its class: a mapped
- * residential street in a classified forest is the street's ground, not the forest's. A land-cover
- * grid's classes keep the order they come in, each holding the ones after it: a host may divide its
- * farmland into fields, which are smaller than the wood standing among them and still lie under it.
- * A park lies under the woods mapped on its ground whatever their sizes (`woodsOverParks`).
+ * residential street in a classified forest is the street's ground, not the forest's. Cover the
+ * host reviewed (`evidence: 'reviewed'`) lies over everything mapped: a tile's edge can leave a
+ * mapped outline a smaller piece than the patch laid over it, which must not turn the two around.
+ * A land-cover grid's classes keep the order they come in, each holding the ones after it: a host
+ * may divide its farmland into fields, which are smaller than the wood standing among them and still
+ * lie under it. A park lies under the woods mapped on its ground whatever their sizes
+ * (`woodsOverParks`).
  */
 export function orderLandcover(
   features: readonly TerrainLandcoverFeature[],
@@ -131,14 +134,16 @@ export function orderLandcover(
             : feature.class === TERRAIN_RIVERBANK_CLASS
               ? 5
               : feature.class === TERRAIN_VERGE_CLASS
-                ? 6
+                ? 7
                 : feature.evidence === 'classified'
                   ? seen
                     ? 2
                     : 1
-                  : USES.has(landcoverAppearance(feature))
-                    ? 3
-                    : 4,
+                  : feature.evidence === 'reviewed'
+                    ? 6
+                    : USES.has(landcoverAppearance(feature))
+                      ? 3
+                      : 4,
         area: seen ? 0 : feature.polygons.reduce((sum, polygon) => sum + polygonArea(polygon), 0),
       };
     })

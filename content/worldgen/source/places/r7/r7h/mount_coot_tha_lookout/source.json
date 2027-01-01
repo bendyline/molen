@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_coot_tha_lookout",
+  "kind": "static-structure",
+  "title": "Mount Coot-tha Lookout",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_coot_tha_lookout",
+        "output": "assets/places/r7/r7h/mount_coot_tha_lookout/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e22bb0d336b7fbcab9635b43cc0dcd41ebf239102a26a8959168fea9fe545d06"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_coot_tha_lookout",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

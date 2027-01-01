@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_concho",
+  "kind": "static-structure",
+  "title": "Fort Concho",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_concho",
+        "output": "assets/places/9v/9v8/fort_concho/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eaa5e91ce385d90832d24932fb132f0d142ac627952ca028e5e3976f399dc9cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_concho",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

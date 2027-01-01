@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.long_ravine_trestle",
+  "kind": "static-structure",
+  "title": "Long Ravine Trestle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.long_ravine_trestle",
+        "output": "assets/places/9q/9qc/long_ravine_trestle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c83a45598de67bb1dca1fe3ed891f62a627e9074fe67ede326795997113d89f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "long_ravine_trestle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

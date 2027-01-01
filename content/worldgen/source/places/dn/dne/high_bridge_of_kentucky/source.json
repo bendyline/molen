@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.high_bridge_of_kentucky",
+  "kind": "static-structure",
+  "title": "High Bridge of Kentucky",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.high_bridge_of_kentucky",
+        "output": "assets/places/dn/dne/high_bridge_of_kentucky/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d447c535a55fa03f84e1da5a6d62d014e06a3f0613ef6c63401d08ed2004edd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "high_bridge_of_kentucky",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

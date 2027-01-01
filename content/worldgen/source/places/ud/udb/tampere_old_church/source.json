@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tampere_old_church",
+  "kind": "static-structure",
+  "title": "Tampere Old Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tampere_old_church",
+        "output": "assets/places/ud/udb/tampere_old_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f741c18029acdc9c726c44ed5fa4a0f70edbc9008aa9e7a5873225acaddf47d3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tampere_old_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brooklyn_army_terminal",
+  "kind": "static-structure",
+  "title": "Brooklyn Army Terminal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brooklyn_army_terminal",
+        "output": "assets/places/dr/dr5/brooklyn_army_terminal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f41576cd4ab2a89396e78fb801a54021d826a8912e21b53577ec8a5f2d10e3ba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brooklyn_army_terminal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

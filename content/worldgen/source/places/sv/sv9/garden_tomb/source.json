@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.garden_tomb",
+  "kind": "static-structure",
+  "title": "Garden Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.garden_tomb",
+        "output": "assets/places/sv/sv9/garden_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b39cf54941bba0f0b659a0c015438bc326bf97e79c628ff84429659950d4c56c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "garden_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

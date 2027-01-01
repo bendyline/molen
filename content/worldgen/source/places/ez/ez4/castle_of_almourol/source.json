@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_almourol",
+  "kind": "static-structure",
+  "title": "Castle of Almourol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_almourol",
+        "output": "assets/places/ez/ez4/castle_of_almourol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:526c55d17d40546ee253d0832b8d53caa573d486f90385fda0ef95cf59d3bdb4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_almourol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

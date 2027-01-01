@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holy_archangels_church_thiseio",
+  "kind": "static-structure",
+  "title": "Holy Archangels Church, Thiseio",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holy_archangels_church_thiseio",
+        "output": "assets/places/sw/swb/holy_archangels_church_thiseio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:22c9fb32d96a6071d74e745a8e98406d59aa1ee67ddfc9549099a27cc952e190"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holy_archangels_church_thiseio",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_man_house",
+  "kind": "static-structure",
+  "title": "Old Man House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_man_house",
+        "output": "assets/places/c2/c22/old_man_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6eb102fd13c7076db795ff2108b40fd0a34b0443cea0881b46a9601a1930d082"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_man_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

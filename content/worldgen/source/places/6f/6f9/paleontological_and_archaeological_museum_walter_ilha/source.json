@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paleontological_and_archaeological_museum_walter_ilha",
+  "kind": "static-structure",
+  "title": "Paleontological and Archaeological Museum Walter Ilha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paleontological_and_archaeological_museum_walter_ilha",
+        "output": "assets/places/6f/6f9/paleontological_and_archaeological_museum_walter_ilha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cab45a3d96fbb73fde6979e873d3a5fd5368235f4f0bec33a60ba17d805fcdc5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paleontological_and_archaeological_museum_walter_ilha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

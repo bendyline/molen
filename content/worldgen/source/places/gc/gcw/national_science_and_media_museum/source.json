@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_science_and_media_museum",
+  "kind": "static-structure",
+  "title": "National Science and Media Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_science_and_media_museum",
+        "output": "assets/places/gc/gcw/national_science_and_media_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:be40e7e0feb8a2286eb9a09b2f9eb88e6e669a19f0c5dda10a8305c71ea0791b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_science_and_media_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

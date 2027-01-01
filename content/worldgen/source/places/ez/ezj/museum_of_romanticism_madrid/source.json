@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_romanticism_madrid",
+  "kind": "static-structure",
+  "title": "Museum of Romanticism (Madrid)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_romanticism_madrid",
+        "output": "assets/places/ez/ezj/museum_of_romanticism_madrid/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba9194d17d31bc8a5c2e4dbf03b22ed05c14be5eb0bf331391a84fcc2891c2bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_romanticism_madrid",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

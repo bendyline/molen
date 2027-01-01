@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.negros_museum",
+  "kind": "static-structure",
+  "title": "Negros Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.negros_museum",
+        "output": "assets/places/w9/w9z/negros_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21e3631ad0365390442deaec358cea956a9a887cc455956a11ea0687bc986364"
+      }
+    ],
+    "generators": [
+      {
+        "id": "negros_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

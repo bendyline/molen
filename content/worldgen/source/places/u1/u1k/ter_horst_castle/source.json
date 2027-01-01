@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ter_horst_castle",
+  "kind": "static-structure",
+  "title": "Ter Horst Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ter_horst_castle",
+        "output": "assets/places/u1/u1k/ter_horst_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fa52c2b0d4a714701318ae119adfcef75c10ca60dc67d70f2f90c9d77f1bd011"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ter_horst_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

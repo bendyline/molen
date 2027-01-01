@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holy_trinity_orthodox_cathedral_lutsk",
+  "kind": "static-structure",
+  "title": "Holy Trinity Orthodox Cathedral, Lutsk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holy_trinity_orthodox_cathedral_lutsk",
+        "output": "assets/places/u9/u94/holy_trinity_orthodox_cathedral_lutsk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:405cd2bdfcf45f64d248aa6d9aae8f6dfd1a90cfd9b033dd835d05dd09c3efc1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holy_trinity_orthodox_cathedral_lutsk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

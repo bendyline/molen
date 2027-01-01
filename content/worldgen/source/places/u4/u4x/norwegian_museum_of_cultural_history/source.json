@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.norwegian_museum_of_cultural_history",
+  "kind": "static-structure",
+  "title": "Norwegian Museum of Cultural History",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.norwegian_museum_of_cultural_history",
+        "output": "assets/places/u4/u4x/norwegian_museum_of_cultural_history/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe16d15983101100db4a8667921f844b7bea6ddd9f21f4a52a993fe4bb6951c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "norwegian_museum_of_cultural_history",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

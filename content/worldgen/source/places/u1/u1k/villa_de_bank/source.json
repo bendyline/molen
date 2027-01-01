@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_de_bank",
+  "kind": "static-structure",
+  "title": "Villa de Bank",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_de_bank",
+        "output": "assets/places/u1/u1k/villa_de_bank/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c4b166910b9e324b511163f7421897a5e41ed78da7af3a4cea3c489777b6205"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_de_bank",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

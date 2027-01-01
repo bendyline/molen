@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gaoliang_bridge",
+  "kind": "static-structure",
+  "title": "Gaoliang Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gaoliang_bridge",
+        "output": "assets/places/wx/wx4/gaoliang_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a78a5cbf1a8629ff76a9bd36cd938d1968ef34cbdffbbcbea462ba023a19aaad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gaoliang_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

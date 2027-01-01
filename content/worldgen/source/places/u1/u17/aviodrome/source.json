@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aviodrome",
+  "kind": "static-structure",
+  "title": "Aviodrome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aviodrome",
+        "output": "assets/places/u1/u17/aviodrome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a72e6ea095cb4c07e7e2103bf540269e50dbec86f12e3c81d4abaf065140c274"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aviodrome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

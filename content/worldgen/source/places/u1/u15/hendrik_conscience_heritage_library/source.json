@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hendrik_conscience_heritage_library",
+  "kind": "static-structure",
+  "title": "Hendrik Conscience Heritage Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hendrik_conscience_heritage_library",
+        "output": "assets/places/u1/u15/hendrik_conscience_heritage_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8b459a7a63442bbc22aef86af5f63499db9b5cafe2b526a3e0e35b298abb88e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hendrik_conscience_heritage_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

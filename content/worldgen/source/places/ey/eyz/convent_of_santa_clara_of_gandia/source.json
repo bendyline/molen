@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.convent_of_santa_clara_of_gandia",
+  "kind": "static-structure",
+  "title": "Convent of Santa Clara of Gandia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.convent_of_santa_clara_of_gandia",
+        "output": "assets/places/ey/eyz/convent_of_santa_clara_of_gandia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b6228677166021cf9cc2532f08973ffb53d09c257eae0e18a3597fa65e84e591"
+      }
+    ],
+    "generators": [
+      {
+        "id": "convent_of_santa_clara_of_gandia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lake_assal_djibouti",
+  "kind": "static-structure",
+  "title": "Lake Assal (Djibouti)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lake_assal_djibouti",
+        "output": "assets/places/sf/sfn/lake_assal_djibouti/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74bc77da021432fd1fae2c415e6a5b7c71b48ea794c687fd011d3c7f61c6b02a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lake_assal_djibouti",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

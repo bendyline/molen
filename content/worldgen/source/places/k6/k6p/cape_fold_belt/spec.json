@@ -1,0 +1,168 @@
+{
+  "id": "cape_fold_belt",
+  "title": "Cape Fold Belt",
+  "assetId": "molen.worldgen.structure.cape_fold_belt",
+  "quallaRank": 503,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.91,
+    "latitude": -33.37
+  },
+  "visualBrief": "A section of the Cape Fold Belt showing repeated ridges and valleys in the Swartberg.",
+  "referencePages": [
+    "https://qualla.com/a/cape-fold-belt-wp",
+    "https://qualla.com/cape-fold-belt/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1148/1225.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1149/1225.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9189/9804.png",
+    "https://commons.wikimedia.org/wiki/File:SwartbergPICT3193.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/k6/k6p/cape_fold_belt/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The 16.1 km excerpt is centred on the Swartberg west of the pass to keep the landmarks distinct. Rock tones and gullies are interpretive.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8050,
+      -1112,
+      -5550
+    ],
+    "max": [
+      8050,
+      449.0140686035156,
+      5550
+    ]
+  },
+  "size": [
+    16100,
+    1561.0140686035156,
+    11100
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:fefab7a6d51b98b706b363a4cc308c79cfe26db201ca608e99e45c50b27ec4d7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9677.554043651155,
+        8684.507034301758,
+        15784.491525931746
+      ],
+      "lookAt": [
+        0,
+        -331.4929656982422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1993.0743299372778,
+        3693.507034301758,
+        19864.263155610504
+      ],
+      "lookAt": [
+        0,
+        -331.4929656982422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3349.3355884098714,
+        22530.507034301758,
+        3252.923625941915
+      ],
+      "lookAt": [
+        0,
+        -331.4929656982422,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1112,
+    "scale": 77,
+    "focus": {
+      "center": [
+        0,
+        -331.4929656982422,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

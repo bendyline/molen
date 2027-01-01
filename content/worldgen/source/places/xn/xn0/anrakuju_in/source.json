@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anrakuju_in",
+  "kind": "static-structure",
+  "title": "Anrakuju-in",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anrakuju_in",
+        "output": "assets/places/xn/xn0/anrakuju_in/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dd5d8a60073170d945153d3e11695ff0c78391ff4f990f632b34e0449d775af7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anrakuju_in",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

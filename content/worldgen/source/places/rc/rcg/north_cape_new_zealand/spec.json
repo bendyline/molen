@@ -1,0 +1,203 @@
+{
+  "id": "north_cape_new_zealand",
+  "title": "North Cape (New Zealand)",
+  "assetId": "molen.worldgen.structure.north_cape_new_zealand",
+  "quallaRank": 1402,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 173.05164,
+    "latitude": -34.415956111111115
+  },
+  "visualBrief": "North Cape and the outlying tip of Otou. Coastline of wave-cut headlands, shoals and coves under low green scrub.",
+  "referencePages": [
+    "https://qualla.com/a/north-cape-new-zealand-wp",
+    "https://www.openstreetmap.org/#map=15/-34.415956111111115/173.05164",
+    "https://qualla.com/north-cape-new-zealand/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/8033/4930.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/8034/4930.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/8033/4931.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/8034/4931.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16067/9861.png",
+    "https://commons.wikimedia.org/wiki/File:North_Cape_Murimotu_Island_Otou_New_Zealand_Aotearoa.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.05,
+    "module": "content/worldgen/source/places/rc/rcg/north_cape_new_zealand/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shore and inland relief sampled on one lattice. Heights along the waterline, shoal colours and erosion between controls are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1680,
+      -7,
+      -1735
+    ],
+    "max": [
+      1680,
+      205.54640197753906,
+      1735
+    ]
+  },
+  "size": [
+    3360,
+    212.54640197753906,
+    3470
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:e7f1c77bde25ed9e3de414efb278fb796057b933b51a48ba54604a8373101179"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2782.4868145262817,
+        1660.7732009887695,
+        -2860.394619101949
+      ],
+      "lookAt": [
+        0,
+        99.27320098876953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4043.1065441732158,
+        966.7732009887695,
+        -1472.2015189720855
+      ],
+      "lookAt": [
+        0,
+        99.27320098876953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        501.40069075903307,
+        5026.673200988769,
+        -872.488989790911
+      ],
+      "lookAt": [
+        0,
+        99.27320098876953,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        99.27320098876953,
+        0
+      ]
+    },
+    "cameraYaw": 1.9200000000000002
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.entrepotdoksluis",
+  "kind": "static-structure",
+  "title": "Entrepotdoksluis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.entrepotdoksluis",
+        "output": "assets/places/u1/u17/entrepotdoksluis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36c6fab11b90b00b84ad5f3f049c601e9268a9f58271f4198e7bc8ca9bdff859"
+      }
+    ],
+    "generators": [
+      {
+        "id": "entrepotdoksluis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

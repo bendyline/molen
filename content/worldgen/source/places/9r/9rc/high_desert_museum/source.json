@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.high_desert_museum",
+  "kind": "static-structure",
+  "title": "High Desert Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.high_desert_museum",
+        "output": "assets/places/9r/9rc/high_desert_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:334664fbd8a2b175eb7c477868120cb6652c6885f2fc43ffbebc0d43e1c4a4e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "high_desert_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

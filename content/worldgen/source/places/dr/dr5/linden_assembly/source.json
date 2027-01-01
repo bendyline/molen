@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.linden_assembly",
+  "kind": "static-structure",
+  "title": "Linden Assembly",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.linden_assembly",
+        "output": "assets/places/dr/dr5/linden_assembly/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68a3715a251c2ec26c9b464a1a723e829bb4f33fc9302864b721f7507b2e2c14"
+      }
+    ],
+    "generators": [
+      {
+        "id": "linden_assembly",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

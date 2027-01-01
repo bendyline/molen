@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isturitz_and_oxocelhaya_caves",
+  "kind": "static-structure",
+  "title": "Isturitz and Oxocelhaya Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isturitz_and_oxocelhaya_caves",
+        "output": "assets/places/ez/ezx/isturitz_and_oxocelhaya_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02f42c6cde95bb8447944564e0d4cddeb94dc0761200519973f7604d99ce85c2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isturitz_and_oxocelhaya_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

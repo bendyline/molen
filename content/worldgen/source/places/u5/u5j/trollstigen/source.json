@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trollstigen",
+  "kind": "static-structure",
+  "title": "Trollstigen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trollstigen",
+        "output": "assets/places/u5/u5j/trollstigen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef9bf34980b8180097df5359c50ceac35f048a70af9d7931f90fc570f04fea8e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trollstigen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

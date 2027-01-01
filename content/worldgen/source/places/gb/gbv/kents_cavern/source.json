@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kents_cavern",
+  "kind": "static-structure",
+  "title": "Kents Cavern",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kents_cavern",
+        "output": "assets/places/gb/gbv/kents_cavern/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:65d4ba4771ee3ec2695b77b5416947c99d3452b94b85465237053a771c4ba0fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kents_cavern",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

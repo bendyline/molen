@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grote_or_jacobijnerkerk",
+  "kind": "static-structure",
+  "title": "Grote or Jacobijnerkerk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grote_or_jacobijnerkerk",
+        "output": "assets/places/u1/u1k/grote_or_jacobijnerkerk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad1e4900a7bdd2143e0bc13e21a119395aa0ace7ed30f94a9352d573abc46055"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grote_or_jacobijnerkerk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

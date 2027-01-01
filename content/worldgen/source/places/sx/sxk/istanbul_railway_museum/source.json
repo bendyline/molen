@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.istanbul_railway_museum",
+  "kind": "static-structure",
+  "title": "Istanbul Railway Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.istanbul_railway_museum",
+        "output": "assets/places/sx/sxk/istanbul_railway_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d9467a208e815676fb2fa6e4de8188c95ffa619924f1aadf5a9b33cd3c57225"
+      }
+    ],
+    "generators": [
+      {
+        "id": "istanbul_railway_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

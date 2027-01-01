@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kanlaon",
+  "kind": "static-structure",
+  "title": "Kanlaon Volcano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kanlaon",
+        "output": "assets/places/w9/w9z/kanlaon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c14dd17bcabb91459b6726d7b9471383f296a887432efb163948acb4f3e50281"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kanlaon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

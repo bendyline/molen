@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.art_museum_of_south_texas",
+  "kind": "static-structure",
+  "title": "Art Museum of South Texas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.art_museum_of_south_texas",
+        "output": "assets/places/9u/9uf/art_museum_of_south_texas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:92b12d0dccfbba2c0e3f4636683b3ef3de39b9e9c08335215021072f0e9084d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "art_museum_of_south_texas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

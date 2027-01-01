@@ -1,0 +1,172 @@
+{
+  "id": "mu_gia_pass",
+  "title": "Mụ Giạ Pass",
+  "assetId": "molen.worldgen.structure.mu_gia_pass",
+  "quallaRank": 4086,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.767505,
+    "latitude": 17.676409
+  },
+  "visualBrief": "Mụ Giạ Pass. A brightly exposed road switchbacks north to a clearing within almost uninterrupted forest. A dark wall of forest rises beyond the broad pale road crossing.",
+  "referencePages": [
+    "https://qualla.com/a/mu-gia-pass-wp",
+    "https://qualla.com/mu-gia-pass/",
+    "https://commons.wikimedia.org/wiki/File:Cong_Troi.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=105.7449242,17.6548943,105.7900858,17.6979237",
+    "https://www.openstreetmap.org/#map=14/17.676409/105.767505",
+    "https://www.openstreetmap.org/way/663908008",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6502/3686.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6502/3687.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6503/3686.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6503/3687.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13005/7374.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.49,
+    "module": "content/worldgen/source/places/w7/w75/mu_gia_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4790 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2395,
+      -150.7100067138672,
+      -2395
+    ],
+    "max": [
+      2395,
+      700.59423828125,
+      2395
+    ]
+  },
+  "size": [
+    4790,
+    851.3042449951172,
+    4790
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:b22525e8a5669e4764cfffcaba06b484cd14d2a0e5f1be514846a24d76bdd224"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2043.2154057614148,
+        3532.1421157836917,
+        5115.549145073206
+      ],
+      "lookAt": [
+        0,
+        274.9421157836914,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -415.4325360460096,
+        1472.4421157836914,
+        5925.05392110438
+      ],
+      "lookAt": [
+        0,
+        274.9421157836914,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        818.3809832576065,
+        7076.742115783691,
+        1122.43101179641
+      ],
+      "lookAt": [
+        0,
+        274.9421157836914,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -150.7100067138672,
+    "scale": 34,
+    "focus": {
+      "center": [
+        0,
+        274.9421157836914,
+        0
+      ]
+    },
+    "cameraYaw": -0.07
+  }
+}

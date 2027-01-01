@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.emperors_yan_and_huang",
+  "kind": "static-structure",
+  "title": "Emperors Yan and Huang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.emperors_yan_and_huang",
+        "output": "assets/places/ww/ww0/emperors_yan_and_huang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e254f8b807174c51cbe6be55cb3216001c3c65698d697082a4bd68b0e09a4891"
+      }
+    ],
+    "generators": [
+      {
+        "id": "emperors_yan_and_huang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "porcupine_gorge",
+  "title": "Porcupine Gorge",
+  "assetId": "molen.worldgen.structure.porcupine_gorge",
+  "quallaRank": 2224,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 144.42857222222221,
+    "latitude": -20.41104722222222
+  },
+  "visualBrief": "Porcupine Gorge. A deeply cut gorge running along the eastern sandstone plateau margin.",
+  "referencePages": [
+    "https://qualla.com/a/porcupine-gorge-wp",
+    "https://www.openstreetmap.org/#map=15/-20.41104722222222/144.42857222222221",
+    "https://qualla.com/porcupine-gorge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7382/4570.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7383/4570.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7382/4571.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7383/4571.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14765/9141.png",
+    "https://commons.wikimedia.org/wiki/File:Coal_seams_Betts_Creek_Beds_QLD.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.89,
+    "module": "content/worldgen/source/places/rh/rhq/porcupine_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.62
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel width, erosion, geology and ground cover interpolated from the terrain controls. The channel is wider at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2060,
+      -161,
+      -2215
+    ],
+    "max": [
+      2060,
+      51.07448196411133,
+      2215
+    ]
+  },
+  "size": [
+    4120,
+    212.07448196411133,
+    4430
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:38add8b04c16766cc7423f5c538a972177c59d5efc6b512e0464f55e61b5b248"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4850.424245232883,
+        2868.837240982056,
+        1557.984239733195
+      ],
+      "lookAt": [
+        0,
+        -54.962759017944336,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3978.6543062500673,
+        1052.5372409820557,
+        3787.5527918905364
+      ],
+      "lookAt": [
+        0,
+        -54.962759017944336,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1282.3264814176,
+        6235.637240982055,
+        78.05693470254506
+      ],
+      "lookAt": [
+        0,
+        -54.962759017944336,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -161,
+    "scale": 31,
+    "focus": {
+      "center": [
+        0,
+        -54.962759017944336,
+        0
+      ]
+    },
+    "cameraYaw": 0.81
+  }
+}

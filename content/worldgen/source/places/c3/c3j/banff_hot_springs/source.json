@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.banff_hot_springs",
+  "kind": "static-structure",
+  "title": "Cave and Basin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.banff_hot_springs",
+        "output": "assets/places/c3/c3j/banff_hot_springs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a30f5af558f85f85cb2b9f38fc02c5bf31d1d2480e31a178c26f4823534e1080"
+      }
+    ],
+    "generators": [
+      {
+        "id": "banff_hot_springs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maesa_tompaso_racecourse",
+  "kind": "static-structure",
+  "title": "Maesa Tompaso Racecourse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maesa_tompaso_racecourse",
+        "output": "assets/places/wb/wb0/maesa_tompaso_racecourse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ea3889cb438dd4deacf0e729e11c71066a8bb0d163098ec12501c147d5697dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maesa_tompaso_racecourse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

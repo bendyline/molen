@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kharkiv_choral_synagogue",
+  "kind": "static-structure",
+  "title": "Kharkiv Choral Synagogue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kharkiv_choral_synagogue",
+        "output": "assets/places/ub/ubc/kharkiv_choral_synagogue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5810ea479678fc8e0ec069942bc84fcc45d2d693796adee74f66714d6f032d3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kharkiv_choral_synagogue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

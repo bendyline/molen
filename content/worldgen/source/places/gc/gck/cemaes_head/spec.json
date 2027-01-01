@@ -1,0 +1,171 @@
+{
+  "id": "cemaes_head",
+  "title": "Cemaes Head",
+  "assetId": "molen.worldgen.structure.cemaes_head",
+  "quallaRank": 4249,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.72947,
+    "latitude": 52.11477
+  },
+  "visualBrief": "Cemaes Head. The green wedge has a steep dark east side and broken western projections. Heather and exposed paths descend toward a high narrow rim.",
+  "referencePages": [
+    "https://qualla.com/a/cemaes-head-wp",
+    "https://qualla.com/cemaes-head/",
+    "https://commons.wikimedia.org/wiki/File:Coast_Path_approaching_Cemaes_Head_-_geograph.org.uk_-_1742463.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.7426357,52.1066852,-4.7163043,52.1228548",
+    "https://www.openstreetmap.org/#map=15/52.114770/-4.729470",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7976/5402.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7976/5403.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7977/5402.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7977/5403.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gck/cemaes_head/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1800 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 16 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -900,
+      -112.13999938964844,
+      -900
+    ],
+    "max": [
+      900,
+      65.56666564941406,
+      900
+    ]
+  },
+  "size": [
+    1800,
+    177.7066650390625,
+    1800
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:04c59628f34962d51f55746d3cc27ea28760f0406710920ba3089d1c02016c23"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1515.7190891426203,
+        1200.7133331298828,
+        -1409.7856726498055
+      ],
+      "lookAt": [
+        0,
+        -23.286666870117188,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -810.4388589597037,
+        426.7133331298828,
+        -2079.666525164093
+      ],
+      "lookAt": [
+        0,
+        -23.286666870117188,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -458.2972408855187,
+        2532.713333129883,
+        -249.89525605085169
+      ],
+      "lookAt": [
+        0,
+        -23.286666870117188,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -112.13999938964844,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        -23.286666870117188,
+        0
+      ]
+    },
+    "cameraYaw": -2.77
+  }
+}

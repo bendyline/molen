@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gansen_ji",
+  "kind": "static-structure",
+  "title": "Gansen-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gansen_ji",
+        "output": "assets/places/xn/xn0/gansen_ji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea26ff4dd8d92bb5b4eb71e36bb6e64109e2894ea5131120072c393c832743e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gansen_ji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

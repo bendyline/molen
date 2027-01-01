@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lake_hodges_bridge",
+  "kind": "static-structure",
+  "title": "Lake Hodges Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lake_hodges_bridge",
+        "output": "assets/places/9m/9mu/lake_hodges_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e7f770714f5d7ae60d1b06f7b914e6fe6537a30038772b7f0e928412c5e450d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lake_hodges_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

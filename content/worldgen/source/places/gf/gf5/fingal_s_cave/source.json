@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fingal_s_cave",
+  "kind": "static-structure",
+  "title": "Fingal's Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fingal_s_cave",
+        "output": "assets/places/gf/gf5/fingal_s_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:62aabbff96a71506d8394afaeaf32547699d9e40017c56473362303bb9b58fb9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fingal_s_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

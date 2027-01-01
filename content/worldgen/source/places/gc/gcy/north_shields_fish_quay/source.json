@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.north_shields_fish_quay",
+  "kind": "static-structure",
+  "title": "North Shields Fish Quay",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.north_shields_fish_quay",
+        "output": "assets/places/gc/gcy/north_shields_fish_quay/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c05020f14c561a9624697d5775fc901daa6858bf28c188ad14404f1e3ebbf0f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "north_shields_fish_quay",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

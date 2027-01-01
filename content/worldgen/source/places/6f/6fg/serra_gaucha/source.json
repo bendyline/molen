@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.serra_gaucha",
+  "kind": "static-structure",
+  "title": "Serra Gaúcha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.serra_gaucha",
+        "output": "assets/places/6f/6fg/serra_gaucha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bc818548b966dec9d0ac5d68a1374b188d47547f28727cbde11b4249d094e3aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "serra_gaucha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

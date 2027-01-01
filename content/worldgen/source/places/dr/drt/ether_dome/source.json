@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ether_dome",
+  "kind": "static-structure",
+  "title": "Ether Dome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ether_dome",
+        "output": "assets/places/dr/drt/ether_dome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b2ec8507053fe13271b941199ae677b0c0c0e5d8cba16c608b9f900e0e14c65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ether_dome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

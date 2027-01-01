@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_petroc_s_church_bodmin",
+  "kind": "static-structure",
+  "title": "St Petroc's Church, Bodmin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_petroc_s_church_bodmin",
+        "output": "assets/places/gb/gbu/st_petroc_s_church_bodmin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cbeed22ccd1259de62511e47ee43008584fa6512bc2b39bc4f519f425fa497e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_petroc_s_church_bodmin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

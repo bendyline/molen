@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.andrew_j_landrum_house",
+  "kind": "static-structure",
+  "title": "Andrew J. Landrum House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.andrew_j_landrum_house",
+        "output": "assets/places/9q/9q9/andrew_j_landrum_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5926b00bb2c9b8f348ebc55bb5fca8d8ee87db9386ab8d6d8048930f7bfd4b88"
+      }
+    ],
+    "generators": [
+      {
+        "id": "andrew_j_landrum_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

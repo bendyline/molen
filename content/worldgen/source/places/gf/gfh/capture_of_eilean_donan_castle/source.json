@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.capture_of_eilean_donan_castle",
+  "kind": "static-structure",
+  "title": "Capture of Eilean Donan Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.capture_of_eilean_donan_castle",
+        "output": "assets/places/gf/gfh/capture_of_eilean_donan_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:be7a993161867b18ade974e5be9925f97464970258d1cfddb8cffa3dbedd0e41"
+      }
+    ],
+    "generators": [
+      {
+        "id": "capture_of_eilean_donan_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

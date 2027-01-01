@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lagavulin_distillery",
+  "kind": "static-structure",
+  "title": "Lagavulin distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lagavulin_distillery",
+        "output": "assets/places/gc/gcg/lagavulin_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:16407ad18c3127cd1b0d2a1087956fb5b4002c88ff13b669d96f73ca7d2d70f0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lagavulin_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

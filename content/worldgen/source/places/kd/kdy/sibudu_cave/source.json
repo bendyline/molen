@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sibudu_cave",
+  "kind": "static-structure",
+  "title": "Sibudu Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sibudu_cave",
+        "output": "assets/places/kd/kdy/sibudu_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:024cee72d0b75f5837ccce71ee12ea5037a1e168ca7e5e84db430e889636b0c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sibudu_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

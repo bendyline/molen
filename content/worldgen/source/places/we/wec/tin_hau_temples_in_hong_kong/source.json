@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tin_hau_temples_in_hong_kong",
+  "kind": "static-structure",
+  "title": "Tin Hau Temples in Hong Kong",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tin_hau_temples_in_hong_kong",
+        "output": "assets/places/we/wec/tin_hau_temples_in_hong_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ba78c20ec3677d561769bbb7d98573bb711da4d46fc1728ad6d3ebbbe65bbe8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tin_hau_temples_in_hong_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

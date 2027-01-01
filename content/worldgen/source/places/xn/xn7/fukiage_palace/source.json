@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fukiage_palace",
+  "kind": "static-structure",
+  "title": "Fukiage Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fukiage_palace",
+        "output": "assets/places/xn/xn7/fukiage_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e64b7daa76a74a087574c2c17913a40d5d133b438466ba5e5c4524cd2fe76c5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fukiage_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

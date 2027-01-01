@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leeds_industrial_museum_at_armley_mills",
+  "kind": "static-structure",
+  "title": "Leeds Industrial Museum at Armley Mills",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leeds_industrial_museum_at_armley_mills",
+        "output": "assets/places/gc/gcw/leeds_industrial_museum_at_armley_mills/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:58e6d9fd23a62b73882064cfeff4edce2d395c82f2fc91ec6816781b58379472"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leeds_industrial_museum_at_armley_mills",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

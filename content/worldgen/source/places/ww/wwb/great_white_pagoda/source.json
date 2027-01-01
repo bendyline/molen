@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_white_pagoda",
+  "kind": "static-structure",
+  "title": "Great White Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_white_pagoda",
+        "output": "assets/places/ww/wwb/great_white_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0bed7c97212052c7c0cc57f176a9da531cdb8efae5bac052b7d414583e6dd4ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_white_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

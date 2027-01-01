@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gravina_museum_of_fine_arts",
+  "kind": "static-structure",
+  "title": "Gravina Museum of Fine Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gravina_museum_of_fine_arts",
+        "output": "assets/places/ey/eyz/gravina_museum_of_fine_arts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:12cee3a80ee12d674ce90a77c771f618689fe7c77d0b250c45a695ce8bed6182"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gravina_museum_of_fine_arts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

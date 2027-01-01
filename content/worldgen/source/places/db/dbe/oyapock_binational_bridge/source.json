@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oyapock_binational_bridge",
+  "kind": "static-structure",
+  "title": "Franco-Brazilian Binational Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oyapock_binational_bridge",
+        "output": "assets/places/db/dbe/oyapock_binational_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a12d0aabfcc71621aad90d43f2c1197ce8bd3a60bfef4ea4ca0594f08ac03d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oyapock_binational_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

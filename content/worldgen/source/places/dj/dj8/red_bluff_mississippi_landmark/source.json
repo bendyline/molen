@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.red_bluff_mississippi_landmark",
+  "kind": "static-structure",
+  "title": "Red Bluff",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.red_bluff_mississippi_landmark",
+        "output": "assets/places/dj/dj8/red_bluff_mississippi_landmark/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b4072b29e558825a25351b90b691297b8cdd2ed85baed48c90106eb20ce93a8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "red_bluff_mississippi_landmark",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

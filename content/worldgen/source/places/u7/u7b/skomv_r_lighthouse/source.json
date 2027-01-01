@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skomv_r_lighthouse",
+  "kind": "static-structure",
+  "title": "Skomvær Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skomv_r_lighthouse",
+        "output": "assets/places/u7/u7b/skomv_r_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0f648ee38026e7da287af012f2f528d0f5a8ab94137a4f97bedd13d1d423d0b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skomv_r_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

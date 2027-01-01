@@ -1,0 +1,170 @@
+{
+  "id": "grey_range",
+  "title": "Grey Range",
+  "assetId": "molen.worldgen.structure.grey_range",
+  "quallaRank": 4304,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 143.45039,
+    "latitude": -27.04422
+  },
+  "visualBrief": "Grey Range. Pale winding drainage cuts through red-orange folds. A low ridge of warm gravel and sparse silvery shrubs rises from a sandy plain.",
+  "referencePages": [
+    "https://qualla.com/a/grey-range-wp",
+    "https://qualla.com/grey-range/",
+    "https://commons.wikimedia.org/wiki/File:Acacia_woodland_Grey_Range_Bulloo_Developmental_Rd_06_September_1991_08-22-2015_64a.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=143.3939084,-27.0945257,143.5068716,-26.9939143",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3679/2367.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3679/2368.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3680/2367.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3680/2368.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14720/9471.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.48,
+    "module": "content/worldgen/source/places/r5/r5n/grey_range/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 11200 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5600,
+      -49.15999984741211,
+      -5600
+    ],
+    "max": [
+      5600,
+      46.7201042175293,
+      5600
+    ]
+  },
+  "size": [
+    11200,
+    95.8801040649414,
+    11200
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:22c5d9edbf2693439133a941ee070778687b867f76f065a7f7c3866824020700"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -5369.295935288234,
+        7614.7800521850595,
+        11707.478855812518
+      ],
+      "lookAt": [
+        0,
+        -1.2199478149414062,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -10704.021550148886,
+        2798.7800521850586,
+        8848.755090629882
+      ],
+      "lookAt": [
+        0,
+        -1.2199478149414062,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -581.4880544870769,
+        15902.780052185059,
+        3195.5243141758183
+      ],
+      "lookAt": [
+        0,
+        -1.2199478149414062,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -49.15999984741211,
+    "scale": 78,
+    "focus": {
+      "center": [
+        0,
+        -1.2199478149414062,
+        0
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holyhead_mail_pier_lighthouse",
+  "kind": "static-structure",
+  "title": "Holyhead Mail Pier Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holyhead_mail_pier_lighthouse",
+        "output": "assets/places/gc/gck/holyhead_mail_pier_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b78d867fb4c160c8e98ffe954ebe133ed009f7c3fc3dd6a4a9b33ff12d4f503b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holyhead_mail_pier_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

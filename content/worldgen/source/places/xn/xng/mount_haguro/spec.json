@@ -1,0 +1,169 @@
+{
+  "id": "mount_haguro",
+  "title": "Mount Haguro",
+  "assetId": "molen.worldgen.structure.mount_haguro",
+  "quallaRank": 2880,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.981875,
+    "latitude": 38.702578
+  },
+  "visualBrief": "Mount Haguro. The wooded upland is nearly continuous except for a narrow pale approach. The summit forest is dense, with tall dark trunks above an unbroken layer of green.",
+  "referencePages": [
+    "https://qualla.com/a/mount-haguro-wp",
+    "https://qualla.com/mount-haguro/",
+    "https://commons.wikimedia.org/wiki/File:Toriiinthemist_v3.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=139.9634575,38.6882050,140.0002925,38.7169510",
+    "https://www.openstreetmap.org/#map=14/38.702578/139.981875",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7280/3139.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7281/3139.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14562/6279.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xng/mount_haguro/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3200 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1600,
+      -341.4599914550781,
+      -1600
+    ],
+    "max": [
+      1600,
+      13.01193904876709,
+      1600
+    ]
+  },
+  "size": [
+    3200,
+    354.4719305038452,
+    3200
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:4bf8d897da9db306b646ade8a284246f756b8fb5843d41db3ac0328cdbb226ed"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1764.285982063467,
+        2011.7759737968445,
+        3229.503827756572
+      ],
+      "lookAt": [
+        0,
+        -164.22402620315552,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        198.31734366605156,
+        635.7759737968445,
+        3963.041033247226
+      ],
+      "lookAt": [
+        0,
+        -164.22402620315552,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        632.560769301654,
+        4379.7759737968445,
+        679.0072703149058
+      ],
+      "lookAt": [
+        0,
+        -164.22402620315552,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -341.4599914550781,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        -164.22402620315552,
+        0
+      ]
+    },
+    "cameraYaw": 0.04999999999999999
+  }
+}

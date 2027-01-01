@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.martin_murphy_house",
+  "kind": "static-structure",
+  "title": "Martin Murphy House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.martin_murphy_house",
+        "output": "assets/places/9q/9q9/martin_murphy_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:896c5653afd2edf494c6da0a2d9f2f27804c144d9bc5c675c4f400343e660449"
+      }
+    ],
+    "generators": [
+      {
+        "id": "martin_murphy_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

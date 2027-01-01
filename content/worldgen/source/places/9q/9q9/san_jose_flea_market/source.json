@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_jose_flea_market",
+  "kind": "static-structure",
+  "title": "San Jose Flea Market",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_jose_flea_market",
+        "output": "assets/places/9q/9q9/san_jose_flea_market/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d9ccdf1f9c604d6fd38d340097fb02d1d80180bbc8d6f3d872bec4074907832"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_jose_flea_market",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

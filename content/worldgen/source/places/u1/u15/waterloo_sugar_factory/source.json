@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.waterloo_sugar_factory",
+  "kind": "static-structure",
+  "title": "Waterloo Sugar Factory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.waterloo_sugar_factory",
+        "output": "assets/places/u1/u15/waterloo_sugar_factory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:27677b52bb5c53f04af62a82e2ae84cf4651766d830f2c11e1c55feec0155eab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "waterloo_sugar_factory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

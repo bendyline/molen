@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lake_crescent_lodge",
+  "kind": "static-structure",
+  "title": "Lake Crescent Lodge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lake_crescent_lodge",
+        "output": "assets/places/c0/c0x/lake_crescent_lodge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:29193279951ce6d6ca1497cfb95731d40d9acdf3589c75bea37af04a5e6ea266"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lake_crescent_lodge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

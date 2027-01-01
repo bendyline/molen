@@ -1,0 +1,171 @@
+{
+  "id": "aitana_mountain",
+  "title": "Aitana (mountain)",
+  "assetId": "molen.worldgen.structure.aitana_mountain",
+  "quallaRank": 2906,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.27472222,
+    "latitude": 38.66083333
+  },
+  "visualBrief": "Aitana (mountain). A long east-west spine separates open ochre uplands to the south from darker branching gullies. The crest has pale exposed rock above a steep, darker wooded band.",
+  "referencePages": [
+    "https://qualla.com/a/aitana-mountain-wp",
+    "https://qualla.com/aitana-mountain/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-0.3033102,38.6385102,-0.2461342,38.6831565",
+    "https://www.openstreetmap.org/#map=14/38.660833/-0.274722",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4089/3140.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4089/3141.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4090/3140.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4090/3141.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8179/6281.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.86,
+    "module": "content/worldgen/source/places/ey/eyz/aitana_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.57
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4970 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2485,
+      -538.6199951171875,
+      -2485
+    ],
+    "max": [
+      2485,
+      314.6156921386719,
+      2485
+    ]
+  },
+  "size": [
+    4970,
+    853.2356872558594,
+    4970
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:3d8e63d0017696b6c3f7e50c0f46e85bc48248cbc622aa32e37d44f506089bdf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -4405.158062347059,
+        3267.5978485107426,
+        3641.637364666985
+      ],
+      "lookAt": [
+        0,
+        -112.00215148925781,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5984.993223451814,
+        1130.4978485107422,
+        1469.680222101349
+      ],
+      "lookAt": [
+        0,
+        -112.00215148925781,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -849.134339622193,
+        6945.397848510742,
+        1164.6100477303044
+      ],
+      "lookAt": [
+        0,
+        -112.00215148925781,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -538.6199951171875,
+    "scale": 35,
+    "focus": {
+      "center": [
+        0,
+        -112.00215148925781,
+        0
+      ]
+    },
+    "cameraYaw": -1.33
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "id": "comox_glacier",
+  "title": "Comox Glacier",
+  "assetId": "molen.worldgen.structure.comox_glacier",
+  "quallaRank": 1622,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -125.353,
+    "latitude": 49.5494
+  },
+  "visualBrief": "Comox Glacier appears as a bright patch on a dark ridge in the Vancouver Island ranges.",
+  "referencePages": [
+    "https://qualla.com/a/comox-glacier-wp",
+    "https://qualla.com/comox-glacier/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/621/1396.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/622/1396.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/621/1397.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/622/1397.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2487/5588.png",
+    "https://commons.wikimedia.org/wiki/File:Comox_Glacier_on_a_February_Morning.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.14,
+    "module": "content/worldgen/source/places/c0/c0y/comox_glacier/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.1
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2810,
+      -1325,
+      -2475
+    ],
+    "max": [
+      2810,
+      168.18429565429688,
+      2475
+    ]
+  },
+  "size": [
+    5620,
+    1493.1842956542969,
+    4950
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:1664a6707601e9e268ba0f78c7481e51af2003907d1ee408a7f3b5bc37c4e4c6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6023.768612606183,
+        1557.1921478271483,
+        2341.9181671827414
+      ],
+      "lookAt": [
+        0,
+        -578.4078521728516,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4750.204190850611,
+        826.5921478271484,
+        5098.993389407883
+      ],
+      "lookAt": [
+        0,
+        -578.4078521728516,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1617.9236327930616,
+        7401.992147827148,
+        196.39541351493412
+      ],
+      "lookAt": [
+        0,
+        -578.4078521728516,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1325,
+    "scale": 39,
+    "focus": {
+      "center": [
+        0,
+        -578.4078521728516,
+        0
+      ]
+    },
+    "cameraYaw": 0.75
+  }
+}

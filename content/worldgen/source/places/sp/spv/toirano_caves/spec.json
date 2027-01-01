@@ -1,0 +1,224 @@
+{
+  "id": "toirano_caves",
+  "title": "Toirano Caves",
+  "assetId": "molen.worldgen.structure.toirano_caves",
+  "quallaRank": 3398,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 8.20198102,
+    "latitude": 44.13797571
+  },
+  "visualBrief": "Small stone entrance pavilion with a projecting shallow tiled roof, a notice board on the gable wall, and dark wood-framed sides at Toirano.",
+  "referencePages": [
+    "https://qualla.com/a/toirano-caves-wp",
+    "https://qualla.com/toirano-caves/",
+    "https://commons.wikimedia.org/wiki/File:Grotte_di_Toirano-piazzetta_di_ingresso.JPG",
+    "https://www.openstreetmap.org/way/201960932",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8565/5948.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 2.2,
+    "module": "content/worldgen/source/places/sp/spv/toirano_caves/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 1.01
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The entrance pavilion is separate from the larger building below. Heights, trim and unseen elevations inferred from the visible exterior."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.375,
+      -0.07000000029802322,
+      -3.9625000953674316
+    ],
+    "max": [
+      5.375,
+      4.791999816894531,
+      3.9625000953674316
+    ]
+  },
+  "size": [
+    10.75,
+    4.8619998171925545,
+    7.925000190734863
+  ],
+  "mesh": {
+    "triangles": 3728,
+    "vertices": 7500,
+    "materials": 3,
+    "bytes": 317148,
+    "sha256": "sha256:1e163ea15f21a2b5077cdd561db83d511fdb70b30a044367710a8e2daded0781"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -5.153565295031117,
+        6.983499908298254,
+        11.237089080355766
+      ],
+      "lookAt": [
+        0,
+        2.360999908298254,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -10.273949255723261,
+        5.048499908298254,
+        8.493224752167073
+      ],
+      "lookAt": [
+        0,
+        2.360999908298254,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -0.5581246951550068,
+        17.625999908298255,
+        3.0671327122669685
+      ],
+      "lookAt": [
+        0,
+        2.360999908298254,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.07000000029802322,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.360999908298254,
+        0
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

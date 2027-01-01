@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bundeswehr_military_history_museum",
+  "kind": "static-structure",
+  "title": "Bundeswehr Military History Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bundeswehr_military_history_museum",
+        "output": "assets/places/u3/u31/bundeswehr_military_history_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:da0904c56aea94afc7b7c6870296803c3e24b5ff73e829e7935410839e86a2ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bundeswehr_military_history_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

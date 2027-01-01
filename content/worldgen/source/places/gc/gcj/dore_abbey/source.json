@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dore_abbey",
+  "kind": "static-structure",
+  "title": "Dore Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dore_abbey",
+        "output": "assets/places/gc/gcj/dore_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6cb7710a00338113e555a7d25a5859ba49132b9db425326f5fbb967135a0842d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dore_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

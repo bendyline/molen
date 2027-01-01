@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.steinsdalsfossen",
+  "kind": "static-structure",
+  "title": "Steinsdalsfossen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.steinsdalsfossen",
+        "output": "assets/places/u4/u4s/steinsdalsfossen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:71b49b15a5c7f5f4cbada6575e3f66b4d4f080294bdc0125bbe19791a4f8b9d0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "steinsdalsfossen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

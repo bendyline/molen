@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_diplomatic_corps",
+  "kind": "static-structure",
+  "title": "Museum of Diplomatic Corps",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_diplomatic_corps",
+        "output": "assets/places/uf/ufs/museum_of_diplomatic_corps/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dfe11946cf2e6d0a3aab429be9d5552f4363d15a1a26ec98c025c9146acdb29d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_diplomatic_corps",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

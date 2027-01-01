@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.our_lady_of_the_sacred_heart_church_thursday_island",
+  "kind": "static-structure",
+  "title": "Our Lady of the Sacred Heart Church, Thursday Island",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.our_lady_of_the_sacred_heart_church_thursday_island",
+        "output": "assets/places/rn/rnj/our_lady_of_the_sacred_heart_church_thursday_island/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd29563348b41bcbd14c5fc3be161ee56a6c86d0f446addfdb080cb22560bc64"
+      }
+    ],
+    "generators": [
+      {
+        "id": "our_lady_of_the_sacred_heart_church_thursday_island",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

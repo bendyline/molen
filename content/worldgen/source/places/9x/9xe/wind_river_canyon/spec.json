@@ -1,0 +1,172 @@
+{
+  "id": "wind_river_canyon",
+  "title": "Wind River Canyon",
+  "assetId": "molen.worldgen.structure.wind_river_canyon",
+  "quallaRank": 5886,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -108.191514,
+    "latitude": 43.54805
+  },
+  "visualBrief": "Wind River Canyon. A winding river crosses deep brown transverse rock ribs within the narrow gorge. The riverine story includes pale terraces in the Thermopolis area. This model follows the incised channel farther south.",
+  "referencePages": [
+    "https://qualla.com/a/wind-river-canyon-wk",
+    "https://qualla.com/wind-river-canyon/",
+    "https://commons.wikimedia.org/wiki/File:Hot_Springs_SP,_Wyoming.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-108.2358227,43.5159352,-108.1472053,43.5801648",
+    "https://www.openstreetmap.org/#map=13/43.548050/-108.191514",
+    "https://www.openstreetmap.org/way/288743311",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/816/1496.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/816/1497.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/817/1496.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/817/1497.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3268/5986.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.13,
+    "module": "content/worldgen/source/places/9x/9xe/wind_river_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 7150 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3575,
+      -39.81999969482422,
+      -3575
+    ],
+    "max": [
+      3575,
+      641.5,
+      3575
+    ]
+  },
+  "size": [
+    7150,
+    681.3199996948242,
+    7150
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589324,
+    "sha256": "sha256:3df639f53998e7b58cc9155c374623ecd73408d8d68e77f42d28bda22f88f739"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2113.8448379332453,
+        5162.840000152588,
+        7946.141595211034
+      ],
+      "lookAt": [
+        0,
+        300.8400001525879,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5779.158213876944,
+        2088.340000152588,
+        6723.636392531846
+      ],
+      "lookAt": [
+        0,
+        300.8400001525879,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -20.734654418394594,
+        10453.840000152588,
+        2073.396325863955
+      ],
+      "lookAt": [
+        0,
+        300.8400001525879,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -39.81999969482422,
+    "scale": 50,
+    "focus": {
+      "center": [
+        0,
+        300.8400001525879,
+        0
+      ]
+    },
+    "cameraYaw": -0.71
+  }
+}

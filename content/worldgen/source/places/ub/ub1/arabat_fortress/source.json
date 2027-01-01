@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arabat_fortress",
+  "kind": "static-structure",
+  "title": "Arabat Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arabat_fortress",
+        "output": "assets/places/ub/ub1/arabat_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d494e54c43eec3819e8d82e75d454242b01cf655fa07e9c11df69cad13ee1006"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arabat_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

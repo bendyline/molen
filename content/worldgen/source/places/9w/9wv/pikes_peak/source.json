@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pikes_peak",
+  "kind": "static-structure",
+  "title": "Pikes Peak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pikes_peak",
+        "output": "assets/places/9w/9wv/pikes_peak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fecb403d049f5bf559bec893dbac5326b7a4b69145a31343e7a0f3bc9566294a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pikes_peak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

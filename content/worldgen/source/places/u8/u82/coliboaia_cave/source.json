@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.coliboaia_cave",
+  "kind": "static-structure",
+  "title": "Coliboaia Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.coliboaia_cave",
+        "output": "assets/places/u8/u82/coliboaia_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9c398f36f26b959e865d1b711d9ffdd3422c01c7de99d9f770d62385d9dabbb9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "coliboaia_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

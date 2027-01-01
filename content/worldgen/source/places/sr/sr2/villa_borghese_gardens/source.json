@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_borghese_gardens",
+  "kind": "static-structure",
+  "title": "Villa Borghese Gardens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_borghese_gardens",
+        "output": "assets/places/sr/sr2/villa_borghese_gardens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc2e88c5b6b9d83b191e024ae19a6299bdcf2e1dfd1741cd560950ee84534808"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_borghese_gardens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

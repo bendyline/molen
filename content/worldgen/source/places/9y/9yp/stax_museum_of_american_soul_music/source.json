@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stax_museum_of_american_soul_music",
+  "kind": "static-structure",
+  "title": "Stax Museum of American Soul Music",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stax_museum_of_american_soul_music",
+        "output": "assets/places/9y/9yp/stax_museum_of_american_soul_music/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe22113df6bad37f1b7e3d9729435deb78f981d345d74d19c6aa34c01c5f33ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stax_museum_of_american_soul_music",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

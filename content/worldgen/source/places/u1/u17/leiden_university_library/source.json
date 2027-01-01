@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leiden_university_library",
+  "kind": "static-structure",
+  "title": "Leiden University Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leiden_university_library",
+        "output": "assets/places/u1/u17/leiden_university_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5840ed641df4c674b07aef4cdf212f03dddff54807990a78b4a3e681d1d533db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leiden_university_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

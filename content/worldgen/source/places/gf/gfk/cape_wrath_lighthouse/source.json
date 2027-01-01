@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_wrath_lighthouse",
+  "kind": "static-structure",
+  "title": "Cape Wrath Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_wrath_lighthouse",
+        "output": "assets/places/gf/gfk/cape_wrath_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:016156885cba2a3534106dbd8716d4c9b34906a3c9204b26333e85d8a7a3eb15"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_wrath_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

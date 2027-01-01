@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ross_castle",
+  "kind": "static-structure",
+  "title": "Ross Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ross_castle",
+        "output": "assets/places/gc/gc3/ross_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cf80c76205cc3da93c1670001381f5a0bbf314e0d166843b2580be143873a41a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ross_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

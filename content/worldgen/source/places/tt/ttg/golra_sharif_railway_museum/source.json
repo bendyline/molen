@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.golra_sharif_railway_museum",
+  "kind": "static-structure",
+  "title": "Golra Sharif Railway Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.golra_sharif_railway_museum",
+        "output": "assets/places/tt/ttg/golra_sharif_railway_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:994ebcf4aa77c5bd2906831af597cf28144166b74cb080a483c8eafcb67f17cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "golra_sharif_railway_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

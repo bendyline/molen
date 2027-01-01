@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jameh_mosque_of_shushtar",
+  "kind": "static-structure",
+  "title": "Jameh Mosque of Shushtar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jameh_mosque_of_shushtar",
+        "output": "assets/places/tj/tjd/jameh_mosque_of_shushtar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc3cbacf09748ac25156c2dde2bdb12e3eec090bc8efd52a3d2370fd21db9de1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jameh_mosque_of_shushtar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

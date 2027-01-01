@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mary_s_church_lubeck",
+  "kind": "static-structure",
+  "title": "St. Mary's Church, Lübeck",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mary_s_church_lubeck",
+        "output": "assets/places/u1/u1x/st_mary_s_church_lubeck/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:98c2ca5a25e846f02c13334d5c95d176100575414a06c053a5c97b72f50f4925"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mary_s_church_lubeck",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

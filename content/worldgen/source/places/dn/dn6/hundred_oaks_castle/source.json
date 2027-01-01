@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hundred_oaks_castle",
+  "kind": "static-structure",
+  "title": "Hundred Oaks Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hundred_oaks_castle",
+        "output": "assets/places/dn/dn6/hundred_oaks_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a8d2ee2883cf1d9e519f34ebd265888460b9dd935c9f878613315b0fc68fe68"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hundred_oaks_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

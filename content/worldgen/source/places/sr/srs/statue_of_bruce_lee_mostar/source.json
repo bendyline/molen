@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.statue_of_bruce_lee_mostar",
+  "kind": "static-structure",
+  "title": "Statue of Bruce Lee, Mostar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.statue_of_bruce_lee_mostar",
+        "output": "assets/places/sr/srs/statue_of_bruce_lee_mostar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa27ad19cf31d1fcfad663bf1f7992ce661575cc0e96cc6c77488d636c7b78a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "statue_of_bruce_lee_mostar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

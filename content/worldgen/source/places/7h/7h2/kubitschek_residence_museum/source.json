@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kubitschek_residence_museum",
+  "kind": "static-structure",
+  "title": "Kubitschek Residence Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kubitschek_residence_museum",
+        "output": "assets/places/7h/7h2/kubitschek_residence_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:509af9c1285b794bb4a2ecd32b726d26fe27caf7e1be19c169c5197d4a83c89b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kubitschek_residence_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

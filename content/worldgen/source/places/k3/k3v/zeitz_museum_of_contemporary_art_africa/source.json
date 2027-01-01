@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zeitz_museum_of_contemporary_art_africa",
+  "kind": "static-structure",
+  "title": "Zeitz Museum of Contemporary Art Africa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zeitz_museum_of_contemporary_art_africa",
+        "output": "assets/places/k3/k3v/zeitz_museum_of_contemporary_art_africa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a6f78e31421b815840992aa5210479280bacac15f07315651d0f75ba784d9c74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zeitz_museum_of_contemporary_art_africa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

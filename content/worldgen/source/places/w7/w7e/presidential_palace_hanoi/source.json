@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.presidential_palace_hanoi",
+  "kind": "static-structure",
+  "title": "Presidential Palace, Hanoi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.presidential_palace_hanoi",
+        "output": "assets/places/w7/w7e/presidential_palace_hanoi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a08b8793f07afe60c03b20319ab7976a7787de0004582a0786679fec6487a116"
+      }
+    ],
+    "generators": [
+      {
+        "id": "presidential_palace_hanoi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.krueger_mansion",
+  "kind": "static-structure",
+  "title": "Krueger Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.krueger_mansion",
+        "output": "assets/places/dr/dr5/krueger_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:627544ffeff3ff0a78b7668fb1d3e0f62bc9ada1104169a501e6371d94f6f21f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "krueger_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.charles_brown_s_saw_mill",
+  "kind": "static-structure",
+  "title": "Charles Brown's saw mill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.charles_brown_s_saw_mill",
+        "output": "assets/places/9q/9q9/charles_brown_s_saw_mill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21ebc0d0d0d3f1ac2743101520984b10ae4a33bb279484f479410daac04d0189"
+      }
+    ],
+    "generators": [
+      {
+        "id": "charles_brown_s_saw_mill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

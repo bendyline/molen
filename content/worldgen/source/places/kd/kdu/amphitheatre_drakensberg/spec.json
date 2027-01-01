@@ -1,0 +1,170 @@
+{
+  "id": "amphitheatre_drakensberg",
+  "title": "Amphitheatre (Drakensberg)",
+  "assetId": "molen.worldgen.structure.amphitheatre_drakensberg",
+  "quallaRank": 3730,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.931,
+    "latitude": -28.7634
+  },
+  "visualBrief": "Amphitheatre (Drakensberg). The sharp shadow band highlights the escarpment east of Tugela Falls. A steep serrated amphitheatre rises above open green foothills.",
+  "referencePages": [
+    "https://qualla.com/a/amphitheatre-drakensberg-wp",
+    "https://qualla.com/amphitheatre-drakensberg/",
+    "https://commons.wikimedia.org/wiki/File:South_Africa_-_Drakensberg_(16261357780).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=28.9180881,-28.7747188,28.9439119,-28.7520812",
+    "https://www.openstreetmap.org/#map=15/-28.763400/28.931000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9508/9559.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9508/9560.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9509/9559.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9509/9560.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.65,
+    "module": "content/worldgen/source/places/kd/kdu/amphitheatre_drakensberg/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2520 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1260,
+      -887.8599853515625,
+      -1260
+    ],
+    "max": [
+      1260,
+      207.64756774902344,
+      1260
+    ]
+  },
+  "size": [
+    2520,
+    1095.507553100586,
+    2520
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:fd91d9aa0e6aadedbe6f5553666739675ab1d0c7a49081b2b29e42e8152c6946"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2122.0067247996685,
+        1373.4937911987306,
+        -1973.699941709728
+      ],
+      "lookAt": [
+        0,
+        -340.10620880126953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2985.9698758620793,
+        289.89379119873047,
+        -921.0640262458405
+      ],
+      "lookAt": [
+        0,
+        -340.10620880126953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        395.3424986515032,
+        3238.29379119873,
+        -614.632368786404
+      ],
+      "lookAt": [
+        0,
+        -340.10620880126953,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -887.8599853515625,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        -340.10620880126953,
+        0
+      ]
+    },
+    "cameraYaw": 1.8699999999999999
+  }
+}

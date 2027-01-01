@@ -1,0 +1,7 @@
+# The Navy's Tiffany Chapel
+
+St Peter's Chapel on Mare Island: a small shingled chapel with a steep gable over a large three-part window and a white cross, and beside it a square entrance tower with a tall pyramid cap of shingles.
+
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
+
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qc/st_peter_s_chapel_mare_island/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_peter_s_chapel_mare_island`.

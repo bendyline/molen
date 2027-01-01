@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.woodrow_wilson_boyhood_home",
+  "kind": "static-structure",
+  "title": "Woodrow Wilson Boyhood Home",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.woodrow_wilson_boyhood_home",
+        "output": "assets/places/dj/djv/woodrow_wilson_boyhood_home/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:29fa8967e7ca0ef7a0a34c2f85018db7bdf33d08babacb114166621f929c36a5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "woodrow_wilson_boyhood_home",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

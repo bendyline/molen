@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.de_huinsermolen",
+  "kind": "static-structure",
+  "title": "De Huinsermolen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.de_huinsermolen",
+        "output": "assets/places/u1/u1k/de_huinsermolen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8aff1f1a4278532d44b6da4d7964e3a369ac1f5b0aff31efb066359dd0390718"
+      }
+    ],
+    "generators": [
+      {
+        "id": "de_huinsermolen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

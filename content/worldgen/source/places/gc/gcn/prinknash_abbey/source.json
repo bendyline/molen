@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.prinknash_abbey",
+  "kind": "static-structure",
+  "title": "Prinknash Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.prinknash_abbey",
+        "output": "assets/places/gc/gcn/prinknash_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ab8f9ace6cb1e3f6a27d1690c4339fb0ac0c2271c802c3cfb3b46a630654b5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "prinknash_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

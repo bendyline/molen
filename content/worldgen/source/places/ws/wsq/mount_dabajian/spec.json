@@ -1,0 +1,168 @@
+{
+  "id": "mount_dabajian",
+  "title": "Mount Dabajian",
+  "assetId": "molen.worldgen.structure.mount_dabajian",
+  "quallaRank": 775,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.25805555556,
+    "latitude": 24.466111111111
+  },
+  "visualBrief": "Dabajian rises to 3,492 m with a sheer crown about 100 metres wide and 150 metres high.",
+  "referencePages": [
+    "https://qualla.com/a/mount-dabajian-wp",
+    "https://qualla.com/mount-dabajian/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6854/3521.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6855/3521.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13710/7043.png",
+    "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%9C%B8%E5%B0%96%E5%B1%B1.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.66,
+    "module": "content/worldgen/source/places/ws/wsq/mount_dabajian/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The abrupt upper wall, smoothed in the DEM, is reconstructed on the highest sampled point about 975 m south of the story pin. Its shape follows the approximate dimensions in the story.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1830,
+      -1050,
+      -1755
+    ],
+    "max": [
+      1830,
+      268,
+      1755
+    ]
+  },
+  "size": [
+    3660,
+    1318,
+    3510
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:5a9062804a313cc952d064be7e494e84e997f4aec7f47a217268a03eb2a6efde"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3806.6709050954773,
+        1329.1999999999998,
+        1795.8111315780325
+      ],
+      "lookAt": [
+        0,
+        -391,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2853.7142602054173,
+        524,
+        3528.9360267792113
+      ],
+      "lookAt": [
+        0,
+        -391,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1042.1393371372226,
+        4806.2,
+        201.28477833952147
+      ],
+      "lookAt": [
+        0,
+        -391,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1050,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        -391,
+        0
+      ]
+    },
+    "cameraYaw": 0.6799999999999999
+  }
+}

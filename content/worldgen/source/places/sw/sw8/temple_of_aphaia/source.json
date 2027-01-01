@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_aphaia",
+  "kind": "static-structure",
+  "title": "Temple of Aphaia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_aphaia",
+        "output": "assets/places/sw/sw8/temple_of_aphaia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f86363be4eca269d0f35a16e35703611c49cf545accd6d6ad8b46f91fc702af0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_aphaia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

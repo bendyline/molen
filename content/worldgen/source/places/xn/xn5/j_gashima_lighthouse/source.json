@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.j_gashima_lighthouse",
+  "kind": "static-structure",
+  "title": "Jōgashima Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.j_gashima_lighthouse",
+        "output": "assets/places/xn/xn5/j_gashima_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e96ea7844faa40546f18b9ac053e2b09c8554ed2e991dc18a304eb617dfa69bc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "j_gashima_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

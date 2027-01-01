@@ -1,4 +1,4 @@
-import { abox, lathe, rgb, quad4, wallFace, fbox } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { abox, lathe, rgb, quad4, tri, wallFace, fbox } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 export const site={
   "id": "ljubljana_triple_bridge",
   "title": "Triple Bridge",
@@ -126,7 +126,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const stone=rgb('aa9f91'),arch=rgb('c4bcaf'),rail=rgb('ddd4c6'),pave=rgb('887e74'),iron=rgb('4d514b'),globe=rgb('fff1cc');
+ const stone=rgb('9b9791'),arch=rgb('cdcac4'),rail=rgb('ddd4c6'),pave=rgb('887e74'),iron=rgb('4d514b'),globe=rgb('fff1cc');
  for(const [a,b,c,e,w,outer] of [[-6,-19,7,10,5.1,0],[12,-18,16,5,1.95,-1],[-16,-4,-1,15,1.95,1]]){
   const F=wallFace([a,b],[c,e]),L=F.length,P=F.P;
   const box=(slot,x,y,z,len,h,wid,color)=>fbox(out,slot,F,x-len/2,x+len/2,y,y+h,z-wid/2,z+wid/2,color,{bottom:true});
@@ -135,6 +135,17 @@ export function build(out,d){
   const halfPier=outer?.62:1.05;
   for(const x of [0,L/2,L]){
    box('stone',x,-2,0,2*halfPier,spring+2.18,w*2+.26,stone);
+   if(x===L/2)for(let s of [-1,1]){
+    const end=[[-.98,.04],[-.79,.77],[0,1.47],[.79,.77],[.98,.04]].map(([u,v])=>[x+u*halfPier,(w+v*halfPier)*s])
+    if(s===-1)end.reverse()
+    for(let k=0;k<(d===3?5:1);k++){
+     const H=(spring+1.81)/(d===3?5:1),lo=-1.73+k*H,hi=lo+H-.016
+     const ring=y=>end.map(([u,v])=>P(x+(u-x)*(k===4?1.064:1),y,v))
+     const A=ring(lo),B=ring(hi),c=k%2?arch:stone
+     for(let j=0;j<5;j++){let m=(j+1)%5;quad4(out,'stone',A[j],A[m],B[m],B[j],c)}
+     for(let j=1;j<4;j++){tri(out,'stone',B[0],B[j],B[j+1],c);tri(out,'stone',A[0],A[j+1],A[j],c)}
+    }
+   }
    if(d>0)box('edge',x,spring-.29,0,2*halfPier+.38,.34,2*w+.47,arch);
   }
   // Longitudinal sections share the same intrados, including the arch soffit.

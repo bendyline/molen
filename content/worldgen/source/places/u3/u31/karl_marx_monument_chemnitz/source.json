@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.karl_marx_monument_chemnitz",
+  "kind": "static-structure",
+  "title": "Karl Marx Monument, Chemnitz",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.karl_marx_monument_chemnitz",
+        "output": "assets/places/u3/u31/karl_marx_monument_chemnitz/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7452e46415f3e443ece0736989288fed8c681c364f7b2077fa7dbd082369ce42"
+      }
+    ],
+    "generators": [
+      {
+        "id": "karl_marx_monument_chemnitz",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

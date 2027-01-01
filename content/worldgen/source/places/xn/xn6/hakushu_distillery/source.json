@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hakushu_distillery",
+  "kind": "static-structure",
+  "title": "Hakushu distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hakushu_distillery",
+        "output": "assets/places/xn/xn6/hakushu_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:79a6583cfa4228f6d9113b90c11257b6f00d90c99c86deae5a32ba669c089307"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hakushu_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

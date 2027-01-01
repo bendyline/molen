@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.erlitou_site_museum_of_the_xia_capital",
+  "kind": "static-structure",
+  "title": "Erlitou Site Museum of the Xia Capital",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.erlitou_site_museum_of_the_xia_capital",
+        "output": "assets/places/ww/ww0/erlitou_site_museum_of_the_xia_capital/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5d4462d447c7ff737716ca31478ae0a80fb7b172c12a389cbe8fd90d13a4018a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "erlitou_site_museum_of_the_xia_capital",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

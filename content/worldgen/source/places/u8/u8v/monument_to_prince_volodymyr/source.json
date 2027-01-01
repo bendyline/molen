@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monument_to_prince_volodymyr",
+  "kind": "static-structure",
+  "title": "Monument to Prince Volodymyr",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monument_to_prince_volodymyr",
+        "output": "assets/places/u8/u8v/monument_to_prince_volodymyr/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:30abe7623fe121e10f4cfbbbef904e32da61c8dfd5ab0cdc1a08b1fc616a83ea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monument_to_prince_volodymyr",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

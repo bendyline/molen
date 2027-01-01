@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dinefwr_castle",
+  "kind": "static-structure",
+  "title": "Dinefwr Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dinefwr_castle",
+        "output": "assets/places/gc/gcj/dinefwr_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54f6d3cbfe81f6239113d7d7e1559f7061b6252ef33a32397080fde6e501fafd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dinefwr_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

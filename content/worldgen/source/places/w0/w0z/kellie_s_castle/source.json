@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kellie_s_castle",
+  "kind": "static-structure",
+  "title": "Kellie's Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kellie_s_castle",
+        "output": "assets/places/w0/w0z/kellie_s_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68061d20fdbb1a35d31f7b4fd19a16716357f8005f2e4a5bb7b8c2442b2a86e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kellie_s_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

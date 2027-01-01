@@ -121,7 +121,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const turf=[rgb('677540'),rgb('819251'),rgb('98a95e'),rgb('8e9a4b'),rgb('6e8243'),rgb('536636')],grass=rgb('929050'),path=rgb('a37858'),timber=rgb('936748'),green=rgb('356249'),metal=rgb('464c46');
+ const turf=[rgb('677540'),rgb('819251'),rgb('98a95e'),rgb('8e9a4b'),rgb('6e8243'),rgb('536636')],grass=rgb('929050'),path=rgb('a37858'),timber=rgb('936748'),green=rgb('305345'),metal=rgb('82847a');
  const box=(...args)=>block(out,...args);
  const N=[11,25,50,91][d];
  const edge=(t,r,y)=>[(r+7)*Math.cos(t),y>0?y*(1+.07*Math.cos(3*t)+.03*Math.sin(8*t)):y,r*Math.sin(t)];
@@ -130,6 +130,13 @@ export function build(out,d){
   bank(out,mid-1.465,mid+1.465,N,[[22,-.19],[26,2.72],[31,4.89],[34,5.18],[37,4.34],[40,2.14],[42,-.27],[42,-1.7],[22,-1.7]],edge,turf);
   if(d)for(const end of [-1,1]){
    const angle=mid+1.447*end;
+     if(d>1){
+       beam(out,'frame',edge(angle,22,1.25),edge(angle,30.7,6.03),.09,.1,metal);
+       for(let i=0;i<=6;i++){
+         const r=22+8.7*i/6,y=4.78*i/6;
+         beam(out,'frame',edge(angle,r,y-.27),edge(angle,r,y+1.25),.093,.1,metal);
+       }
+     }
    for(let i=0;i<16;i++){
     const r=22+i*.57,y=i*.31+.14;
     beam(out,'seat',edge(angle,r,y),edge(angle,r+.57,y),1.16,.43,timber);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.calder_abbey",
+  "kind": "static-structure",
+  "title": "Calder Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.calder_abbey",
+        "output": "assets/places/gc/gct/calder_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7706823f0dd8725bc5ef3bee1491f9758f9cb49fd6de13daabcf832e3f306bd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "calder_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

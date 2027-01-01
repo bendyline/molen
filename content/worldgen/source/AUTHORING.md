@@ -57,7 +57,8 @@ bundle.
    `node packages/worldgen/scripts/import-and-register-structures.mjs --ids=roter_sand`.
    After editing a placement or terrain, run
    `node packages/worldgen-earth/scripts/build-placement-catalogs.mjs` before capturing.
-   It checks the shared terrain files and validates the placements. For a bridge, keep each
+   It checks the shared terrain files, compiles the ground corrections
+   ([GROUND.md](../../earth/source/GROUND.md)) and validates the placements. For a bridge, keep each
    numeric OSM way ID together with its Protomaps ID (`way + 2 ** 45`) in the same deck's
    `bridgeFeatureIds` or `approachFeatureIds`. Update the recipe too if it supplies those IDs.
    For terrain formatting alone, run `pnpm exec biome check content/earth/terrain`.
@@ -116,6 +117,8 @@ model and its placement share one frame and nothing sits crosswise:
    with `emitPlaceMaster` from `place-master-emitter.mjs`. The emitter reprojects UVs onto shared
    material graphs and writes `models/source.glb`, `spec.json`, `scene.json`, `source.json` and
    `README.md`. Register the generator in `asset-build.json`.
+   For most buildings, a [design-kit recipe](DESIGN-KIT.md) replaces the hand-written generator:
+   the mapped outline plus a short description of volumes, roofs, walls and parts.
 3. Copy the anchor and heading from `footprint.json` into the placement, with
    `replaceFootprint: true`, then import, generate runtime LODs and rebuild the placement
    catalogs.

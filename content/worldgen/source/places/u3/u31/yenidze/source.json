@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yenidze",
+  "kind": "static-structure",
+  "title": "Yenidze",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yenidze",
+        "output": "assets/places/u3/u31/yenidze/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80cf79f658c318c0a6f372e6b4943b14045e21edb937a0dbe47847e108f8a23b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yenidze",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

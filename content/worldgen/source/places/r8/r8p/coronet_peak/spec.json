@@ -1,0 +1,169 @@
+{
+  "id": "coronet_peak",
+  "title": "Coronet Peak",
+  "assetId": "molen.worldgen.structure.coronet_peak",
+  "quallaRank": 1561,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 168.73605277778,
+    "latitude": -44.926897222222
+  },
+  "visualBrief": "Coronet Peak and broad winter ski slopes above the Queenstown basin.",
+  "referencePages": [
+    "https://qualla.com/a/coronet-peak-wp",
+    "https://qualla.com/coronet-peak/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3967/2621.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3968/2621.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15871/10485.png",
+    "https://commons.wikimedia.org/wiki/File:Coronet_Peak_in_evening-sep13.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.26,
+    "module": "content/worldgen/source/places/r8/r8p/coronet_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1649 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2875,
+      -789,
+      -2610
+    ],
+    "max": [
+      2875,
+      463.9998779296875,
+      2610
+    ]
+  },
+  "size": [
+    5750,
+    1252.9998779296875,
+    5220
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:bded38eaf2fad4e353b7092e969d265089a680a345b875c0755919760051c329"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1118.7182832055112,
+        1907.4999389648438,
+        6517.1792711894705
+      ],
+      "lookAt": [
+        0,
+        -162.50006103515625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1970.415774262131,
+        1274.9999389648438,
+        6852.325275155797
+      ],
+      "lookAt": [
+        0,
+        -162.50006103515625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        679.9405554768333,
+        8002.499938964844,
+        1522.575807970774
+      ],
+      "lookAt": [
+        0,
+        -162.50006103515625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -789,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        -162.50006103515625,
+        0
+      ]
+    },
+    "cameraYaw": -0.28
+  }
+}

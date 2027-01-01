@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.blackburn_cathedral",
+  "kind": "static-structure",
+  "title": "Blackburn Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.blackburn_cathedral",
+        "output": "assets/places/gc/gcw/blackburn_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87ed18558d490a1387bb6e2b59acf9f8db1061d137c1c8d433e0767b815f540b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blackburn_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

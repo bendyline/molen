@@ -1,0 +1,225 @@
+{
+  "id": "molten_salt_reactor_experiment",
+  "title": "Molten-Salt Reactor Experiment",
+  "assetId": "molen.worldgen.structure.molten_salt_reactor_experiment",
+  "quallaRank": 4358,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.30599006,
+    "latitude": 35.92153949
+  },
+  "visualBrief": "A light high-bay volume, low flat wings, regular openings along the base and a tall dark stack identify the historical exterior.",
+  "referencePages": [
+    "https://qualla.com/a/molten-salt-reactor-experiment-wp",
+    "https://qualla.com/molten-salt-reactor-experiment/",
+    "https://commons.wikimedia.org/wiki/File:ARE_Building.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-84.3108043,35.9184762,-84.3025957,35.9251238",
+    "https://commons.wikimedia.org/wiki/File:Aircraft_Reactor_Test_construction.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4355/6438.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1.17,
+    "module": "content/worldgen/source/places/dn/dnk/molten_salt_reactor_experiment/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.59
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Historical exterior massing at approximate complex scale from satellite and earlier ARE photograph. Later modifications uncertain. No internal detail. Unseen detail, levels and trim inferred. For medium-fidelity visualization only."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -48.16999816894531,
+      -0.4300000071525574,
+      -14.170000076293945
+    ],
+    "max": [
+      30.670000076293945,
+      29.100000381469727,
+      24.670000076293945
+    ]
+  },
+  "size": [
+    78.83999824523926,
+    29.530000388622284,
+    38.84000015258789
+  ],
+  "mesh": {
+    "triangles": 10992,
+    "vertices": 21910,
+    "materials": 3,
+    "bytes": 923116,
+    "sha256": "sha256:5b19e3e778eb81a9df180c653513d7cd5bf1264961ad499907c815c4c2298722"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -46.546006378137704,
+        45.0825995028019,
+        87.6622868257531
+      ],
+      "lookAt": [
+        -8.749999046325684,
+        14.335000187158585,
+        5.25
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -84.09866335264188,
+        34.0449997484684,
+        67.53891391230462
+      ],
+      "lookAt": [
+        -8.749999046325684,
+        14.335000187158585,
+        5.25
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -12.843259510199676,
+        126.28779769539833,
+        27.74420815377151
+      ],
+      "lookAt": [
+        -8.749999046325684,
+        14.335000187158585,
+        5.25
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4300000071525574,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -8.749999046325684,
+        14.335000187158585,
+        5.25
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

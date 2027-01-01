@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zuiderkerk_enkhuizen",
+  "kind": "static-structure",
+  "title": "Zuiderkerk (Enkhuizen)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zuiderkerk_enkhuizen",
+        "output": "assets/places/u1/u17/zuiderkerk_enkhuizen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54a6c746ff0ffc9f15d41620ff310f78364b56aca3b009c1a83e55cd5118227d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zuiderkerk_enkhuizen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

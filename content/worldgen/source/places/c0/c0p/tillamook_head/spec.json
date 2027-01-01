@@ -1,0 +1,170 @@
+{
+  "id": "tillamook_head",
+  "title": "Tillamook Head",
+  "assetId": "molen.worldgen.structure.tillamook_head",
+  "quallaRank": 5145,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.9710807,
+    "latitude": 45.9386703
+  },
+  "visualBrief": "Tillamook Head. A bright coastal strip wraps a wooded projection partly obscured by cloud. A dark wooded headland ends in a blunt face above a long surf beach.",
+  "referencePages": [
+    "https://qualla.com/a/tillamook-head-wp",
+    "https://qualla.com/tillamook-head/",
+    "https://commons.wikimedia.org/wiki/File:Tillamook_Head_from_Seaside_-_Oregon.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-124.0055057,45.9147302,-123.9366557,45.9626104",
+    "https://www.openstreetmap.org/#map=13/45.938670/-123.971081",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/637/1457.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/637/1458.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2549/5832.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.72,
+    "module": "content/worldgen/source/places/c0/c0p/tillamook_head/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5330 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 36 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2665,
+      -139.9199981689453,
+      -2665
+    ],
+    "max": [
+      2665,
+      242.5993194580078,
+      2665
+    ]
+  },
+  "size": [
+    5330,
+    382.5193176269531,
+    5330
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:0ef6c94c8cdff915c628ae73f23b733191d91057fa5662fd836aa9e5808029f6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2775.966486230999,
+        3675.7396606445313,
+        5464.867822493268
+      ],
+      "lookAt": [
+        0,
+        51.33966064453125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5258.290227144351,
+        1383.8396606445312,
+        4003.986579287975
+      ],
+      "lookAt": [
+        0,
+        51.33966064453125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -337.31752839609965,
+        7619.939660644531,
+        1508.4446874303167
+      ],
+      "lookAt": [
+        0,
+        51.33966064453125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -139.9199981689453,
+    "scale": 37,
+    "focus": {
+      "center": [
+        0,
+        51.33966064453125,
+        0
+      ]
+    },
+    "cameraYaw": -0.9199999999999999
+  }
+}

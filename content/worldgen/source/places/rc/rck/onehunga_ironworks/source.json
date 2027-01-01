@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.onehunga_ironworks",
+  "kind": "static-structure",
+  "title": "Onehunga Ironworks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.onehunga_ironworks",
+        "output": "assets/places/rc/rck/onehunga_ironworks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff0d89d59562251fa611affa8146034bfb3cdab65e34af0e6077a2a5ca979c28"
+      }
+    ],
+    "generators": [
+      {
+        "id": "onehunga_ironworks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

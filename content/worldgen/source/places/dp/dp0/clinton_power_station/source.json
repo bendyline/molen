@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clinton_power_station",
+  "kind": "static-structure",
+  "title": "Clinton Power Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clinton_power_station",
+        "output": "assets/places/dp/dp0/clinton_power_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:03490b6710c6453cebdc4b9d1c538f712a6c739333f1617777d90d8b7eb75d0b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clinton_power_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

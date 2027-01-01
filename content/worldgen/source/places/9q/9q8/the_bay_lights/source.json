@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_bay_lights",
+  "kind": "static-structure",
+  "title": "The Bay Lights",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_bay_lights",
+        "output": "assets/places/9q/9q8/the_bay_lights/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cca3f84854259d93d824e39c4dd198159cd9a2fe2f40743754a18fcc7f1cc3ec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_bay_lights",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

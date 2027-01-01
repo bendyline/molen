@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.link_ping_cathedral",
+  "kind": "static-structure",
+  "title": "Linkoping Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.link_ping_cathedral",
+        "output": "assets/places/u6/u67/link_ping_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9375f4e9de44619bb085ee7aa4729be3188d3fc36f945d41261553e1070cca9b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "link_ping_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_peak_lookout",
+  "kind": "static-structure",
+  "title": "The Peak Lookout",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_peak_lookout",
+        "output": "assets/places/we/wec/the_peak_lookout/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d55d816318072dccf66ac512195e6b8e20db332c467613abc0087ad3999c74dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_peak_lookout",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

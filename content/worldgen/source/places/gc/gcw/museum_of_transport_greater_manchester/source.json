@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_transport_greater_manchester",
+  "kind": "static-structure",
+  "title": "Museum of Transport, Greater Manchester",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_transport_greater_manchester",
+        "output": "assets/places/gc/gcw/museum_of_transport_greater_manchester/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b4075334f8706415c7145a1997050f7fc1d7b1f1c148b8eb9f83d4eeded4b27"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_transport_greater_manchester",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

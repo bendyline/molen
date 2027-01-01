@@ -22,12 +22,12 @@ function sample(i){
  return t-Math.floor(t);
 }
 export function build(out,d){
- const fresh=['748a3a','84973f','607937','4c6b37','9b9e46'].map(c=>rgb(c));
+ const fresh=['637734','84973f','607937','4c6b37','85983c'].map(c=>rgb(c));
  const leaves=['385932','527539','6d8e3f','466c34','739642'].map(c=>rgb(c));
  // Merge neighboring culms and crown layers into wider clusters at distance.
  // Keep every stem position at street scale and unfold the leaves at close range.
  const n=[3,3,4,6][d],N=[36,69,95,95][d],frame=(x,y,z)=>[x,y,z+path(x)];
- const cane=rgb('bb9e61'),brown=rgb('80633d');
+ const cane=rgb('92784d'),brown=rgb('59432d');
  for(const sign of [-1,1]){
   const z=sign*2.08;
   for(let i=0;i<7;i++){
@@ -39,7 +39,7 @@ export function build(out,d){
    }
    if(d>1)for(let j=0;j<20;j++){
     const u=x+j*.2;
-    section(out,'fence',frame,u,u+.06,-.23,1.25+.16*sample(j+13*i),z-.137,z+.137,cane);
+    section(out,'fence',frame,u,u+.06,-.23,1.21+.22*sample(j+13*i),z-.137,z+.137,cane);
    }
   }
   for(let i=0;i<N;i++){
@@ -48,7 +48,7 @@ export function build(out,d){
    const p=(y,a=0,b=0)=>[x+dx*y/h+a,y,z0+dz*y/h+b];
    const node=(y,t,rad)=>p(y,rad*Math.cos(t*2*Math.PI/n),rad*Math.sin(t*2*Math.PI/n));
    const stem=(lo,hi,w,u,c)=>{for(let k=0;k<n;k++)quad4(out,'stem',node(lo,k+1,w),node(lo,k,w),node(hi,k,u),node(hi,k+1,u),c)};
-   stem(-1,h,r,.46*r,fresh[i%5]);
+   stem(-1,h,r,.46*r,fresh[i%5].map(k=>k*(.58+.26*S(0))));
    if(d>1&&Math.abs(z0-path(x))<5.1){
     for(let y=.25;y<h*.69;y+=d===3?.61:3.4){
      const q=r*(1-.54*y/h)+.015;
@@ -57,8 +57,8 @@ export function build(out,d){
    }
    const clusters=[1,3,4,6][d];
    for(let j=0;j<clusters;j++){
-    const a=j*2.4+S(5)*6,y=h*(1-[.085,.115,.096,.067][d]*j)-(d===0?2.1:0),w=(1.23+.78*S(6+j))*[2.1,1.87,1.48,1][d];
-    const center=p(y,Math.cos(a)*j*.21,Math.sin(a)*j*.21);
+    const a=j*2.4+S(5)*6,y=h*(1-[.085,.115,.096,.067][d]*j)-(d===0?2.1:0),w=(1.49+.89*S(6+j))*[2.1,1.87,1.48,1][d];
+    const center=p(y,Math.cos(a)*j*.23,Math.sin(a)*j*.23-sign*.57);
     const edge=k=>{const t=a+2*Math.PI*k/n;return [center[0]+w*Math.cos(t),y+.31*Math.sin(3.1*(k%n)),center[2]+w*Math.sin(t)]};
     for(let k=0;k<n;k++){
      const A=edge(k),B=edge((k+1)%n);

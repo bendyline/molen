@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chimney_rock_nebraska",
+  "kind": "static-structure",
+  "title": "Chimney Rock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chimney_rock_nebraska",
+        "output": "assets/places/9x/9xq/chimney_rock_nebraska/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c8b840f80f87766e7b98d3fb1367faad67e0befe2129179a535f2f4f215ec96"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chimney_rock_nebraska",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "id": "druid_hill_park",
+  "title": "Druid Hill Park",
+  "assetId": "molen.worldgen.structure.druid_hill_park",
+  "quallaRank": 914,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.65,
+    "latitude": 39.3194
+  },
+  "visualBrief": "Druid Hill wooded crest, Druid Lake embankment and the much smaller Boat Lake to the northwest.",
+  "referencePages": [
+    "https://qualla.com/a/druid-hill-park-wp",
+    "https://www.openstreetmap.org/#map=15/39.3194/-76.65",
+    "https://qualla.com/druid-hill-park/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2351/3121.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2352/3121.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4703/6242.png",
+    "https://commons.wikimedia.org/wiki/File:Druid_sculpture_carved_from_tree_stump,_Druid_Hill_Park,_Lake_Drive,_Baltimore,_MD_(33503380131).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.39,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dq/dqc/druid_hill_park/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.39,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.39,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.39,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Park relief and approximate lake edges only. Built structures and zoo enclosures omitted. Druid Lake follows the flat 64 m surface of the elevation grid.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1455,
+      -72,
+      -1290
+    ],
+    "max": [
+      1455,
+      31,
+      1290
+    ]
+  },
+  "size": [
+    2910,
+    103,
+    2580
+  ],
+  "mesh": {
+    "triangles": 56098,
+    "vertices": 168294,
+    "materials": 2,
+    "bytes": 6733688,
+    "sha256": "sha256:69d8f2c4e87ac6c6b5e5acc28bc81ababbe2cc679e4eef8ce41b1883a5cd6585"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2833.9227680141876,
+        1638.1999999999998,
+        1779.8719040792805
+      ],
+      "lookAt": [
+        0,
+        -20.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1916.7322765777158,
+        707,
+        3057.235342580811
+      ],
+      "lookAt": [
+        0,
+        -20.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        803.4690392682362,
+        4111.7,
+        258.07888898043836
+      ],
+      "lookAt": [
+        0,
+        -20.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -72,
+    "scale": 21,
+    "focus": {
+      "center": [
+        0,
+        -20.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.56
+  }
+}

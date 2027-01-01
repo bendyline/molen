@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.devil_s_peak_hong_kong",
+  "kind": "static-structure",
+  "title": "Devil's Peak, Hong Kong",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.devil_s_peak_hong_kong",
+        "output": "assets/places/we/wec/devil_s_peak_hong_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ad54d311eab4a98090972e1aafaef98e6649d230990cd81aecd8c452abd075c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "devil_s_peak_hong_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cooks_cottage",
+  "kind": "static-structure",
+  "title": "Cooks' Cottage",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cooks_cottage",
+        "output": "assets/places/r1/r1r/cooks_cottage/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a9358909d08efce29490dd733ef4b6250342be39f14a67125ab9d0cacc040c20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cooks_cottage",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

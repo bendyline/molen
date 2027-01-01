@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beethoven_monument",
+  "kind": "static-structure",
+  "title": "Beethoven Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beethoven_monument",
+        "output": "assets/places/u1/u1j/beethoven_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2058af91cbcbcb5ec869ed1471196d0e3e16a83c5e0ee3861e2b4153a82fa736"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beethoven_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fingask_castle",
+  "kind": "static-structure",
+  "title": "Fingask Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fingask_castle",
+        "output": "assets/places/gf/gfj/fingask_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc3410217077266f2abf2aa1a2511f4b468b4f3c9fd4d89bb7f92457fc410718"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fingask_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

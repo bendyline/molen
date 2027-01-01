@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beijing_shejitan",
+  "kind": "static-structure",
+  "title": "Beijing Shejitan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beijing_shejitan",
+        "output": "assets/places/wx/wx4/beijing_shejitan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:698218453c086bbfec7f949bfaf25bcbf6f2748ebc8411863dd35ae4e467039e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beijing_shejitan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

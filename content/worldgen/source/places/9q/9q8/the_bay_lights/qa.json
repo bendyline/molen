@@ -1,0 +1,149 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.the_bay_lights",
+  "status": "completed",
+  "reviewedOn": "2026-12-28",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:9b0698d93f4f8f2c9cadfec51225a9525c3bddb5cc7635392de2111cb547da10",
+  "sourceHash": "sha256:cca3f84854259d93d824e39c4dd198159cd9a2fe2f40743754a18fcc7f1cc3ec",
+  "runtimeHash": "sha256:01997cb8f96a38b816339bcd9c7459e7b90541bf4d5b142c905c3cdfedf24257",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a51cad8e0b4c1e2a152de38bd67905c28628a71344749c31cf35b1da74e5e70b",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/overview.png",
+      "shots/profile.png",
+      "shots/above.png"
+    ],
+    "notes": "The stand-alone view is nearly empty because individual light strands are subpixel at span scale. Confirmed the added dark strips and pale nodes beside the existing bridge hanger in the road-level composite with c07. Daytime geometry only."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:284997e26a850891a8baf3625c1d554def0f68587b50e256e0de492e5832a02f",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/overview.png",
+      "shots/shared/profile.png",
+      "shots/shared/above.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "The stand-alone view is nearly empty because individual light strands are subpixel at span scale. Confirmed the added dark strips and pale nodes beside the existing bridge hanger in the road-level composite with c07. Daytime geometry only."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b87625d4f550935245c61db8d6300fc1ec6ad2a1288d124d851f4ef55c2fc836",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/overview.png",
+      "medium-fi/profile.png",
+      "medium-fi/above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The stand-alone view is nearly empty because individual light strands are subpixel at span scale. Confirmed the added dark strips and pale nodes beside the existing bridge hanger in the road-level composite with c07. Daytime geometry only."
+  },
+  "captureReportHash": "sha256:a51cad8e0b4c1e2a152de38bd67905c28628a71344749c31cf35b1da74e5e70b",
+  "geographicReview": {
+    "status": "passed",
+    "inputHash": "sha256:9b0698d93f4f8f2c9cadfec51225a9525c3bddb5cc7635392de2111cb547da10",
+    "sourceHash": "sha256:cca3f84854259d93d824e39c4dd198159cd9a2fe2f40743754a18fcc7f1cc3ec",
+    "runtimeHash": "sha256:01997cb8f96a38b816339bcd9c7459e7b90541bf4d5b142c905c3cdfedf24257",
+    "placementHash": "sha256:56878db6617078675e3687ead21bca4ae1a52f119b832714b3bcb6c821861f2c",
+    "placementId": "the-bay-lights",
+    "reviewedOn": "2026-12-28",
+    "reviewedBy": "Codex",
+    "approximateGeographicPreview": true,
+    "groundContactVerified": false,
+    "notes": "OpenStreetMap way/8921938. Bridge alignment via c07 west span. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 1.3 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "scope": "The Bay Lights. Static strands fitted to the existing west-span suspension profile along its north cable plane. Unlit daytime representation. Distant sleeves broaden to compensate for subpixel coverage. The existing bridge supports the individual strands, which can disappear at full-span scale.",
+    "notes": "Match existing Molen c07 west span anchor, profile and hanger spacing. Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates. The stand-alone view is nearly empty because individual light strands are subpixel at span scale. Confirmed the added dark strips and pale nodes beside the existing bridge hanger in the road-level composite with c07. Daytime geometry only."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:7120d4c40c6831240c2c647a87868463a314c368de071d09a80417a49c085ee9",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:290fd528ac1a6831f37e0a13aff1624eea682aa3a12b314b4ba1960957dfc1f3",
+        "bytes": 69948,
+        "gzipBytes": 23810,
+        "triangles": 600,
+        "cpuBytes": 68400,
+        "gpuBytes": 68400,
+        "errorMeters": 1,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:2e95df85abdcf047e2092f1bd62d625497e59fed3a1a1f28ea46970ec4e3b251",
+        "bytes": 310432,
+        "gzipBytes": 58123,
+        "triangles": 3960,
+        "cpuBytes": 308880,
+        "gpuBytes": 308880,
+        "errorMeters": 0.25,
+        "drawCalls": 1
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:53318e28e28f642b21cfcb947a6a70f36cac66113885d3bbee9b9518fb4ddcc3",
+        "bytes": 1245508,
+        "gzipBytes": 195462,
+        "triangles": 15948,
+        "cpuBytes": 1243944,
+        "gpuBytes": 1243944,
+        "errorMeters": 0.06,
+        "drawCalls": 1
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:a683ba335fd0a1f26a4c5ba4a5a35da5fcb51e6821440fcfa189db72c32776fa",
+        "bytes": 5360100,
+        "gzipBytes": 749884,
+        "triangles": 63792,
+        "cpuBytes": 5358528,
+        "gpuBytes": 5358528,
+        "errorMeters": 0,
+        "drawCalls": 1
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Inspected 8 portable, 8 geographic shared views and 20 synthetic context frames on contact sheets, including all four detail transitions. Checked captured files against the reports and the installed GLBs."
+  },
+  "limitations": [
+    "Match existing Molen c07 west span anchor, profile and hanger spacing.",
+    "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "belk_s_tombolo",
+  "title": "Belkıs Tombolo",
+  "assetId": "molen.worldgen.structure.belk_s_tombolo",
+  "quallaRank": 5185,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.88705,
+    "latitude": 40.381931
+  },
+  "visualBrief": "Belkıs Tombolo. Two blue bays pinch a low, green, developed isthmus, with pale industrial ground on the east. A low narrow strip of land connects two broader masses.",
+  "referencePages": [
+    "https://qualla.com/a/belk-s-tombolo-wp",
+    "https://qualla.com/belk-s-tombolo/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=27.8409398,40.3468069,27.9331602,40.4170551",
+    "https://www.openstreetmap.org/#map=13/40.381931/27.887050",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2364/1544.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2364/1545.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2365/1544.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2365/1545.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9461/6179.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.38,
+    "module": "content/worldgen/source/places/sx/sx5/belk_s_tombolo/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.85
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 7820 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 45 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3910,
+      -23.200000762939453,
+      -3910
+    ],
+    "max": [
+      3910,
+      350.5666809082031,
+      3910
+    ]
+  },
+  "size": [
+    7820,
+    373.7666816711426,
+    7820
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:57dd12a36030822946968f3fe618d719e8279d9bbcd1f83ff328455c5535b3ec"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -5929.846355039457,
+        5481.283340072632,
+        6760.988922164069
+      ],
+      "lookAt": [
+        0,
+        163.68334007263184,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -8928.33439612776,
+        2118.683340072632,
+        3783.222852400047
+      ],
+      "lookAt": [
+        0,
+        163.68334007263184,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1027.0555179826508,
+        11268.083340072631,
+        2021.898563969367
+      ],
+      "lookAt": [
+        0,
+        163.68334007263184,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -23.200000762939453,
+    "scale": 54,
+    "focus": {
+      "center": [
+        0,
+        163.68334007263184,
+        0
+      ]
+    },
+    "cameraYaw": -1.17
+  }
+}

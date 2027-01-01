@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lin_family_ancestral_shrine",
+  "kind": "static-structure",
+  "title": "Lin Family Ancestral Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lin_family_ancestral_shrine",
+        "output": "assets/places/ws/wsm/lin_family_ancestral_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cf43da6d680dc7cfc3ea3dbd6617f3fbd7fb8c7506912f93a9cc7fca50366981"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lin_family_ancestral_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

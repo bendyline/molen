@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.reynolds_building",
+  "kind": "static-structure",
+  "title": "Reynolds Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.reynolds_building",
+        "output": "assets/places/dn/dnq/reynolds_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8ae0cf4e399b589ec91538124ae2e644a435fe99f08b5472d8019395770b9f02"
+      }
+    ],
+    "generators": [
+      {
+        "id": "reynolds_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

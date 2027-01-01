@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_mills",
+  "kind": "static-structure",
+  "title": "Fort Mills",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_mills",
+        "output": "assets/places/wd/wdt/fort_mills/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef0e67d580dbc3bc921af84ad5c1d96e42c0e55fc0660ecb2062e80c8f195bbe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_mills",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

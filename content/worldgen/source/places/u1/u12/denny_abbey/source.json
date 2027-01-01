@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.denny_abbey",
+  "kind": "static-structure",
+  "title": "Denny Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.denny_abbey",
+        "output": "assets/places/u1/u12/denny_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80dd0f006ba3a58b8f5625989b9e650dc72f29e5bdff24b4ae5f4169eb2fadb4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "denny_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

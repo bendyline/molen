@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dunskey_castle",
+  "kind": "static-structure",
+  "title": "Dunskey Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dunskey_castle",
+        "output": "assets/places/gc/gcs/dunskey_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13911ba5fe26dae7427fa424ee791ce6b45a5139169cc11030333bb5d3e7f230"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dunskey_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

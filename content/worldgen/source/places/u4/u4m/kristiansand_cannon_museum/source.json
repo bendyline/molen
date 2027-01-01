@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kristiansand_cannon_museum",
+  "kind": "static-structure",
+  "title": "Kristiansand Cannon Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kristiansand_cannon_museum",
+        "output": "assets/places/u4/u4m/kristiansand_cannon_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c8b23091563a9f0a15b13dd7f89e3230e7793faa99e970f480d9ac57175b84e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kristiansand_cannon_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_tavira",
+  "kind": "static-structure",
+  "title": "Castle of Tavira",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_tavira",
+        "output": "assets/places/ey/eyd/castle_of_tavira/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1223d04013646824c24f217cac236e00cc60f82278ee3e70ba40c92899e3e17d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_tavira",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

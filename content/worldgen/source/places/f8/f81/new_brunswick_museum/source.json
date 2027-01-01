@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_brunswick_museum",
+  "kind": "static-structure",
+  "title": "New Brunswick Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_brunswick_museum",
+        "output": "assets/places/f8/f81/new_brunswick_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d3b6b8cc1b1ceecfa79e15bf7d88cb489d25bb573484b636e9bd87599fe4e328"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_brunswick_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

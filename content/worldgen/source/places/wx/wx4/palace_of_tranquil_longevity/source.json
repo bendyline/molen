@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_tranquil_longevity",
+  "kind": "static-structure",
+  "title": "Palace of Tranquil Longevity",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_tranquil_longevity",
+        "output": "assets/places/wx/wx4/palace_of_tranquil_longevity/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:203f1021981f31f4e0fc386d7aa07477fb49b83114b8f79fe7586917741e9b99"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_tranquil_longevity",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

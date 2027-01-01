@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_hood",
+  "kind": "static-structure",
+  "title": "Mount Hood",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_hood",
+        "output": "assets/places/c2/c21/mount_hood/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:22d90bffe106557685fdbe3485c3b5514aadb622930bf50b7b3e18c362239c9e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_hood",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

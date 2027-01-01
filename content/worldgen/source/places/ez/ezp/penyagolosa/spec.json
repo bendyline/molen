@@ -1,0 +1,172 @@
+{
+  "id": "penyagolosa",
+  "title": "Penyagolosa",
+  "assetId": "molen.worldgen.structure.penyagolosa",
+  "quallaRank": 2956,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.34916667,
+    "latitude": 40.22583333
+  },
+  "visualBrief": "Penyagolosa. A pale narrow crest runs between dark branching ravines. Angular ochre slabs at the summit fall abruptly into dark green valleys.",
+  "referencePages": [
+    "https://qualla.com/a/penyagolosa-wp",
+    "https://qualla.com/penyagolosa/",
+    "https://commons.wikimedia.org/wiki/File:Cima_del_Pe%C3%B1agolosa.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-0.3732275,40.2074628,-0.3251059,40.2442039",
+    "https://www.openstreetmap.org/#map=14/40.225833/-0.349167",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4087/3094.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4087/3095.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4088/3094.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4088/3095.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8176/6189.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.87,
+    "module": "content/worldgen/source/places/ez/ezp/penyagolosa/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.61
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4090 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2045,
+      -620.0499877929688,
+      -2045
+    ],
+    "max": [
+      2045,
+      161.3302459716797,
+      2045
+    ]
+  },
+  "size": [
+    4090,
+    781.3802337646484,
+    4090
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:eebb6631f676f8a7226d89fb823ebd62666e5bf6fd86ff904165b0d2963817cf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2732.8988775872144,
+        2551.8401290893557,
+        3828.077320912228
+      ],
+      "lookAt": [
+        0,
+        -229.35987091064453,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4448.810077479476,
+        793.1401290893555,
+        2434.9980399411133
+      ],
+      "lookAt": [
+        0,
+        -229.35987091064453,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -428.9120638536414,
+        5578.440129089355,
+        1105.8334646233175
+      ],
+      "lookAt": [
+        0,
+        -229.35987091064453,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -620.0499877929688,
+    "scale": 29,
+    "focus": {
+      "center": [
+        0,
+        -229.35987091064453,
+        0
+      ]
+    },
+    "cameraYaw": -1.07
+  }
+}

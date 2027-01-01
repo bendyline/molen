@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.galway_city_museum",
+  "kind": "static-structure",
+  "title": "Galway City Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.galway_city_museum",
+        "output": "assets/places/gc/gc3/galway_city_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d42efdf4a8b41a6e79c519f28140cc357c647386d9f962e698f65f8f4ba6f934"
+      }
+    ],
+    "generators": [
+      {
+        "id": "galway_city_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

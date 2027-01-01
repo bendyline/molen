@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.victoria_and_albert_museum",
+  "kind": "static-structure",
+  "title": "Victoria and Albert Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.victoria_and_albert_museum",
+        "output": "assets/places/gc/gcp/victoria_and_albert_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cfa2935be83b89e6fdd7ec044695603e67118b6e06b79cfb6e461dc0b8b66b66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "victoria_and_albert_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

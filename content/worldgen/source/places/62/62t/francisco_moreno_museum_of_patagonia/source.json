@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.francisco_moreno_museum_of_patagonia",
+  "kind": "static-structure",
+  "title": "Francisco Moreno Museum of Patagonia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.francisco_moreno_museum_of_patagonia",
+        "output": "assets/places/62/62t/francisco_moreno_museum_of_patagonia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17dcb3f3a6b457f6705f9d95e68879ee9021cbdfc12b61c0623d947437c0fd69"
+      }
+    ],
+    "generators": [
+      {
+        "id": "francisco_moreno_museum_of_patagonia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

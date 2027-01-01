@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abraham_lincoln_brigade_monument",
+  "kind": "static-structure",
+  "title": "Abraham Lincoln Brigade Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abraham_lincoln_brigade_monument",
+        "output": "assets/places/9q/9q8/abraham_lincoln_brigade_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1dfef22a96a2d3e7457a4acdc85d169426a162ff2200529bdd138eca0e6dd0c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abraham_lincoln_brigade_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

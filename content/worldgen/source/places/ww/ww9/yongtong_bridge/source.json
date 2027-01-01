@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yongtong_bridge",
+  "kind": "static-structure",
+  "title": "Yongtong Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yongtong_bridge",
+        "output": "assets/places/ww/ww9/yongtong_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0628300baf9c2f23dd5fb745a34ac3044c978900bab6385123cc65b92230bb89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yongtong_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

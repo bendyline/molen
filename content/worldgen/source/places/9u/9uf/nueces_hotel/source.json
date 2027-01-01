@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nueces_hotel",
+  "kind": "static-structure",
+  "title": "Nueces Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nueces_hotel",
+        "output": "assets/places/9u/9uf/nueces_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:08e5a03efaf6425a77aa8fd11a7bd7706025be5c97700dd64d2e6d213653b9ae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nueces_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

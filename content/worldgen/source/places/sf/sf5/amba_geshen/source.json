@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.amba_geshen",
+  "kind": "static-structure",
+  "title": "Amba Geshen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.amba_geshen",
+        "output": "assets/places/sf/sf5/amba_geshen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3444205333ec7a0c50b4ffdcc6695a53fb8707379956076aa54b03c3afe1ebe9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "amba_geshen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rutland_railway_museum",
+  "kind": "static-structure",
+  "title": "Rutland Railway Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rutland_railway_museum",
+        "output": "assets/places/gc/gcr/rutland_railway_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73418abb3a66a5797f2057821820ebcc8d97475502cf40a06dee50b9cc45d859"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rutland_railway_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

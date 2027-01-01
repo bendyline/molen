@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.little_grand_canyon",
+  "kind": "static-structure",
+  "title": "Little Grand Canyon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.little_grand_canyon",
+        "output": "assets/places/dn/dn8/little_grand_canyon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:779edba84d7b28988f7dc8b8cf9a7cfbbd4365c7fad2c53684d64679a4be456f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "little_grand_canyon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

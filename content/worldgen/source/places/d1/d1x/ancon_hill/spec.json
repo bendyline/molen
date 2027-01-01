@@ -1,0 +1,171 @@
+{
+  "id": "ancon_hill",
+  "title": "Ancon Hill",
+  "assetId": "molen.worldgen.structure.ancon_hill",
+  "quallaRank": 2734,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.549444444444,
+    "latitude": 8.9572777777778
+  },
+  "visualBrief": "Ancon Hill. A narrow forested ridge contrasts with pale settlement on the east and lighter clearings to the west. Dense dark tree cover at the monument extends across the summit.",
+  "referencePages": [
+    "https://qualla.com/a/ancon-hill-wp",
+    "https://qualla.com/ancon-hill/",
+    "https://commons.wikimedia.org/wiki/File:Plaque_at_the_Top_of_Ancon_Hill_Commemorating_Torrijos_Carter_Treaty.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-79.5546735,8.9521125,-79.5442154,8.9624431",
+    "https://www.openstreetmap.org/#map=15/8.957278/-79.549444",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9142/15564.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9142/15565.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9143/15564.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9143/15565.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4571/7782.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.64,
+    "module": "content/worldgen/source/places/d1/d1x/ancon_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.48
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1150 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -575,
+      -173.22000122070312,
+      -575
+    ],
+    "max": [
+      575,
+      8.842079162597656,
+      575
+    ]
+  },
+  "size": [
+    1150,
+    182.06208038330078,
+    1150
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:ef8871b53660f842d34e374ff2e97d9a71857334d893de125a6fe1773c2926a0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        724.7616564072528,
+        699.8110389709473,
+        1106.2218545128346
+      ],
+      "lookAt": [
+        0,
+        -82.18896102905273,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        184.85828737568477,
+        205.31103897094727,
+        1413.967260437288
+      ],
+      "lookAt": [
+        0,
+        -82.18896102905273,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        246.10011226517253,
+        1550.8110389709473,
+        225.07106598376757
+      ],
+      "lookAt": [
+        0,
+        -82.18896102905273,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -173.22000122070312,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        -82.18896102905273,
+        0
+      ]
+    },
+    "cameraYaw": 0.12999999999999995
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "id": "cape_correntes",
+  "title": "Cape Correntes",
+  "assetId": "molen.worldgen.structure.cape_correntes",
+  "quallaRank": 1670,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.53,
+    "latitude": -23.92666667
+  },
+  "visualBrief": "Cape Correntes. Low vegetated coastal tongue and sandy lip at the entrance to the Mozambique Channel.",
+  "referencePages": [
+    "https://qualla.com/a/cape-correntes-wp",
+    "https://www.openstreetmap.org/#map=15/-23.92666667/35.53",
+    "https://qualla.com/cape-correntes/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9808/9313.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9809/9313.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9808/9314.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9809/9314.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=35.5116891,-23.943404,35.5483109,-23.9099293"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/kg/kg9/cape_correntes/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shore and inland relief sampled on one lattice. Heights along the waterline, shoal colours and erosion between controls are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1370,
+      -5,
+      -1320
+    ],
+    "max": [
+      1370,
+      64.11181640625,
+      1320
+    ]
+  },
+  "size": [
+    2740,
+    69.11181640625,
+    2640
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:08a3fead6edc4c8a77ce78c0e6f1c2b5ee8f01fd78f105d13c351338e6a9c486"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3088.6873137551306,
+        1591.355908203125,
+        -623.5476548333024
+      ],
+      "lookAt": [
+        0,
+        29.555908203125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3291.306424161818,
+        714.555908203125,
+        843.2009145341021
+      ],
+      "lookAt": [
+        0,
+        29.555908203125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        715.7702699838795,
+        3920.3559082031247,
+        -345.05373582560156
+      ],
+      "lookAt": [
+        0,
+        29.555908203125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -5,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        29.555908203125,
+        0
+      ]
+    },
+    "cameraYaw": 1.32
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

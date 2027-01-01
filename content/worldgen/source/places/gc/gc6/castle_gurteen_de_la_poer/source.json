@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_gurteen_de_la_poer",
+  "kind": "static-structure",
+  "title": "Castle Gurteen de la Poer",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_gurteen_de_la_poer",
+        "output": "assets/places/gc/gc6/castle_gurteen_de_la_poer/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64b98ae2e47e2cf5b4fce68bec0010af6b6ccf592f9b5fa32d6bd864f1dd588a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_gurteen_de_la_poer",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

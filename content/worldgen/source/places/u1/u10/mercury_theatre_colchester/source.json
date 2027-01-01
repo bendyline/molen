@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mercury_theatre_colchester",
+  "kind": "static-structure",
+  "title": "Mercury Theatre, Colchester",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mercury_theatre_colchester",
+        "output": "assets/places/u1/u10/mercury_theatre_colchester/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cf13acb14ec143aa3377ad02a8e6e9e50739ba09297cf0675fc864df190152d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mercury_theatre_colchester",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

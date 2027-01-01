@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aichi_prefectural_ceramic_museum",
+  "kind": "static-structure",
+  "title": "Aichi Prefectural Ceramic Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aichi_prefectural_ceramic_museum",
+        "output": "assets/places/xn/xn3/aichi_prefectural_ceramic_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f17fcdf6564d51db90a3d981cded80b89a000a264eba47d7174f8973db14fe1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aichi_prefectural_ceramic_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

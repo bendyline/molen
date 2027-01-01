@@ -1,0 +1,171 @@
+{
+  "id": "mount_k_ya",
+  "title": "Mount Koya",
+  "assetId": "molen.worldgen.structure.mount_k_ya",
+  "quallaRank": 5647,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.5863888888889,
+    "latitude": 34.2125
+  },
+  "visualBrief": "Mount Koya. Cloud limits visibility to fragments of wooded upland. Tall conifers surround a pale timber temple precinct.",
+  "referencePages": [
+    "https://qualla.com/a/mount-k-ya-wp",
+    "https://qualla.com/mount-k-ya/",
+    "https://commons.wikimedia.org/wiki/File:Danjogaran_Koyasan18n3200.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=135.5663469,34.1959261,135.6064309,34.2290739",
+    "https://www.openstreetmap.org/#map=14/34.212500/135.586389",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7180/3266.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7180/3267.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7181/3266.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7181/3267.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14362/6533.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.42,
+    "module": "content/worldgen/source/places/xn/xn0/mount_k_ya/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.58
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3690 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1845,
+      -243.1300048828125,
+      -1845
+    ],
+    "max": [
+      1845,
+      156.082275390625,
+      1845
+    ]
+  },
+  "size": [
+    3690,
+    399.2122802734375,
+    3690
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:a5f34b09a4695b5aaa95f75c9cc8fe39e768045516c57d7a596d5c35b35e0549"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2325.5395757763154,
+        2465.6761352539065,
+        3549.5292549150954
+      ],
+      "lookAt": [
+        0,
+        -43.52386474609375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3922.6572549313732,
+        878.9761352539062,
+        2355.605107044528
+      ],
+      "lookAt": [
+        0,
+        -43.52386474609375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -346.7584446853486,
+        5196.276135253906,
+        1012.3599118097269
+      ],
+      "lookAt": [
+        0,
+        -43.52386474609375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -243.1300048828125,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        -43.52386474609375,
+        0
+      ]
+    },
+    "cameraYaw": -1.03
+  }
+}

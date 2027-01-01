@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mont_sainte_odile_abbey",
+  "kind": "static-structure",
+  "title": "Mont Sainte-Odile Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mont_sainte_odile_abbey",
+        "output": "assets/places/u0/u0t/mont_sainte_odile_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f1a441fbad28daaba61a445496acb58abf4f34b887751ce825db5ec08fdc59a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mont_sainte_odile_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

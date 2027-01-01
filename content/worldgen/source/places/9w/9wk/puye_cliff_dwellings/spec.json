@@ -1,0 +1,200 @@
+{
+  "id": "puye_cliff_dwellings",
+  "title": "Puye Cliff Dwellings",
+  "assetId": "molen.worldgen.structure.puye_cliff_dwellings",
+  "quallaRank": 630,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -106.2275,
+    "latitude": 35.97555555555556
+  },
+  "visualBrief": "Two parallel levels of Tewa rooms along the south-facing Puye tuff and remnants of surface rooms on the mesa.",
+  "referencePages": [
+    "https://qualla.com/a/puye-cliff-dwellings-wp",
+    "https://www.openstreetmap.org/#map=15/35.97555555555556/-106.2275",
+    "https://qualla.com/puye-cliff-dwellings/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6714/12869.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6715/12869.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6714/12870.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6715/12870.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3357/6435.png",
+    "https://commons.wikimedia.org/wiki/File:Puye.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "tuff": {
+        "slot": "roof",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.18,
+    "module": "content/worldgen/source/places/9w/9wk/puye_cliff_dwellings/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tuff": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.39
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tuff": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "tuff": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The south-facing cliff is steepened locally. Repeated dark openings and surface room stubs illustrate two tiers at the archaeological site. Room counts and exact positions are interpretive.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -419,
+      -58,
+      -280
+    ],
+    "max": [
+      419,
+      23.902830123901367,
+      280
+    ]
+  },
+  "size": [
+    838,
+    81.90283012390137,
+    560
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681952,
+    "sha256": "sha256:ea469c70564d0737e42e3716c3c0f521ed16afff1d4b57a49c208206f780ffe6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        503.71368252047625,
+        452.1198303985596,
+        821.5778819087456
+      ],
+      "lookAt": [
+        0,
+        -17.16016960144043,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        103.7388999060521,
+        192.33983039855957,
+        1033.9287282237021
+      ],
+      "lookAt": [
+        0,
+        -17.16016960144043,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        174.331877210402,
+        1172.7998303985596,
+        169.3136645055481
+      ],
+      "lookAt": [
+        0,
+        -17.16016960144043,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -58,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -17.16016960144043,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.carnegie_library_parkersburg_west_virginia",
+  "kind": "static-structure",
+  "title": "Carnegie Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.carnegie_library_parkersburg_west_virginia",
+        "output": "assets/places/dn/dny/carnegie_library_parkersburg_west_virginia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:49841b85dd165c3d0719c4e7e0635894af1aba1b2ebb69b75691a70bafaaf487"
+      }
+    ],
+    "generators": [
+      {
+        "id": "carnegie_library_parkersburg_west_virginia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

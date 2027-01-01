@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.con_moong_cave",
+  "kind": "static-structure",
+  "title": "Con Moong Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.con_moong_cave",
+        "output": "assets/places/w7/w7e/con_moong_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aca91fc27892b495482d1eec566e34303888eb7ea16f1eb7d776b17d8f7bffb1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "con_moong_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

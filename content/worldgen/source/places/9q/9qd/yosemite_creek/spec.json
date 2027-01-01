@@ -1,0 +1,174 @@
+{
+  "id": "yosemite_creek",
+  "title": "The Creek That Built the Falls",
+  "assetId": "molen.worldgen.structure.yosemite_creek",
+  "quallaRank": 5898,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -119.597141,
+    "latitude": 37.75425
+  },
+  "visualBrief": "The Creek That Built the Falls. Yosemite Creek descends south through two separate mapped falls and intervening cascades. The river crosses pale rounded granite at the upper brink before dropping over the cliff.",
+  "referencePages": [
+    "https://qualla.com/a/yosemite-creek-wp",
+    "https://qualla.com/yosemite-creek/",
+    "https://commons.wikimedia.org/wiki/File:Yosemite_Creek_in_Flood.jpg",
+    "https://www.openstreetmap.org/way/291680479",
+    "https://www.openstreetmap.org/node/4776041623",
+    "https://www.openstreetmap.org/node/2389657981",
+    "https://www.openstreetmap.org/node/2389658224",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-119.6095254,37.7444584,-119.5847566,37.7640416",
+    "https://www.openstreetmap.org/#map=15/37.754250/-119.597141",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2748/6333.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2748/6334.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2749/6333.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2749/6334.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qd/yosemite_creek/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2180 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1090,
+      -301.8999938964844,
+      -1090
+    ],
+    "max": [
+      1090,
+      804.40869140625,
+      1090
+    ]
+  },
+  "size": [
+    2180,
+    1106.3086853027344,
+    2180
+  ],
+  "mesh": {
+    "triangles": 59718,
+    "vertices": 179154,
+    "materials": 1,
+    "bytes": 7167652,
+    "sha256": "sha256:1a00110e8cc561e4c0ec0c5e3d67c08dfe7e0d70f04813fb7f5cb98e39e63b27"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        522.6089689141716,
+        1733.654348754883,
+        2451.9235032134393
+      ],
+      "lookAt": [
+        0,
+        251.2543487548828,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -642.5577397578303,
+        796.2543487548828,
+        2625.720813620006
+      ],
+      "lookAt": [
+        0,
+        251.2543487548828,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        280.66399322360155,
+        3346.8543487548827,
+        566.4843889356371
+      ],
+      "lookAt": [
+        0,
+        251.2543487548828,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -301.8999938964844,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        251.2543487548828,
+        0
+      ]
+    },
+    "cameraYaw": -0.24000000000000002
+  }
+}

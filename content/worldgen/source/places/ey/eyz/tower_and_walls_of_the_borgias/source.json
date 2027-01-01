@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tower_and_walls_of_the_borgias",
+  "kind": "static-structure",
+  "title": "Tower and walls of the Borgias",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tower_and_walls_of_the_borgias",
+        "output": "assets/places/ey/eyz/tower_and_walls_of_the_borgias/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1aeb22cd7fe759310b0fde2666df82e48c0ba7f962758be1ffe81abe5de21ae4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tower_and_walls_of_the_borgias",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

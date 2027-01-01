@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_scammon",
+  "kind": "static-structure",
+  "title": "Fort Scammon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_scammon",
+        "output": "assets/places/dn/dnv/fort_scammon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76e482c3adb241b6a8e2494f863c1aa8b102a8d3588ea531595815db7792d380"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_scammon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

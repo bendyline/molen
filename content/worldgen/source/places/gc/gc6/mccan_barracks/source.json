@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mccan_barracks",
+  "kind": "static-structure",
+  "title": "McCan Barracks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mccan_barracks",
+        "output": "assets/places/gc/gc6/mccan_barracks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:094c14a16be783153ebf52455a420014cf18cd8a452230c8c623b476decec4bd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mccan_barracks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.reinhardswald",
+  "kind": "static-structure",
+  "title": "Reinhardswald",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.reinhardswald",
+        "output": "assets/places/u1/u1n/reinhardswald/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b834e4db9f74c24c110f0c1259a283e3909aa0d6c0d5a3740f160d061f6c6bd0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "reinhardswald",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

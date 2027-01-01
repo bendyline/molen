@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.panagia_varnakova_monastery",
+  "kind": "static-structure",
+  "title": "Panagia Varnakova Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.panagia_varnakova_monastery",
+        "output": "assets/places/sq/sqz/panagia_varnakova_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:82466d6b46ad5a33f44a5b01e618c1c24458cd5c6e8b2aa4775b6e881a84dda0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "panagia_varnakova_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

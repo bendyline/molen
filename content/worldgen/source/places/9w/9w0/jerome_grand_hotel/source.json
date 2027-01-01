@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jerome_grand_hotel",
+  "kind": "static-structure",
+  "title": "Jerome Grand Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jerome_grand_hotel",
+        "output": "assets/places/9w/9w0/jerome_grand_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95889a583c8bb1d8dfa1b281b2bc3e420f3c4ba819aee051a6bbe48a3309bbf7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jerome_grand_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

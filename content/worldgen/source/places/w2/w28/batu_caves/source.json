@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.batu_caves",
+  "kind": "static-structure",
+  "title": "Batu Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.batu_caves",
+        "output": "assets/places/w2/w28/batu_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c800b9abd9fcb21a5568eeee354d59cc5905e4a4555291056483911caa289fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "batu_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

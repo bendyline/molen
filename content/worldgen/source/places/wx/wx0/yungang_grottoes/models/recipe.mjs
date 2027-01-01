@@ -69,9 +69,9 @@ export function build(out, level) {
    quad4(out,slot,...A.reverse(),rgb(c));quad4(out,slot,...B,rgb(c))
  }
 
- const sand='bb9567',sun='d4b685'
+ const sand='c6aa96',sun='d4bda3'
  rock(0,-3,-7,31,23,9,sand,S(9,15,21,39),.055)
- for(let s of [-1,1])rock(17*s,-2,-1,10,21,6.4,'ac845c',S(7,12,23,39))
+ for(let s of [-1,1])rock(17*s,-2,-1,10,21,6.4,'b79c8b',S(7,12,23,39))
  profile(0,3,[[-1,15,6.7],[.46,14.6,6.31]],'ac895e',S(8,14,18,32))
  rock(0,.4,1,8.2,16.3,2.2,'705641')
  for(let i=-1;i<=1;i++){
@@ -94,10 +94,14 @@ export function build(out, level) {
  }
  if(L)for(let s of [-1,1])for(let i=0;i<4;i++){
    const x=s*(13+i*3)
-   rock(x,-1,3,2.3,17+sin(i),2.59,i%2?sand:'a98763',S(0,5,10,16))
-   for(let j=0;j<L+1;j++){
-     rock(x,1+j*3.7,5.46,1.1,2.82,.37,'634a34',S(0,4,9,16))
-     if(L>1)rock(x,1+j*3.7,5.8,.53,1.83,.3,sun)
+   rock(x,-1,3,2.3,17+sin(i),2.59,i%2?sand:'bca293',S(0,5,10,16))
+   if(L>1)for(let k=-2;k<=2;k++){
+       const py=2.893+k*.846+(i%3)*1.51;
+       rock(x+k*.346,py,5.331,.722,6.211+k*.973,.461,k%2?'b49985':'c4a997',S(4,6,8,10),.063)
+     }
+     for(let j=0;j<L+1;j++){
+     rock(x,1+j*3.7+(i%2)*.59,5.794,1.1,2.82,.37,'6c5146',S(0,4,9,16))
+     if(L>1)rock(x,1+j*3.7+(i%2)*.59,6.131,.53,1.83,.3,sun)
    }
  }
 

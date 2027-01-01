@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.el_cortez_san_diego",
+  "kind": "static-structure",
+  "title": "El Cortez (San Diego)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.el_cortez_san_diego",
+        "output": "assets/places/9m/9mu/el_cortez_san_diego/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:582c634d9d2ec68db27ec8a4206ac0c8f16e9cc8a124871f820a13e3ffba12e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "el_cortez_san_diego",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

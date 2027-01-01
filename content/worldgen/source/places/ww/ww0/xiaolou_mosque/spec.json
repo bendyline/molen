@@ -1,0 +1,248 @@
+{
+  "id": "xiaolou_mosque",
+  "title": "Xiaolou Mosque",
+  "assetId": "molen.worldgen.structure.xiaolou_mosque",
+  "quallaRank": 5890,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.65722744,
+    "latitude": 34.75414334
+  },
+  "visualBrief": "Xiaolou Mosque. Five-storey prayer building approximated at the mapped Xiaolou point. Satellite near the original pin shows dense urban blocks only.",
+  "referencePages": [
+    "https://qualla.com/a/xiaolou-mosque-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=113.6593157,34.7497596,113.6674065,34.7564071",
+    "https://www.openstreetmap.org/way/1239913013",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13364/6503.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 2.38,
+    "module": "content/worldgen/source/places/ww/ww0/xiaolou_mosque/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.66
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped place label used as approximate site control. Oriented remains and extents are interpreted. Neighbouring buildings retained.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.019448280334473,
+      -0.9179999828338623,
+      -10.519448280334473
+    ],
+    "max": [
+      8.019448280334473,
+      17,
+      9.746979713439941
+    ]
+  },
+  "size": [
+    16.038896560668945,
+    17.917999982833862,
+    20.266427993774414
+  ],
+  "mesh": {
+    "triangles": 23549,
+    "vertices": 46855,
+    "materials": 3,
+    "bytes": 1971804,
+    "sha256": "sha256:44107a1f680264654ad2cf9090d60562f6d3acaaca3809ebbf4f450985a88075"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        12.181953551646991,
+        19.39019968509674,
+        19.48303658168554
+      ],
+      "lookAt": [
+        0,
+        8.041000008583069,
+        -0.3862342834472656
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2.508850769808325,
+        13.107607007026672,
+        24.618589250252512
+      ],
+      "lookAt": [
+        0,
+        8.041000008583069,
+        -0.3862342834472656
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4.216091213012095,
+        36.819327759742734,
+        3.7084950603042497
+      ],
+      "lookAt": [
+        0,
+        8.041000008583069,
+        -0.3862342834472656
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9179999828338623,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        8.041000008583069,
+        -0.3862342834472656
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

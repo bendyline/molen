@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_bishop_s_palace_chester",
+  "kind": "static-structure",
+  "title": "Old Bishop's Palace, Chester",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_bishop_s_palace_chester",
+        "output": "assets/places/gc/gcm/old_bishop_s_palace_chester/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e33a2c029c5f6762ccaf7a1170112e6ee5b65acca7e884e4fe904c881fd1e63f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_bishop_s_palace_chester",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

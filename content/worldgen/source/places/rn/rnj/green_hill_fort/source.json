@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.green_hill_fort",
+  "kind": "static-structure",
+  "title": "Green Hill Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.green_hill_fort",
+        "output": "assets/places/rn/rnj/green_hill_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9625aa19cf9f68488577dc7b2377081621cc649eb116e4bbd4227bc9c609d019"
+      }
+    ],
+    "generators": [
+      {
+        "id": "green_hill_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

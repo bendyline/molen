@@ -1,0 +1,172 @@
+{
+  "id": "ken_lockwood_gorge",
+  "title": "Ken Lockwood Gorge",
+  "assetId": "molen.worldgen.structure.ken_lockwood_gorge",
+  "quallaRank": 4638,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.87194444444444,
+    "latitude": 40.69583333333333
+  },
+  "visualBrief": "Ken Lockwood Gorge. A narrow winding valley separates deeply wooded slopes. A pale rocky rapid passes beneath a bridge in dense deciduous forest.",
+  "referencePages": [
+    "https://qualla.com/a/ken-lockwood-gorge-wp",
+    "https://qualla.com/ken-lockwood-gorge/",
+    "https://commons.wikimedia.org/wiki/File:Ken_Lockwood_Gorge_Bridge,_NJ_-_looking_northwest.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-74.8834965,40.6870748,-74.8603924,40.7045919",
+    "https://www.openstreetmap.org/#map=15/40.695833/-74.871944",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4783/6160.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4783/6161.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4784/6160.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4784/6161.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4785/6160.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4785/6161.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dr/dr4/ken_lockwood_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1950 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -975,
+      -27.15999984741211,
+      -975
+    ],
+    "max": [
+      975,
+      129.03334045410156,
+      975
+    ]
+  },
+  "size": [
+    1950,
+    156.19334030151367,
+    1950
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:988cb07ce01cdde2a771d6d506ff3085929bf44c641d06fd963b4435290012b5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -831.7891526586136,
+        1376.9366703033447,
+        2082.530445280324
+      ],
+      "lookAt": [
+        0,
+        50.93667030334473,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1784.31805534389,
+        538.4366703033447,
+        1631.8495878523236
+      ],
+      "lookAt": [
+        0,
+        50.93667030334473,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -73.30810765143744,
+        2819.9366703033447,
+        560.7282508957126
+      ],
+      "lookAt": [
+        0,
+        50.93667030334473,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -27.15999984741211,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        50.93667030334473,
+        0
+      ]
+    },
+    "cameraYaw": -0.8300000000000001
+  }
+}

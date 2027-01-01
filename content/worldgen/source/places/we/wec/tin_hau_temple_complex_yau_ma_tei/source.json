@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tin_hau_temple_complex_yau_ma_tei",
+  "kind": "static-structure",
+  "title": "Tin Hau Temple Complex, Yau Ma Tei",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tin_hau_temple_complex_yau_ma_tei",
+        "output": "assets/places/we/wec/tin_hau_temple_complex_yau_ma_tei/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dddc96a805321d7d3285398688e4c51b089813289842d813cc5418bee0f1fb97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tin_hau_temple_complex_yau_ma_tei",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.colchester_castle",
+  "kind": "static-structure",
+  "title": "Colchester Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.colchester_castle",
+        "output": "assets/places/u1/u10/colchester_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:957f69699f73d05542c7eed160491eb22724efdd1a48205f8d46988982df212b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "colchester_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

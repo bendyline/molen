@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.london_museum",
+  "kind": "static-structure",
+  "title": "London Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.london_museum",
+        "output": "assets/places/gc/gcp/london_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:05f15b4360aad0cf3f9bf2bead351a077864c84f7798ea9149d386dbc058693a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "london_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

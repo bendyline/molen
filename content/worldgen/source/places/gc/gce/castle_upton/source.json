@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_upton",
+  "kind": "static-structure",
+  "title": "Castle Upton",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_upton",
+        "output": "assets/places/gc/gce/castle_upton/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76a3acfd48d7a5dfc7a3ae618b72f9144d2824d5f58b7f3de2040609a2171d91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_upton",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

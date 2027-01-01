@@ -7,10 +7,8 @@ export const site = {
     53.04374376
   ],
   "heading": 20,
-  "description": "A weathered arch above Blue Lake, a spring outflow and birches along the banks.",
-  "estimates": [
-    "Width set equal to the rise of the arch. The pool, outflow and forest margin are schematic and stop within the mouth apron."
-  ],
+  "description": "Shulgan-Tash limestone mouth with a shaded recess, dark water and broken stone banks.",
+  "estimates": ["Only the visible entrance is intended. The depth of the shadowed recess, fracture pattern, approach and transition into the hillside are estimated. No subterranean survey was used."],
   "sources": [
     {
       "url": "https://qualla.com/a/shulgan-tash-cave-wp",
@@ -73,14 +71,14 @@ export function build(out, level) {
    quad4(out,slot,...A.reverse(),rgb(c));quad4(out,slot,...B,rgb(c))
  }
 
- const [w,h,d,exponent,lean,seed,pale,tone,deep]=[15,29,22,0.69,0.08,3,"b29e7d","94805d","665948"]
+ const [w,h,d,exponent,lean,seed,pale,tone,deep]=[15,29,22,0.69,0.08,3,"aaa998","716f5e","44463a"]
  // A vaulted shell with a continuous soffit, shoulders, outer brow and buried returns.
- const n=S(12,24,48,80),rows=S(3,5,9,16)
+ const n=S(16,34,74,151),rows=S(4,8,17,46)
  const vertex=(i,j,outer)=>{
   const t=i*Math.PI/n,f=j/rows,co=cos(t),si=sin(t)
-  const facet=.056*sin(7*t+seed)+.052*cos(11*t-f*2)+.039*sin(23*t+f*3+seed)
+  const facet=.036*sin(7*t+seed)+.025*cos(11*t-f*2)+.016*sin(23*t+f*3+seed)
   const x=w*(co*(outer?1.86-.27*f+.1*cos(5*t+f*7):1-.36*f)*(1+facet)+.09*sin(4*t+seed)+lean*si)
-  const y=h*(Math.pow(si,exponent)*(outer?1.32-.15*f+.06*sin(7*t+4*f+seed):1-.43*f)*(1+facet)+.076)-h*(si<.001?.25:0)
+  const y=h*(Math.pow(si,exponent)*(outer?1.32-.15*f+.029*sin(7*t+4*f+seed):1-.43*f)*(1+facet)+.076)-h*(si<.001?.25:0)
   const z=d*(-f+.056*sin(8*t+f*1.2+seed)+.053*cos(t*5+f)+(outer?.05-.32*f:0))
   return [x,y,z]
  }
@@ -92,46 +90,47 @@ export function build(out, level) {
     const a=(u,v,k)=>vertex(i+u,j+v,k), variation=1+.082*cos(41*i+seed+j)
     patch(a(0,0,1),a(1,0,1),a(1,1,1),a(0,1,1),pale,variation)
     patch(a(0,0,0),a(0,1,0),a(1,1,0),a(1,0,0),deep,variation*(1-j/rows*.64))
-    if(j===0)patch(a(0,0,0),a(1,0,0),a(1,0,1),a(0,0,1),tone,variation)
     if(j===rows-1)patch(a(0,1,0),a(0,1,1),a(1,1,1),a(1,1,0),deep)
     if(!i)patch(a(0,0,0),a(0,0,1),a(0,1,1),a(0,1,0),deep)
     if(i===n-1)patch(a(1,0,0),a(1,1,0),a(1,1,1),a(1,0,1),deep)
   }
  }
-  // Broken strata wrap the cut at the rear slope, tapering to a scree skirt.
- const strata=S(5,8,8,8)
- for(let i=0;i<strata;i++){
- const t=(i+.5)/strata,u=(t-.5)*3.11
- const reach=1.11+.3*cos(u*1.95+seed*.12)+.17*sin(seed+i*11)
- rock(w*u,-h*.23,-d*(1.14+.088*cos(i*7)),w*(.37+1.62/strata),h*(reach+.27),d*.43,i%3?tone:pale,S(5,6,12,23),.125)
- if(L)rock(w*u,h*reach*.71,-d*(.89+.12*sin(i)),w*(.21+1.18/strata),h*(.38+.13*cos(i*7)),d*.52,i%2?pale:tone,S(0,5,11,22),.188)
+ // Follow the reveal all the way from the recess to the sunlit brow.
+ const steps=S(3,6,13,24)
+ const lip=(i,k)=>{
+  const a=vertex(i,0,0),b=vertex(i,0,1),u=k/steps,t=Math.PI*i/n
+  const f=sin(Math.PI*u),s=8*u+3*sin(t*3+seed)+t
+  const joints=.074*sin(s*2)+.038*cos(8*s+t*9)+.009*sin(37*s+t*63)
+  return [a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1]),a[2]+u*(b[2]-a[2])+d*f*(.07+joints)]
  }
- if(L)for(let i=0;i<12;i++){
- const v=i*.981,u=1.07+.68*sin(i*11),side=i%2?1:-1
- rock(side*w*u,-.13*h,-d*(.48+.51*cos(v)),w*(.48+.09*cos(3*i)),h*(1.05+.23*cos(i*5)),.28*d,i%3?tone:pale,S(0,4,9,19),.21)
+ for(let i=0;i<n;i++){
+   for(let j=0;j<steps;j++){
+    const band=7*(j+.5)/steps+3*sin((i+.5)/n*9.42+seed)
+    patch(lip(i,j),lip(i+1,j),lip(i+1,j+1),lip(i,j+1),cos(band*2)<-.68?tone:pale,.82+.156*j/steps+.065*cos(band*7))
+   }
+   const a=vertex(i,rows,0),b=vertex(i+1,rows,0),c=[0,-.15*h,-d*1.15]
+   tri(out,'wall',a,b,c,shade(deep,.24))
+   tri(out,'wall',c,b,a,shade(tone,.8))
  }
- rock(0,-.18*h,-d*.91,1.13*w,h*1.16,d*.33,'372c25',S(7,12,21,36),.048)
- profile(0,0,[[-.19*h,1.78*w,d*1.18],[.009*h,1.67*w,d*1.07],[.06*h,1.3*w,d*.94]],deep,S(10,18,28,54),.073)
- for(let s of [-1,1]){
-  for(let i=0;i<S(2,6,8,8);i++){
-   const t=i/S(2,6,8,8)
-   rock(s*w*(1.47-.29*t+.11*sin(22*t+seed)),h*(t*.64-.19),d*(.07+.09*cos(7*t)),w*(.53-.15*t),h*(.48+.09*sin(14*t)),.25*d,i%3?pale:tone,S(5,7,10,15),.16)
-  }
+ // Broken stones sit directly in the terrain at the toe of the outcrop.
+ for(let i=0;i<S(6,18,52,122);i++){
+    const u=.018+.13*Math.pow(.5+.5*cos(i*21+seed),3)
+    const x=(i%2?-1:1)*w*(.75+.66*(.5+.5*sin(i*17)))
+    const z=d*(.18+.24*cos(i*23))
+    rock(x,-u*h*.22,z,w*u,h*u*.78,d*u*.83,i%3?pale:tone,S(4,6,9,13),.18)
  }
- if(L)for(let i=0;i<S(0,8,32,72);i++){
-   const u=.034+.109*(.55+.45*sin(i*13))
-   rock(w*(.76+cos(9*i)*.41)*(i%2?-1:1),.02*h,d*(.43+.33*cos(i*4)),w*u,h*u,d*u,i%2?pale:tone,S(0,4,6,9))
+ // The outflow occupies a shallow channel at grade.
+ const N=S(6,15,34,66)
+ const bank=(i,side)=>{
+  const t=i/N
+  return [w*((.66-.51*t*t)*side+.09*sin(9*t+side)+.031*cos(25*t+side)),.095+.01*cos(t*4),d*(1.52*t-.76)]
  }
-profile(-.4,7,[[.15,10.8,12],[2,10.5,11],[2.24,10.25,10.6]],['948461','3b9699'],S(12,20,40,64),.058)
- profile(0,6,[[2.16,8,8.2],[2.29,7.9,8.12]],'216775',S(10,19,32,54),.055)
- if(L)for(let i=0;i<S(0,7,13,26);i++){
- const s=i%2?-1:1,x=s*(20+6*cos(i)),y=.1+6*(1-sin(i*23)),z=4+1.5*sin(i)
- beam([x,y,z],[x+.3,y+7,z],.19,'dbd5bd')
- rock(x,y+4,z,2,6,1.8,i%3?'526338':'819144',S(0,5,11,22))
+ for(let j=0;j<N;j++){
+   const a=bank(j,-1),b=bank(j,1),c=bank(j+1,1),e=bank(j+1,-1)
+   patch(a,b,c,e,j<N*.53?'20403d':'295957')
+   patch(e,c,b,a,'26514a')
+   if(L)for(const p of [a,b])rock(p[0],-.36,p[2],w*(.05+.04*sin(j+5)),.58+.35*sin(j*7),d*1.42/N,j%2?'747665':'505748',S(0,5,9,13))
  }
- profile(-1,16,[[.14,3.61,4.9],[2.05,3.54,4.1]],'368283',S(7,14,22,33))
-
-
 }
 
 export const skyline = (out)=>build(out,0);

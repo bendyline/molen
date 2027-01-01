@@ -1,0 +1,202 @@
+{
+  "id": "jolo_group_of_volcanoes",
+  "title": "Jolo Group of Volcanoes",
+  "assetId": "molen.worldgen.structure.jolo_group_of_volcanoes",
+  "quallaRank": 1799,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.057,
+    "latitude": 6.013
+  },
+  "visualBrief": "Jolo volcanic group. Central island excerpt showing cones flanked by north and south coastal lowlands.",
+  "referencePages": [
+    "https://qualla.com/a/jolo-group-of-volcanoes-wp",
+    "https://qualla.com/jolo-group-of-volcanoes/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1712/989.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1713/989.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1712/990.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1713/990.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13701/7917.png",
+    "https://commons.wikimedia.org/wiki/File:Philippine_Island_-_Jolo_Island_-_NARA_-_68155990.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.44,
+    "module": "content/worldgen/source/places/w9/w9n/jolo_group_of_volcanoes/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.38
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Local highest summit raised to the story elevation. Coastal vegetation, erosion and ground colour are illustrative.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13200,
+      -53,
+      -13280
+    ],
+    "max": [
+      13200,
+      810.8471069335938,
+      13280
+    ]
+  },
+  "size": [
+    26400,
+    863.8471069335938,
+    26560
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681948,
+    "sha256": "sha256:f069ccbbf8afa48b2dc6129d519ebc5121a847fbe29e84c1fa2e63bded856417"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        7260.389021590398,
+        11534.123553466796,
+        29668.547103880395
+      ],
+      "lookAt": [
+        0,
+        378.9235534667969,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -6865.501725491383,
+        7018.923553466797,
+        32210.861357890986
+      ],
+      "lookAt": [
+        0,
+        378.9235534667969,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3624.9488410495273,
+        38094.123553466794,
+        6796.080610158599
+      ],
+      "lookAt": [
+        0,
+        378.9235534667969,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -53,
+    "scale": 184,
+    "focus": {
+      "center": [
+        0,
+        378.9235534667969,
+        0
+      ]
+    },
+    "cameraYaw": -0.21000000000000002
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

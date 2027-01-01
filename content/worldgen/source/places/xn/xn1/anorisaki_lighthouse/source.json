@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anorisaki_lighthouse",
+  "kind": "static-structure",
+  "title": "Anorisaki Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anorisaki_lighthouse",
+        "output": "assets/places/xn/xn1/anorisaki_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a136cf9f2a72eaa93736012b55767d3f429a1e70fc110f7e9df1b97c89332087"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anorisaki_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

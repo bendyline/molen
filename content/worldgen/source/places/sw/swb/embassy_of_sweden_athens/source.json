@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.embassy_of_sweden_athens",
+  "kind": "static-structure",
+  "title": "Embassy of Sweden, Athens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.embassy_of_sweden_athens",
+        "output": "assets/places/sw/swb/embassy_of_sweden_athens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fa8a96b4c779dd45d2fd60096ef16edeb3c14bbfa0c60576c4922ef49a217599"
+      }
+    ],
+    "generators": [
+      {
+        "id": "embassy_of_sweden_athens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

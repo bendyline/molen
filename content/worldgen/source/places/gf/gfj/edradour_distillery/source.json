@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edradour_distillery",
+  "kind": "static-structure",
+  "title": "Edradour Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edradour_distillery",
+        "output": "assets/places/gf/gfj/edradour_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7d2f7ffb37932dfc4d1f94aa6d09f40016b61ede4239758f41de5447d5eb10ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edradour_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

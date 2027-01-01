@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gaarkeuken_lock",
+  "kind": "static-structure",
+  "title": "Gaarkeuken Lock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gaarkeuken_lock",
+        "output": "assets/places/u1/u1k/gaarkeuken_lock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9c42dfe36c0287039becf97bf1db1caae1656c34a784defc885846397ed6aa7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gaarkeuken_lock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

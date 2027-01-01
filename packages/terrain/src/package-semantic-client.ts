@@ -19,6 +19,7 @@ import {
   type TerrainDetailRefresh,
   type TerrainDetailRefreshOptions,
 } from './detail-refresh';
+import type { TerrainGroundCorrection } from './ground-caps';
 import { createGroundToneTileEnricher } from './ground-tone-client';
 import {
   createProtomapsTerrainMvtDecoder,
@@ -378,11 +379,17 @@ function composeGroundCorrections(
   then: TerrainRoadGroundCorrection | undefined,
 ): TerrainRoadGroundCorrection | undefined {
   if (!first || !then) return first ?? then;
+  const over = (
+    a: TerrainGroundCorrection | undefined,
+    b: TerrainGroundCorrection | undefined,
+  ): TerrainGroundCorrection | undefined =>
+    a && b ? (x, z, elevation) => b(x, z, a(x, z, elevation)) : (a ?? b);
   return (pyramid, bounds, read) => {
     const a = first(pyramid, bounds, read);
     const b = then(pyramid, bounds, read);
-    if (!a || !b) return a ?? b;
-    return (x, z, elevation) => b(x, z, a(x, z, elevation));
+    return a instanceof Promise || b instanceof Promise
+      ? Promise.all([a, b]).then(([a, b]) => over(a, b))
+      : over(a, b);
   };
 }
 

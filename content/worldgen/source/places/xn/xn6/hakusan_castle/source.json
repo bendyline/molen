@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hakusan_castle",
+  "kind": "static-structure",
+  "title": "Hakusan Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hakusan_castle",
+        "output": "assets/places/xn/xn6/hakusan_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e45653ef3a5e367250ce429f00cbcb3b1272558407b655abd8f66b08f8e7882"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hakusan_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

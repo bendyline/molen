@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_sifnos",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Sifnos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_sifnos",
+        "output": "assets/places/sw/sw9/archaeological_museum_of_sifnos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c5735befcb02c60e8dc92e7c0b305b9d970a3781e0506ed183a42974c1ef9a45"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_sifnos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

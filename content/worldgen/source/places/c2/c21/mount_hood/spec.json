@@ -1,0 +1,172 @@
+{
+  "id": "mount_hood",
+  "title": "Mount Hood",
+  "assetId": "molen.worldgen.structure.mount_hood",
+  "quallaRank": 694,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -121.696,
+    "latitude": 45.374
+  },
+  "visualBrief": "Mount Hood rises to 11,250 ft with broad glaciers above the timberline and a rugged southern face.",
+  "referencePages": [
+    "https://qualla.com/a/mount-hood-wk",
+    "https://www.openstreetmap.org/#map=15/45.374/-121.696",
+    "https://qualla.com/mount-hood/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/331/733.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/332/733.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/331/734.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/332/734.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2653/5869.png",
+    "https://commons.wikimedia.org/wiki/File:Mount_Hood,_Oregon.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 3,
+    "module": "content/worldgen/source/places/c2/c21/mount_hood/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.17
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 3429 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4810,
+      -2345,
+      -4440
+    ],
+    "max": [
+      4810,
+      72.17158508300781,
+      4440
+    ]
+  },
+  "size": [
+    9620,
+    2417.171585083008,
+    8880
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:22d90bffe106557685fdbe3485c3b5514aadb622930bf50b7b3e18c362239c9e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5782.488813659883,
+        4250.785792541505,
+        9431.47878754431
+      ],
+      "lookAt": [
+        0,
+        -1136.414207458496,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1190.892860496684,
+        1268.585792541504,
+        11869.205686768513
+      ],
+      "lookAt": [
+        0,
+        -1136.414207458496,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2001.2800223914885,
+        12523.985792541504,
+        1943.6723777367217
+      ],
+      "lookAt": [
+        0,
+        -1136.414207458496,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2345,
+    "scale": 67,
+    "focus": {
+      "center": [
+        0,
+        -1136.414207458496,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

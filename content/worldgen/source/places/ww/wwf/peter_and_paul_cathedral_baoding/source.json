@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peter_and_paul_cathedral_baoding",
+  "kind": "static-structure",
+  "title": "Peter and Paul Cathedral (Baoding)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peter_and_paul_cathedral_baoding",
+        "output": "assets/places/ww/wwf/peter_and_paul_cathedral_baoding/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e6b70bf61fc2985d85ce4d76a50ab85bcbfb48483ba7406e99e3794504c61a43"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peter_and_paul_cathedral_baoding",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

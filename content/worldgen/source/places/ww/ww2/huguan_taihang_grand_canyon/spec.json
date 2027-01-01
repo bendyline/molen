@@ -1,0 +1,169 @@
+{
+  "id": "huguan_taihang_grand_canyon",
+  "title": "Huguan Taihang Grand Canyon",
+  "assetId": "molen.worldgen.structure.huguan_taihang_grand_canyon",
+  "quallaRank": 1161,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.561086,
+    "latitude": 35.945264
+  },
+  "visualBrief": "Red sandstone canyon walls along one of the Taihang gorge streams in Huguan.",
+  "referencePages": [
+    "https://qualla.com/a/huguan-taihang-grand-canyon-wp",
+    "https://www.openstreetmap.org/#map=15/35.945264/113.561086",
+    "https://qualla.com/huguan-taihang-grand-canyon/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6679/3218.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6680/3218.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13360/6436.png",
+    "https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E8%A1%8C%E5%B1%B1%E5%A4%A7%E5%B3%A1%E8%B0%B7%E9%BB%91%E9%BE%99%E6%BD%AD.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.53,
+    "module": "content/worldgen/source/places/ww/ww2/huguan_taihang_grand_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.62
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel and local slopes estimated between elevation controls. The watercourse follows the sampled stream segments with extensions into the terrain edge. Channel width enlarged for distant tiers.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1365,
+      -131,
+      -1215
+    ],
+    "max": [
+      1365,
+      642.961669921875,
+      1215
+    ]
+  },
+  "size": [
+    2730,
+    773.961669921875,
+    2430
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:3832cc902e895e8b0dc675f4817bdd75745256e4aa4d4de07211e67d4b5b136b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1365.5742943422074,
+        2166.9808349609375,
+        2826.953677836229
+      ],
+      "lookAt": [
+        0,
+        255.9808349609375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        0,
+        938.4808349609375,
+        3385.2
+      ],
+      "lookAt": [
+        0,
+        255.9808349609375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        510.0271429860799,
+        4132.580834960938,
+        605.5255596731295
+      ],
+      "lookAt": [
+        0,
+        255.9808349609375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -131,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        255.9808349609375,
+        0
+      ]
+    },
+    "cameraYaw": 0
+  }
+}

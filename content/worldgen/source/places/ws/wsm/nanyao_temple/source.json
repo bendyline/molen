@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nanyao_temple",
+  "kind": "static-structure",
+  "title": "Nanyao Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nanyao_temple",
+        "output": "assets/places/ws/wsm/nanyao_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:640d623e7a3c09924df465ffaef3fadc57f0456854f6b6537b11863b1e784703"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nanyao_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

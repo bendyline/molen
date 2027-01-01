@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.house_of_keys",
+  "kind": "static-structure",
+  "title": "House of Keys",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.house_of_keys",
+        "output": "assets/places/gc/gcs/house_of_keys/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f39762651e22a10112099be76e2543161c9a3d2a05859a9b34e690e5212fe05c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "house_of_keys",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

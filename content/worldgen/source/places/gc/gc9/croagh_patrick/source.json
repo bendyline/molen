@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.croagh_patrick",
+  "kind": "static-structure",
+  "title": "Croagh Patrick",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.croagh_patrick",
+        "output": "assets/places/gc/gc9/croagh_patrick/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0840b6dca11a2cc3273cf3c0d828d8660f4aca3033cd14e911b7f7f8f08fa82c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "croagh_patrick",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

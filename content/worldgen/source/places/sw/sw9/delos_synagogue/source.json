@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.delos_synagogue",
+  "kind": "static-structure",
+  "title": "Delos Synagogue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.delos_synagogue",
+        "output": "assets/places/sw/sw9/delos_synagogue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b21ac7edf194c6dd9307c6f23264fff6ffc6eea1522fd75edeeb9b10542ee4b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "delos_synagogue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

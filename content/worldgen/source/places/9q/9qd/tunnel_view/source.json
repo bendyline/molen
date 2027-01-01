@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tunnel_view",
+  "kind": "static-structure",
+  "title": "Tunnel View",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tunnel_view",
+        "output": "assets/places/9q/9qd/tunnel_view/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46bcf81171686baa176a1fe86d4b329cbc830c4d322b02d4f12446ca5b525a69"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tunnel_view",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

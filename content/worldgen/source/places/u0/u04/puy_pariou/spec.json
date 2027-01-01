@@ -1,0 +1,170 @@
+{
+  "id": "puy_pariou",
+  "title": "Puy Pariou",
+  "assetId": "molen.worldgen.structure.puy_pariou",
+  "quallaRank": 3660,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.971484,
+    "latitude": 45.796824
+  },
+  "visualBrief": "Puy Pariou. A lighter bare notch marks the southern rim of the bowl. A narrow green ring with a dark hollow sits in dense woodland.",
+  "referencePages": [
+    "https://qualla.com/a/puy-pariou-wp",
+    "https://qualla.com/puy-pariou/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=2.9576976,45.7872120,2.9852704,45.8064360",
+    "https://www.openstreetmap.org/#map=15/45.796824/2.971484",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8326/5841.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8326/5842.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8327/5841.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8327/5842.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u0/u04/puy_pariou/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2140 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1070,
+      -199.19000244140625,
+      -1070
+    ],
+    "max": [
+      1070,
+      77.11005401611328,
+      1070
+    ]
+  },
+  "size": [
+    2140,
+    276.30005645751953,
+    2140
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:36e76e2758a5227850a9047cd478633cc27368ae0fc373969c9f0912248cfcf4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1927.7675245932364,
+        1394.1600257873536,
+        1529.782131914105
+      ],
+      "lookAt": [
+        0,
+        -61.039974212646484,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1154.2245413175606,
+        473.9600257873535,
+        2389.426430803064
+      ],
+      "lookAt": [
+        0,
+        -61.039974212646484,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        566.4613013256793,
+        2977.7600257873532,
+        253.50730581270804
+      ],
+      "lookAt": [
+        0,
+        -61.039974212646484,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -199.19000244140625,
+    "scale": 15,
+    "focus": {
+      "center": [
+        0,
+        -61.039974212646484,
+        0
+      ]
+    },
+    "cameraYaw": 0.45
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.timpanogos_cave_national_monument",
+  "kind": "static-structure",
+  "title": "Timpanogos Cave National Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.timpanogos_cave_national_monument",
+        "output": "assets/places/9x/9x0/timpanogos_cave_national_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:26f5777af648efb07de478499faaa785a9abae2de1e7319fcefd335a2e2b364d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "timpanogos_cave_national_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

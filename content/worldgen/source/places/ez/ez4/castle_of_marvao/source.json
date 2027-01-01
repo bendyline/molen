@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_marvao",
+  "kind": "static-structure",
+  "title": "Castle of Marvão",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_marvao",
+        "output": "assets/places/ez/ez4/castle_of_marvao/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d28366b9508d22d3c8af9bbf6816d3759c6215e3420a4dc47a36af9ab695287d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_marvao",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

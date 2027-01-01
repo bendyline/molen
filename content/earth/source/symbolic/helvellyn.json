@@ -1,0 +1,74 @@
+{
+  "format": "molen/symbolic-landmark@1",
+  "representation": "symbolic",
+  "label": "Landscape study shown by the live terrain",
+  "reason": "Flat-shaded terrain study laid over the live ground. The live terrain shows this landform with its own slopes, trees, roads and water, so the study stays in the library only. Its terrain grade was removed with the placement; Git history before January 2027 holds both.",
+  "formerPlacement": {
+    "id": "helvellyn",
+    "title": "Helvellyn",
+    "asset": "molen.worldgen.structure.helvellyn",
+    "anchor": [
+      -3.0160527777778,
+      54.527230555556
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 867,
+    "bounds": [
+      -3.0570739581612547,
+      54.50459311394623,
+      -2.9750315973943455,
+      54.54986799716578
+    ],
+    "minLevel": 10,
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://qualla.com/helvellyn/",
+    "note": "Helvellyn high crest above steep grassy ridges and eastern corries. A weighted local interpolation reduces stepping between quantized elevation controls while retaining the original outer boundaries.",
+    "groundCutout": {
+      "outline": [
+        [
+          -2602.3,
+          -2474.64
+        ],
+        [
+          2602.3,
+          -2474.64
+        ],
+        [
+          2602.3,
+          2474.64
+        ],
+        [
+          -2602.3,
+          2474.64
+        ]
+      ],
+      "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
+    },
+    "waterCutout": {
+      "outlines": [
+        [
+          [
+            -2602.3,
+            -2474.64
+          ],
+          [
+            2602.3,
+            -2474.64
+          ],
+          [
+            2602.3,
+            2474.64
+          ],
+          [
+            -2602.3,
+            2474.64
+          ]
+        ]
+      ],
+      "basis": "Use the authored water inside the relief where it meets the measured banks."
+    }
+  }
+}

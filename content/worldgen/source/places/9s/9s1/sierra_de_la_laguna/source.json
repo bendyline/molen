@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sierra_de_la_laguna",
+  "kind": "static-structure",
+  "title": "Sierra de la Laguna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sierra_de_la_laguna",
+        "output": "assets/places/9s/9s1/sierra_de_la_laguna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46d2312feab1a8613c1a0270f8f32767a6756654844cfa921e3cc7fef3fd6999"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sierra_de_la_laguna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

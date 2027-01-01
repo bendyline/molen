@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tewkesbury_abbey",
+  "kind": "static-structure",
+  "title": "Tewkesbury Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tewkesbury_abbey",
+        "output": "assets/places/gc/gcn/tewkesbury_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a47f72f2ce40a68c3b028f22f9a65f8f7c1441c1ba684821b60202bb50a08be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tewkesbury_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

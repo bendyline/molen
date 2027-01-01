@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.doomben_racecourse",
+  "kind": "static-structure",
+  "title": "Doomben Racecourse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.doomben_racecourse",
+        "output": "assets/places/r7/r7h/doomben_racecourse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:90e1e9e7afb59af3d5873f3f429085b4464abcf6a25db5d3ea1baf33d5394beb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "doomben_racecourse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

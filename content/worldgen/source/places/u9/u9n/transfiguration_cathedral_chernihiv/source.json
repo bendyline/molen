@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.transfiguration_cathedral_chernihiv",
+  "kind": "static-structure",
+  "title": "Transfiguration Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.transfiguration_cathedral_chernihiv",
+        "output": "assets/places/u9/u9n/transfiguration_cathedral_chernihiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7741e387979b7af29c52ff9bebbbf3deb14959c379ee888433fb2d1adccd7cbb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "transfiguration_cathedral_chernihiv",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

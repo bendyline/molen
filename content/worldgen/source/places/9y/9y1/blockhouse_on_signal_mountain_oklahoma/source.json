@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.blockhouse_on_signal_mountain_oklahoma",
+  "kind": "static-structure",
+  "title": "Blockhouse on Signal Mountain (Oklahoma)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.blockhouse_on_signal_mountain_oklahoma",
+        "output": "assets/places/9y/9y1/blockhouse_on_signal_mountain_oklahoma/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:de52a287e8cfc9e9164a829825977911d1a746da8fd069a694376dc5a536d1ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blockhouse_on_signal_mountain_oklahoma",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

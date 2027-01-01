@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_adatara",
+  "kind": "static-structure",
+  "title": "Mount Adatara",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_adatara",
+        "output": "assets/places/xn/xne/mount_adatara/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d907bde48673dfd85f223a027729611e7ff9327520bbc08ebe41d4dd2b2b113b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_adatara",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

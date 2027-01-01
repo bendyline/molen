@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.liverpool_empire_theatre",
+  "kind": "static-structure",
+  "title": "Liverpool Empire Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.liverpool_empire_theatre",
+        "output": "assets/places/gc/gcm/liverpool_empire_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce45b926a5f6c2b91ab635f5440c966fa9bfa60cf01c52e704a275128824c51a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "liverpool_empire_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -66,7 +66,7 @@ export default defineConfig({
         // The ground a pack corrects or paints: roads and their signs, sites, water, land cover.
         {
           name: 'ground',
-          test: /[/\\]client[/\\](road-alignments|road-signs|site-grades|water-features|landcover-patches|ground-surface|regional-ground|regional-water)\.ts$/,
+          test: /[/\\]client[/\\](road-alignments|road-signs|site-grades|site-grade-regions|water-features|landcover-patches|ground-surface|regional-ground|regional-water)\.ts$/,
         },
         // What a view costs: quality levels, budgets and the resource report.
         {

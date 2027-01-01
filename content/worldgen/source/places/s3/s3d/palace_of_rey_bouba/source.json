@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_rey_bouba",
+  "kind": "static-structure",
+  "title": "Palace of Rey Bouba",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_rey_bouba",
+        "output": "assets/places/s3/s3d/palace_of_rey_bouba/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eda4c5433fbe6643caffaecc2baca1506a44eceaebbca228a7280c2e19291c77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_rey_bouba",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

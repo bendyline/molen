@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quarry_bank_mill",
+  "kind": "static-structure",
+  "title": "Quarry Bank Mill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quarry_bank_mill",
+        "output": "assets/places/gc/gcq/quarry_bank_mill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45a70d2b859986bb42a5be56a17c1f5a1de94cb1c12e542cc062d15ec0e5933a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quarry_bank_mill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

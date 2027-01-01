@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.campo_bahia",
+  "kind": "static-structure",
+  "title": "Campo Bahia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.campo_bahia",
+        "output": "assets/places/7j/7jh/campo_bahia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4eebc4fa11f3646ae9927fb08ae0ff56b501e698974081f6f44d9e817a1e7f4c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "campo_bahia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

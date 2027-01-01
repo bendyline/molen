@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tung_po_tor_monastery",
+  "kind": "static-structure",
+  "title": "Tung Po Tor Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tung_po_tor_monastery",
+        "output": "assets/places/we/wec/tung_po_tor_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7352acc2ac0da2e9b25344fdb1fac09d10f1052c5b3e38dc8df404c30dbb183"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tung_po_tor_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

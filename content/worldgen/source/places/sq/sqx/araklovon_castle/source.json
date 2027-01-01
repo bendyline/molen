@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.araklovon_castle",
+  "kind": "static-structure",
+  "title": "Araklovon Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.araklovon_castle",
+        "output": "assets/places/sq/sqx/araklovon_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3085ff5c38d8272fb89be320ebcb20378bf02742b09aa2be97e744c467c161e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "araklovon_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

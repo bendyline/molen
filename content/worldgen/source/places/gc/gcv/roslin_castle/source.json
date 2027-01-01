@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.roslin_castle",
+  "kind": "static-structure",
+  "title": "Roslin Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.roslin_castle",
+        "output": "assets/places/gc/gcv/roslin_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:05dedd9289af5a4e456186c5f094ead08d28a3c6e342b6083a89971a6e51139b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "roslin_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

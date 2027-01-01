@@ -893,7 +893,10 @@ describe('road grading across tiles', () => {
     grading.dispose();
   });
 
-  it('grades roads and bridge approaches using corrected reference ground only where it changes', async () => {
+  it.each([
+    ['at hand', false],
+    ['read as it is needed', true],
+  ])('grades roads and bridge approaches using corrected reference ground only where it changes, %s', async (_how, later) => {
     let earthworks = 0;
     let separations = 0;
     const heights: TerrainPyramidHeightSource = {
@@ -927,10 +930,11 @@ describe('road grading across tiles', () => {
     const grading = createTerrainRoadGrading({
       features: featuresFor({ '3/3': ways, '6/6': ways }),
       heights,
-      correctReferenceGround: (_pyramid, [left, top, right, bottom]) =>
-        left <= 1400 && right >= 1400 && top <= 1400 && bottom >= 1400
-          ? (_x, _z, ground) => ground - 12
-          : undefined,
+      correctReferenceGround: (_pyramid, [left, top, right, bottom]) => {
+        if (left > 1400 || right < 1400 || top > 1400 || bottom < 1400) return undefined;
+        const correct = (_x: number, _z: number, ground: number) => ground - 12;
+        return later ? Promise.resolve(correct) : correct;
+      },
     });
     const near = await context(heights, { level: 3, x: 3, z: 3 });
     const corrected = await grading.transformHeightfield(near, heights);

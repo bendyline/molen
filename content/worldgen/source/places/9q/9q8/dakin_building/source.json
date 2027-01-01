@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dakin_building",
+  "kind": "static-structure",
+  "title": "Dakin Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dakin_building",
+        "output": "assets/places/9q/9q8/dakin_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6aaba82ad9f2becd285e0a9e55d063684f9304134722d551eacbfd20cdc9e036"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dakin_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

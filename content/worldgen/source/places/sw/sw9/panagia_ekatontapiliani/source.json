@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.panagia_ekatontapiliani",
+  "kind": "static-structure",
+  "title": "Panagia Ekatontapiliani",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.panagia_ekatontapiliani",
+        "output": "assets/places/sw/sw9/panagia_ekatontapiliani/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d358a28555418702c5762f3a044901afc30bafeee8cda70cc62177d3255be62"
+      }
+    ],
+    "generators": [
+      {
+        "id": "panagia_ekatontapiliani",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

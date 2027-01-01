@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ramsey_railway_station_manx_electric_railway",
+  "kind": "static-structure",
+  "title": "Ramsey railway station (Manx Electric Railway)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ramsey_railway_station_manx_electric_railway",
+        "output": "assets/places/gc/gcs/ramsey_railway_station_manx_electric_railway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4eb7bdca37cb072b39bdd31dde8c782c9e852cd6157031d7c31b3d325db2a962"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ramsey_railway_station_manx_electric_railway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

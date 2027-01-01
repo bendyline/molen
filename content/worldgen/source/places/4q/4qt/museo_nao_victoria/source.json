@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museo_nao_victoria",
+  "kind": "static-structure",
+  "title": "Museo Nao Victoria",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museo_nao_victoria",
+        "output": "assets/places/4q/4qt/museo_nao_victoria/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fdf7877ee69b2297d69c7a7c9ba14b03d861b00e62ce5a53b9325103eb1d5964"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museo_nao_victoria",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

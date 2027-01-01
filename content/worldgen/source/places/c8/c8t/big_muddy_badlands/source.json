@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.big_muddy_badlands",
+  "kind": "static-structure",
+  "title": "Big Muddy Badlands",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.big_muddy_badlands",
+        "output": "assets/places/c8/c8t/big_muddy_badlands/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0382e56b1ac7617d290e8b70cfda17be4a88458b86a7a0741f61772f880b2700"
+      }
+    ],
+    "generators": [
+      {
+        "id": "big_muddy_badlands",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

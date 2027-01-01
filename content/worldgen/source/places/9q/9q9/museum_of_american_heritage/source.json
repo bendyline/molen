@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_american_heritage",
+  "kind": "static-structure",
+  "title": "Museum of American Heritage",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_american_heritage",
+        "output": "assets/places/9q/9q9/museum_of_american_heritage/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72b71baec2ea990382b383ab055988569d712bb670fdb8aa6603262ae23e4f3d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_american_heritage",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

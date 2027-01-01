@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kawagoe_castle",
+  "kind": "static-structure",
+  "title": "Kawagoe Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kawagoe_castle",
+        "output": "assets/places/xn/xn7/kawagoe_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c3108b97ba35f43455a695b70edc0cfa73f747bef8c4897933097da59f3dbd2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kawagoe_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

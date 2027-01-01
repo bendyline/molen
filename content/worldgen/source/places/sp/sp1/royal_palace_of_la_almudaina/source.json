@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_palace_of_la_almudaina",
+  "kind": "static-structure",
+  "title": "Royal Palace of La Almudaina",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_palace_of_la_almudaina",
+        "output": "assets/places/sp/sp1/royal_palace_of_la_almudaina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f16cf2fdf76b4dd6a08a2d5dda065addfe3590239308a271e01a8039696a565b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_palace_of_la_almudaina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

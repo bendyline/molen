@@ -153,7 +153,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const white=rgb('eeefeb'),black=rgb('22282e'),gray=rgb('acaeab'),silver=rgb('c7cece'),steel=rgb('616b72'),deep=rgb('333f48'),blue=rgb('4d6a79'),ochre=rgb('ae6548');
+ const white=rgb('eeefeb'),black=rgb('22282e'),gray=rgb('acaeab'),silver=rgb('c7cece'),steel=rgb('616b72'),deep=rgb('333f48'),blue=rgb('667984'),ochre=rgb('ae6548');
  const b=(...a)=>block(out,...a),n=[12,24,40,64][d],tau=2*Math.PI;
  const P=(a,y,r)=>[r*Math.cos(a),y,r*Math.sin(a)];
  // Continuous skin. Alternating panels are part of the cylinder for all views.
@@ -215,7 +215,7 @@ export function build(out,d){
  // Main 20 m gallery and the stepped south face.
  for(const [x,z,w,l,h] of [[-115.5,-.5,151,29,19.75],[-68.91,24,58,22.19,15.52],[-59.51,39.16,25,9.96,11.47],[-26.89,29.59,26.53,18.68,13.16]]){
   b('base',x,-.72,z,w+.19,1.81,l+.23,gray);
-  b('glass',x,.91,z,w,h-1,l,blue);
+  b('glass',x,.91,z,w,h-1,l,blue);if(d>1)for(let j=-7;j<=7;j++)b('trim',x+j*w*.062,1.118,z+.504*l,.232,h-1.457,.447,white)
   b('roof',x,h-.21,z,w+.81,.53,l+.86,silver);
   if(d){
    for(const s of [-1,1]){

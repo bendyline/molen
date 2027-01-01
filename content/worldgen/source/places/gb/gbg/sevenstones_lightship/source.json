@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sevenstones_lightship",
+  "kind": "static-structure",
+  "title": "Sevenstones Lightship",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sevenstones_lightship",
+        "output": "assets/places/gb/gbg/sevenstones_lightship/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a1a8c0ef439bb21c23e47b511d2b58850de06bb1ebfabb9aad7fa1abff30688c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sevenstones_lightship",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

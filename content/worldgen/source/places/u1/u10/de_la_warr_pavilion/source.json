@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.de_la_warr_pavilion",
+  "kind": "static-structure",
+  "title": "De La Warr Pavilion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.de_la_warr_pavilion",
+        "output": "assets/places/u1/u10/de_la_warr_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca91e82ca8b1de7d4ba4aab9d9b5eae5364cb88aee8acdb8d000ecd9905c60dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "de_la_warr_pavilion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barona_resort_and_casino",
+  "kind": "static-structure",
+  "title": "Barona Resort & Casino",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barona_resort_and_casino",
+        "output": "assets/places/9m/9mu/barona_resort_and_casino/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55ab6d78c13450ad2673bf6d7a195a425c4dfa0a2658edac15bcc8b3015987d9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "barona_resort_and_casino",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

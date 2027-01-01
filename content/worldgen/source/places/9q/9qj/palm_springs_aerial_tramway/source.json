@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palm_springs_aerial_tramway",
+  "kind": "static-structure",
+  "title": "Palm Springs Aerial Tramway",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palm_springs_aerial_tramway",
+        "output": "assets/places/9q/9qj/palm_springs_aerial_tramway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e7a4439093d659a94319f721d604a31664a7b663eb4fdc3bc4e51eb79b56bb13"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palm_springs_aerial_tramway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

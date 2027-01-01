@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.statue_of_queen_victoria_hong_kong",
+  "kind": "static-structure",
+  "title": "Statue of Queen Victoria, Hong Kong",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.statue_of_queen_victoria_hong_kong",
+        "output": "assets/places/we/wec/statue_of_queen_victoria_hong_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fcb36f7dcdbbefb6bc38ed47a11440f7e509c99aada0841bd0d1acb81534252a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "statue_of_queen_victoria_hong_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

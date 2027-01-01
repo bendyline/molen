@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.north_fork_mountain",
+  "kind": "static-structure",
+  "title": "North Fork Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.north_fork_mountain",
+        "output": "assets/places/dn/dnz/north_fork_mountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dfb62e78127e86ee27a90fb3f5b462a6aa527f1b75cd2b54ecd68700f4440dbc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "north_fork_mountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

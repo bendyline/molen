@@ -1,0 +1,172 @@
+{
+  "id": "cenarth_falls",
+  "title": "Cenarth Falls",
+  "assetId": "molen.worldgen.structure.cenarth_falls",
+  "quallaRank": 4883,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.5238,
+    "latitude": 52.0457
+  },
+  "visualBrief": "Cenarth Falls. The nearly east-west river passes wooded banks above the village. Water breaks into foaming channels over a succession of shallow dark ledges.",
+  "referencePages": [
+    "https://qualla.com/a/cenarth-falls-wp",
+    "https://qualla.com/cenarth-falls/",
+    "https://commons.wikimedia.org/wiki/File:Felin_Cenarth_(geograph_7389808).jpg",
+    "https://www.openstreetmap.org/way/805065037",
+    "https://www.openstreetmap.org/way/801963089",
+    "https://www.openstreetmap.org/node/2159959628",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.5261370,52.0442627,-4.5214630,52.0471373",
+    "https://www.openstreetmap.org/#map=15/52.045700/-4.523800",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15972/10816.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15972/10817.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7986/5408.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gck/cenarth_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 320 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -160,
+      -8.399999618530273,
+      -160
+    ],
+    "max": [
+      160,
+      39.400001525878906,
+      160
+    ]
+  },
+  "size": [
+    320,
+    47.80000114440918,
+    320
+  ],
+  "mesh": {
+    "triangles": 59740,
+    "vertices": 179220,
+    "materials": 1,
+    "bytes": 7170292,
+    "sha256": "sha256:2b4842e3513ca4e9d6ae1c4100568eafb7844b3820029fad7edf1e839a7253db"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -359.8541736961963,
+        233.10000095367434,
+        76.99982904804229
+      ],
+      "lookAt": [
+        0,
+        15.500000953674316,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -385.5018960702947,
+        95.50000095367432,
+        -94.01344651807891
+      ],
+      "lookAt": [
+        0,
+        15.500000953674316,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -83.1208380311084,
+        469.9000009536743,
+        41.264588753630385
+      ],
+      "lookAt": [
+        0,
+        15.500000953674316,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -8.399999618530273,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        15.500000953674316,
+        0
+      ]
+    },
+    "cameraYaw": -1.81
+  }
+}

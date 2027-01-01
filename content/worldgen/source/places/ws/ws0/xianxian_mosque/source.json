@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xianxian_mosque",
+  "kind": "static-structure",
+  "title": "Xianxian Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xianxian_mosque",
+        "output": "assets/places/ws/ws0/xianxian_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53a5d1e60c13e5cef43371201e6c1f3b6588e7a76413a5858e237c5c07a5e49c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xianxian_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

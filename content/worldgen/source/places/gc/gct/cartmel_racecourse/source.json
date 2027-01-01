@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cartmel_racecourse",
+  "kind": "static-structure",
+  "title": "Cartmel Racecourse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cartmel_racecourse",
+        "output": "assets/places/gc/gct/cartmel_racecourse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a133718864ee15be6a1b6dafbfc184d2009de079c6bd2b7bab1e099b016031f3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cartmel_racecourse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -98,7 +98,13 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d){
-  const pine=rgb('8c6949'),oak=rgb('694932'),ash=rgb('a58868'),grey=rgb('716760'),glass=rgb('33434b'),slate=rgb('544b45');
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
+  const pine=rgb('8f7865'),oak=rgb('694932'),ash=rgb('a58868'),grey=rgb('665345'),glass=rgb('33434b'),slate=rgb('544b45');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
 
@@ -151,6 +157,13 @@ export function build(out,d){
       if(d===3)band('wall',F,i+.27,.074,0,4.05,oak,.11,-.1);
     }
   }
+  function exteriorDetails(){
+  if(d<2)return;
+ for(let i=-78;i<=78&&room(12);i++)box('wall',i*.54,-53.393,.2,.063,0,4.21+.069*Math.sin(i*6.84),i%4?pine:ash);
+ for(let i=-94;i<76&&room(24);i++)for(let s of [-1,1])box('wall',s*42.975,i*.55,.075,.212,0,4.18+.068*Math.cos(i*2.27),i%5?pine:ash);
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

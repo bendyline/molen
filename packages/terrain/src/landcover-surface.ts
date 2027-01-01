@@ -69,13 +69,28 @@ function clip(
   }
 }
 
-/** Clip an area to the tile, including when the cut separates it into several pieces. */
+/**
+ * Clip an area to the tile, including when the cut separates it into several pieces. `margin`
+ * (shares of a tile) keeps that much past each edge, as source tiles do: land cover softens its
+ * boundaries over a few meters, and would take a cut made on the edge itself for one.
+ */
 export function clipTerrainPolygonToTile(
   polygon: TerrainSemanticPolygon,
+  margin = 0,
 ): TerrainSemanticPolygon[] {
   if (isDegenerateRing(polygon.outer)) return [];
   const rings = [polygon.outer, ...(polygon.holes ?? []).filter((ring) => !isDegenerateRing(ring))];
-  const inside = clip(polygonClipping.intersection, [rings], [TILE]) ?? [];
+  const low = -margin,
+    high = 1 + margin;
+  const box: Polygon = [
+    [
+      [low, low],
+      [high, low],
+      [high, high],
+      [low, high],
+    ],
+  ];
+  const inside = clip(polygonClipping.intersection, [rings], [box]) ?? [];
   return inside.flatMap(([outer, ...holes]) =>
     outer ? [{ outer, ...(holes.length ? { holes } : {}) }] : [],
   );

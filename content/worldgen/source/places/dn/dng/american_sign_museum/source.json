@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.american_sign_museum",
+  "kind": "static-structure",
+  "title": "American Sign Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.american_sign_museum",
+        "output": "assets/places/dn/dng/american_sign_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:025c89621db4c052b813b47a6e7cceb94cf6e1c6e1bcac800ca58e5a1da64caa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "american_sign_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png",
+      "shared-capture-report.json"
+    ]
+  }
+}

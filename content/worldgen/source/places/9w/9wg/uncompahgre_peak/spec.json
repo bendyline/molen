@@ -1,0 +1,170 @@
+{
+  "id": "uncompahgre_peak",
+  "title": "Uncompahgre Peak",
+  "assetId": "molen.worldgen.structure.uncompahgre_peak",
+  "quallaRank": 1408,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -107.4620893,
+    "latitude": 38.0716581
+  },
+  "visualBrief": "Broad summit plateau of Uncompahgre Peak with broken cliffs and high snow pockets.",
+  "referencePages": [
+    "https://qualla.com/a/uncompahgre-peak-wp",
+    "https://qualla.com/uncompahgre-peak/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1650/3157.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1651/3157.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1650/3158.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1651/3158.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3301/6315.png",
+    "https://commons.wikimedia.org/wiki/File:Uncompahgre_Peak_from_northeast._Lake_City_Quadrangle._Hinsdale_County,_Colorado._-_NARA_-_517110.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.51,
+    "module": "content/worldgen/source/places/9w/9wg/uncompahgre_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2285,
+      -981,
+      -1885
+    ],
+    "max": [
+      2285,
+      2.1574978828430176,
+      1885
+    ]
+  },
+  "size": [
+    4570,
+    983.157497882843,
+    3770
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:482fe5a7d644c76995bc3d766e2b192af54530fd040e0d3658ebbd34c44011d7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -5171.338143795975,
+        744.4787489414216,
+        -936.7721454659055
+      ],
+      "lookAt": [
+        0,
+        -489.4212510585785,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4581.587421164853,
+        653.0787489414215,
+        -3334.9181312625938
+      ],
+      "lookAt": [
+        0,
+        -489.4212510585785,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1321.9801057463533,
+        5999.978748941421,
+        93.74801337020666
+      ],
+      "lookAt": [
+        0,
+        -489.4212510585785,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -981,
+    "scale": 32,
+    "focus": {
+      "center": [
+        0,
+        -489.4212510585785,
+        0
+      ]
+    },
+    "cameraYaw": -2.2
+  }
+}

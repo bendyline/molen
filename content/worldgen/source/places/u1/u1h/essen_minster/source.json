@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.essen_minster",
+  "kind": "static-structure",
+  "title": "Essen Minster",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.essen_minster",
+        "output": "assets/places/u1/u1h/essen_minster/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7e1478f9d38b49ea7e27c5a4860ced3322bd855b3d2a849244c478cb21df182f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "essen_minster",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

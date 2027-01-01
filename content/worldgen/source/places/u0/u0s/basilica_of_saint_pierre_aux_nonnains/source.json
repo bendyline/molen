@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_saint_pierre_aux_nonnains",
+  "kind": "static-structure",
+  "title": "Basilica of Saint-Pierre-aux-Nonnains",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_saint_pierre_aux_nonnains",
+        "output": "assets/places/u0/u0s/basilica_of_saint_pierre_aux_nonnains/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:042146d3b6129c63d63753d03e2b712492ca1158c3f476dbaf1ac7a594565ad1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_saint_pierre_aux_nonnains",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mille_lacs_indian_museum_and_trading_post",
+  "kind": "static-structure",
+  "title": "Mille Lacs Indian Museum and Trading Post",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mille_lacs_indian_museum_and_trading_post",
+        "output": "assets/places/cb/cbj/mille_lacs_indian_museum_and_trading_post/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eb7d77ea1ff8d4f776a03b8655e16b147b9c8e3010086206a95630206ee9c304"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mille_lacs_indian_museum_and_trading_post",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

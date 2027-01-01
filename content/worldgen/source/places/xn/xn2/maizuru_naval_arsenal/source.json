@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maizuru_naval_arsenal",
+  "kind": "static-structure",
+  "title": "Maizuru Naval Arsenal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maizuru_naval_arsenal",
+        "output": "assets/places/xn/xn2/maizuru_naval_arsenal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7ebea17e5c9bf601fa3924333eb9e86869925861fab4ffdbc954df9f10a6aa3f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maizuru_naval_arsenal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

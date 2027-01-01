@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monymusk_priory",
+  "kind": "static-structure",
+  "title": "Monymusk Priory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monymusk_priory",
+        "output": "assets/places/gf/gfn/monymusk_priory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6b5cdb0624c76a324d830e9ffddad8a63fc378f73eff5376c4a2d9a72c03801b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monymusk_priory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

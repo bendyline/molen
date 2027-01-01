@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.commonwealth_hill_station",
+  "kind": "static-structure",
+  "title": "Commonwealth Hill Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.commonwealth_hill_station",
+        "output": "assets/places/qf/qfx/commonwealth_hill_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2383aef8567a9f7b596b69e956c8b8cd75e9d2ca11d3a2418d3001e4cdd1f938"
+      }
+    ],
+    "generators": [
+      {
+        "id": "commonwealth_hill_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

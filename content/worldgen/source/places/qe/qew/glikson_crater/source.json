@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.glikson_crater",
+  "kind": "static-structure",
+  "title": "Glikson Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.glikson_crater",
+        "output": "assets/places/qe/qew/glikson_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1c0c90ab4c85e7cbb36cfdb5bfce0ccc6800b63162489f12f07c90fe65ec3ff4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "glikson_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

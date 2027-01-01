@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dermo_temple",
+  "kind": "static-structure",
+  "title": "Dermo Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dermo_temple",
+        "output": "assets/places/qw/qw8/dermo_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:846948c461b2ddbea979459e8c94061be59d87d64f9e7ad7801f56afcca6a225"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dermo_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

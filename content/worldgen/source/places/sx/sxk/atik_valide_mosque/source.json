@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.atik_valide_mosque",
+  "kind": "static-structure",
+  "title": "Atik Valide Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.atik_valide_mosque",
+        "output": "assets/places/sx/sxk/atik_valide_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:acd285ab9fa8beac823efa3f3328a5059265cba628768441619cf651bac495ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "atik_valide_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

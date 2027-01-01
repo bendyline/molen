@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holy_trinity_church_keelung",
+  "kind": "static-structure",
+  "title": "Holy Trinity Church (Keelung)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holy_trinity_church_keelung",
+        "output": "assets/places/ws/wsq/holy_trinity_church_keelung/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:afcf0c40175cf323906487c1a29ac2ab36f08781d3a75665cc9172ef453e9409"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holy_trinity_church_keelung",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

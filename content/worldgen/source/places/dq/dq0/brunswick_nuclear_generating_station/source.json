@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brunswick_nuclear_generating_station",
+  "kind": "static-structure",
+  "title": "Brunswick Nuclear Generating Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brunswick_nuclear_generating_station",
+        "output": "assets/places/dq/dq0/brunswick_nuclear_generating_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e86a57904b0e98824392c0bc58939ee6b75bbbede820f5b654fd029e2fd630b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brunswick_nuclear_generating_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

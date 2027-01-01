@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sabah_museum",
+  "kind": "static-structure",
+  "title": "Sabah Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sabah_museum",
+        "output": "assets/places/w9/w94/sabah_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10c809a3f0db67599ef1ce1f6a9f4543fd696ae8f1360c5c79fc659c46d3d140"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sabah_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

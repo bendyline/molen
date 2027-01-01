@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.falls_of_shin",
+  "kind": "static-structure",
+  "title": "Falls of Shin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.falls_of_shin",
+        "output": "assets/places/gf/gfk/falls_of_shin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fd9d7cda43fdb7e91217ecbf02ca0439d705268ba8753aed773dc4d8330c72a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "falls_of_shin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

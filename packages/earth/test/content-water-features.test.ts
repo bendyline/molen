@@ -6,7 +6,7 @@ import { loadEarthContent } from '../src/client/content';
 import { earthWaterMeshOptions, readEarthWaterFeatures } from '../src/client/water-features';
 
 it('loads stock water settings for Protomaps without loading a style pack', async () => {
-  const path = 'hydrology/water-features.json';
+  const path = 'terrain/compiled/water-features.json';
   const readJson = vi.fn(async (name: string) =>
     JSON.parse(await readFile(new URL(`../../../content/earth/${name}`, import.meta.url), 'utf8')),
   );
@@ -58,9 +58,9 @@ it('rejects ambiguous or unusable entries', () => {
   ).toThrow(/duplicate/i);
 });
 
-it('starts water and site-grade reads together', async () => {
-  const waterPath = 'hydrology/water-features.json';
-  const gradePath = 'terrain/site-grades.json';
+it('starts water and site-grade reads together, and reads no grades before their ground', async () => {
+  const waterPath = 'terrain/compiled/water-features.json';
+  const gradePath = 'terrain/compiled/site-grades/index.json';
   let releaseWater = (): void => {};
   const waterReady = new Promise<void>((resolve) => {
     releaseWater = resolve;
@@ -75,7 +75,7 @@ it('starts water and site-grade reads together', async () => {
     manifest: {
       id: 'molen.earth',
       version: '1.0.0',
-      provides: { 'water-features': [waterPath], 'site-grades': [gradePath] },
+      provides: { 'water-features': [waterPath], 'site-grade-regions': [gradePath] },
     },
     readJson,
   } as unknown as Pack;
@@ -89,4 +89,5 @@ it('starts water and site-grade reads together', async () => {
   const content = await loading;
   expect(content.waterFeatures).toBeDefined();
   expect(content.siteGrades).toBeDefined();
+  expect(readJson).toHaveBeenCalledTimes(2);
 });

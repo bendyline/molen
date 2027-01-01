@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.de_beukelaer_distillery",
+  "kind": "static-structure",
+  "title": "De Beukelaer Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.de_beukelaer_distillery",
+        "output": "assets/places/u1/u15/de_beukelaer_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cffd4b068c9d160ccf980c0f297fc3fda9e5d470193e781b1bf4c969ec41d6c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "de_beukelaer_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

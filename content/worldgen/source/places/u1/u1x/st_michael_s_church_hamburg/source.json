@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_michael_s_church_hamburg",
+  "kind": "static-structure",
+  "title": "St. Michael's Church, Hamburg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_michael_s_church_hamburg",
+        "output": "assets/places/u1/u1x/st_michael_s_church_hamburg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f54033587f6208d1fb4ffedb78b6dcf3e3e3be47ce109315355e5ab21a53c574"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_michael_s_church_hamburg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

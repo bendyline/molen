@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.southport_pier",
+  "kind": "static-structure",
+  "title": "Southport Pier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.southport_pier",
+        "output": "assets/places/gc/gct/southport_pier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9b0e7b5a73332159b049c22faba50551d242ba72cfaadd0aaa14f2c812cf0de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "southport_pier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

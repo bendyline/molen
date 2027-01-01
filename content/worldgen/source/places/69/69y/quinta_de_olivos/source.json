@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quinta_de_olivos",
+  "kind": "static-structure",
+  "title": "Quinta de Olivos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quinta_de_olivos",
+        "output": "assets/places/69/69y/quinta_de_olivos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d13f7d6863d09ce9cc0701a4023233173d7bc016360df1cfbf6e1daa0110a0e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quinta_de_olivos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

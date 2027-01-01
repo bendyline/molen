@@ -1,0 +1,170 @@
+{
+  "id": "marble_arch_caves_global_geopark",
+  "title": "Marble Arch Caves Global Geopark",
+  "assetId": "molen.worldgen.structure.marble_arch_caves_global_geopark",
+  "quallaRank": 5015,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.81431,
+    "latitude": 54.2584
+  },
+  "visualBrief": "Marble Arch Caves Global Geopark. Irregular pale limestone patches and low scrub in the south give way to stronger green pastures and incised wooded valleys. Marble Arch Geopark aboveground karst landscape.",
+  "referencePages": [
+    "https://qualla.com/a/marble-arch-caves-global-geopark-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-7.8496809,54.2377387,-7.7789391,54.2790613",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1958/1309.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1958/1310.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1959/1309.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1959/1310.png",
+    "https://qualla.com/marble-arch-caves-global-geopark/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7836/5240.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcd/marble_arch_caves_global_geopark/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4600 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Only the aboveground terrain of the named park is modelled. No cave formation or building is represented."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2300,
+      -128.17999267578125,
+      -2300
+    ],
+    "max": [
+      2300,
+      225.57479858398438,
+      2300
+    ]
+  },
+  "size": [
+    4600,
+    353.7547912597656,
+    4600
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:65dbee2b99dcbed73429e91f9cef0aeb4132e65ef8b33a96d4d34f6229bb7677"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2674.2713749736404,
+        3176.6974029541016,
+        4564.2494030230855
+      ],
+      "lookAt": [
+        0,
+        48.69740295410156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4737.1570012862,
+        1198.6974029541016,
+        3177.2566067545035
+      ],
+      "lookAt": [
+        0,
+        48.69740295410156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -368.6584351845277,
+        6580.697402954102,
+        1282.0479547065681
+      ],
+      "lookAt": [
+        0,
+        48.69740295410156,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -128.17999267578125,
+    "scale": 32,
+    "focus": {
+      "center": [
+        0,
+        48.69740295410156,
+        0
+      ]
+    },
+    "cameraYaw": -0.98
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "operation_hot_rock",
+  "title": "Operation Hot Rock",
+  "assetId": "molen.worldgen.structure.operation_hot_rock",
+  "quallaRank": 2392,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.05,
+    "latitude": 37.733
+  },
+  "visualBrief": "Operation Hot Rock. Eastern flank of Mount Etna above Zafferana Etnea, with dark lava terrain in the Valle del Bove.",
+  "referencePages": [
+    "https://qualla.com/a/operation-hot-rock-wp",
+    "https://qualla.com/operation-hot-rock/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1109/791.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1109/792.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8876/6335.png",
+    "https://commons.wikimedia.org/wiki/File:Lava_flow_from_1992_Etna_eruption.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sq/sqd/operation_hot_rock/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The terrain is recentered in Sicily between the summit and Zafferana using the story’s location description. The catalogue pin in Iran is erroneous. Lava colours and paths are illustrative, with no claim to reconstruct the 1992 flow boundary.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5140,
+      -1149,
+      -5530
+    ],
+    "max": [
+      5140,
+      1711.673095703125,
+      5530
+    ]
+  },
+  "size": [
+    10280,
+    2860.673095703125,
+    11060
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:54c9e1f060c6f9db5ced86203f58b0b6138ded87dad42023bb2570a9120dea59"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        12463.450632928972,
+        4262.936547851563,
+        2536.801001368129
+      ],
+      "lookAt": [
+        0,
+        281.3365478515625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        10911.19885782674,
+        3046.3365478515625,
+        8308.459956271105
+      ],
+      "lookAt": [
+        0,
+        281.3365478515625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3203.5182232073585,
+        15986.536547851561,
+        -157.75219040751062
+      ],
+      "lookAt": [
+        0,
+        281.3365478515625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1149,
+    "scale": 77,
+    "focus": {
+      "center": [
+        0,
+        281.3365478515625,
+        0
+      ]
+    },
+    "cameraYaw": 0.9200000000000002
+  }
+}

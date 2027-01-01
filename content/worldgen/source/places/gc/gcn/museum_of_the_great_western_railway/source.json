@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_the_great_western_railway",
+  "kind": "static-structure",
+  "title": "Museum of the Great Western Railway",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_the_great_western_railway",
+        "output": "assets/places/gc/gcn/museum_of_the_great_western_railway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:78345714b5da2d021f464f0ed48ecce8955d1fc26b272f2f73e79890bbcbc034"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_the_great_western_railway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

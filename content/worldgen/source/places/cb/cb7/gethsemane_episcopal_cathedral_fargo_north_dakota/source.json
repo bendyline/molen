@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gethsemane_episcopal_cathedral_fargo_north_dakota",
+  "kind": "static-structure",
+  "title": "Gethsemane Episcopal Cathedral (Fargo, North Dakota)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gethsemane_episcopal_cathedral_fargo_north_dakota",
+        "output": "assets/places/cb/cb7/gethsemane_episcopal_cathedral_fargo_north_dakota/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ec12daa1dd99993ca3fba10a4126802a528e0a1382ec287a1679c078612392f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gethsemane_episcopal_cathedral_fargo_north_dakota",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

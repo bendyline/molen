@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pendragon_castle",
+  "kind": "static-structure",
+  "title": "Pendragon Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pendragon_castle",
+        "output": "assets/places/gc/gcw/pendragon_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:761035e24b10f784d7be7864f5de8f60f8c352d636d8c58851e9aeebd0942eb6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pendragon_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

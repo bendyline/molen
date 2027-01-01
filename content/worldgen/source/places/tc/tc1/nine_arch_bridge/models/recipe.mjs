@@ -14,8 +14,8 @@ for(const q of [[A,B,C,D],[F,E,H,G],[D,C,G,H],[E,F,B,A],...(ends?[[E,A,D,H],[B,F
 }
 
 export function build(out,d){
-const face=rgb('b39a7d'),light=rgb('cebc9d'),dark=rgb('837462'),liner=rgb('877260'),steel=rgb('615448'),bed=rgb('74695f');
-const N=[5,10,18,30][d],p=(x,y,z)=>{const h=.431-x/98;return [98*Math.sin(.431)-(98+z)*Math.sin(h),y+x/70,(98+z)*Math.cos(h)-98*Math.cos(.431)]};
+const face=rgb('b38a55'),light=rgb('e2ba79'),dark=rgb('6d533c'),liner=rgb('76583b'),steel=rgb('615448'),bed=rgb('74695f');
+const N=[5,10,24,48][d],p=(x,y,z)=>{const h=.431-x/98;return [98*Math.sin(.431)-(98+z)*Math.sin(h),y+x/70,(98+z)*Math.cos(h)-98*Math.cos(.431)]};
 const box=(...args)=>section(out,args[0],p,...args.slice(1));
 for(let j=0;j<9;j++){
 const x=(j-4)*10.1, R=4.02;
@@ -40,14 +40,14 @@ for(let j=0;j<=9;j++){
  const x=(j-4.5)*10.1,lo=-1.6;
  const ring=(r,y,w)=>[p(x-r,y,w),p(x+r,y,w),p(x+r,y,-w),p(x-r,y,-w)];
  const B=ring(1.47,lo,2.78),T=ring(1.03,17.8,2.24);
- for(let k=0;k<4;k++)quad4(out,'stone',B[k],B[(k+1)%4],T[(k+1)%4],T[k],j%2?face:rgb('ab9379'));
+ for(let k=0;k<4;k++)quad4(out,'stone',B[k],B[(k+1)%4],T[(k+1)%4],T[k],j%2?face:rgb('9f7d52'));
  box('stone',x-1.03,x+1.03,17.8,23.35,-2.24,2.24,face);
  if(d>0){
  box('trim',x-1.29,x+1.29,17.36,17.81,-2.55,2.55,light);
  box('stone',x-1.72,x+1.72,lo-.4,1.32,-3,3,dark);
  if(j%2)for(const s of [-1,1])box('trim',x-1.15,x+1.15,22.68,23.61,s*2.79-.67,s*2.79+.67,face);
  }
- if(d>1)for(let h=2;h<=16;h+=2){const r=1.47-.44*(h-lo)/(17.8-lo),w=2.78-.54*(h-lo)/(17.8-lo);box('trim',x-r-.04,x+r+.04,h,h+.087,-w-.055,w+.055,dark)}
+ if(d>1)for(let h=2;h<=16;h+=d===3?.5:1){const r=1.47-.44*(h-lo)/(17.8-lo),w=2.78-.54*(h-lo)/(17.8-lo);box('trim',x-r-.04,x+r+.04,h,h+.037,-w-.055,w+.055,dark)}
 }
 for(const s of [-1,1])box('stone',s*53.24-6.76,s*53.24+6.76,-1.8,23.34,-2.24,2.24,face);
 const n=[12,24,48,96][d];
@@ -60,6 +60,10 @@ for(let i=0;i<n;i++){
  if(d>0)box('track',a,b,23.83,24.04,s*.84-.073,s*.84+.073,steel,false);
  if(d>1)box('trim',a,b,24.56,24.71,s*2.15-.21,s*2.15+.21,light,false);
  }
+}
+if(d===3)for(let x=-59.6;x<60;x+=.76)for(let s of [-1,1]){
+ box('track',x-.157,x+.157,23.903,23.945,s*.84-.173,s*.84+.173,rgb('4f4135'))
+ for(let t of [-1,1])box('track',x-.049,x+.049,23.933,23.991,s*.84+t*.128-.03,s*.84+t*.128+.03,dark)
 }
 if(d>1)for(let x=-59.6;x<60;x+=.76)box('track',x-.12,x+.12,23.79,23.91,-1.31,1.31,steel);
 }

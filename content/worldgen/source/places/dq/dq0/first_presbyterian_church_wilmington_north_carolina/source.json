@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.first_presbyterian_church_wilmington_north_carolina",
+  "kind": "static-structure",
+  "title": "First Presbyterian Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.first_presbyterian_church_wilmington_north_carolina",
+        "output": "assets/places/dq/dq0/first_presbyterian_church_wilmington_north_carolina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:104fa6e8ea5718f4442b9e84669561ddf0a9e1d27f96bd0b4218ce9718a96ca6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "first_presbyterian_church_wilmington_north_carolina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

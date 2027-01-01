@@ -1,0 +1,177 @@
+{
+  "id": "piedra_volada",
+  "title": "Piedra Volada",
+  "assetId": "molen.worldgen.structure.piedra_volada",
+  "quallaRank": 4402,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -107.8247929,
+    "latitude": 27.5221483
+  },
+  "visualBrief": "Piedra Volada. The satellite has limited detail at the rim. Use the mapped attraction point and northeast-facing slope for the wet-season profile. A steep seasonal plunge lies on the margin of a deep gorge.",
+  "referencePages": [
+    "https://qualla.com/a/piedra-volada-wp",
+    "https://qualla.com/piedra-volada/",
+    "https://www.openstreetmap.org/node/3586993635",
+    "https://www.openstreetmap.org/node/4341262127",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-107.8313264,27.5163542,-107.8182594,27.5279424",
+    "https://www.openstreetmap.org/#map=15/27.522148/-107.824793",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6568/13775.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6568/13776.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6568/13777.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6569/13775.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6569/13776.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6569/13777.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6570/13775.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6570/13776.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6570/13777.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3284/6888.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.71,
+    "module": "content/worldgen/source/places/9s/9sg/piedra_volada/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.46
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1290 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -645,
+      -557.010009765625,
+      -645
+    ],
+    "max": [
+      645,
+      14.17116928100586,
+      645
+    ]
+  },
+  "size": [
+    1290,
+    571.1811790466309,
+    1290
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:aa888dfe186aeb2a9dfb0b1889dbf893313e45c608819c95e2e852233caa1d21"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        468.9016599159993,
+        605.7805797576905,
+        -1407.4457301537493
+      ],
+      "lookAt": [
+        0,
+        -271.41942024230957,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1115.3654701205967,
+        51.08057975769043,
+        -1146.5949712355534
+      ],
+      "lookAt": [
+        0,
+        -271.41942024230957,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        26.759938317789626,
+        1560.3805797576904,
+        -373.14168314626556
+      ],
+      "lookAt": [
+        0,
+        -271.41942024230957,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -557.010009765625,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        -271.41942024230957,
+        0
+      ]
+    },
+    "cameraYaw": 2.3699999999999997
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "id": "mull_of_galloway",
+  "title": "Mull of Galloway",
+  "assetId": "molen.worldgen.structure.mull_of_galloway",
+  "quallaRank": 1311,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.85634,
+    "latitude": 54.6351
+  },
+  "visualBrief": "Mull of Galloway. The 26 m Stevenson light above grassy peninsula cliffs facing the Irish Sea.",
+  "referencePages": [
+    "https://qualla.com/a/mull-of-galloway-wp",
+    "https://www.openstreetmap.org/#map=15/54.6351/-4.85634",
+    "https://qualla.com/mull-of-galloway/",
+    "https://en.wikipedia.org/wiki/Mull_of_Galloway",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7970/5210.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7971/5210.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7970/5211.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7971/5211.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.8697437,54.6273422,-4.8429363,54.6428578"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.04,
+    "module": "content/worldgen/source/places/gc/gcs/mull_of_galloway/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.46
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Lighthouse grade from focal height. Keeper wing, lantern trim, coastal cliff edges and vegetation are illustrative.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -635,
+      -7,
+      -595
+    ],
+    "max": [
+      635,
+      99.29000091552734,
+      595
+    ]
+  },
+  "size": [
+    1270,
+    106.29000091552734,
+    1190
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:3cc85bed14db6abafbb36268a6b00ca400a84cd27d658bdc0dd16af1eeed5444"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        661.4404197961292,
+        516.0450004577636,
+        1302.1354849092777
+      ],
+      "lookAt": [
+        0,
+        46.14500045776367,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        31.493900308660873,
+        363.6450004577637,
+        1574.4850504985268
+      ],
+      "lookAt": [
+        0,
+        46.14500045776367,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        242.8513746870935,
+        1849.5450004577635,
+        276.8900500425916
+      ],
+      "lookAt": [
+        0,
+        46.14500045776367,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        46.14500045776367,
+        0
+      ]
+    },
+    "cameraYaw": 0.019999999999999962
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

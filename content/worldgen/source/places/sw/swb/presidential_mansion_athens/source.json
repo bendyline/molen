@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.presidential_mansion_athens",
+  "kind": "static-structure",
+  "title": "Presidential Mansion, Athens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.presidential_mansion_athens",
+        "output": "assets/places/sw/swb/presidential_mansion_athens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f44eb71306a05ea0a550de4195df1b8d885069b5b4f75c7745b5ba96494f508b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "presidential_mansion_athens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

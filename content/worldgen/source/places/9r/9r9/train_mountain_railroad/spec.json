@@ -1,0 +1,170 @@
+{
+  "id": "train_mountain_railroad",
+  "title": "Train Mountain Railroad",
+  "assetId": "molen.worldgen.structure.train_mountain_railroad",
+  "quallaRank": 478,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -121.89,
+    "latitude": 42.56
+  },
+  "visualBrief": "Selected loops and spurs of the miniature railway at Train Mountain among the Oregon pines.",
+  "referencePages": [
+    "https://qualla.com/a/train-mountain-railroad-wp",
+    "https://www.openstreetmap.org/#map=15/42.56/-121.89",
+    "https://qualla.com/train-mountain-railroad/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2644/6047.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2645/6047.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2644/6048.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2645/6048.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-121.9050107,42.5489436,-121.8749893,42.5710564"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9r/9r9/train_mountain_railroad/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Excerpt around the story location. Width enlarged at coarse detail. Ground cover, bank texture and small-scale grading are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -905,
+      -57,
+      -835
+    ],
+    "max": [
+      905,
+      50.3824348449707,
+      835
+    ]
+  },
+  "size": [
+    1810,
+    107.3824348449707,
+    1670
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:35fad24c265567ad4417c64e6da3e8d77974939df9f196cf1a5e61e789b7e216"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1087.9734670191672,
+        1010.2912174224855,
+        1774.5297926668609
+      ],
+      "lookAt": [
+        0,
+        -3.3087825775146484,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        224.0661203221412,
+        449.19121742248535,
+        2233.187348550001
+      ],
+      "lookAt": [
+        0,
+        -3.3087825775146484,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        376.54021211315944,
+        2566.891217422485,
+        365.70135173632707
+      ],
+      "lookAt": [
+        0,
+        -3.3087825775146484,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -57,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        -3.3087825775146484,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

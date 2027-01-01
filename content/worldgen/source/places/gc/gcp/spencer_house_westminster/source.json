@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spencer_house_westminster",
+  "kind": "static-structure",
+  "title": "Spencer House, Westminster",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spencer_house_westminster",
+        "output": "assets/places/gc/gcp/spencer_house_westminster/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:92a564545eeb704876774bdfa15c71a3125901d96ed9ab91317f25f3d4a3ef61"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spencer_house_westminster",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

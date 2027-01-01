@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dominguez_rancho_adobe",
+  "kind": "static-structure",
+  "title": "Dominguez Rancho Adobe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dominguez_rancho_adobe",
+        "output": "assets/places/9q/9q5/dominguez_rancho_adobe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7027239a65d7df3fcccabeac2002a003b1f415825bfec2812099f4b17a1fe407"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dominguez_rancho_adobe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

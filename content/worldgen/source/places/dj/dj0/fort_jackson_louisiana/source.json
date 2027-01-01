@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_jackson_louisiana",
+  "kind": "static-structure",
+  "title": "Fort Jackson, Louisiana",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_jackson_louisiana",
+        "output": "assets/places/dj/dj0/fort_jackson_louisiana/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6dce3bfc6d4be7d1c4048777b08b52f5632ed9cc880aa8264eeeb865b3f6e024"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_jackson_louisiana",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

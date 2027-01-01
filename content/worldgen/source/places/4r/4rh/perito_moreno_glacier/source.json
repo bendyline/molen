@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.perito_moreno_glacier",
+  "kind": "static-structure",
+  "title": "Perito Moreno Glacier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.perito_moreno_glacier",
+        "output": "assets/places/4r/4rh/perito_moreno_glacier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b4ddfbadbf0b5e63b309e46a41d183bfc5567c6c9334920432e9a74aa18989a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "perito_moreno_glacier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

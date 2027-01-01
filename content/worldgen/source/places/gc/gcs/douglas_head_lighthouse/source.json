@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.douglas_head_lighthouse",
+  "kind": "static-structure",
+  "title": "Douglas Head Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.douglas_head_lighthouse",
+        "output": "assets/places/gc/gcs/douglas_head_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69df5e1aa999180913fd73910c160f2ad9b29e89b5148de52cec69f72be4b661"
+      }
+    ],
+    "generators": [
+      {
+        "id": "douglas_head_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

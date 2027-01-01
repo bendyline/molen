@@ -1,0 +1,168 @@
+{
+  "id": "juukan_gorge",
+  "title": "Juukan Gorge",
+  "assetId": "molen.worldgen.structure.juukan_gorge",
+  "quallaRank": 5574,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.15777777777778,
+    "latitude": -22.6175
+  },
+  "visualBrief": "Juukan Gorge. A shadowed red ravine is cut into branching rust-coloured slopes. The terrain study covers the former gorge landscape before major recent alteration.",
+  "referencePages": [
+    "https://qualla.com/a/juukan-gorge-wp",
+    "https://qualla.com/juukan-gorge/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=117.1447375,-22.6295374,117.1708181,-22.6054626",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13523/9248.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13523/9249.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13524/9248.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13524/9249.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qe/qeg/juukan_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2680 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1340,
+      -50.5,
+      -1340
+    ],
+    "max": [
+      1340,
+      111.29393005371094,
+      1340
+    ]
+  },
+  "size": [
+    2680,
+    161.79393005371094,
+    2680
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589324,
+    "sha256": "sha256:8305f244d33d6fd0072267856baf2d9396bb7c0853fb82008cf9dd7990d85e5d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1663.145974198093,
+        1852.7969650268556,
+        2594.7388054501125
+      ],
+      "lookAt": [
+        0,
+        30.39696502685547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        397.8276072625366,
+        700.3969650268555,
+        3299.301658669568
+      ],
+      "lookAt": [
+        0,
+        30.39696502685547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        568.2465388637434,
+        3835.9969650268554,
+        530.2223223039332
+      ],
+      "lookAt": [
+        0,
+        30.39696502685547,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -50.5,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        30.39696502685547,
+        0
+      ]
+    },
+    "cameraYaw": 0.11999999999999994
+  }
+}

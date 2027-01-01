@@ -1,0 +1,171 @@
+{
+  "id": "korouoma",
+  "title": "Korouoma",
+  "assetId": "molen.worldgen.structure.korouoma",
+  "quallaRank": 4643,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.525,
+    "latitude": 66.15277778
+  },
+  "visualBrief": "Korouoma. A long narrow diagonal line cuts a mostly forested green plateau. An ice-draped winter cliff exposes dark ledges amid conifers.",
+  "referencePages": [
+    "https://qualla.com/a/korouoma-wp",
+    "https://qualla.com/korouoma/",
+    "https://commons.wikimedia.org/wiki/File:Taivalvaara_Icewall.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=27.4885607,66.1380454,27.5614393,66.1675102",
+    "https://www.openstreetmap.org/#map=13/66.152778/27.525000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2360/1033.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2360/1034.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2361/1033.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2361/1034.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9444/4136.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ue/ueg/korouoma/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3280 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1640,
+      -25.8799991607666,
+      -1640
+    ],
+    "max": [
+      1640,
+      140.5937042236328,
+      1640
+    ]
+  },
+  "size": [
+    3280,
+    166.4737033843994,
+    3280
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:bdd056d47e67af2f1eea5afdd0039d2d66fb817e714ca313e511bb6871f1352d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2222.2540269582405,
+        2287.756852531433,
+        3047.8797613534366
+      ],
+      "lookAt": [
+        0,
+        57.356852531433105,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3587.0987921624583,
+        877.3568525314331,
+        1916.9867227674351
+      ],
+      "lookAt": [
+        0,
+        57.356852531433105,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -352.8195505056291,
+        4714.956852531433,
+        883.3458013603764
+      ],
+      "lookAt": [
+        0,
+        57.356852531433105,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -25.8799991607666,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        57.356852531433105,
+        0
+      ]
+    },
+    "cameraYaw": -1.08
+  }
+}

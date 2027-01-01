@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.first_horizon_coliseum",
+  "kind": "static-structure",
+  "title": "First Horizon Coliseum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.first_horizon_coliseum",
+        "output": "assets/places/dn/dnr/first_horizon_coliseum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10ac5d101cc26a94d7abd00818aea758237eeb3f7b637995437f62bfce4f207d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "first_horizon_coliseum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

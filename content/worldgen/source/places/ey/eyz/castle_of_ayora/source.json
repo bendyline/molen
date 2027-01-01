@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_ayora",
+  "kind": "static-structure",
+  "title": "Castle of Ayora",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_ayora",
+        "output": "assets/places/ey/eyz/castle_of_ayora/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:092064049cbaf346348e76c04e4c1c6420512ea425ce4862f1eb8b465d96a17e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_ayora",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

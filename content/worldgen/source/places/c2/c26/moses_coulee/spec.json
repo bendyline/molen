@@ -1,0 +1,171 @@
+{
+  "id": "moses_coulee",
+  "title": "Moses Coulee",
+  "assetId": "molen.worldgen.structure.moses_coulee",
+  "quallaRank": 4679,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -119.8,
+    "latitude": 47.458333333333336
+  },
+  "visualBrief": "Moses Coulee. A winding dark cleft approaches a lower belt of green irrigation on the brown plateau. Dark basalt ledges stand above a wide flat dry floor.",
+  "referencePages": [
+    "https://qualla.com/a/moses-coulee-wp",
+    "https://qualla.com/moses-coulee/",
+    "https://commons.wikimedia.org/wiki/File:Moses_Coulee_Preserve_Trailhead.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-119.8480961,47.4258143,-119.7519039,47.4908523",
+    "https://www.openstreetmap.org/#map=13/47.458333/-119.800000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/684/1432.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/684/1433.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/685/1432.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/685/1433.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2739/5731.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c2/c26/moses_coulee/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 7240 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3620,
+      -139.07000732421875,
+      -3620
+    ],
+    "max": [
+      3620,
+      306.7622375488281,
+      3620
+    ]
+  },
+  "size": [
+    7240,
+    445.8322448730469,
+    7240
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:6fb9eb850ce3f2a40d5c3e4c58b4a1d1e8989890c552c512cd6cfaa3939c538e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -5104.810909530809,
+        5007.046115112305,
+        6577.47531944706
+      ],
+      "lookAt": [
+        0,
+        83.84611511230469,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -8041.224520561196,
+        1893.8461151123047,
+        3991.993232700347
+      ],
+      "lookAt": [
+        0,
+        83.84611511230469,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -836.9201450360944,
+        10364.646115112304,
+        1925.586879585744
+      ],
+      "lookAt": [
+        0,
+        83.84611511230469,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -139.07000732421875,
+    "scale": 50,
+    "focus": {
+      "center": [
+        0,
+        83.84611511230469,
+        0
+      ]
+    },
+    "cameraYaw": -1.11
+  }
+}

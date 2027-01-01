@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_clement_danes",
+  "kind": "static-structure",
+  "title": "St Clement Danes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_clement_danes",
+        "output": "assets/places/gc/gcp/st_clement_danes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7e870c1f811088d1a4ff830ab9d13046b6814d59598eba436e130dc8aa7c3801"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_clement_danes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

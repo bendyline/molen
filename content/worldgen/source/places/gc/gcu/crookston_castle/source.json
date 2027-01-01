@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.crookston_castle",
+  "kind": "static-structure",
+  "title": "Crookston Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.crookston_castle",
+        "output": "assets/places/gc/gcu/crookston_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f8b01f001ff2a11d1cf56a2538f7fede30c030dd674960bbc93e22b287380da6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "crookston_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

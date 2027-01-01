@@ -1,0 +1,170 @@
+{
+  "id": "glikson_crater",
+  "title": "Glikson Crater",
+  "assetId": "molen.worldgen.structure.glikson_crater",
+  "quallaRank": 2311,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.567,
+    "latitude": -23.9833
+  },
+  "visualBrief": "Subtle outline of Glikson impact structure beneath the sands of the Little Sandy Desert.",
+  "referencePages": [
+    "https://qualla.com/a/glikson-crater-wp",
+    "https://qualla.com/glikson-crater/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/857/581.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/858/581.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/857/582.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/858/582.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13724/9316.png",
+    "https://commons.wikimedia.org/wiki/File:Glikson_Western_Australia.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.41,
+    "module": "content/worldgen/source/places/qe/qew/glikson_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.42
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A faint tone band marks the inferred 19 km perimeter. There is no sharp physical lip at the surface.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13750,
+      -55,
+      -11330
+    ],
+    "max": [
+      13750,
+      41,
+      11330
+    ]
+  },
+  "size": [
+    27500,
+    96,
+    22660
+  ],
+  "mesh": {
+    "triangles": 62966,
+    "vertices": 188898,
+    "materials": 1,
+    "bytes": 7557388,
+    "sha256": "sha256:1c0c90ab4c85e7cbb36cfdb5bfce0ccc6800b63162489f12f07c90fe65ec3ff4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        24772.71351696916,
+        21443,
+        19658.41524655976
+      ],
+      "lookAt": [
+        0,
+        -7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        14832.324713192951,
+        6868,
+        30705.246190226284
+      ],
+      "lookAt": [
+        0,
+        -7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        7279.2924235776545,
+        39043,
+        3257.687341051155
+      ],
+      "lookAt": [
+        0,
+        -7,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -55,
+    "scale": 190,
+    "focus": {
+      "center": [
+        0,
+        -7,
+        0
+      ]
+    },
+    "cameraYaw": 0.45
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.presidential_palace_vilnius",
+  "kind": "static-structure",
+  "title": "Presidential Palace, Vilnius",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.presidential_palace_vilnius",
+        "output": "assets/places/u9/u99/presidential_palace_vilnius/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:19cb2a49e5e101980d465a8cb2f4c8085b6832c6be4aeaf8a7fe8b757547da10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "presidential_palace_vilnius",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

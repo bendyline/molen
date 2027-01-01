@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.steep_point",
+  "kind": "static-structure",
+  "title": "Steep Point",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.steep_point",
+        "output": "assets/places/qe/qe2/steep_point/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3018b9a873741de93f59cdf77d7671793f1c9a6b5521352662c2df4baa2af7f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "steep_point",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

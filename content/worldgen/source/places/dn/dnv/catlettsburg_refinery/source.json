@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.catlettsburg_refinery",
+  "kind": "static-structure",
+  "title": "Catlettsburg Refinery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.catlettsburg_refinery",
+        "output": "assets/places/dn/dnv/catlettsburg_refinery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:454cb78b60b06670bb5da871dcdf851f2aa1038e6db5535c6187125773332ffe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "catlettsburg_refinery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

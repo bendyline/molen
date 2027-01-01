@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ny_carlsberg_glyptotek",
+  "kind": "static-structure",
+  "title": "Ny Carlsberg Glyptotek",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ny_carlsberg_glyptotek",
+        "output": "assets/places/u3/u3b/ny_carlsberg_glyptotek/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e59ce32d54135dea2ba792273573148b7bb8fc8bbace5202ccd1088baeac2165"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ny_carlsberg_glyptotek",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -75,6 +75,11 @@ compact regional files under `earth/structures/placements/`; the Earth view read
 needed by its terrain tiles. Generated files are ignored by Git, and source evidence is excluded
 from runtime packs.
 
+Corrections to the ground, land cover and water are edited the same way, one record to a file, under
+`earth/source/site-grades/`, `earth/source/landcover-patches/`, `earth/source/landcover-palettes/` and
+`earth/source/water-features/`. [Ground sources](earth/source/GROUND.md) describes them and the
+compiler that writes the ignored `earth/terrain/compiled/`.
+
 Reusable runtime bundles use `worldgen/assets/reusable/urban/<source-key>/`,
 `worldgen/assets/reusable/infrastructure/<source-key>/`, or
 `worldgen/assets/reusable/map-structures/<source-key>/`. Urban and infrastructure source bundles

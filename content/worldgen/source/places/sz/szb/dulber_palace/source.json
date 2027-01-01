@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dulber_palace",
+  "kind": "static-structure",
+  "title": "Dulber Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dulber_palace",
+        "output": "assets/places/sz/szb/dulber_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6646870f6a4b599d588b307bda0735e0733fadd1b5d5944a7dc6db2e35af5bad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dulber_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.viborg_cathedral",
+  "kind": "static-structure",
+  "title": "Viborg Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.viborg_cathedral",
+        "output": "assets/places/u4/u4n/viborg_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b3737fe4484de7f2f66e93fdac3ba9dceec1fd0d81206132d7606e75da2187f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "viborg_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

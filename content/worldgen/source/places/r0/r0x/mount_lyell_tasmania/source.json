@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_lyell_tasmania",
+  "kind": "static-structure",
+  "title": "Mount Lyell (Tasmania)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_lyell_tasmania",
+        "output": "assets/places/r0/r0x/mount_lyell_tasmania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b4140f089dde5097d132c26c406902d6e647983ff6bedeef575973d20cb0808"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_lyell_tasmania",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

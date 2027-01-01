@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_courthouse_cockermouth",
+  "kind": "static-structure",
+  "title": "Old Courthouse, Cockermouth",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_courthouse_cockermouth",
+        "output": "assets/places/gc/gct/old_courthouse_cockermouth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d4cd8e24bf30e0f2b65384411daa08a9687ef29662f545da7264f64e63e9661"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_courthouse_cockermouth",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

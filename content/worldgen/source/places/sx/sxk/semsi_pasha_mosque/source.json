@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.semsi_pasha_mosque",
+  "kind": "static-structure",
+  "title": "Şemsi Pasha Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.semsi_pasha_mosque",
+        "output": "assets/places/sx/sxk/semsi_pasha_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c03df4cbbee984981c7bd02b6e887cc09f41ee52635f9a400ddfbf376f94fbe9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "semsi_pasha_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

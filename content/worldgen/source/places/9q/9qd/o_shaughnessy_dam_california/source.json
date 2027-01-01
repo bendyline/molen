@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.o_shaughnessy_dam_california",
+  "kind": "static-structure",
+  "title": "O'Shaughnessy Dam (California)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.o_shaughnessy_dam_california",
+        "output": "assets/places/9q/9qd/o_shaughnessy_dam_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:78969b6867bb7b526ca6b5127a9bcccf68a16e17287ea05deb101acdad2cb952"
+      }
+    ],
+    "generators": [
+      {
+        "id": "o_shaughnessy_dam_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

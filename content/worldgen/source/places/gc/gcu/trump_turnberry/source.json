@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trump_turnberry",
+  "kind": "static-structure",
+  "title": "Trump Turnberry",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trump_turnberry",
+        "output": "assets/places/gc/gcu/trump_turnberry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93f7a4842403fe6d674ee21ab82554ac3b16f63b34f12de59e5faf209a3b75ef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trump_turnberry",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

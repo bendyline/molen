@@ -1,0 +1,202 @@
+{
+  "id": "north_cape_norway",
+  "title": "North Cape (Norway)",
+  "assetId": "molen.worldgen.structure.north_cape_norway",
+  "quallaRank": 255,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 25.784444,
+    "latitude": 71.1725
+  },
+  "visualBrief": "The nearly level North Cape cliff top above the Barents Sea.",
+  "referencePages": [
+    "https://qualla.com/a/north-cape-norway-wp",
+    "https://qualla.com/north-cape-norway/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4682/1752.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4683/1752.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4682/1753.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4683/1753.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9365/3506.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=25.7443162,71.1595499,25.8245718,71.1854501"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/us/usd/north_cape_norway/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1060,
+      -4,
+      -1030
+    ],
+    "max": [
+      1060,
+      302.4983215332031,
+      1030
+    ]
+  },
+  "size": [
+    2120,
+    306.4983215332031,
+    2060
+  ],
+  "mesh": {
+    "triangles": 48270,
+    "vertices": 144810,
+    "materials": 2,
+    "bytes": 5794344,
+    "sha256": "sha256:48d735e928cbac091ddb86769233b395f46f04aa0a1ab284daf1a1de5b066ece"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        488.16070275167647,
+        1039.6491607666017,
+        -2388.627875640948
+      ],
+      "lookAt": [
+        0,
+        149.24916076660156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1594.2450222569146,
+        679.2491607666016,
+        -2090.2086615955473
+      ],
+      "lookAt": [
+        0,
+        149.24916076660156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -29.749214982901016,
+        3159.649160766601,
+        -614.079819085354
+      ],
+      "lookAt": [
+        0,
+        149.24916076660156,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        149.24916076660156,
+        0
+      ]
+    },
+    "cameraYaw": 2.4899999999999998
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grant_birthplace",
+  "kind": "static-structure",
+  "title": "Grant Birthplace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grant_birthplace",
+        "output": "assets/places/dn/dnu/grant_birthplace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7f2e276c1b7e082123a5e121dd485a247b36007f7e9153e65cdd0d3a38eed08"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grant_birthplace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

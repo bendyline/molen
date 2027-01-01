@@ -1,0 +1,170 @@
+{
+  "id": "sousaki_volcano",
+  "title": "Sousaki Volcano",
+  "assetId": "molen.worldgen.structure.sousaki_volcano",
+  "quallaRank": 2423,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.08720016,
+    "latitude": 37.9367981
+  },
+  "visualBrief": "Sousaki ravines with pale sulphurous exposures in the weathered volcanic rocks.",
+  "referencePages": [
+    "https://qualla.com/a/sousaki-volcano-wp",
+    "https://qualla.com/sousaki-volcano/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4620/3161.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4621/3161.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4620/3162.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4621/3162.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9242/6323.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=23.0623382,37.9171898,23.1120621,37.9564064"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.16,
+    "module": "content/worldgen/source/places/sw/sw8/sousaki_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1605,
+      -103,
+      -1480
+    ],
+    "max": [
+      1605,
+      218,
+      1480
+    ]
+  },
+  "size": [
+    3210,
+    321,
+    2960
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:e50a70a37dd4f8372180680071e439c08a8a3ecafed9f00dfa788d99c02a81d9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1369.2529128380254,
+        1213.1,
+        3428.1655022306873
+      ],
+      "lookAt": [
+        0,
+        57.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -278.40050954231543,
+        860,
+        3970.652001408154
+      ],
+      "lookAt": [
+        0,
+        57.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        548.4348551684586,
+        4615.7,
+        752.1928074877821
+      ],
+      "lookAt": [
+        0,
+        57.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -103,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        57.5,
+        0
+      ]
+    },
+    "cameraYaw": -0.07
+  }
+}

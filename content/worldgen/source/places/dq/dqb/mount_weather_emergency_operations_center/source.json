@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_weather_emergency_operations_center",
+  "kind": "static-structure",
+  "title": "Mount Weather Emergency Operations Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_weather_emergency_operations_center",
+        "output": "assets/places/dq/dqb/mount_weather_emergency_operations_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95248d2172d8296de8bb04007e4bc9ba6059af63c5415ff7ea808b47f7127a33"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_weather_emergency_operations_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

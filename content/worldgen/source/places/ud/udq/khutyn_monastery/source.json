@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.khutyn_monastery",
+  "kind": "static-structure",
+  "title": "Khutyn Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.khutyn_monastery",
+        "output": "assets/places/ud/udq/khutyn_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d14f24b1509a3d2109fe6ec3f60967f9fc81db83c554b23ef05156ecdf7091b3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "khutyn_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

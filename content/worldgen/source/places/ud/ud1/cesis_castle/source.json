@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cesis_castle",
+  "kind": "static-structure",
+  "title": "Cēsis Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cesis_castle",
+        "output": "assets/places/ud/ud1/cesis_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e7df6e7a03362fe5123cb04522a83863f6682d4cdb3db9d1d9d531853da0f7d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cesis_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

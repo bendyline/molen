@@ -1,0 +1,171 @@
+{
+  "id": "mount_trusmadi",
+  "title": "Mount Trusmadi",
+  "assetId": "molen.worldgen.structure.mount_trusmadi",
+  "quallaRank": 2817,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.51666666667,
+    "latitude": 5.55
+  },
+  "visualBrief": "Mount Trusmadi. Forest remains dark green between cloud patches along the crest. The ridge is broken into a succession of closely spaced forested spurs.",
+  "referencePages": [
+    "https://qualla.com/a/mount-trusmadi-wp",
+    "https://qualla.com/mount-trusmadi/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=116.4787597,5.5122708,116.5545736,5.5877292",
+    "https://www.openstreetmap.org/#map=13/5.550000/116.516667",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3373/1984.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3373/1985.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3374/1984.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3374/1985.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13494/7939.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.77,
+    "module": "content/worldgen/source/places/w8/w8f/mount_trusmadi/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 8400 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4200,
+      -1678.9200439453125,
+      -4200
+    ],
+    "max": [
+      4200,
+      179.48695373535156,
+      4200
+    ]
+  },
+  "size": [
+    8400,
+    1858.406997680664,
+    8400
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:c3e9172a35b03b72749e5cc7670344b8de6261351fc0c92f6a038743d110b3b0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2854.7251963485396,
+        4962.2834548950195,
+        9228.550484953354
+      ],
+      "lookAt": [
+        0,
+        -749.7165451049805,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1556.5475878450097,
+        1350.2834548950195,
+        10299.039547781817
+      ],
+      "lookAt": [
+        0,
+        -749.7165451049805,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1273.2660896750858,
+        11178.28345489502,
+        2076.7497357369557
+      ],
+      "lookAt": [
+        0,
+        -749.7165451049805,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1678.9200439453125,
+    "scale": 58,
+    "focus": {
+      "center": [
+        0,
+        -749.7165451049805,
+        0
+      ]
+    },
+    "cameraYaw": -0.15000000000000002
+  }
+}

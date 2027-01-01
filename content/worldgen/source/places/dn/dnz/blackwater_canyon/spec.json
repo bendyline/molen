@@ -1,0 +1,171 @@
+{
+  "id": "blackwater_canyon",
+  "title": "Blackwater Canyon",
+  "assetId": "molen.worldgen.structure.blackwater_canyon",
+  "quallaRank": 4855,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.5474,
+    "latitude": 39.0963
+  },
+  "visualBrief": "Blackwater Canyon. Only a thin meandering opening cuts across the deep forest. Rock ledges and narrow pools punctuate the river among trees.",
+  "referencePages": [
+    "https://qualla.com/a/blackwater-canyon-wp",
+    "https://qualla.com/blackwater-canyon/",
+    "https://commons.wikimedia.org/wiki/File:Blackwater_Falls.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-79.5746011,39.0751896,-79.5201989,39.1174104",
+    "https://www.openstreetmap.org/#map=14/39.096300/-79.547400",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2285/3127.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2285/3128.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2286/3127.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2286/3128.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4571/6255.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnz/blackwater_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4700 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2350,
+      -68.86000061035156,
+      -2350
+    ],
+    "max": [
+      2350,
+      437.23333740234375,
+      2350
+    ]
+  },
+  "size": [
+    4700,
+    506.0933380126953,
+    4700
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:3dc7c8c5ff23f7d7394c75ec2014403f7305a8bdc25e07eec16531057caf5e11"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1073.8077329473058,
+        3380.1866683959965,
+        5297.259853231911
+      ],
+      "lookAt": [
+        0,
+        184.1866683959961,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1441.8702745353596,
+        1359.186668395996,
+        5646.821593729638
+      ],
+      "lookAt": [
+        0,
+        184.1866683959961,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        592.8580229936068,
+        6858.186668395996,
+        1227.3094005066987
+      ],
+      "lookAt": [
+        0,
+        184.1866683959961,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -68.86000061035156,
+    "scale": 33,
+    "focus": {
+      "center": [
+        0,
+        184.1866683959961,
+        0
+      ]
+    },
+    "cameraYaw": -0.25
+  }
+}

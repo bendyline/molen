@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kitora_tomb",
+  "kind": "static-structure",
+  "title": "Kitora Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kitora_tomb",
+        "output": "assets/places/xn/xn0/kitora_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:446dcd5b8dd0f967209ddff9ccbfeeb9ea0e3eeb83d11903a885b64bac0ee001"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kitora_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

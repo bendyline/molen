@@ -1,0 +1,177 @@
+{
+  "id": "mount_vernon_trail",
+  "title": "Mount Vernon Trail",
+  "assetId": "molen.worldgen.structure.mount_vernon_trail",
+  "quallaRank": 5028,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.061351,
+    "latitude": 38.710008
+  },
+  "visualBrief": "Mount Vernon Trail. A light ribbon follows a broad stretch of water along a wooded shore. A smoothly paved cycle and walking path curves through a dense belt of bank-side trees.",
+  "referencePages": [
+    "https://qualla.com/a/mount-vernon-trail-wp",
+    "https://qualla.com/mount-vernon-trail/",
+    "https://commons.wikimedia.org/wiki/File:The_Mount_Vernon_Trail_is_an_18-mile_paved_multi-use_trail_that_stretches_from_George_Washington%27s_Mount_Vernon_Estate_to_(389448e9-1fbf-4d66-a8fb-b283d4bd12c1).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-77.0687763,38.7042139,-77.0539257,38.7158021",
+    "https://www.openstreetmap.org/#map=15/38.710008/-77.061351",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9369/12556.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9369/12557.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9370/12556.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9370/12557.png",
+    "https://www.openstreetmap.org/way/225984248",
+    "https://www.openstreetmap.org/way/225984258",
+    "https://www.openstreetmap.org/way/24723498",
+    "https://www.openstreetmap.org/way/232594471",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4684/6278.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dq/dqc/mount_vernon_trail/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1290 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 4127 lattice samples were interpolated from adjoining elevations.",
+    "Carriageway and verge widths estimated from the mapped road or trail type. The route is sampled onto the terrain mesh at each resolution."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -645,
+      -7.110000133514404,
+      -645
+    ],
+    "max": [
+      645,
+      10.480695724487305,
+      645
+    ]
+  },
+  "size": [
+    1290,
+    17.59069585800171,
+    1290
+  ],
+  "mesh": {
+    "triangles": 60230,
+    "vertices": 180690,
+    "materials": 1,
+    "bytes": 7229092,
+    "sha256": "sha256:360d0ae6032ff42a551c232202d50f7542d1c7ce09405cbf1f11d0b3b4601718"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        162.85610929194883,
+        878.8853477954865,
+        1474.5338713187596
+      ],
+      "lookAt": [
+        0,
+        1.6853477954864502,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -533.4459525884467,
+        324.18534779548645,
+        1508.0303629791426
+      ],
+      "lookAt": [
+        0,
+        1.6853477954864502,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        131.78579066821115,
+        1833.4853477954864,
+        350.11900173791537
+      ],
+      "lookAt": [
+        0,
+        1.6853477954864502,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7.110000133514404,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        1.6853477954864502,
+        0
+      ]
+    },
+    "cameraYaw": -0.34
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dumbarton_house",
+  "kind": "static-structure",
+  "title": "Dumbarton House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dumbarton_house",
+        "output": "assets/places/dq/dqc/dumbarton_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4a03d6e039a7e795a413a15e3d49d6aca1044c2a8112a75d91ad09624219179b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dumbarton_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

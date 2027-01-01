@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jami_mosque_of_pontianak",
+  "kind": "static-structure",
+  "title": "Jami Mosque of Pontianak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jami_mosque_of_pontianak",
+        "output": "assets/places/qr/qrv/jami_mosque_of_pontianak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:851b80a19864d8037bb96602694a9d82eecea164668ec2e54057a66002cc063a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jami_mosque_of_pontianak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

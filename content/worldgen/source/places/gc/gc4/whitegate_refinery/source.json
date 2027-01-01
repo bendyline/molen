@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.whitegate_refinery",
+  "kind": "static-structure",
+  "title": "Whitegate Refinery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.whitegate_refinery",
+        "output": "assets/places/gc/gc4/whitegate_refinery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81e9cdb8a710a926a94be13b984df562632c86b58d61b4657eaa47ff5b422f10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "whitegate_refinery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

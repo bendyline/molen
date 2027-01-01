@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hanauma_bay",
+  "kind": "static-structure",
+  "title": "Hanauma Bay",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hanauma_bay",
+        "output": "assets/places/87/87z/hanauma_bay/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3901993078673e874a0a1092ddffff4bd2ca6f627c11ff97036266771344dc47"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hanauma_bay",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

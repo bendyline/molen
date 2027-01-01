@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.phnom_kulen",
+  "kind": "static-structure",
+  "title": "Phnom Kulen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.phnom_kulen",
+        "output": "assets/places/w6/w66/phnom_kulen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8cdd3950fe821ca573ff499dac674ce2106706a54510285c41bed9460c6cf1c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "phnom_kulen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

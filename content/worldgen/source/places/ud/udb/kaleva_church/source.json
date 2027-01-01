@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaleva_church",
+  "kind": "static-structure",
+  "title": "Kaleva Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaleva_church",
+        "output": "assets/places/ud/udb/kaleva_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:67b37f5ffc46f2e30026614fc876597f0188b97e3231e117a44ce337cd849973"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kaleva_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "jardine_s_lookout",
+  "title": "Jardine's Lookout",
+  "assetId": "molen.worldgen.structure.jardine_s_lookout",
+  "quallaRank": 1704,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.19832900943355,
+    "latitude": 22.266359647862018
+  },
+  "visualBrief": "Jardine’s Lookout, a 433 m summit above the residential slopes of Hong Kong Island.",
+  "referencePages": [
+    "https://qualla.com/a/jardine-s-lookout-wp",
+    "https://www.openstreetmap.org/#map=15/22.266359647862018/114.19832900943355",
+    "https://qualla.com/jardine-s-lookout/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26778/14304.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13389/7152.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.1901752,22.2588138,114.2064828,22.2739055"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/jardine_s_lookout/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Crest set to story elevation. Lower residential district lies outside this excerpt of the summit.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -295,
+      -212,
+      -199.5
+    ],
+    "max": [
+      295,
+      9,
+      199.5
+    ]
+  },
+  "size": [
+    590,
+    221,
+    399
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:a0a4a039fd4b9d9e0d098df2e633f8b288f1da4e91ba915413ab2e83f487ac0c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -627.7560168547722,
+        116.80000000000001,
+        -257.4580224087628
+      ],
+      "lookAt": [
+        0,
+        -101.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -488.7494721435047,
+        46,
+        -544.391874920489
+      ],
+      "lookAt": [
+        0,
+        -101.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -169.44491619111864,
+        736.3,
+        -23.7409009303518
+      ],
+      "lookAt": [
+        0,
+        -101.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -212,
+    "scale": 5,
+    "focus": {
+      "center": [
+        0,
+        -101.5,
+        0
+      ]
+    },
+    "cameraYaw": -2.41
+  }
+}

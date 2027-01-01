@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_lausus",
+  "kind": "static-structure",
+  "title": "Palace of Lausus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_lausus",
+        "output": "assets/places/sx/sxk/palace_of_lausus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:045d721ca6ee26949f8798c16a8009e1e5ba0eb6f8741727ae2dd27657806233"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_lausus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

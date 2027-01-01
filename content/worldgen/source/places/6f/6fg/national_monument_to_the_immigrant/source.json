@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_monument_to_the_immigrant",
+  "kind": "static-structure",
+  "title": "National Monument to the Immigrant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_monument_to_the_immigrant",
+        "output": "assets/places/6f/6fg/national_monument_to_the_immigrant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a28235a02660e8b44c5b20609749344eb19e9394c7fa80201527dba77c7725e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_monument_to_the_immigrant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

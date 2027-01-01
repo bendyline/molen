@@ -1,0 +1,172 @@
+{
+  "id": "bogachiel_peak",
+  "title": "Bogachiel Peak",
+  "assetId": "molen.worldgen.structure.bogachiel_peak",
+  "quallaRank": 3744,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.777,
+    "latitude": 47.9054
+  },
+  "visualBrief": "Bogachiel Peak. A pale open ridge interrupts green canopy above deep wooded folds. Broken crags rise sharply behind a densely wooded valley and pale talus fan.",
+  "referencePages": [
+    "https://qualla.com/a/bogachiel-peak-wp",
+    "https://qualla.com/bogachiel-peak/",
+    "https://commons.wikimedia.org/wiki/File:Olympic_NP_Washington_USA3.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-123.8033321,47.8877481,-123.7506679,47.9230519",
+    "https://www.openstreetmap.org/#map=14/47.905400/-123.777000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1278/2850.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1278/2851.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1279/2850.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1279/2851.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2558/5701.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.85,
+    "module": "content/worldgen/source/places/c0/c0x/bogachiel_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3930 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1965,
+      -1200.4000244140625,
+      -1965
+    ],
+    "max": [
+      1965,
+      3.384347915649414,
+      1965
+    ]
+  },
+  "size": [
+    3930,
+    1203.784372329712,
+    3930
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:305b3debaa49e3e8d7a8b45613c7631549671545d6d53983d575a784b1e3af16"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2514.473643054326,
+        2073.8921617507935,
+        3755.4363991931887
+      ],
+      "lookAt": [
+        0,
+        -598.5078382492065,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4202.668280202237,
+        383.99216175079346,
+        2466.9125575467756
+      ],
+      "lookAt": [
+        0,
+        -598.5078382492065,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -380.07523891288605,
+        4982.092161750793,
+        1074.457492302656
+      ],
+      "lookAt": [
+        0,
+        -598.5078382492065,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1200.4000244140625,
+    "scale": 28,
+    "focus": {
+      "center": [
+        0,
+        -598.5078382492065,
+        0
+      ]
+    },
+    "cameraYaw": -1.04
+  }
+}

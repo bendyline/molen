@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:7af31715ae8df967bc93a9687df2e05928f86a86177fc44bc4d544d4e7bc273e",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4463ff2fcf819dbeb00040ade0a936fa2add14e03ea658db60245050be94af55",
+    "sourceHash": "sha256:82f46b492724a57cc32d302a031d485040ad03ffad01c7d9a1ee09f56107ee51",
+    "runtimeHash": "sha256:ad0ee835870d590af2cd373d0687e9a788bc1190a89cedb5c0b70b61cc9d7fe4",
+    "captureReportHash": "sha256:bc09319fec65ffab5160382df95938d9bbf4aa8f54104e2bbd282036320c04b2",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Rechecked all frames after limiting the mortar gaps on the steepest vault stones. The three diverging decks remain distinguishable overhead. The central arches, side landings, stairs and lamps read in profile. Skyline simplifies the railings but the spans stay aligned through four transitions. The shared overhead crop clips a stair tip shown in full in the placement view. Synthetic surroundings do not verify approaches on the river."
+    "notes": "The broad central crossing sits between two angled footbridges. The overhead view separates all three decks, and the side view shows their arches."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:6d3ae4965358662bef459143612ab2ac099322bfe08e46df0e1529c734a466b8",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:d299ccb37e16e58c782945b257efcf56b50d0b4818fd3d84014c092525e23054",
-    "sourceHash": "sha256:f0d4bd72ee83b09839ba41c0de6007246314c6560496a731736dedd14c8f842d",
-    "runtimeHash": "sha256:0b97a49a2090f57de57df0c9ebbb683fbdaa49ce613804ced964cffc825c2438",
-    "placementHash": "sha256:12ce59251ff4d49f3066caf25da3eb59bc07c957776923f80989b2bdc293edf8",
-    "placementId": "ljubljana-triple-bridge",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:4463ff2fcf819dbeb00040ade0a936fa2add14e03ea658db60245050be94af55",
+    "sourceHash": "sha256:82f46b492724a57cc32d302a031d485040ad03ffad01c7d9a1ee09f56107ee51",
+    "runtimeHash": "sha256:ad0ee835870d590af2cd373d0687e9a788bc1190a89cedb5c0b70b61cc9d7fe4",
+    "placementId": "ljubljana-triple-bridge",
+    "placementHash": "sha256:b61bc204412fcec3ad30d3283787d09612e5155ab6d5e3b9931a5b7e6ad2024f",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/453076138 is the plan control. Qualla world.pmtiles, Protomaps Basemap 4.15.2, OSM version at replication sequence 123645 (2026-10-21T04:00:00Z), tile 15/17704/11650. Element revision not encoded in vector tiles. Named pedestrian bridge. Local metre endpoint pairs, east then south relative to the article, are (−6,−19) to (7,10), (12,−18) to (16,5), (−16,−4) to (−1,15). The anchor sample is 284.73 m on Mapzen Terrarium. The placement shares its anchor with the local grade. Ramp the river bed toward the six deck ends, allowing an 8 cm paving lip. Smooth the 6.82 m difference between the two coarse approach samples. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. The broad central crossing sits between two angled footbridges. The overhead view separates all three decks, and the side view shows their arches. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/453076138"
   },
   "fidelityReview": {
     "status": "passed",
@@ -147,5 +152,37 @@
     "Estimate the deck 6.1 m above river datum, with a 10.2 m central width, 3.9 m flanking walks and twin shallow arches on each alignment. The landing and stair connections to the lower quays are approximate.",
     "Rail spacing, carved profiles and lamp placement are representative. Six hundred and twenty-four spindles appear in the nearest level.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:7af31715ae8df967bc93a9687df2e05928f86a86177fc44bc4d544d4e7bc273e",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Rechecked all frames after limiting the mortar gaps on the steepest vault stones. The three diverging decks remain distinguishable overhead. The central arches, side landings, stairs and lamps read in profile. Skyline simplifies the railings but the spans stay aligned through four transitions. The shared overhead crop clips a stair tip shown in full in the placement view. Synthetic surroundings do not verify approaches on the river."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:d299ccb37e16e58c782945b257efcf56b50d0b4818fd3d84014c092525e23054",
+        "sourceHash": "sha256:f0d4bd72ee83b09839ba41c0de6007246314c6560496a731736dedd14c8f842d",
+        "runtimeHash": "sha256:0b97a49a2090f57de57df0c9ebbb683fbdaa49ce613804ced964cffc825c2438",
+        "placementHash": "sha256:12ce59251ff4d49f3066caf25da3eb59bc07c957776923f80989b2bdc293edf8",
+        "placementId": "ljubljana-triple-bridge",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/453076138 is the plan control. Qualla world.pmtiles, Protomaps Basemap 4.15.2, OSM version at replication sequence 123645 (2026-10-21T04:00:00Z), tile 15/17704/11650. Element revision not encoded in vector tiles. Named pedestrian bridge. Local metre endpoint pairs, east then south relative to the article, are (−6,−19) to (7,10), (12,−18) to (16,5), (−16,−4) to (−1,15). The anchor sample is 284.73 m on Mapzen Terrarium. The placement shares its anchor with the local grade. Ramp the river bed toward the six deck ends, allowing an 8 cm paving lip. Smooth the 6.82 m difference between the two coarse approach samples. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

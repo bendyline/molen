@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.venezuelan_andes",
+  "kind": "static-structure",
+  "title": "Venezuelan Andes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.venezuelan_andes",
+        "output": "assets/places/d3/d3t/venezuelan_andes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ec4d725d595e3dc5144ded1f36e2b2bfdae33631238b8c9852ec3196234ebe89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "venezuelan_andes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

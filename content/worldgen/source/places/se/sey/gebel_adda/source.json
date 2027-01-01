@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gebel_adda",
+  "kind": "static-structure",
+  "title": "Gebel Adda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gebel_adda",
+        "output": "assets/places/se/sey/gebel_adda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d8f1dc283fc560ac71e0e1f56df6342766afebec8e4b4ad22fba6536c102e434"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gebel_adda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -122,7 +122,7 @@ function hull(out,stations,c,deck,band){
 }
 
 export function build(out,d){
- const black=rgb('292e32'),white=rgb('ede6d3'),wood=rgb('a06536'),deck=rgb('b79970'),brass=rgb('95703e'),dark=rgb('393a37');
+ const black=rgb('1d2225'),white=rgb('ede6d3'),wood=rgb('a76d3c'),deck=rgb('b79970'),brass=rgb('95703e'),dark=rgb('393a37');
  const b=(...a)=>block(out,...a),spar=(A,B,t,c)=>beam(out,'trim',A,B,t,c);
  const stations=[[-32.3,1.66,5.93],[-30,3.62,5.61],[-25,4.66,5.21],[-17,5.21,4.98],[-4,5.32,4.86],[9,5.24,4.95],[21,4.69,5.24],[27,3.31,5.51],[31,1.39,5.93],[32.3,.19,6.26]];
  hull(out,stations,black,deck,white);
@@ -143,8 +143,8 @@ export function build(out,d){
    spar([x-.46,y,0],[x-4,5.21,s*4.45],.104,dark);
    spar([x-.66,h-.52,0],[x-.28,y,s*1.73],.081,dark);
    if(d>0)for(let j=1;j<=4;j++)spar([x-.46,y,0],[x-4+j*1.46,5.21,s*4.45],.054,dark);
-   if(d>1)for(let i=1;i<34;i++){
-    const t=i/34,w=4.45*(1-t),v=5.21+(y-5.21)*t;
+   if(d>1)for(let i=1;i<38;i++){
+    const t=i/38,w=4.45*(1-t),v=5.21+(y-5.21)*t;
     spar([x-4+3.54*t,v,w*s],[x+1.84-2.3*t,v,w*s],.039,dark);
    }
   }

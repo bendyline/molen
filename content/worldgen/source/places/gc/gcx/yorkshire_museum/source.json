@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yorkshire_museum",
+  "kind": "static-structure",
+  "title": "Yorkshire Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yorkshire_museum",
+        "output": "assets/places/gc/gcx/yorkshire_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7afc255fa11cb9f9f87109f081899b9acb8dbeeae238ee4a612b3aaee856a895"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yorkshire_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

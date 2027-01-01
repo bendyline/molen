@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.swan_theatre_stratford_upon_avon",
+  "kind": "static-structure",
+  "title": "Swan Theatre, Stratford-upon-Avon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.swan_theatre_stratford_upon_avon",
+        "output": "assets/places/gc/gcq/swan_theatre_stratford_upon_avon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f190dc2b1ff81501a0c302054fe5f7c578168cb5c11804d7c7e9b14942142cd7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "swan_theatre_stratford_upon_avon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

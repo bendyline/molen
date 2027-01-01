@@ -61,29 +61,41 @@ export function build(out, level) {
  }
 
 
- const granite='b5a896',ash='92877a',light='e0cdb6',shadow='716256'
+ const granite='aca9a4',ash='938d88',light='d4d1ce',shadow='716256'
  rock(0,-31,-11,46,42,17,ash,S(7,23,29,49))
  rock(-3,-36,1,48,22,23,'ab9884')
  for(let i=0;i<S(2,13,36,104);i++){
   const x=36*sin(i*2.4),z=-11+4*sin(i*3.3),a=5+2*cos(i)
-  rock(x,-10,z,a,19+5*sin(i*5.12)-Math.abs(x)*.23,a*1.23,i%2?ash:granite,S(4,4,7,12))
+  rock(x,-10,z,a,19+5*sin(i*5.12)-Math.abs(x)*.23,a*1.23,i%2?ash:granite,S(4,4,6,12))
  }
  // Granite shoulders join the portrait bases to the talus.
  for(const [x,h,z] of [[-24,21,7],[-11,17,4],[5,12,4],[22,14,7]])
    rock(x,-24,z,10,h,9,'ad9c88',S(4,6,12,18),.10)
  // West to east across the facade. The third carving is set farther back.
  for(const [j,[x,y,z]] of [[-22,-6,10],[-6.5,-7,7],[8,-11,4],[23,-9,8]].entries()){
-   const n=S(5,6,12,24),c=j===2?'cabba9':light
+   const n=S(5,6,12,24),c=j===2?'bab7b4':light
    profile(x,z,[[y,3.7,3.4,0,2],[y+4,5.4,5.4],[y+10,6.65,6.02],[y+15.3,6,5.66],[y+18.3,3.6,3.1]],c,n,.024)
    rock(x,y+13.6,z-1.58,7.1,j===1?6.4:5.6,6.2,j===3?ash:granite,n,.05)
-   rock(x,y+5.6,z+5.56,1.22,5.4,2.14,'d6bea4',n,.02)
+   rock(x,y+5.6,z+5.56,1.22,5.4,2.14,'ccc8c5',n,.02)
    for(let s of [-1,1]){
      rock(x+s*2.73,y+9.73,z+5.4,2.45,1.13,.87,c,S(4,5,9,12),.03)
      if(L){
        rock(x+s*2.56,y+8.35,z+5.37,1.48,.91,.57,shadow,n,.01)
-       rock(x+s*2.5,y+8.48,z+5.7,.78,.45,.36,'ddc7ab',n,.01)
-       rock(x+s*3.1,y+5.2,z+4.1,2.25,3.11,1.38,'cfbba2',n,.02)
-       if(j===2)profile(x+s*2.1,z+5.74,[[y+7.6,1.53,.36],[y+9.89,1.74,.26]],'ac9b87',n)
+       rock(x+s*2.5,y+8.48,z+5.7,.78,.45,.36,'cfcac5',n,.01)
+       rock(x+s*3.1,y+5.2,z+4.1,2.25,3.11,1.38,'c5c1bd',n,.02)
+       if(j===2&&L>=2){
+          for(let k=0,N=L===2?10:19;k<N;k++){
+            let a=tau*k/N
+            rock(x+s*2.24+1.69*cos(a),y+8.51+.97*sin(a),z+5.98-.23*s*cos(a),L===2?.56:.31,L===2?.58:.35,.137,'968f8a',5,.04)
+          }
+          rock(x+s*.69,y+8.91,z+6.29,.79,.21,.14,'928b88',6)
+          rock(x+s*1.17,y+3.8,z+5.53,1.81,1.83,1.01,ash,n,.1)
+        }
+        if(L>=2){
+          rock(x+s*2.55,y+10.11,z+5.66,2.52,.87,.81,granite,n,.032)
+          if(j===3)rock(x+s*2.46,y+.17,z+4.12,1.66,4.23,1.16,granite,n,.095)
+          if(j===1)for(let k=0;k<4;k++)rock(x+s*(6.1+.31*sin(k)),y+6.3+k*2.2,z+1.46,1.53,3.53,1.94,granite,n,.14)
+        }
        if(j<2)rock(x+s*5.5,y+6.2,z-1.25,1.96,10.4,4.44,granite,n,.12)
      }
    }
@@ -97,7 +109,7 @@ export function build(out, level) {
      rock(x+5.3*cos(a),y+14+1.7*sin(i),z-1+4.2*sin(a),1.8,3.2,1.73,granite,n,.09)
    }
  }
- for(let i=0;i<S(0,15,62,275);i++)rock(33*sin(i*2.4),-25+5*cos(i*3),13+6*sin(i*5),5,8.7,5,i%2?granite:ash,S(4,4,7,10))
+ for(let i=0;i<S(0,15,62,275);i++)rock(33*sin(i*2.4),-25+5*cos(i*3),13+6*sin(i*5),5,8.7,5,i%2?granite:ash,S(4,4,5,10))
 
 
 }

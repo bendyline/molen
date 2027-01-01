@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.richmond_bridge_tasmania",
+  "kind": "static-structure",
+  "title": "Richmond Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.richmond_bridge_tasmania",
+        "output": "assets/places/r2/r22/richmond_bridge_tasmania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c78c47c87bdd4f94663dfe9b460dd37a334755ff6c6fab2dc93eb52d055d2fb8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "richmond_bridge_tasmania",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

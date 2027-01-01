@@ -21,4 +21,4 @@ Water stages, concrete elevations and equipment geometry are representative exte
 
 The coarse original terrain leaves a small seam below the first spillway toe. The mapped apron and narrow tailrace bank are fitted using the retained standard terrain.
 
-[Mapped site frame](map-frame.json) · [QA evidence](qa.json) · [Water feature settings](../../../../../../earth/hydrology/water-features.json)
+[Mapped site frame](map-frame.json) · [QA evidence](qa.json) · [Water feature settings](../../../../../../earth/source/water-features/)

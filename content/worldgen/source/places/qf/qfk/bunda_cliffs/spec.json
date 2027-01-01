@@ -1,0 +1,202 @@
+{
+  "id": "bunda_cliffs",
+  "title": "Bunda Cliffs",
+  "assetId": "molen.worldgen.structure.bunda_cliffs",
+  "quallaRank": 636,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 130.23333333,
+    "latitude": -31.581
+  },
+  "visualBrief": "The near-vertical limestone wall at the Nullarbor edge of the Great Australian Bight.",
+  "referencePages": [
+    "https://qualla.com/a/bunda-cliffs-wp",
+    "https://qualla.com/bunda-cliffs/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3529/2426.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3530/2426.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3529/2427.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3530/2427.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14119/9708.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=130.1852913,-31.6219271,130.2813754,-31.5400729"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qf/qfk/bunda_cliffs/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The story latitude falls at sea. This section follows the actual DEM coastal break along the same meridian approximately 41 km north. Cliff faces steepened between samples.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3350,
+      -13,
+      -2765
+    ],
+    "max": [
+      3350,
+      78.22188568115234,
+      2765
+    ]
+  },
+  "size": [
+    6700,
+    91.22188568115234,
+    5530
+  ],
+  "mesh": {
+    "triangles": 47272,
+    "vertices": 141816,
+    "materials": 2,
+    "bytes": 5674584,
+    "sha256": "sha256:a6106c9934666c6ae76ddb8bd6eb6da21e47528b3989db184c5804071c13531d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1606.183528314197,
+        2645.610942840576,
+        7535.728197949562
+      ],
+      "lookAt": [
+        0,
+        32.61094284057617,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1974.8334203566344,
+        1707.6109428405762,
+        8069.875895070661
+      ],
+      "lookAt": [
+        0,
+        32.61094284057617,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        862.5911718340049,
+        9546.610942840576,
+        1741.0300026920956
+      ],
+      "lookAt": [
+        0,
+        32.61094284057617,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -13,
+    "scale": 32,
+    "focus": {
+      "center": [
+        0,
+        32.61094284057617,
+        0
+      ]
+    },
+    "cameraYaw": -0.24000000000000002
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.j_k_smit",
+  "kind": "static-structure",
+  "title": "J. & K. Smit Shipyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.j_k_smit",
+        "output": "assets/places/u1/u15/j_k_smit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2abf43ece5c3ea51659b584fcdb71bfb8185ae72d0f7b31533e47ca9eceedb8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "j_k_smit",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

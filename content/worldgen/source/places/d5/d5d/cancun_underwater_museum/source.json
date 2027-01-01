@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cancun_underwater_museum",
+  "kind": "static-structure",
+  "title": "Cancún Underwater Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cancun_underwater_museum",
+        "output": "assets/places/d5/d5d/cancun_underwater_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d5909f8d3088c2830d1406065c4102bb69bc3a08ce08997aaf68cf9ff389c6ef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cancun_underwater_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

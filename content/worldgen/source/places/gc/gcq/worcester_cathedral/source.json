@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.worcester_cathedral",
+  "kind": "static-structure",
+  "title": "Worcester Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.worcester_cathedral",
+        "output": "assets/places/gc/gcq/worcester_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5cb1e3a9db549f34d03283a7c33384b09449c8fb32483ce49509d01b7879657b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "worcester_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

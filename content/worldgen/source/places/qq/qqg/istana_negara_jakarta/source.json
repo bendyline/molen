@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.istana_negara_jakarta",
+  "kind": "static-structure",
+  "title": "Istana Negara (Jakarta)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.istana_negara_jakarta",
+        "output": "assets/places/qq/qqg/istana_negara_jakarta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6261090f4a626f668cd03d7110be0791a252e1a8c2ac26010e19ae5554a0146c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "istana_negara_jakarta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

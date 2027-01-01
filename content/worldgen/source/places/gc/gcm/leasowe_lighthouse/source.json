@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leasowe_lighthouse",
+  "kind": "static-structure",
+  "title": "Leasowe Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leasowe_lighthouse",
+        "output": "assets/places/gc/gcm/leasowe_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dccafe6f61892a9f6d7bc354ada17efe126a5e70fcb0ec268545a3d7e9dd7ee4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leasowe_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

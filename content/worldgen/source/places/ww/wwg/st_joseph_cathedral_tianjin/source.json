@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_joseph_cathedral_tianjin",
+  "kind": "static-structure",
+  "title": "St. Joseph Cathedral (Tianjin)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_joseph_cathedral_tianjin",
+        "output": "assets/places/ww/wwg/st_joseph_cathedral_tianjin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b7905c57c130f0e5b337d44af2759b5580e0813b7bd29d97b9dc795703a1f10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_joseph_cathedral_tianjin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

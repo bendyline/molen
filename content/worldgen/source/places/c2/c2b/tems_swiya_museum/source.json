@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tems_swiya_museum",
+  "kind": "static-structure",
+  "title": "Tems swiya Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tems_swiya_museum",
+        "output": "assets/places/c2/c2b/tems_swiya_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c1efab30deb6f316072a5012fa99bd2e05800158fd117ddc3a9323b568f4ccb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tems_swiya_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

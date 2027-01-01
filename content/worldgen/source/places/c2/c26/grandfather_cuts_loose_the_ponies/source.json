@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grandfather_cuts_loose_the_ponies",
+  "kind": "static-structure",
+  "title": "Grandfather Cuts Loose the Ponies",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grandfather_cuts_loose_the_ponies",
+        "output": "assets/places/c2/c26/grandfather_cuts_loose_the_ponies/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:779e2a218acbdce627664824c7b3c0738e329792e786907e40c28ebb716d041e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grandfather_cuts_loose_the_ponies",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

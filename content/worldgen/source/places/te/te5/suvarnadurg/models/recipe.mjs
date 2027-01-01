@@ -75,13 +75,14 @@ export const surfaces = {
 
 
 export function build(out,d) {
-  const stone=rgb('75604e'),cap=rgb('99836a'),dark=rgb('332e27'),laterite=rgb('875540');
+  const stone=rgb('6f6252'),cap=rgb('786948'),dark=rgb('332e27'),laterite=rgb('875540');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   function curtain(path,H,t,step=2.46){
     for(let j=0;j<path.length;j++){
       const F=wallFace(path[(j+1)%path.length],path[j]),L=F.length;
       const rail=(slot,a,b,y,h,c,v)=>fbox(out,slot,F,a,b,y,h,-v,v,c,{bottom:true});
       rail('wall',-.68,L+.68,0,H,stone,t);
+      if(d>1)rail('wall',-.69,L+.69,.01,1.31,laterite,t+.84);
       if(!d)continue;
       rail('trim',-.48,L+.48,H-.56,H-.17,cap,t+.16);
       const n=Math.max(1,Math.round(L/(step*(d===1?1.68:1))));

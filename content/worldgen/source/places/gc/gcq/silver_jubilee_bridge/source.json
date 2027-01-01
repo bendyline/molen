@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.silver_jubilee_bridge",
+  "kind": "static-structure",
+  "title": "Silver Jubilee Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.silver_jubilee_bridge",
+        "output": "assets/places/gc/gcq/silver_jubilee_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb6d46bbbc5b7aa0044abd93b55b48acfc346dae9c43a1a0a021f4c06b6cba13"
+      }
+    ],
+    "generators": [
+      {
+        "id": "silver_jubilee_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

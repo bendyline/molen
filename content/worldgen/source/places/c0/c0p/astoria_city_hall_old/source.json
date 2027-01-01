@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.astoria_city_hall_old",
+  "kind": "static-structure",
+  "title": "Astoria City Hall (old)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.astoria_city_hall_old",
+        "output": "assets/places/c0/c0p/astoria_city_hall_old/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4b883e4e944a9857110b67dd30b2e21833bd6d8d84a2615713761b364d5df82f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "astoria_city_hall_old",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

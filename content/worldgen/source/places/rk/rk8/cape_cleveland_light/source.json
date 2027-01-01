@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_cleveland_light",
+  "kind": "static-structure",
+  "title": "Cape Cleveland Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_cleveland_light",
+        "output": "assets/places/rk/rk8/cape_cleveland_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6860f1c163a7db6d4bb2398a831dae5c02c1150b9e2d273c76eae939cfc07f13"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_cleveland_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

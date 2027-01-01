@@ -1,0 +1,172 @@
+{
+  "id": "palatine_hill",
+  "title": "Palatine Hill",
+  "assetId": "molen.worldgen.structure.palatine_hill",
+  "quallaRank": 5697,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.486944444444,
+    "latitude": 41.888333333333
+  },
+  "visualBrief": "Palatine Hill. Red-brown roof and diagonal palace plan among dark wooded edges and pale open platforms. Weathered brick arches sit below greener upper terraces. Pale blocks stand out against the masonry.",
+  "referencePages": [
+    "https://qualla.com/a/palatine-hill-wp",
+    "https://qualla.com/palatine-hill/",
+    "https://commons.wikimedia.org/wiki/File:Palatine_Hill_from_Colosseum_2011_1.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=12.4842596,41.8863346,12.4896293,41.8903321",
+    "https://www.openstreetmap.org/#map=15/41.888333/12.486944",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17520/12177.png",
+    "https://www.openstreetmap.org/relation/1835449",
+    "https://www.openstreetmap.org/relation/1857985",
+    "https://www.openstreetmap.org/relation/1805347",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8760/6088.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.01,
+    "module": "content/worldgen/source/places/sr/sr2/palatine_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.69
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 445 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Only surviving mapped wall plans inside the central terrace are included. Unsurveyed masonry heights are illustrative. Nearby structures and fragments remain part of the surrounding world."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -222.5,
+      -26.049999237060547,
+      -222.5
+    ],
+    "max": [
+      222.5,
+      10.748538970947266,
+      222.5
+    ]
+  },
+  "size": [
+    445,
+    36.79853820800781,
+    445
+  ],
+  "mesh": {
+    "triangles": 51758,
+    "vertices": 155274,
+    "materials": 1,
+    "bytes": 6212460,
+    "sha256": "sha256:0b765c19c778f6fd6d3e5b88b57614adbb23edb72898045f10f20a43422f1f83"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        267.48518940526486,
+        294.9492698669434,
+        436.279424163952
+      ],
+      "lookAt": [
+        0,
+        -7.650730133056641,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        55.088079305719795,
+        103.59926986694336,
+        549.0432984004146
+      ],
+      "lookAt": [
+        0,
+        -7.650730133056641,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        92.57480353058341,
+        624.2492698669433,
+        89.91000084125169
+      ],
+      "lookAt": [
+        0,
+        -7.650730133056641,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -26.049999237060547,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -7.650730133056641,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

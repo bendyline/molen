@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.atuel_canyon",
+  "kind": "static-structure",
+  "title": "Atuel Canyon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.atuel_canyon",
+        "output": "assets/places/63/63z/atuel_canyon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fd3504cb48fe34b734852042fe2de92a1fde95ba9ae422d7feeac5ebc332b32"
+      }
+    ],
+    "generators": [
+      {
+        "id": "atuel_canyon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sendai_daikannon",
+  "kind": "static-structure",
+  "title": "Sendai Daikannon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sendai_daikannon",
+        "output": "assets/places/xn/xnu/sendai_daikannon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99fc56fce5bdd05bd23df7ad1dd6c6db45b2985ffd0d844245855205282fd654"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sendai_daikannon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nottingham_castle",
+  "kind": "static-structure",
+  "title": "Nottingham Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nottingham_castle",
+        "output": "assets/places/gc/gcr/nottingham_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e11fdf8c245c0fdadd9bae9d9dea3dcebc950938882fcbff629973bc411e781"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nottingham_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

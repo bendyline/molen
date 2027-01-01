@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hubbard_house_illinois",
+  "kind": "static-structure",
+  "title": "Hubbard House (Illinois)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hubbard_house_illinois",
+        "output": "assets/places/dp/dp0/hubbard_house_illinois/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3cafa81f15231fde464c6c009a8c70205a6a612b0efa7a3c6b5ce9e1ce8d55db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hubbard_house_illinois",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

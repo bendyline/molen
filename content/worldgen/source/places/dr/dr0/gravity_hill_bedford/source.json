@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gravity_hill_bedford",
+  "kind": "static-structure",
+  "title": "Gravity Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gravity_hill_bedford",
+        "output": "assets/places/dr/dr0/gravity_hill_bedford/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a39a22cdbb16b7a0d474647a68a237dc6cbf5ff357064bb72490a7a7e1e6744"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gravity_hill_bedford",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

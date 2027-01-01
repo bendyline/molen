@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.do_ashkaft_cave",
+  "kind": "static-structure",
+  "title": "Do-Ashkaft Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.do_ashkaft_cave",
+        "output": "assets/places/tn/tn1/do_ashkaft_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e51f3b605bf1b03f919cfa6e1c05e2f2a5ccf7de6d741606112a720f281ad03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "do_ashkaft_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

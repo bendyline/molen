@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.u_s_army_museum_of_hawaii",
+  "kind": "static-structure",
+  "title": "U.S. Army Museum of Hawaii",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.u_s_army_museum_of_hawaii",
+        "output": "assets/places/87/87z/u_s_army_museum_of_hawaii/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce0960fc5b403f78f37665242a812b20ee0e2bb68689ede34c826061ef472415"
+      }
+    ],
+    "generators": [
+      {
+        "id": "u_s_army_museum_of_hawaii",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

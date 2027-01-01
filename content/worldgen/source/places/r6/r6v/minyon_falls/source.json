@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.minyon_falls",
+  "kind": "static-structure",
+  "title": "Minyon Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.minyon_falls",
+        "output": "assets/places/r6/r6v/minyon_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:226d1d5426c6c664f557dd239d8c84c2b5b08071edba6898817d5ed3c25eb6f4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "minyon_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

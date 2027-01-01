@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.natural_history_museum_of_isfahan",
+  "kind": "static-structure",
+  "title": "Natural History Museum of Isfahan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.natural_history_museum_of_isfahan",
+        "output": "assets/places/tj/tju/natural_history_museum_of_isfahan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6360aeacfa3bec9313849fabd8c48311bfee0d2384e937e1c41613f5309ca962"
+      }
+    ],
+    "generators": [
+      {
+        "id": "natural_history_museum_of_isfahan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

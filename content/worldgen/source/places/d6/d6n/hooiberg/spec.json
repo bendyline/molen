@@ -1,0 +1,174 @@
+{
+  "id": "hooiberg",
+  "title": "Hooiberg",
+  "assetId": "molen.worldgen.structure.hooiberg",
+  "quallaRank": 2806,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -69.995,
+    "latitude": 12.517
+  },
+  "visualBrief": "Hooiberg. The compact dark core has a narrow neck to the northeast and development close to its base. A warm, sparsely vegetated conical hill rises above low scattered pale buildings.",
+  "referencePages": [
+    "https://qualla.com/a/hooiberg-wp",
+    "https://qualla.com/hooiberg/",
+    "https://commons.wikimedia.org/wiki/File:View_from_Hooiberg_hill.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-70.0010732,12.5110711,-69.9889268,12.5229289",
+    "https://www.openstreetmap.org/#map=15/12.517000/-69.995000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10012/15234.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10012/15235.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10012/15236.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10013/15234.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10013/15235.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10013/15236.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5006/7617.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.81,
+    "module": "content/worldgen/source/places/d6/d6n/hooiberg/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1320 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -660,
+      -153,
+      -660
+    ],
+    "max": [
+      660,
+      2.3662004470825195,
+      660
+    ]
+  },
+  "size": [
+    1320,
+    155.36620044708252,
+    1320
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589320,
+    "sha256": "sha256:72386582dd3acc844d5d86373cf5570c1e5a8eb1ce7eb2a0a2556440ee2d7ca5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        646.5761079701874,
+        822.2831002235413,
+        1373.4130247679043
+      ],
+      "lookAt": [
+        0,
+        -75.31689977645874,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -16.36772720136401,
+        254.68310022354126,
+        1636.7181606819977
+      ],
+      "lookAt": [
+        0,
+        -75.31689977645874,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        243.66643335456928,
+        1799.0831002235411,
+        295.23297454089237
+      ],
+      "lookAt": [
+        0,
+        -75.31689977645874,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -153,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        -75.31689977645874,
+        0
+      ]
+    },
+    "cameraYaw": -0.010000000000000009
+  }
+}

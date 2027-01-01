@@ -1,0 +1,203 @@
+{
+  "id": "kinburn_spit",
+  "title": "Kinburn Spit",
+  "assetId": "molen.worldgen.structure.kinburn_spit",
+  "quallaRank": 2597,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.52777778,
+    "latitude": 46.55861111
+  },
+  "visualBrief": "Kinburn Spit. Slender sand ribbon dividing the Dnieper estuary and the Black Sea.",
+  "referencePages": [
+    "https://qualla.com/a/kinburn-spit-wp",
+    "https://www.openstreetmap.org/#map=15/46.55861111/31.52777778",
+    "https://qualla.com/kinburn-spit/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2406/1447.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2407/1447.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2406/1448.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2407/1448.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9626/5792.png",
+    "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%96%D0%BD%D0%B1%D1%83%D1%80%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D0%BA%D0%BE%D1%81%D0%B0_%D0%B2%D0%BE%D1%81%D0%B5%D0%BD%D0%B8.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u8/u8q/kinburn_spit/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.38
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Sections of the mapped landform are too thin for a measured elevation. Exposed sand and low dunes use estimated heights. Tidal bars are schematic.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3915,
+      -16,
+      -3940
+    ],
+    "max": [
+      3915,
+      6.163835048675537,
+      3940
+    ]
+  },
+  "size": [
+    7830,
+    22.163835048675537,
+    7880
+  ],
+  "mesh": {
+    "triangles": 63040,
+    "vertices": 189120,
+    "materials": 2,
+    "bytes": 7566744,
+    "sha256": "sha256:56209ccc2ae9ed335296738868f880642e5e88182d258e1ab6de8a2ba589483b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3859.8634324280883,
+        4407.881917524338,
+        8198.859572099307
+      ],
+      "lookAt": [
+        0,
+        -4.9180824756622314,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -97.71037147480939,
+        1965.0819175243378,
+        9770.71144407132
+      ],
+      "lookAt": [
+        0,
+        -4.9180824756622314,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1454.614768813641,
+        11184.681917524336,
+        1762.451393471388
+      ],
+      "lookAt": [
+        0,
+        -4.9180824756622314,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -16,
+    "scale": 55,
+    "focus": {
+      "center": [
+        0,
+        -4.9180824756622314,
+        0
+      ]
+    },
+    "cameraYaw": -0.010000000000000009
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

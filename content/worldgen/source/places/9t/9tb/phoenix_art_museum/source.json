@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.phoenix_art_museum",
+  "kind": "static-structure",
+  "title": "Phoenix Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.phoenix_art_museum",
+        "output": "assets/places/9t/9tb/phoenix_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1545adcaab9b7282af96814a5d022884d20f991e2bba01621065d1deacfe8636"
+      }
+    ],
+    "generators": [
+      {
+        "id": "phoenix_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

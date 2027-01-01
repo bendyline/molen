@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yeni_kale_lighthouse",
+  "kind": "static-structure",
+  "title": "Yeni Kale Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yeni_kale_lighthouse",
+        "output": "assets/places/ub/ub4/yeni_kale_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ecd61ea00155def926562757f774b2245a4daa6e88b5136dc4f24c2cd4627f0d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yeni_kale_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

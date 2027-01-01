@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.malta_kiosk",
+  "kind": "static-structure",
+  "title": "Malta Kiosk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.malta_kiosk",
+        "output": "assets/places/sx/sxk/malta_kiosk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c68015962506c4457e6f9b598c4a377e2e3454e84fcfbb178ab71beed7aabbe3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "malta_kiosk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

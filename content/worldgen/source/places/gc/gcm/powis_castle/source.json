@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.powis_castle",
+  "kind": "static-structure",
+  "title": "Powis Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.powis_castle",
+        "output": "assets/places/gc/gcm/powis_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0a343578fbcc4572eefa4e09cbabd71329377561d30a0d6e4e5c72560a67661"
+      }
+    ],
+    "generators": [
+      {
+        "id": "powis_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

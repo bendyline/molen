@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_basilica_of_st_joseph_san_jose_california",
+  "kind": "static-structure",
+  "title": "Cathedral Basilica of St. Joseph",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_basilica_of_st_joseph_san_jose_california",
+        "output": "assets/places/9q/9q9/cathedral_basilica_of_st_joseph_san_jose_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc8eb73d609b27a7b2fa31cda015e013be8ea55123c1fb441f5ba2d9aacd100d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_basilica_of_st_joseph_san_jose_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

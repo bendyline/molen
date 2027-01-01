@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trent_bridge",
+  "kind": "static-structure",
+  "title": "Trent Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trent_bridge",
+        "output": "assets/places/gc/gcr/trent_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d207efb851942b9634e33a936ab305fc2623d3da7b72d3dc286b73e694f3a7b4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trent_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

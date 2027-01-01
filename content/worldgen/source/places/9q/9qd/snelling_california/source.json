@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.snelling_california",
+  "kind": "static-structure",
+  "title": "The Courthouse That Outlasted Its County Seat",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.snelling_california",
+        "output": "assets/places/9q/9qd/snelling_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ce969a1f12d6f4a565f77ff19b8f2396d7fc637dcb10c95dc4d1ca6f01c8e2c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "snelling_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

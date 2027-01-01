@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.killemlagh_church",
+  "kind": "static-structure",
+  "title": "Killemlagh Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.killemlagh_church",
+        "output": "assets/places/gc/gc0/killemlagh_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:48d216e19a6f616d72c1d1fd7e268b00f94ed4649575ade5b0549577924c6e08"
+      }
+    ],
+    "generators": [
+      {
+        "id": "killemlagh_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

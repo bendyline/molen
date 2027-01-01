@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bank_of_california_building_san_francisco",
+  "kind": "static-structure",
+  "title": "Bank of California Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bank_of_california_building_san_francisco",
+        "output": "assets/places/9q/9q8/bank_of_california_building_san_francisco/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:22ee4f9d0a4cafbe01f326f682000bff8869c2d8bd968d46ed7d176826cdd5d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bank_of_california_building_san_francisco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

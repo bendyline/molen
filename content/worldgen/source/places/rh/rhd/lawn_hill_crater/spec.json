@@ -1,0 +1,170 @@
+{
+  "id": "lawn_hill_crater",
+  "title": "Lawn Hill crater",
+  "assetId": "molen.worldgen.structure.lawn_hill_crater",
+  "quallaRank": 3617,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.63,
+    "latitude": -18.667
+  },
+  "visualBrief": "Lawn Hill crater. A broad broken ring of older rock is crossed by drainage, with a bright mine toward the southwest. Red-brown weathered ridges are visible on a low green-brown plain.",
+  "referencePages": [
+    "https://qualla.com/a/lawn-hill-crater-wp",
+    "https://qualla.com/lawn-hill-crater/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=138.5546185,-18.7384161,138.7053815,-18.5955839",
+    "https://www.openstreetmap.org/#map=12/-18.667000/138.630000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1812/1131.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1812/1132.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1813/1131.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1813/1132.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14501/9056.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.02,
+    "module": "content/worldgen/source/places/rh/rhd/lawn_hill_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 15900 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7950,
+      -127.0199966430664,
+      -7950
+    ],
+    "max": [
+      7950,
+      134.25128173828125,
+      7950
+    ]
+  },
+  "size": [
+    15900,
+    261.27127838134766,
+    15900
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:8a673ed43dace9c87ef07efc65c7056254b88847b0a19d13a7a6ad1adb5fea29"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -10324.48762602822,
+        10815.615642547607,
+        15091.261718623466
+      ],
+      "lookAt": [
+        0,
+        3.615642547607422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -17102.116315811636,
+        3978.6156425476074,
+        9810.110780233288
+      ],
+      "lookAt": [
+        0,
+        3.615642547607422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1581.101790177086,
+        22581.615642547607,
+        4331.447578939264
+      ],
+      "lookAt": [
+        0,
+        3.615642547607422,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -127.0199966430664,
+    "scale": 110,
+    "focus": {
+      "center": [
+        0,
+        3.615642547607422,
+        0
+      ]
+    },
+    "cameraYaw": -1.05
+  }
+}

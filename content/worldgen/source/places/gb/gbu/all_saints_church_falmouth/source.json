@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.all_saints_church_falmouth",
+  "kind": "static-structure",
+  "title": "All Saints' Church, Falmouth",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.all_saints_church_falmouth",
+        "output": "assets/places/gb/gbu/all_saints_church_falmouth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5cbd2737f9d840d89263492986ecf35c836ec3cd9f69a56b2a3d5afba9ec1910"
+      }
+    ],
+    "generators": [
+      {
+        "id": "all_saints_church_falmouth",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

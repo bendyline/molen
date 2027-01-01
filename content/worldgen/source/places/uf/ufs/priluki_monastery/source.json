@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.priluki_monastery",
+  "kind": "static-structure",
+  "title": "Priluki Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.priluki_monastery",
+        "output": "assets/places/uf/ufs/priluki_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cdbc9e75316bbff6043b68df4b7093592d3cecf82ef86955d88a7f7bcca70de9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "priluki_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

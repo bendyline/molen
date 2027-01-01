@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brindley_water_mill",
+  "kind": "static-structure",
+  "title": "Brindley Water Mill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brindley_water_mill",
+        "output": "assets/places/gc/gcq/brindley_water_mill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:594c206a067a64c4817eb6925702cf664a5a365f6eaea98f89827b326ba1e7f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brindley_water_mill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

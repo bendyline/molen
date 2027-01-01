@@ -1,0 +1,167 @@
+{
+  "id": "cave_of_altxerri",
+  "title": "Cave of Altxerri",
+  "assetId": "molen.worldgen.structure.cave_of_altxerri",
+  "quallaRank": 3003,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.1347222222222,
+    "latitude": 43.268611111111
+  },
+  "visualBrief": "Cave of Altxerri. Dense tree cover across the central ridge with a long roof complex in the upper right and irregular green clearings. Basque karst hills around Altxerri.",
+  "referencePages": [
+    "https://qualla.com/a/cave-of-altxerri-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-2.1437899,43.2620085,-2.1256545,43.2752137",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8094/6003.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8095/6003.png",
+    "https://qualla.com/cave-of-altxerri/"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ez/ezw/cave_of_altxerri/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1470 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 15 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -735,
+      -36.52000045776367,
+      -735
+    ],
+    "max": [
+      735,
+      126.0999984741211,
+      735
+    ]
+  },
+  "size": [
+    1470,
+    162.61999893188477,
+    1470
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:bbb89e4c245fec4a9d33c91cf547f7329108ddcc3cfd243794e345cc35c2452c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -595.5195913515395,
+        1044.3899990081786,
+        1582.1335804275486
+      ],
+      "lookAt": [
+        0,
+        44.78999900817871,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1320.230661441896,
+        412.2899990081787,
+        1256.8177435844443
+      ],
+      "lookAt": [
+        0,
+        44.78999900817871,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -46.79848964688761,
+        2132.189999008179,
+        423.72348455893984
+      ],
+      "lookAt": [
+        0,
+        44.78999900817871,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -36.52000045776367,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        44.78999900817871,
+        0
+      ]
+    },
+    "cameraYaw": -0.81
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bufa_hill",
+  "kind": "static-structure",
+  "title": "Bufa Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bufa_hill",
+        "output": "assets/places/9s/9sp/bufa_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d788890780c652a071a5e8b9089610a0bad39c67fc95b88e6bed6ba1510875e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bufa_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

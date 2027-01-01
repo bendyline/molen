@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_north_museum_hancock",
+  "kind": "static-structure",
+  "title": "Great North Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_north_museum_hancock",
+        "output": "assets/places/gc/gcy/great_north_museum_hancock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:59253a6104947cb8239ebdda8ef03704493e3e34690e8fa753e1539c85e91a71"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_north_museum_hancock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

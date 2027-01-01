@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.culebrita_lighthouse",
+  "kind": "static-structure",
+  "title": "Culebrita Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.culebrita_lighthouse",
+        "output": "assets/places/de/de3/culebrita_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fa0992336acaf5f38b13e23b3aa06f16b3851f4727d5fdf9a9a7f0ef6e3b84a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "culebrita_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png",
+      "shared-capture-report.json"
+    ]
+  }
+}

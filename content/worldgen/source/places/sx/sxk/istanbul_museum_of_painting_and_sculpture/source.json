@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.istanbul_museum_of_painting_and_sculpture",
+  "kind": "static-structure",
+  "title": "Istanbul Museum of Painting and Sculpture",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.istanbul_museum_of_painting_and_sculpture",
+        "output": "assets/places/sx/sxk/istanbul_museum_of_painting_and_sculpture/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:077fe38c4bfc7bd47a8ebd4bc21865bfbd20faa7cd2154a9a68cbff2316f521b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "istanbul_museum_of_painting_and_sculpture",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

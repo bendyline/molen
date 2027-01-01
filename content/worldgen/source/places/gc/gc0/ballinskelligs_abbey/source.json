@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ballinskelligs_abbey",
+  "kind": "static-structure",
+  "title": "Ballinskelligs Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ballinskelligs_abbey",
+        "output": "assets/places/gc/gc0/ballinskelligs_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1fc58e499c191789c5e6a4c9bbe7c05f0c136a5fac33d81fc891713092308b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ballinskelligs_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

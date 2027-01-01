@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wave_hill_station",
+  "kind": "static-structure",
+  "title": "Wave Hill Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wave_hill_station",
+        "output": "assets/places/qu/quv/wave_hill_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7fe0270038d4866eb6fa4d67aeeb2264ede311bcd7dfbbd67617dac91db11dd2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wave_hill_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cerro_tuzgle",
+  "kind": "static-structure",
+  "title": "Cerro Tuzgle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cerro_tuzgle",
+        "output": "assets/places/6e/6e8/cerro_tuzgle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4e91ec633a602b61aa90550ebfc13ca20492f244a0cbcfea8820f8d902f658e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cerro_tuzgle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

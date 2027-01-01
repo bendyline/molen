@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_wall_of_qi",
+  "kind": "static-structure",
+  "title": "Great Wall of Qi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_wall_of_qi",
+        "output": "assets/places/ww/wwm/great_wall_of_qi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:900d8e86c67603eba6857f41c5e68306d90e18fdd266ab36328f04e92993f75e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_wall_of_qi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

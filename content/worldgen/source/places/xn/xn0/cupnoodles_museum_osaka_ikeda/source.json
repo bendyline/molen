@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cupnoodles_museum_osaka_ikeda",
+  "kind": "static-structure",
+  "title": "CupNoodles Museum Osaka Ikeda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cupnoodles_museum_osaka_ikeda",
+        "output": "assets/places/xn/xn0/cupnoodles_museum_osaka_ikeda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:556e0aa5b13e6d6e2a40b684541d197b52cfafb997fd4bb27f828b87d468cf17"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cupnoodles_museum_osaka_ikeda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

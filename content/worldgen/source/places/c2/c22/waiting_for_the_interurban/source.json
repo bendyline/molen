@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.waiting_for_the_interurban",
+  "kind": "static-structure",
+  "title": "Waiting for the Interurban",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.waiting_for_the_interurban",
+        "output": "assets/places/c2/c22/waiting_for_the_interurban/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c02f48ffb46ad445ed4cbf923160a7d83bbb1ce96f6e30c773dac171c3bd2543"
+      }
+    ],
+    "generators": [
+      {
+        "id": "waiting_for_the_interurban",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

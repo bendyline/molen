@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.browns_canyon_national_monument",
+  "kind": "static-structure",
+  "title": "Browns Canyon National Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.browns_canyon_national_monument",
+        "output": "assets/places/9w/9wu/browns_canyon_national_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d984756c32ac328fbdd488427cf6c706dfbbeafb63e5360b52d2b8c9f78ca09"
+      }
+    ],
+    "generators": [
+      {
+        "id": "browns_canyon_national_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_cornish_homestead",
+  "kind": "static-structure",
+  "title": "Mount Cornish Homestead",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_cornish_homestead",
+        "output": "assets/places/r5/r5y/mount_cornish_homestead/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3574dd2924380d609f5288705660d4603d7999bfb74e2ed1dab50cf420591250"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_cornish_homestead",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

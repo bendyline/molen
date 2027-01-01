@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_palace_of_brussels",
+  "kind": "static-structure",
+  "title": "Royal Palace of Brussels",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_palace_of_brussels",
+        "output": "assets/places/u1/u15/royal_palace_of_brussels/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b86f77e14dcbe0c81086c8a89a771428d8e2cdad7992be8d937cd06045327f67"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_palace_of_brussels",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

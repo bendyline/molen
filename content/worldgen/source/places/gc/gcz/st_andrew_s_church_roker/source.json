@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_andrew_s_church_roker",
+  "kind": "static-structure",
+  "title": "St Andrew's Church, Roker",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_andrew_s_church_roker",
+        "output": "assets/places/gc/gcz/st_andrew_s_church_roker/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ad2ca98a2802ee097f2445ebb2a59f7b07c606a3d29fde8c4249008315bae02"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_andrew_s_church_roker",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

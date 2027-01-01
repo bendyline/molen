@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.della_falls",
+  "kind": "static-structure",
+  "title": "Della Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.della_falls",
+        "output": "assets/places/c0/c0y/della_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64034e26e5fca534b59b021feb636f43530d6de9daa022230fa1cc58efad0860"
+      }
+    ],
+    "generators": [
+      {
+        "id": "della_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

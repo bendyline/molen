@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.de_steenhuistermolen_stiens",
+  "kind": "static-structure",
+  "title": "De Steenhuistermolen, Stiens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.de_steenhuistermolen_stiens",
+        "output": "assets/places/u1/u1k/de_steenhuistermolen_stiens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8bace54c599249d0cc1371411f02f93796aa41a3287e01480fbec67e7cc448ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "de_steenhuistermolen_stiens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

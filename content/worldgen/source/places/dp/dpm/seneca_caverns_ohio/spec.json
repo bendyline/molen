@@ -1,0 +1,169 @@
+{
+  "id": "seneca_caverns_ohio",
+  "title": "Seneca Caverns",
+  "assetId": "molen.worldgen.structure.seneca_caverns_ohio",
+  "quallaRank": 5756,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -82.9,
+    "latitude": 41.25
+  },
+  "visualBrief": "Seneca Caverns. Long forest blocks interrupt a rectilinear grid of farm fields with tan and olive soils. Ohio farmland around the broad story location.",
+  "referencePages": [
+    "https://qualla.com/a/seneca-caverns-ohio-wk",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-82.9087819,41.2433974,-82.8912181,41.2566026",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4418/6127.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4418/6128.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4419/6127.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4419/6128.png",
+    "https://qualla.com/seneca-caverns-ohio/",
+    "https://en.wikipedia.org/wiki/Seneca_Caverns_(Ohio)"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dp/dpm/seneca_caverns_ohio/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1470 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -735,
+      -6.420000076293945,
+      -735
+    ],
+    "max": [
+      735,
+      6.199999809265137,
+      735
+    ]
+  },
+  "size": [
+    1470,
+    12.619999885559082,
+    1470
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:5dfc66b88483b5843b6a58938682683e0685ec3cdd4fb20556fb83689410bc97"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        795.5930639533425,
+        999.4899998664856,
+        1491.5836974804101
+      ],
+      "lookAt": [
+        0,
+        -0.1100001335144043,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        72.89255835539672,
+        367.3899998664856,
+        1821.3419544216306
+      ],
+      "lookAt": [
+        0,
+        -0.1100001335144043,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        287.4489367270782,
+        2087.2899998664857,
+        314.8091465864233
+      ],
+      "lookAt": [
+        0,
+        -0.1100001335144043,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -6.420000076293945,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -0.1100001335144043,
+        0
+      ]
+    },
+    "cameraYaw": 0.03999999999999998
+  }
+}

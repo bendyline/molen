@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.c_h_moore_house",
+  "kind": "static-structure",
+  "title": "C. H. Moore House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.c_h_moore_house",
+        "output": "assets/places/dp/dp0/c_h_moore_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:65c309aa4b792ade91dc0140f732f225d9e93930a225d4ffe28a1402249a9bbf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "c_h_moore_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

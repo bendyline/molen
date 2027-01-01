@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beauty_cave",
+  "kind": "static-structure",
+  "title": "Beauty Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beauty_cave",
+        "output": "assets/places/we/wev/beauty_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc493a74c717dafe8ee2de62c4619385d89ecd10b1291e8b06dc13e9efbe8ae2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beauty_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

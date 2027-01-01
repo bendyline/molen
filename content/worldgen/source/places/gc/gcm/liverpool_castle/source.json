@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.liverpool_castle",
+  "kind": "static-structure",
+  "title": "Liverpool Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.liverpool_castle",
+        "output": "assets/places/gc/gcm/liverpool_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d3b4d724566a7978760abed1d6e8662ca72c7f7c1b88fb99ae46671a3907b7df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "liverpool_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

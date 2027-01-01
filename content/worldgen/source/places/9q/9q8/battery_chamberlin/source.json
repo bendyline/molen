@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.battery_chamberlin",
+  "kind": "static-structure",
+  "title": "Battery Chamberlin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.battery_chamberlin",
+        "output": "assets/places/9q/9q8/battery_chamberlin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:75338545c9c8492eff5a7e7ab968396d02f677fc5f70eb62f24f34f983d90c20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "battery_chamberlin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

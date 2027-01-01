@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_le_conte_tennessee",
+  "kind": "static-structure",
+  "title": "Mount Le Conte (Tennessee)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_le_conte_tennessee",
+        "output": "assets/places/dn/dnk/mount_le_conte_tennessee/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a86263a15659fd6619aabc62ffb0a99f38de22ea2071736c04b78862d67dfc6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_le_conte_tennessee",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

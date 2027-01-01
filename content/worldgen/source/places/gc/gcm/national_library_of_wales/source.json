@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_library_of_wales",
+  "kind": "static-structure",
+  "title": "National Library of Wales",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_library_of_wales",
+        "output": "assets/places/gc/gcm/national_library_of_wales/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d14ffa92cd5a332f97d69cbe50b391616398193233e34ec0c9f8538ab737943f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_library_of_wales",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

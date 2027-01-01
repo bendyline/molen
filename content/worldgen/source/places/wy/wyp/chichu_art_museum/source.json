@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chichu_art_museum",
+  "kind": "static-structure",
+  "title": "Chichu Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chichu_art_museum",
+        "output": "assets/places/wy/wyp/chichu_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ecd08c47577fb7e18cbd96dacbf24d83cbe36081270ec310d11503f2bfd2eb0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chichu_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

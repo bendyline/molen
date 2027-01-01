@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.middelheim_open_air_sculpture_museum",
+  "kind": "static-structure",
+  "title": "Middelheim Open Air Sculpture Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.middelheim_open_air_sculpture_museum",
+        "output": "assets/places/u1/u15/middelheim_open_air_sculpture_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aca3b59551db94b085ac9aaf5720917306a7e2761fd9622469aea98608c29010"
+      }
+    ],
+    "generators": [
+      {
+        "id": "middelheim_open_air_sculpture_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

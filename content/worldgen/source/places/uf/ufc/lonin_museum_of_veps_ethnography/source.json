@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lonin_museum_of_veps_ethnography",
+  "kind": "static-structure",
+  "title": "Lonin Museum of Veps Ethnography",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lonin_museum_of_veps_ethnography",
+        "output": "assets/places/uf/ufc/lonin_museum_of_veps_ethnography/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd27992abe62b1fa43e03b9deb2d310d004029be50cc9c0d3bb48e84a487d678"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lonin_museum_of_veps_ethnography",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

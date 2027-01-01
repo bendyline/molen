@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yangbajain_geothermal_field",
+  "kind": "static-structure",
+  "title": "Yangbajain Geothermal Field",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yangbajain_geothermal_field",
+        "output": "assets/places/wj/wj2/yangbajain_geothermal_field/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d90eda11901a02ebb1db84936a18b218e636f6944b158c1394c5655b0c2f1ec0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yangbajain_geothermal_field",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

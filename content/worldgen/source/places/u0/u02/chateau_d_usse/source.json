@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chateau_d_usse",
+  "kind": "static-structure",
+  "title": "Château d'Ussé",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chateau_d_usse",
+        "output": "assets/places/u0/u02/chateau_d_usse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40be42d1599e047847343333d77c4c33f93ede6cc3a7a28da787c0b47e2d9fa7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chateau_d_usse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

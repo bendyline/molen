@@ -1,3 +1,4 @@
+import { buildGroundCatalogs } from '../../../packages/worldgen-earth/scripts/build-ground-catalogs.mjs';
 import { buildPlacementCatalogs } from '../../../packages/worldgen-earth/scripts/build-placement-catalogs.mjs';
 import { readStructurePlacements } from '../../../packages/worldgen-earth/scripts/placement-sources.mjs';
 // Build the content packs the explorer loads (entities, the default style pack, the earth atlas
@@ -27,6 +28,7 @@ if (process.env.MOLEN_SKIP_PACK_BUILD === '1') {
   process.exit(0);
 }
 
+await buildGroundCatalogs();
 await buildPlacementCatalogs();
 for (const name of CONTENT_PACKS) {
   // content/dioramas generates its pack's dist/ (scripts with their types erased) first.

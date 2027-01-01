@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lopacinskiai_palace_bernardinu_st",
+  "kind": "static-structure",
+  "title": "Lopacinskiai Palace (Bernardinų st.)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lopacinskiai_palace_bernardinu_st",
+        "output": "assets/places/u9/u99/lopacinskiai_palace_bernardinu_st/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2997a5c4e1d5b16714acca59d641a636b9c8eac2e8ac2c9ca8089f59fd347548"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lopacinskiai_palace_bernardinu_st",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

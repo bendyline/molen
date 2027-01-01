@@ -1,0 +1,169 @@
+{
+  "id": "uritorco",
+  "title": "Uritorco",
+  "assetId": "molen.worldgen.structure.uritorco",
+  "quallaRank": 804,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -64.476111111111,
+    "latitude": -30.844166666667
+  },
+  "visualBrief": "The 1,949 m crest of Cerro Uritorco rises above the steep western slopes of the Sierras Chicas.",
+  "referencePages": [
+    "https://qualla.com/a/uritorco-wp",
+    "https://qualla.com/uritorco/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1314/2416.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1314/2417.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5257/9668.png",
+    "https://commons.wikimedia.org/wiki/File:Cerro_Uritorco_1.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.21,
+    "module": "content/worldgen/source/places/6d/6dd/uritorco/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.71
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1949 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3230,
+      -920,
+      -2860
+    ],
+    "max": [
+      3230,
+      85.99974822998047,
+      2860
+    ]
+  },
+  "size": [
+    6460,
+    1005.9997482299805,
+    5720
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:1ca9cc562902ff524575dded56a36530d545ed26053437edd5380e5b898a7da3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -7138.043691986913,
+        2102.3998741149903,
+        2058.730980795166
+      ],
+      "lookAt": [
+        0,
+        -417.00012588500977,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -7896.004910144317,
+        1197.9998741149902,
+        -1348.9309170512865
+      ],
+      "lookAt": [
+        0,
+        -417.00012588500977,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1615.6280793176702,
+        8756.19987411499,
+        948.3530298998871
+      ],
+      "lookAt": [
+        0,
+        -417.00012588500977,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -920,
+    "scale": 45,
+    "focus": {
+      "center": [
+        0,
+        -417.00012588500977,
+        0
+      ]
+    },
+    "cameraYaw": -1.74
+  }
+}

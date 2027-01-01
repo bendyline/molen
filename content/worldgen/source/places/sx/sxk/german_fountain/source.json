@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.german_fountain",
+  "kind": "static-structure",
+  "title": "German Fountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.german_fountain",
+        "output": "assets/places/sx/sxk/german_fountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6beae7f1c77b0c265d3c2c0050ab8e8029e35bd247e42feabe4f12de70c4baef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "german_fountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

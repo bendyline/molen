@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tomb_of_daniel",
+  "kind": "static-structure",
+  "title": "Tomb of Daniel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tomb_of_daniel",
+        "output": "assets/places/tj/tjd/tomb_of_daniel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dbd39005f44321a394dafc747cc35f5d7bb82a1d815b1b8e58453081677696da"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tomb_of_daniel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

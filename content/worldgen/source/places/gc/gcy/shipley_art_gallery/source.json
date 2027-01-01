@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shipley_art_gallery",
+  "kind": "static-structure",
+  "title": "Shipley Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shipley_art_gallery",
+        "output": "assets/places/gc/gcy/shipley_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74a01000bacacfb14717914500a6e00ccc619c67097b0960d798f7915093c6d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shipley_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

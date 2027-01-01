@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pwllheli_and_llanbedrog_tramway",
+  "kind": "static-structure",
+  "title": "Pwllheli and Llanbedrog Tramway",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pwllheli_and_llanbedrog_tramway",
+        "output": "assets/places/gc/gck/pwllheli_and_llanbedrog_tramway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c812fa5148eb6925e43c31bfc6873219fa3b13b249f6449b7083517219626bd6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pwllheli_and_llanbedrog_tramway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

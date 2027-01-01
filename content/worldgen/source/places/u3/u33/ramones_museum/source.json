@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ramones_museum",
+  "kind": "static-structure",
+  "title": "Ramones Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ramones_museum",
+        "output": "assets/places/u3/u33/ramones_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:101f2607e99a075ec4561c9f5f91c0c53666f57b1130e575454d1055b3c0b51c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ramones_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

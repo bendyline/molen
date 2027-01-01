@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beit_yaacov_rabi_meyr_synagogue",
+  "kind": "static-structure",
+  "title": "Beit Yaacov/Rabi Meyr Synagogue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beit_yaacov_rabi_meyr_synagogue",
+        "output": "assets/places/6x/6xm/beit_yaacov_rabi_meyr_synagogue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b7c902d921892cc601ed8496d6c9f48a86206317b7c52d347826eda74719836"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beit_yaacov_rabi_meyr_synagogue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

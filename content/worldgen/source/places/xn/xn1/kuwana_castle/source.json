@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kuwana_castle",
+  "kind": "static-structure",
+  "title": "Kuwana Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kuwana_castle",
+        "output": "assets/places/xn/xn1/kuwana_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:710121ad4e871beed6e506a6f8d06a2fa59dfa01536f92bc0abf13998500555e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kuwana_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

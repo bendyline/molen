@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kawgun_cave",
+  "kind": "static-structure",
+  "title": "Kawgun Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kawgun_cave",
+        "output": "assets/places/w4/w4v/kawgun_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69cbf0446a8d69495e6120cc835da2987e7d4c1a9f7296fe43078fa505574e45"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kawgun_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

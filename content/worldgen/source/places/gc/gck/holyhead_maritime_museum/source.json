@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holyhead_maritime_museum",
+  "kind": "static-structure",
+  "title": "Holyhead Maritime Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holyhead_maritime_museum",
+        "output": "assets/places/gc/gck/holyhead_maritime_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b255ced626d686fc0f18a62ec275229d3d41c4cb0d18fac405fa490e5aee402"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holyhead_maritime_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ranevskaya_monument",
+  "kind": "static-structure",
+  "title": "Ranevskaya Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ranevskaya_monument",
+        "output": "assets/places/ub/ub7/ranevskaya_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a68eefa2f9253fbeadadb8962941308d1e579f63782cd16d03b3c3b9eb11f8a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ranevskaya_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

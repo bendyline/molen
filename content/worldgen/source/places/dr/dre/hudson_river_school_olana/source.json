@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hudson_river_school_olana",
+  "kind": "static-structure",
+  "title": "Olana",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hudson_river_school_olana",
+        "output": "assets/places/dr/dre/hudson_river_school_olana/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d01dcaa124df84513042e83ff0edeaf5f4d9b9e9297613c7e0a7a342da4277c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hudson_river_school_olana",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

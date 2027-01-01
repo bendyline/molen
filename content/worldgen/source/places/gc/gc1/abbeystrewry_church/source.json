@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abbeystrewry_church",
+  "kind": "static-structure",
+  "title": "Abbeystrewry Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abbeystrewry_church",
+        "output": "assets/places/gc/gc1/abbeystrewry_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e82db29557c58751bba7a6eba564a6bc7ba91e5e23313d6599b934c29be68aed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abbeystrewry_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

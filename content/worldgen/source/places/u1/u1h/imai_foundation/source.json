@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.imai_foundation",
+  "kind": "static-structure",
+  "title": "Imai Foundation",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.imai_foundation",
+        "output": "assets/places/u1/u1h/imai_foundation/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:59ecc17c0b5735bbc40be90d219b95da8f313279ab801a689f4d459f761765d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "imai_foundation",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

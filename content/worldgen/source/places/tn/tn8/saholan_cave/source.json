@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saholan_cave",
+  "kind": "static-structure",
+  "title": "Saholan Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saholan_cave",
+        "output": "assets/places/tn/tn8/saholan_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:56793dc39d17dd279280f9e9786ba80f25cb0577f95714e38f13ebf5b0459f72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saholan_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

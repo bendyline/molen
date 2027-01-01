@@ -1,0 +1,173 @@
+{
+  "id": "fair_head",
+  "title": "Fair Head",
+  "assetId": "molen.worldgen.structure.fair_head",
+  "quallaRank": 3094,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.15444,
+    "latitude": 55.22139
+  },
+  "visualBrief": "Fair Head. An exposed rim follows the coast north of two loughs. Long vertical joints define a golden cliff in low sun above dark rubble.",
+  "referencePages": [
+    "https://qualla.com/a/fair-head-wp",
+    "https://qualla.com/fair-head/",
+    "https://commons.wikimedia.org/wiki/File:20166715112_54af5d78.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-6.1685351,55.2133501,-6.1403449,55.2294299",
+    "https://www.openstreetmap.org/#map=15/55.221390/-6.154440",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7911/5163.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7911/5164.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7911/5165.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7912/5163.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7912/5164.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7912/5165.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcg/fair_head/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.39
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1790 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 3 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -895,
+      -153.80999755859375,
+      -895
+    ],
+    "max": [
+      895,
+      36.13329315185547,
+      895
+    ]
+  },
+  "size": [
+    1790,
+    189.94329071044922,
+    1790
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:89a09ba7d378e432715209daccbb277143947da2e864d32618a3bb359a858cd7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1113.5913156460308,
+        1158.361647796631,
+        -1731.2817886519056
+      ],
+      "lookAt": [
+        0,
+        -58.83835220336914,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1893.1866928547643,
+        388.66164779663086,
+        -1158.6493455733878
+      ],
+      "lookAt": [
+        0,
+        -58.83835220336914,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        164.07607122507264,
+        2482.9616477966306,
+        -492.4874139014568
+      ],
+      "lookAt": [
+        0,
+        -58.83835220336914,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -153.80999755859375,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        -58.83835220336914,
+        0
+      ]
+    },
+    "cameraYaw": 2.1199999999999997
+  }
+}

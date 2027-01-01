@@ -165,7 +165,7 @@ function height(x,z) {
 // Successive rows pass through the same named breaks of slope, at
 // higher resolutions for close views. Close the skirts and bottom.
 function ribbon(out,d,base,profile,surface) {
-  const n=[18,36,72,144][d],floor=base-site.elevation;
+  const n=[18,36,72,162][d],floor=base-site.elevation;
   const rows=Array.from({length:n+1},(_,i)=>profile(i*18/n,n));
   function face(a,b,c,j){
     const x=(a[0]+b[0]+c[0])/3,y=(a[1]+b[1]+c[1])/3+site.elevation,z=(a[2]+b[2]+c[2])/3;
@@ -207,7 +207,7 @@ function profile(k,n) {
       y=100+1.7*waves+(v-5)*(3+2*Math.cos(x*.35));
     } else if(v<=11){
       const s=(v-6)/5;
-      z=lip-12+12*(.4*s+.6*s*s);
+      z=lip-12+12*(.4*s+.6*s*s)+Math.sin(Math.PI*s)*(.86*waves+.37*Math.cos(2*x+s*7));
       y=103+46*(1-(1-s)*(1-s))+(1-s)*1.3*waves;
     } else {
       const s=(v-11)/7;
@@ -237,11 +237,12 @@ export function build(out,d) {
       if(x< -245&&x> -282+(z+180)*.18) return ['river','598f88'];
       return ['trees',stripe>.7?'687843':'495f35'];
     }
-    if(v<4) return ['river',stripe>.96?'8fccc0':'498e8d'];
+    if(v<4) return ['river',stripe>.96?'8fccc0':'467d80'];
+    if(v<5.8&&stripe<-.3)return ['river','7fc6c1']
     if(v<7.5) return ['foam',stripe>0?'f0f5ec':'cfe9e7'];
-    if(v<11) return stripe<-.64?['river','68c0b5']:['foam',stripe>.75?'e1f6f1':'b1e0dc'];
+    if(v<11) return stripe+.23*Math.sin(x*2.74)<-.32?['river','499a97']:['foam',stripe>.3?'eff9fa':'a4cecd'];
     if(v<12) return ['river',stripe>.61?'a6dfd8':'399b8c'];
-    return ['river',stripe>1.04?'94cec1':'387f78'];
+    return ['river',stripe>1.04?'94cec1':'34777a'];
   });
 }
 

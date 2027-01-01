@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.women_s_basketball_hall_of_fame",
+  "kind": "static-structure",
+  "title": "Women's Basketball Hall of Fame",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.women_s_basketball_hall_of_fame",
+        "output": "assets/places/dn/dnk/women_s_basketball_hall_of_fame/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:51099e94b020da942078cb37e0f886408136cc13bfc89960bdbdc8e794973993"
+      }
+    ],
+    "generators": [
+      {
+        "id": "women_s_basketball_hall_of_fame",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

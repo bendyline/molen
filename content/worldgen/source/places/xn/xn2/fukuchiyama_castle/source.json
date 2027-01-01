@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fukuchiyama_castle",
+  "kind": "static-structure",
+  "title": "Fukuchiyama Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fukuchiyama_castle",
+        "output": "assets/places/xn/xn2/fukuchiyama_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ef82b5b5e91112a4453ca795555f5472082aac687658fcec1a2e0a25c0c5649"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fukuchiyama_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

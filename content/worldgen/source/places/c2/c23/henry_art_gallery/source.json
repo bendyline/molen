@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.henry_art_gallery",
+  "kind": "static-structure",
+  "title": "Henry Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.henry_art_gallery",
+        "output": "assets/places/c2/c23/henry_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:227960bcd91e15c49a4013a148d855eb4236f084ff417fa7885a126d4e184426"
+      }
+    ],
+    "generators": [
+      {
+        "id": "henry_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

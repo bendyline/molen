@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gallarus_castle",
+  "kind": "static-structure",
+  "title": "Gallarus Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gallarus_castle",
+        "output": "assets/places/gc/gc2/gallarus_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b7c89a8b69977d825fb12d755f7b29c2066c4ece73f78d7cd5106a99d756275"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gallarus_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

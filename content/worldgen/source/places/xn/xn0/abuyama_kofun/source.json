@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abuyama_kofun",
+  "kind": "static-structure",
+  "title": "Abuyama Kofun",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abuyama_kofun",
+        "output": "assets/places/xn/xn0/abuyama_kofun/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee9cfafc5ab369e0a6f486e9fcc2f5bd571b55c8b484f311937cc67f771d1ce6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abuyama_kofun",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

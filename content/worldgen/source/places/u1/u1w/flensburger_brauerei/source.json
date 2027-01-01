@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.flensburger_brauerei",
+  "kind": "static-structure",
+  "title": "Flensburger Brauerei",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.flensburger_brauerei",
+        "output": "assets/places/u1/u1w/flensburger_brauerei/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6500a1d6305763dd5a130316d2e79e734e32cebae707616a822a3c38e9f6cb5a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "flensburger_brauerei",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

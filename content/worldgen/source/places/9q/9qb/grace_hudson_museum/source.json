@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grace_hudson_museum",
+  "kind": "static-structure",
+  "title": "The Sun House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grace_hudson_museum",
+        "output": "assets/places/9q/9qb/grace_hudson_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7116f673d83e2f722112e44cfdfb89a8df2573e42cc35a6d488bdf225e175d18"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grace_hudson_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

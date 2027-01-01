@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_bar_gallery_and_studios",
+  "kind": "static-structure",
+  "title": "Temple Bar Gallery and Studios",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_bar_gallery_and_studios",
+        "output": "assets/places/gc/gc7/temple_bar_gallery_and_studios/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b94f544e58c8adee0f02016c37e4930dad7bcc196459aaac80315ad2c6aa6d9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_bar_gallery_and_studios",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

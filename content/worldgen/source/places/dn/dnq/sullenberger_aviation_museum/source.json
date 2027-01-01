@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sullenberger_aviation_museum",
+  "kind": "static-structure",
+  "title": "Sullenberger Aviation Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sullenberger_aviation_museum",
+        "output": "assets/places/dn/dnq/sullenberger_aviation_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4b051d1cd9314261bfea1db107ae8e9dae6431de0a38dda8077b4afdb8b5b7ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sullenberger_aviation_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

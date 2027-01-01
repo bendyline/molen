@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oxwich_castle",
+  "kind": "static-structure",
+  "title": "Oxwich Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oxwich_castle",
+        "output": "assets/places/gc/gcj/oxwich_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d11aecbe6f708195c7a786b289788900d98d48da0d1c2d22bbd68c8f2f3a72b3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oxwich_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

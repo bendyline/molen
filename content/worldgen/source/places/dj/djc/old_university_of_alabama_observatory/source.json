@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_university_of_alabama_observatory",
+  "kind": "static-structure",
+  "title": "Old University of Alabama Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_university_of_alabama_observatory",
+        "output": "assets/places/dj/djc/old_university_of_alabama_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f4eec409196ff80069233f654c9cd52ee3bd5c7790b6ae31608123cbc276429"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_university_of_alabama_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

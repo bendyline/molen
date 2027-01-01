@@ -1,0 +1,170 @@
+{
+  "id": "maungawhau_mount_eden",
+  "title": "Maungawhau / Mount Eden",
+  "assetId": "molen.worldgen.structure.maungawhau_mount_eden",
+  "quallaRank": 3626,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 174.764528,
+    "latitude": -36.878167
+  },
+  "visualBrief": "Maungawhau / Mount Eden. The central hollow and darker wooded lower slopes are surrounded by light suburbs. A grass-covered bowl slopes inward from a narrow bright rim.",
+  "referencePages": [
+    "https://qualla.com/a/maungawhau-mount-eden-wp",
+    "https://qualla.com/maungawhau-mount-eden/",
+    "https://commons.wikimedia.org/wiki/File:Mount_Eden.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=174.7603448,-36.8815132,174.7687112,-36.8748208",
+    "https://www.openstreetmap.org/#map=15/-36.878167/174.764528",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/32291/19999.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/32291/20000.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16145/9999.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rc/rck/maungawhau_mount_eden/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 745 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -372.5,
+      -103.98999786376953,
+      -372.5
+    ],
+    "max": [
+      372.5,
+      5.3740339279174805,
+      372.5
+    ]
+  },
+  "size": [
+    745,
+    109.36403179168701,
+    745
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589340,
+    "sha256": "sha256:6f59236c047899798d616d77bb7a7ce003d1282612396abc1536df6e85a93dc0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -525.2878629282394,
+        457.292018032074,
+        676.8258443353675
+      ],
+      "lookAt": [
+        0,
+        -49.307981967926025,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -827.4464458312281,
+        136.94201803207397,
+        410.7783091659888
+      ],
+      "lookAt": [
+        0,
+        -49.307981967926025,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -86.11954531103457,
+        1008.5920180320738,
+        198.14395376952754
+      ],
+      "lookAt": [
+        0,
+        -49.307981967926025,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -103.98999786376953,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -49.307981967926025,
+        0
+      ]
+    },
+    "cameraYaw": -1.11
+  }
+}

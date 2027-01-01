@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_volodymyr_s_cathedral",
+  "kind": "static-structure",
+  "title": "St Volodymyr's Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_volodymyr_s_cathedral",
+        "output": "assets/places/u8/u8v/st_volodymyr_s_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8dd32743b63a9bb041cc2aa5a9c4c3a6bc8dbc9ec7b04b7f2b5bb96c7f1903f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_volodymyr_s_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

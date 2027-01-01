@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shockley_semiconductor_laboratory",
+  "kind": "static-structure",
+  "title": "Shockley Semiconductor Laboratory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shockley_semiconductor_laboratory",
+        "output": "assets/places/9q/9q9/shockley_semiconductor_laboratory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e5eda7f93840e28227bebd56d356041be363368d96ac58db035f8260ef1ee5a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shockley_semiconductor_laboratory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

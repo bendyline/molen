@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.takekoma_inari_shrine",
+  "kind": "static-structure",
+  "title": "Takekoma Inari Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.takekoma_inari_shrine",
+        "output": "assets/places/xn/xnu/takekoma_inari_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7939595ca35ac31dd885bdaabf4bc9dabd44b66a82d9c21692a9671dd83bf57a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "takekoma_inari_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

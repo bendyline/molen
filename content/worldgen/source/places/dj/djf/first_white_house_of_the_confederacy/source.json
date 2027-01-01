@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.first_white_house_of_the_confederacy",
+  "kind": "static-structure",
+  "title": "First White House of the Confederacy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.first_white_house_of_the_confederacy",
+        "output": "assets/places/dj/djf/first_white_house_of_the_confederacy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2aa3f1273d4f9611c0eb526a2d641b10f536df2e89cd11fb2e59d7148f73e8e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "first_white_house_of_the_confederacy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

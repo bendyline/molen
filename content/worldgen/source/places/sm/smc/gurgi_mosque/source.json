@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gurgi_mosque",
+  "kind": "static-structure",
+  "title": "Gurgi Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gurgi_mosque",
+        "output": "assets/places/sm/smc/gurgi_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0eff1deb4ecb0bbfbe135ad06d8a2af52365d8aa2c36336738d0398209f2229"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gurgi_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

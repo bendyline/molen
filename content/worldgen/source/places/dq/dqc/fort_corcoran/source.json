@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_corcoran",
+  "kind": "static-structure",
+  "title": "Fort Corcoran",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_corcoran",
+        "output": "assets/places/dq/dqc/fort_corcoran/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f7a6f5300aa36395f72c3f03002f4d87568e1d90440ba10f06b6d250be5d6eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_corcoran",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

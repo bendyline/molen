@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hongkong_united_dockyards",
+  "kind": "static-structure",
+  "title": "Hongkong United Dockyards",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hongkong_united_dockyards",
+        "output": "assets/places/we/wec/hongkong_united_dockyards/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e7358459da7ab9c57892288de6cb8f6724c79cc2f3f510ce9c26525fcda9febd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hongkong_united_dockyards",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bishop_s_palace_kirkwall",
+  "kind": "static-structure",
+  "title": "Bishop's Palace, Kirkwall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bishop_s_palace_kirkwall",
+        "output": "assets/places/gf/gfm/bishop_s_palace_kirkwall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6b846dbb2f592d13840d52f42d808f4caf8c2c1e795c12b7539ad3292950707e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bishop_s_palace_kirkwall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stones_fan_museum",
+  "kind": "static-structure",
+  "title": "Stones Fan Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stones_fan_museum",
+        "output": "assets/places/u1/u1r/stones_fan_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:936131ca06fa5a4879775c969c38164a08f27c36638fcf5319a244065afe7062"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stones_fan_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

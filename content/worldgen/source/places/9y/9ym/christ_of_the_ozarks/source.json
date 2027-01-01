@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.christ_of_the_ozarks",
+  "kind": "static-structure",
+  "title": "Christ of the Ozarks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.christ_of_the_ozarks",
+        "output": "assets/places/9y/9ym/christ_of_the_ozarks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68c5fa2a58d0e2e9b98693fd1fa47a730204dd3f639d621988f164fb8ee3ee5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "christ_of_the_ozarks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

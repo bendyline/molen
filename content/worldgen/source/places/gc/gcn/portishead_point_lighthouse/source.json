@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.portishead_point_lighthouse",
+  "kind": "static-structure",
+  "title": "Portishead Point Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.portishead_point_lighthouse",
+        "output": "assets/places/gc/gcn/portishead_point_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3789708c22ca1c66070aaf810bdb29bf076d467c349b4b06467fe21cc1f50f32"
+      }
+    ],
+    "generators": [
+      {
+        "id": "portishead_point_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nojimazaki_lighthouse",
+  "kind": "static-structure",
+  "title": "Nojimazaki Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nojimazaki_lighthouse",
+        "output": "assets/places/xn/xn5/nojimazaki_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:63a8e8f256a2e6608deede7feeb3228f2d2e0edade07831a7ddd768b2a9dfd3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nojimazaki_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hindustan_shipyard",
+  "kind": "static-structure",
+  "title": "Hindustan Shipyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hindustan_shipyard",
+        "output": "assets/places/tg/tg5/hindustan_shipyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a4070ff74943f5503ecb4a7bdf06ebe9da83e3d859b45e3879175dc093b6b9fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hindustan_shipyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

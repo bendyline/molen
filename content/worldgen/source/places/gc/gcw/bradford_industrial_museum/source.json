@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bradford_industrial_museum",
+  "kind": "static-structure",
+  "title": "Bradford Industrial Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bradford_industrial_museum",
+        "output": "assets/places/gc/gcw/bradford_industrial_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4809a260e75549da97c15b52c98e95fbe09226c1e44974856a3667242f3f509e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bradford_industrial_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

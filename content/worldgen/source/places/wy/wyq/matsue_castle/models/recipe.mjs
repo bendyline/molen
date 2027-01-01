@@ -89,7 +89,13 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d){
-  const black=rgb('362d2a'), tile=rgb('515e69'), crest=rgb('778591'), white=rgb('e5dfcf'), shade=rgb('171f22');
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
+  const black=rgb('2f2b29'), tile=rgb('515e69'), crest=rgb('778591'), white=rgb('ece3da'), shade=rgb('171f22');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   hip(out,'foundation',0,0,.18,4.55,14,12,12,10,rgb('938978'),.18);
   hip(out,'foundation',0,14,.14,2.5,6,7,5.5,6.5,rgb('898374'),.14);
@@ -139,6 +145,15 @@ export function build(out,d){
   for(const s of [-1,1]) box('roof',4.21*s,0,.16,.21,29.18,30,tile);
   if(d)for(let i=0;i<14;i++)
     box('foundation',0,21.15+i*.33,2.88,.24,0,2.65-i*.188,rgb('a99d87'));
+  function exteriorDetails(){
+  if(d&&room(52)){
+   hip(out,'wall',0,5.45,21.04,3.41,3.66,1.64,.08,1.22,white);
+   hip(out,'roof',0,5.39,21.15,3.69,4.02,1.55,.16,1.55,tile);
+   box('trim',0,7.09,.084,.086,21.12,24.21,black);
+ }
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hikawa_shrine_saitama",
+  "kind": "static-structure",
+  "title": "Hikawa Shrine (Saitama)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hikawa_shrine_saitama",
+        "output": "assets/places/xn/xn7/hikawa_shrine_saitama/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed1444cf73372f1242e660047fdfe069f0357972c203a63d997b48453f0f5fe6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hikawa_shrine_saitama",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

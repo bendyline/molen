@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.children_s_discovery_museum_of_san_jose",
+  "kind": "static-structure",
+  "title": "Children's Discovery Museum of San Jose",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.children_s_discovery_museum_of_san_jose",
+        "output": "assets/places/9q/9q9/children_s_discovery_museum_of_san_jose/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:755aa9929b05a1e12e55e60d83f374381a04b17cfd879df1846a8207fa154ab2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "children_s_discovery_museum_of_san_jose",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

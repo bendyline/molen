@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dunster_castle",
+  "kind": "static-structure",
+  "title": "Dunster Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dunster_castle",
+        "output": "assets/places/gc/gcj/dunster_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad2a9de98b5ed8ff8cf5fac07975eea40220e5bf2636e45d168d882181880b9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dunster_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

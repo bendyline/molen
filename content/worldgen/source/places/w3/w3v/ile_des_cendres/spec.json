@@ -1,0 +1,200 @@
+{
+  "id": "ile_des_cendres",
+  "title": "Ile des Cendres",
+  "assetId": "molen.worldgen.structure.ile_des_cendres",
+  "quallaRank": 1576,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 109.014,
+    "latitude": 10.158
+  },
+  "visualBrief": "Ile des Cendres volcanic field. Interpretive cutaway of submerged broad cones around the site of the temporary 1923 island.",
+  "referencePages": [
+    "https://qualla.com/a/ile-des-cendres-wp",
+    "https://qualla.com/ile-des-cendres/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6576/3863.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6577/3863.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6576/3864.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6577/3864.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13153/7727.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.33,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.01,
+    "module": "content/worldgen/source/places/w3/w3v/ile_des_cendres/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.51
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Artificial window to the seafloor. Individual cone positions, depths and profiles are schematic. None of this relief rises above the modern sea surface."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2450,
+      -470,
+      -2020
+    ],
+    "max": [
+      2450,
+      0,
+      2020
+    ]
+  },
+  "size": [
+    4900,
+    470,
+    4040
+  ],
+  "mesh": {
+    "triangles": 62640,
+    "vertices": 187920,
+    "materials": 2,
+    "bytes": 7518732,
+    "sha256": "sha256:920f5163b72c30f89964ab18618ade91ce06f2dacbbb2c4843c403c7edc4518c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2037.7029591225607,
+        2656,
+        5253.664592490004
+      ],
+      "lookAt": [
+        0,
+        -235,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -485.5616805566934,
+        990,
+        6056.567167494714
+      ],
+      "lookAt": [
+        0,
+        -235,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        825.6509631235105,
+        6723,
+        1156.5212869174604
+      ],
+      "lookAt": [
+        0,
+        -235,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -470,
+    "scale": 34,
+    "focus": {
+      "center": [
+        0,
+        -235,
+        0
+      ]
+    },
+    "cameraYaw": -0.08000000000000002
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

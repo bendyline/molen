@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rock_garden_of_chandigarh",
+  "kind": "static-structure",
+  "title": "Rock Garden of Chandigarh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rock_garden_of_chandigarh",
+        "output": "assets/places/tt/ttq/rock_garden_of_chandigarh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9f4f79954f53d0dcf0a747189b9a466b99716327274ebca849bf4ea1acae90f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rock_garden_of_chandigarh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

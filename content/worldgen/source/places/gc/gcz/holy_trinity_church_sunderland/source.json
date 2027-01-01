@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holy_trinity_church_sunderland",
+  "kind": "static-structure",
+  "title": "Holy Trinity Church, Sunderland",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holy_trinity_church_sunderland",
+        "output": "assets/places/gc/gcz/holy_trinity_church_sunderland/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96fe3deb42d7435ee0e4c84602b3e042bf254412fe96b84e47564c6c35a0360f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holy_trinity_church_sunderland",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

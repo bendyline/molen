@@ -1,0 +1,171 @@
+{
+  "id": "mount_rungwe",
+  "title": "Mount Rungwe",
+  "assetId": "molen.worldgen.structure.mount_rungwe",
+  "quallaRank": 334,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 33.668055555556,
+    "latitude": -9.135
+  },
+  "visualBrief": "The summit caldera country of Mount Rungwe rises to 2,981 m in the East African Rift.",
+  "referencePages": [
+    "https://qualla.com/a/mount-rungwe-wp",
+    "https://qualla.com/mount-rungwe/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2430/2151.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2431/2151.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2430/2152.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2431/2152.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9724/8609.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=33.5999987,-9.2021937,33.7361124,-9.0678063"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.05,
+    "module": "content/worldgen/source/places/kw/kwr/mount_rungwe/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.92
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.29
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2981 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5500,
+      -1497,
+      -4500
+    ],
+    "max": [
+      5500,
+      25,
+      4500
+    ]
+  },
+  "size": [
+    11000,
+    1522,
+    9000
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:407f28df186a33c40d5a3e83f61a94acc242e953476c6b3552eefbf766ff41e7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -8622.730314295177,
+        5533.999999999999,
+        9255.864191253833
+      ],
+      "lookAt": [
+        0,
+        -736,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -12713.013132592967,
+        2014,
+        4942.5597710618285
+      ],
+      "lookAt": [
+        0,
+        -736,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1529.3674681474076,
+        14884,
+        2799.488372430289
+      ],
+      "lookAt": [
+        0,
+        -736,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1497,
+    "scale": 52,
+    "focus": {
+      "center": [
+        0,
+        -736,
+        0
+      ]
+    },
+    "cameraYaw": -1.2
+  }
+}

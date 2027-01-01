@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mechanics_monument",
+  "kind": "static-structure",
+  "title": "Mechanics Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mechanics_monument",
+        "output": "assets/places/9q/9q8/mechanics_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c887b3867db7e198e9303e574266cf114c575c52470bc54ede74ae64b989ec6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mechanics_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

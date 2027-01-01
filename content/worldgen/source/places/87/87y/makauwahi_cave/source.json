@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.makauwahi_cave",
+  "kind": "static-structure",
+  "title": "Makauwahi Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.makauwahi_cave",
+        "output": "assets/places/87/87y/makauwahi_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:06bafae7c72955de78bd189fad2a3a6ffa7b5968ad697aa6d46532fbf673a5b4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "makauwahi_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

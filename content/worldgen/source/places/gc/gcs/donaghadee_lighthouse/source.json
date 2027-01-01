@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.donaghadee_lighthouse",
+  "kind": "static-structure",
+  "title": "Donaghadee Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.donaghadee_lighthouse",
+        "output": "assets/places/gc/gcs/donaghadee_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bdf22ba0173c2eacab8b17898db02948edb7283c99af3d6d60ee81bda3ebaa72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "donaghadee_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -53,11 +53,19 @@
       "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13521/6419.png",
       "license": "Mapzen Terrain Tiles, open data (USGS, SRTM and other sources). https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "facts": "Terrarium elevations at model control points, metres. See terrainSamples."
+    },
+    {
+      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=117.0939076,36.2492542,117.112623,36.2643458",
+      "license": "CC BY 4.0",
+      "creator": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
+      "date": "2026-12-28",
+      "facts": "Broken pale crest and narrow approach lines surrounded by much darker forest."
     }
   ],
   "estimates": [
     "The model is centred near Yuhuang Ding and covers the last section of the ascent. The summit grade uses the published 1,532.7 m figure.",
-    "The outline and summit are constrained by OSM. Interior building layout, finish, enclosure heights, stair tread grouping and the interpolated path between controls are interpretive."
+    "The outline and summit are constrained by OSM. Interior building layout, finish, enclosure heights, stair tread grouping and the interpolated path between controls are interpretive.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "terrainSamples": [
     {

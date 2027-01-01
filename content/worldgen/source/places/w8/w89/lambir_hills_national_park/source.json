@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lambir_hills_national_park",
+  "kind": "static-structure",
+  "title": "The Last Cathedral of Trees",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lambir_hills_national_park",
+        "output": "assets/places/w8/w89/lambir_hills_national_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4301c38d3d810f87e035c1d196ada1d16a88cb3d063e26cf800ef8e3c6630ad7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lambir_hills_national_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

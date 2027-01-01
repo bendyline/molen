@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cikubang_railway_bridge",
+  "kind": "static-structure",
+  "title": "The Cikubang Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cikubang_railway_bridge",
+        "output": "assets/places/qq/qqu/cikubang_railway_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed67724cfc187585ca3fa48e3634c944ab39d47e9dbd91cfc7b5f4476fc51f19"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cikubang_railway_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

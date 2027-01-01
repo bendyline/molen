@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chantry_chapel_of_st_mary_the_virgin_wakefield",
+  "kind": "static-structure",
+  "title": "Chantry Chapel of St Mary the Virgin, Wakefield",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chantry_chapel_of_st_mary_the_virgin_wakefield",
+        "output": "assets/places/gc/gcw/chantry_chapel_of_st_mary_the_virgin_wakefield/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4210a04b88674c95ee119a3ac702bf107d9ce35f6eb57da1845e1beac07ca18c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chantry_chapel_of_st_mary_the_virgin_wakefield",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wajima_museum_of_urushi_art",
+  "kind": "static-structure",
+  "title": "Wajima Museum of Urushi Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wajima_museum_of_urushi_art",
+        "output": "assets/places/xn/xn9/wajima_museum_of_urushi_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dbca0dc78bb3b892b569d76689159fa44df47a60cde05f348cbd25da7c1f5ebc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wajima_museum_of_urushi_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

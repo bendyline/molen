@@ -1,0 +1,173 @@
+{
+  "id": "great_gable",
+  "title": "Great Gable",
+  "assetId": "molen.worldgen.structure.great_gable",
+  "quallaRank": 846,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.219,
+    "latitude": 54.482
+  },
+  "visualBrief": "Great Gable’s 899 m summit forms a pyramid from Wasdale and a rounded shoulder from other valleys.",
+  "referencePages": [
+    "https://qualla.com/a/great-gable-wp",
+    "https://qualla.com/great-gable/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4022/2610.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4023/2610.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4022/2611.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4023/2611.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4022/2612.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4023/2612.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8045/5223.png",
+    "https://commons.wikimedia.org/wiki/File:Great_gable_and_sty_head.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.62,
+    "module": "content/worldgen/source/places/gc/gct/great_gable/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.53
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 899 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1900,
+      -819,
+      -1730
+    ],
+    "max": [
+      1900,
+      23.99977684020996,
+      1730
+    ]
+  },
+  "size": [
+    3800,
+    842.99977684021,
+    3460
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:10d000a4426adb6ca60acb253993ca8a0e8423f9b4d464a4567816a9dd03f5e0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3283.0953704630792,
+        1274.499888420105,
+        2884.1263475173723
+      ],
+      "lookAt": [
+        0,
+        -397.500111579895,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4540.286169685813,
+        552.499888420105,
+        1260.4544804790555
+      ],
+      "lookAt": [
+        0,
+        -397.500111579895,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -622.236005681329,
+        4998.499888420105,
+        909.5198476304655
+      ],
+      "lookAt": [
+        0,
+        -397.500111579895,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -819,
+    "scale": 27,
+    "focus": {
+      "center": [
+        0,
+        -397.500111579895,
+        0
+      ]
+    },
+    "cameraYaw": -1.3
+  }
+}

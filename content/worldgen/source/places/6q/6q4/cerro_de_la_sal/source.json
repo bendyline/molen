@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cerro_de_la_sal",
+  "kind": "static-structure",
+  "title": "Cerro de la Sal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cerro_de_la_sal",
+        "output": "assets/places/6q/6q4/cerro_de_la_sal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ed047f0a9c1bb0f7e057f0ed9cb1a7c9053c8b17cde909aa98b1f1cf5bc77dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cerro_de_la_sal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -135,3 +135,11 @@ export async function writePlacementPreview() {
   await writePlacementFile(placementPreviewPath, `${JSON.stringify(catalog, null, 2)}\n`);
   return catalog;
 }
+
+/** Standalone illustrations. Never include their former placements in the earth pack. */
+export function readSymbolicLandmarks() {
+  const archive = resolve(earthRoot, 'source/symbolic');
+  return readdirSync(archive)
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => [file, JSON.parse(readFileSync(resolve(archive, file), 'utf8'))]);
+}

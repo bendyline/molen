@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wakefield_cathedral",
+  "kind": "static-structure",
+  "title": "Wakefield Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wakefield_cathedral",
+        "output": "assets/places/gc/gcw/wakefield_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73effc70ae3c93cee6d85b5e457731edb850808a5749a26683e7719d8f2679ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wakefield_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

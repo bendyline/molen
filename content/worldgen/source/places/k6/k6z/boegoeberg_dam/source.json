@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boegoeberg_dam",
+  "kind": "static-structure",
+  "title": "Boegoeberg Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boegoeberg_dam",
+        "output": "assets/places/k6/k6z/boegoeberg_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc88f485abbefb6c2e8b5b1b3f9be251516f430c9e1ca2147d5ffac69c4e7ef5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boegoeberg_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fresno_bee_building",
+  "kind": "static-structure",
+  "title": "The Fresno Bee Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fresno_bee_building",
+        "output": "assets/places/9q/9qd/fresno_bee_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53b4e60b937f950d0de14f5f08076cda509899160693abbe0eda58f71b1b0ba2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fresno_bee_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

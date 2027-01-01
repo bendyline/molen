@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.negros_occidental_provincial_capitol",
+  "kind": "static-structure",
+  "title": "Negros Occidental Provincial Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.negros_occidental_provincial_capitol",
+        "output": "assets/places/w9/w9z/negros_occidental_provincial_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bcb3c07656552f5fd08cee1d51f243155a59caa3a03a04a42b0e39702e4bc8df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "negros_occidental_provincial_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

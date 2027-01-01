@@ -1,0 +1,200 @@
+{
+  "id": "nadir_crater",
+  "title": "Nadir Crater",
+  "assetId": "molen.worldgen.structure.nadir_crater",
+  "quallaRank": 1182,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -17.08,
+    "latitude": 9.395
+  },
+  "visualBrief": "Nadir crater. An interpretive opening through Atlantic water and cover sediment reveals the approximately 9.2 km depressed impact floor, raised rim and uplift.",
+  "referencePages": [
+    "https://qualla.com/a/nadir-crater-wp",
+    "https://qualla.com/nadir-crater/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/926/969.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/927/969.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/926/970.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/927/970.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7414/7762.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.33,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.22,
+    "module": "content/worldgen/source/places/e9/e9e/nadir_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The model opens a section in the sediment to expose the buried structure. Water depth, cover and profile below the surface are illustrative. The crater has no aerial expression."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6975,
+      -1700,
+      -6235
+    ],
+    "max": [
+      6975,
+      0,
+      6235
+    ]
+  },
+  "size": [
+    13950,
+    1700,
+    12470
+  ],
+  "mesh": {
+    "triangles": 62640,
+    "vertices": 187920,
+    "materials": 2,
+    "bytes": 7518732,
+    "sha256": "sha256:a63f74ad06112bae33e4fdb8926f92b397cc24c5efedbbb0e6856a6b18d7933d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4587.388571244323,
+        8078,
+        15372.627372912442
+      ],
+      "lookAt": [
+        0,
+        -850,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2755.8863380132275,
+        2637.5,
+        17077.057547831595
+      ],
+      "lookAt": [
+        0,
+        -850,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2079.937154232669,
+        18959,
+        3469.8604704573504
+      ],
+      "lookAt": [
+        0,
+        -850,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1700,
+    "scale": 97,
+    "focus": {
+      "center": [
+        0,
+        -850,
+        0
+      ]
+    },
+    "cameraYaw": -0.16000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

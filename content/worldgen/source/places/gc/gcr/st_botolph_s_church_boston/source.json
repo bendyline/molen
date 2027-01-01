@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_botolph_s_church_boston",
+  "kind": "static-structure",
+  "title": "St Botolph's Church, Boston",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_botolph_s_church_boston",
+        "output": "assets/places/gc/gcr/st_botolph_s_church_boston/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fbccaeaee8b953e6a1cade4b9bf2702da98729900321eeb2f8514b10a3a996e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_botolph_s_church_boston",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

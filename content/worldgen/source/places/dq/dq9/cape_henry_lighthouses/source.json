@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_henry_lighthouses",
+  "kind": "static-structure",
+  "title": "Cape Henry Lighthouses",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_henry_lighthouses",
+        "output": "assets/places/dq/dq9/cape_henry_lighthouses/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff41c3840a8b37a55db0c3987c7758e9e51dbd69e4f70b217587e062640e8003"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_henry_lighthouses",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

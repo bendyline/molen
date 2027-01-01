@@ -1,0 +1,168 @@
+{
+  "id": "peckforton_hills",
+  "title": "Peckforton Hills",
+  "assetId": "molen.worldgen.structure.peckforton_hills",
+  "quallaRank": 629,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.7,
+    "latitude": 53.1
+  },
+  "visualBrief": "Northeast–southwest sandstone ridge rising from the Cheshire Plain.",
+  "referencePages": [
+    "https://qualla.com/a/peckforton-hills-wp",
+    "https://qualla.com/peckforton-hills/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1008/665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1008/666.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8069/5329.png",
+    "https://commons.wikimedia.org/wiki/File:Peckforton_Woods_wiki.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcq/peckforton_hills/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3880,
+      -164,
+      -4155
+    ],
+    "max": [
+      3880,
+      44.883060455322266,
+      4155
+    ]
+  },
+  "size": [
+    7760,
+    208.88306045532227,
+    8310
+  ],
+  "mesh": {
+    "triangles": 51058,
+    "vertices": 153174,
+    "materials": 1,
+    "bytes": 6128444,
+    "sha256": "sha256:6e361fc1f0dd5eece9cc637610ef179cc8050d8f6b782f4dfb8ecf525b8da369"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9068.971514871659,
+        3846.0549194335936,
+        3013.378156230385
+      ],
+      "lookAt": [
+        0,
+        -59.64508056640625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        7391.924103065043,
+        2017.8549194335938,
+        7179.144615796931
+      ],
+      "lookAt": [
+        0,
+        -59.64508056640625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2403.8631682171103,
+        11740.554919433593,
+        170.46958229899724
+      ],
+      "lookAt": [
+        0,
+        -59.64508056640625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -164,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        -59.64508056640625,
+        0
+      ]
+    },
+    "cameraYaw": 0.8
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "banyan_valley_cave",
+  "title": "Banyan Valley Cave",
+  "assetId": "molen.worldgen.structure.banyan_valley_cave",
+  "quallaRank": 4844,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 98.23333333,
+    "latitude": 19.63333333
+  },
+  "visualBrief": "Banyan Valley Cave. Almost continuous dark forest interrupted by a small bright opening on the east slope of a central ravine. Valley and ridges at the story location.",
+  "referencePages": [
+    "https://qualla.com/a/banyan-valley-cave-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=98.2263232,19.6267307,98.2403435,19.6399359",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25324/14560.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25324/14561.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25325/14560.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25325/14561.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25326/14560.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25326/14561.png",
+    "https://qualla.com/banyan-valley-cave/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12662/7280.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.03,
+    "module": "content/worldgen/source/places/w5/w5m/banyan_valley_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.46
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1470 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -735,
+      -50.52000045776367,
+      -735
+    ],
+    "max": [
+      735,
+      128.06666564941406,
+      735
+    ]
+  },
+  "size": [
+    1470,
+    178.58666610717773,
+    1470
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:dbaddd1ebaf4326ac5c251def4b281194463a8b545adaeebbe9971b3b5ff889d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -563.7599292640467,
+        1038.373332595825,
+        1593.7267620756693
+      ],
+      "lookAt": [
+        0,
+        38.773332595825195,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1294.8319449628154,
+        406.2733325958252,
+        1282.9692413708958
+      ],
+      "lookAt": [
+        0,
+        38.773332595825195,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -38.31522552311212,
+        2126.1733325958253,
+        424.5746500830131
+      ],
+      "lookAt": [
+        0,
+        38.773332595825195,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -50.52000045776367,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        38.773332595825195,
+        0
+      ]
+    },
+    "cameraYaw": -0.79
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chiaming_lake",
+  "kind": "static-structure",
+  "title": "Chiaming Lake",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chiaming_lake",
+        "output": "assets/places/ws/wsn/chiaming_lake/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:150d6f4bd4e3ec18b31c236f4ce7ce81a8f2d21d6e5aafd90215f348637f492b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chiaming_lake",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

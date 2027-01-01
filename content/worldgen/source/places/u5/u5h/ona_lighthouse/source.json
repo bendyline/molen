@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ona_lighthouse",
+  "kind": "static-structure",
+  "title": "Ona Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ona_lighthouse",
+        "output": "assets/places/u5/u5h/ona_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81863c2680663ee4d16fa3ac64c95f496c201d9835f11780dcf495b1ea26794c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ona_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

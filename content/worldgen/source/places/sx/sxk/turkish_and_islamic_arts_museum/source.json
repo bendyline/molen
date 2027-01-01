@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.turkish_and_islamic_arts_museum",
+  "kind": "static-structure",
+  "title": "Turkish and Islamic Arts Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.turkish_and_islamic_arts_museum",
+        "output": "assets/places/sx/sxk/turkish_and_islamic_arts_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ecdd47694a37b8759fa34adfbba8a090cb19cb3a297d83c0bb98574913febc7f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "turkish_and_islamic_arts_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

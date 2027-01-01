@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.magong_chenghuang_temple",
+  "kind": "static-structure",
+  "title": "Magong Chenghuang Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.magong_chenghuang_temple",
+        "output": "assets/places/ws/wsj/magong_chenghuang_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9b56a40903f20f0ba1f5dc7b787a75f706bd4de39d98dd778452e4dce46e7b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "magong_chenghuang_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

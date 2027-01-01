@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mull_of_galloway",
+  "kind": "static-structure",
+  "title": "Mull of Galloway",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mull_of_galloway",
+        "output": "assets/places/gc/gcs/mull_of_galloway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3cc85bed14db6abafbb36268a6b00ca400a84cd27d658bdc0dd16af1eeed5444"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mull_of_galloway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

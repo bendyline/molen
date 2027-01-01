@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.perm_regional_museum",
+  "kind": "static-structure",
+  "title": "Perm Regional Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.perm_regional_museum",
+        "output": "assets/places/v4/v4r/perm_regional_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97020bc5421199cf2ef986f13e48486b0733985f0ce033eb2edf435543bc1ee6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "perm_regional_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maokong",
+  "kind": "static-structure",
+  "title": "Maokong",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maokong",
+        "output": "assets/places/ws/wsq/maokong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ac595be2c6ecca9e7e5e3a5a16ac391a44b162a5255c3c54d3ca7854828db4f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maokong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

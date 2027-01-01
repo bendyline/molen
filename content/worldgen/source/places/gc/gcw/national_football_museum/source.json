@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_football_museum",
+  "kind": "static-structure",
+  "title": "National Football Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_football_museum",
+        "output": "assets/places/gc/gcw/national_football_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fa2f854eea7f5b6eb0285ef76f6068907c79a673afc9abcb13ff3b33b2f6553"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_football_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

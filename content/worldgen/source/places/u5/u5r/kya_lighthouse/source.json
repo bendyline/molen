@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kya_lighthouse",
+  "kind": "static-structure",
+  "title": "Kya Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kya_lighthouse",
+        "output": "assets/places/u5/u5r/kya_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:44348a26078b131b86aecf0c64f93b1438117909b75389fdd8b4c10bb61bf1e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kya_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cuyamaca_peak",
+  "kind": "static-structure",
+  "title": "Cuyamaca Peak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cuyamaca_peak",
+        "output": "assets/places/9m/9mv/cuyamaca_peak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc5cc67daa3f5f5451da18417af91a8cd9b7c387d7c31e2e79f438c03da50a0c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cuyamaca_peak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

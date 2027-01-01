@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_muskoka_hotel",
+  "kind": "static-structure",
+  "title": "Royal Muskoka Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_muskoka_hotel",
+        "output": "assets/places/f0/f0p/royal_muskoka_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dc8d0c7bcf1c835af0bdb45a704897a7d2e8585d3f1cb066a79f116381a770df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_muskoka_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

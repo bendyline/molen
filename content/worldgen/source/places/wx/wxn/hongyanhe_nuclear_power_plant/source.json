@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hongyanhe_nuclear_power_plant",
+  "kind": "static-structure",
+  "title": "Hongyanhe Nuclear Power Plant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hongyanhe_nuclear_power_plant",
+        "output": "assets/places/wx/wxn/hongyanhe_nuclear_power_plant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4cd548ddba928c2aafcd40cf3720c8807fb4932f16027e9d46e37925fd912a86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hongyanhe_nuclear_power_plant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

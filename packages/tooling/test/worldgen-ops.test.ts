@@ -20,51 +20,68 @@ const SAMMAMISH = resolve(
 );
 
 // The worldgen ops read their style pack and atlas from content packs; there is no built-in
-// default. Preserve every shipped catalog document in a bounded pack fixture. These operations
-// generate procedural meshes and placements; they do not render the multi-gigabyte landmark GLBs.
+// default. The fixture is the shipped pack's documents without its GLBs, and with a sample of its
+// landmark models: the library gains hundreds of those a week, every load reads each one's sidecar,
+// and nothing here depends on which there are. `validate-pack.mjs`, in the worldgen build, checks
+// the whole list.
 const CONTENT = resolve(__dirname, '../../../content');
+const LANDMARK_MODELS = 'assets/places/';
+const LANDMARK_SAMPLE = 200;
 const previousPacks = process.env.MOLEN_PACKS;
 const previousCache = process.env.MOLEN_CACHE_DIR;
 
 let dir: string;
 let styleDir: string;
 let builtStylePath: string;
-let shippedStyle: StylePackDoc;
+let fixtureStyle: StylePackDoc;
 beforeAll(async () => {
   dir = await mkdtemp(join(tmpdir(), 'molen-worldgen-ops-'));
   if (!resolve(dir).startsWith(`${resolve(tmpdir())}${sep}`))
     throw new Error('Unexpected worldgen fixture directory');
   styleDir = join(dir, 'worldgen');
   const source = await listPackSource(join(CONTENT, 'worldgen'));
+  const shipped = JSON.parse(
+    await readFile(join(source.dir, 'stylepack.json'), 'utf8'),
+  ) as StylePackDoc;
+  const landmarks = Object.values(shipped.assets).filter((path) =>
+    path.startsWith(LANDMARK_MODELS),
+  );
+  const step = Math.ceil(landmarks.length / LANDMARK_SAMPLE);
+  const sample = new Set(landmarks.filter((_, index) => index % step === 0));
+  expect(sample.size).toBeGreaterThan(LANDMARK_SAMPLE / 2);
+  const included = (path: string) => !path.startsWith(LANDMARK_MODELS) || sample.has(path);
+  fixtureStyle = {
+    ...shipped,
+    assets: Object.fromEntries(Object.entries(shipped.assets).filter(([, path]) => included(path))),
+  };
   const paths = source.paths.filter(
-    (path) => path.endsWith('.json') || path === source.config.notice,
+    (path) => (path.endsWith('.json') && included(path)) || path === source.config.notice,
   );
   let fixtureBytes = 0;
   for (const path of paths) {
-    const bytes = await readFile(join(source.dir, path));
+    const bytes =
+      path === 'stylepack.json'
+        ? Buffer.from(JSON.stringify(fixtureStyle))
+        : await readFile(join(source.dir, path));
     fixtureBytes += bytes.byteLength;
     await mkdir(dirname(join(styleDir, path)), { recursive: true });
     await writeFile(join(styleDir, path), bytes);
   }
   // This guard catches accidental binary inclusion without coupling the test to a catalog hash.
-  // Each placed structure adds a ~4 KB asset.json and each regional family 19 styles of about
-  // 11 KB, with about 1,100 structures added a week in December 2026, so leave room for catalog
-  // growth: 35.7 MiB on 2026-12-03 after merging main (5,941 asset.json, 23.9 MiB; 875 styles,
-  // 9.1 MiB), up from 29.0 MiB on 12-02 and 19.8 MiB on 11-17.
+  // Styles are most of the rest, about 11 KB each: 18 MiB on 2027-01-01 with 1,068 of them.
   expect(fixtureBytes).toBeLessThan(48 * 1024 * 1024);
   expect(paths.some((path) => /\.(glb|gltf|bin|png|ktx2)$/i.test(path))).toBe(false);
   await writeFile(
     join(styleDir, 'molen-pack.source.json'),
-    JSON.stringify({ ...source.config, include: paths }),
+    // Everything copied is included. Naming the files one by one instead would match each against
+    // every name whenever the pack is opened.
+    JSON.stringify({ ...source.config, include: ['**'] }),
   );
-  shippedStyle = JSON.parse(
-    await readFile(join(CONTENT, 'worldgen/stylepack.json'), 'utf8'),
-  ) as StylePackDoc;
   builtStylePath = (await buildPack(styleDir, { outDir: join(dir, 'packs') })).path;
   process.env.MOLEN_PACKS = [styleDir, join(CONTENT, 'earth')].join(delimiter);
   process.env.MOLEN_CACHE_DIR = join(dir, 'cache');
-  // Copying and packing thousands of files took about 30 s alone on Windows on 12-03. The limits
-  // below are 2-3x each test's time alone then, and they grow with the catalog.
+  // This takes 6 s alone on Windows. The times below were measured the same way, on 2027-01-01; the
+  // limits leave room for a busy machine.
 }, 90_000);
 afterAll(async () => {
   if (dir) await rm(dir, { recursive: true, force: true });
@@ -93,11 +110,11 @@ describe('worldgen pack helpers', () => {
     expect(fonts?.roles?.highway).toBe('overpass.semibold');
     expect(Object.keys(fonts?.fonts ?? {})).toHaveLength(4);
     expect(Object.keys(pack.archstyles).length).toBeGreaterThanOrEqual(8);
-    expect(pack.root).toEqual(shippedStyle);
-    expect(Object.keys(pack.archstyles).sort()).toEqual(Object.keys(shippedStyle.styles).sort());
-    expect(Object.keys(pack.scatters).sort()).toEqual(Object.keys(shippedStyle.scatter).sort());
-    expect(Object.keys(pack.materials).sort()).toEqual(Object.keys(shippedStyle.materials).sort());
-    expect(pack.assets).toEqual(shippedStyle.assets);
+    expect(pack.root).toEqual(fixtureStyle);
+    expect(Object.keys(pack.archstyles).sort()).toEqual(Object.keys(fixtureStyle.styles).sort());
+    expect(Object.keys(pack.scatters).sort()).toEqual(Object.keys(fixtureStyle.scatter).sort());
+    expect(Object.keys(pack.materials).sort()).toEqual(Object.keys(fixtureStyle.materials).sort());
+    expect(pack.assets).toEqual(fixtureStyle.assets);
     const shippedLandmarks = JSON.parse(
       await readFile(join(CONTENT, 'worldgen/landmarks/catalog.json'), 'utf8'),
     );
@@ -108,7 +125,7 @@ describe('worldgen pack helpers', () => {
     const input = batchInputFromDoc(doc, pack, { styleId: 'molen.worldgen.fantasy.hall' });
     expect(input.buildings.every((b) => b.style === 'molen.worldgen.fantasy.hall')).toBe(true);
     expect(() => batchInputFromDoc(doc, pack, { styleId: 'nope' })).toThrow('not in the pack');
-  }, 60_000); // 19 s alone.
+  }, 60_000); // 1 s alone.
 
   it('loads a style pack from a pack directory or a built pack, and names the fix without one', async () => {
     const fromDir = await loadStylePackFromDisk(styleDir);
@@ -129,7 +146,7 @@ describe('worldgen pack helpers', () => {
     } finally {
       process.env.MOLEN_PACKS = saved;
     }
-  }, 90_000); // 30 s alone.
+  }, 90_000); // 3 s alone.
 
   it('parses outlines and rejects malformed ones', () => {
     expect(parseOutline('0,0; 10,0 ;10,8;0,8')).toEqual([
@@ -169,7 +186,7 @@ describe('worldgen bake', () => {
       force: true,
     });
     expect(again.hash).toBe(r.hash);
-  }, 120_000); // 38 s alone.
+  }, 120_000); // 2 s alone.
 
   it('bakes one outline with a forced style and reports errors', async () => {
     const r = await bakeWorldgen({
@@ -185,7 +202,7 @@ describe('worldgen bake', () => {
     expect(missing.error).toContain('--style');
     const bad = await bakeWorldgen({ outDir: join(dir, 'x') });
     expect(bad.ok).toBe(false);
-  }, 150_000); // 58 s alone.
+  }, 150_000); // 3 s alone.
 });
 
 describe('worldgen stats', () => {
@@ -209,5 +226,5 @@ describe('worldgen stats', () => {
     expect(fixed.hash).not.toBe(r.hash);
     const missing = await worldgenStats({ packagePath: SAMMAMISH, tile: '3/1/1' });
     expect(missing.ok).toBe(false);
-  }, 180_000); // 76 s alone.
+  }, 180_000); // 5 s alone.
 });

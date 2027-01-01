@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.las_vegas_atomic_museum",
+  "kind": "static-structure",
+  "title": "The National Atomic Testing Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.las_vegas_atomic_museum",
+        "output": "assets/places/9q/9qq/las_vegas_atomic_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dd96e4cb832e45ecc4e51f23108c04143f163a6ad724ac75a2306ac0b47c666f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "las_vegas_atomic_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

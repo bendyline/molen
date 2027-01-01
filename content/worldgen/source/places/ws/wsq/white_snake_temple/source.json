@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.white_snake_temple",
+  "kind": "static-structure",
+  "title": "White Snake Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.white_snake_temple",
+        "output": "assets/places/ws/wsq/white_snake_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57a2f22ccd903d6eb647f8e0df7b4ca58e6ddf33d148ee0b0caa144953c58b8c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "white_snake_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

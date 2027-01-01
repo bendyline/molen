@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.library_of_trinity_college_dublin",
+  "kind": "static-structure",
+  "title": "Library of Trinity College Dublin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.library_of_trinity_college_dublin",
+        "output": "assets/places/gc/gc7/library_of_trinity_college_dublin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0a877a83a98d810cd0ed0be520a46a59aae1daf0075759290b57ca1b5d1fed0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "library_of_trinity_college_dublin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

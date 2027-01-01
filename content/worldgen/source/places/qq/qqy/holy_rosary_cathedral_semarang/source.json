@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holy_rosary_cathedral_semarang",
+  "kind": "static-structure",
+  "title": "The Cathedral That Kept Its Head",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holy_rosary_cathedral_semarang",
+        "output": "assets/places/qq/qqy/holy_rosary_cathedral_semarang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:91ad68c9447cbdf16b460c9b8c8c0bab7d587bea962331d84211c3f07996e400"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holy_rosary_cathedral_semarang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

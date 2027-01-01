@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.finnish_air_force_museum",
+  "kind": "static-structure",
+  "title": "Finnish Air Force Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.finnish_air_force_museum",
+        "output": "assets/places/ue/ue4/finnish_air_force_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:643f79a6e828fe31d6e02e02cfa4404682f4494def7814c71d1eaeac12477807"
+      }
+    ],
+    "generators": [
+      {
+        "id": "finnish_air_force_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_jose_charterhouse",
+  "kind": "static-structure",
+  "title": "San José Charterhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_jose_charterhouse",
+        "output": "assets/places/6d/6dd/san_jose_charterhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:65851c850c771c8bed816b985fdc99b08f93c8cd8382ff27aa48885713dfae7b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_jose_charterhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

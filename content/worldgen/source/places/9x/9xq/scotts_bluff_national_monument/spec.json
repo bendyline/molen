@@ -1,0 +1,170 @@
+{
+  "id": "scotts_bluff_national_monument",
+  "title": "Scotts Bluff National Monument",
+  "assetId": "molen.worldgen.structure.scotts_bluff_national_monument",
+  "quallaRank": 5751,
+  "category": "monument",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -103.707,
+    "latitude": 41.8347
+  },
+  "visualBrief": "Scotts Bluff National Monument. A chain of eroded spurs runs diagonally between rectilinear fields. Pale outcrops line the northern crest and the pass. Chalky bluffs fringed by open short-grass plains. Combined mass of Scotts Bluff and South Bluff.",
+  "referencePages": [
+    "https://qualla.com/a/scotts-bluff-national-monument-wk",
+    "https://commons.wikimedia.org/wiki/File:Panorama_view_of_Mitchell_Pass_looking_west.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-103.7329220,41.8153862,-103.6810780,41.8540138",
+    "https://www.openstreetmap.org/#map=14/41.834700/-103.707000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1735/3045.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1735/3046.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1736/3045.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1736/3046.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3472/6092.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.09,
+    "module": "content/worldgen/source/places/9x/9xq/scotts_bluff_national_monument/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.73
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4300 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2150,
+      -178.33999633789062,
+      -2150
+    ],
+    "max": [
+      2150,
+      86.35115051269531,
+      2150
+    ]
+  },
+  "size": [
+    4300,
+    264.69114685058594,
+    4300
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:fcaa6a5c4504f92c508acd9617511cfe143f0fb21f3d31dc88310d6d02c6c4ea"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2792.1570309384497,
+        2878.0055770874023,
+        4081.284615728359
+      ],
+      "lookAt": [
+        0,
+        -45.994422912597656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4625.100638867299,
+        1029.0055770874023,
+        2653.048827358688
+      ],
+      "lookAt": [
+        0,
+        -45.994422912597656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -427.5935658969478,
+        6060.005577087402,
+        1171.3977729206813
+      ],
+      "lookAt": [
+        0,
+        -45.994422912597656,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -178.33999633789062,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        -45.994422912597656,
+        0
+      ]
+    },
+    "cameraYaw": -1.05
+  }
+}

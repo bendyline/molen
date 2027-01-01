@@ -1,0 +1,176 @@
+{
+  "id": "uluru",
+  "title": "Uluru",
+  "assetId": "molen.worldgen.structure.uluru",
+  "quallaRank": 5854,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 131.0369,
+    "latitude": -25.3444
+  },
+  "visualBrief": "Uluru. Deep incisions isolate buttresses, especially along the southern flank. A massive blunt rust-red dome presents repeated vertical grooves above a much flatter red plain.",
+  "referencePages": [
+    "https://qualla.com/a/uluru-wk",
+    "https://qualla.com/uluru/",
+    "https://commons.wikimedia.org/wiki/File:Uluru,_helicopter_view,_cropped.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=131.0122989,-25.3666333,131.0615011,-25.3221667",
+    "https://www.openstreetmap.org/#map=14/-25.344400/131.036900",
+    "https://www.openstreetmap.org/node/2251425855",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7077/4691.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7077/4692.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7077/4693.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7078/4691.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7078/4692.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7078/4693.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14155/9385.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.64,
+    "module": "content/worldgen/source/places/qg/qgm/uluru/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.61
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Use the height break above the plain to separate exposed monolith from scrub. Fine weathering streaks are estimates.",
+    "Terrain study of the 4950 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2475,
+      -335.8599853515625,
+      -2475
+    ],
+    "max": [
+      2475,
+      36.64120864868164,
+      2475
+    ]
+  },
+  "size": [
+    4950,
+    372.50119400024414,
+    4950
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:e1c8abe00d0c60881bd601c068f4a03a0e30e6fcc5e3234cb6295ad3c94da994"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2373.037042828282,
+        3216.39061164856,
+        5174.287530024283
+      ],
+      "lookAt": [
+        0,
+        -149.60938835144043,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4730.795238681873,
+        1087.8906116485596,
+        3910.833723090885
+      ],
+      "lookAt": [
+        0,
+        -149.60938835144043,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -256.9969526527706,
+        6879.39061164856,
+        1412.3076209973483
+      ],
+      "lookAt": [
+        0,
+        -149.60938835144043,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -335.8599853515625,
+    "scale": 35,
+    "focus": {
+      "center": [
+        0,
+        -149.60938835144043,
+        0
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

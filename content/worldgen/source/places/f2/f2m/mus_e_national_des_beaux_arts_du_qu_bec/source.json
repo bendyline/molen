@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mus_e_national_des_beaux_arts_du_qu_bec",
+  "kind": "static-structure",
+  "title": "Musée national des beaux-arts du Québec",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mus_e_national_des_beaux_arts_du_qu_bec",
+        "output": "assets/places/f2/f2m/mus_e_national_des_beaux_arts_du_qu_bec/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:856f87414ce6a2d9b282f06392749998388050c32205c46b04aac43a602006d3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mus_e_national_des_beaux_arts_du_qu_bec",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

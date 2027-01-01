@@ -75,7 +75,7 @@ export const surfaces = {
 
 
 export function build(out,d) {
-  const copper=[rgb('66857a'),rgb('809b8b'),rgb('536e65')], ochre=rgb('c89a57'), red=rgb('853d2a'), timber=rgb('8c5031'), glass=rgb('33474b');
+  const copper=[rgb('55635f'),rgb('809b8b'),rgb('536e65')], ochre=rgb('c89a57'), red=rgb('853d2a'), timber=rgb('743d30'), glass=rgb('33474b');
   // Each convex body has clipped corners, a concrete sill and folded copper cap.
   function hall(path,h,rise,c,idx){
     const points=path.map(([x,z])=>[x,z+30]);
@@ -117,7 +117,8 @@ export function build(out,d) {
       fbox(out,'trim',F,-a,a,y-.18,y+.18,.24,.68,rgb('663e2b'),{bottom:true});
       if(d){
         lathe(out,'trim',[x,z+30],[[y-.96,.55,.55],[y-.46,1.07,1.07],[y-.34,1.07,1.07]],10,timber,{capBottom:true});
-        for(const s of [-1,1])fbox(out,'trim',F,s*a-.13,s*a+.13,y-.25,y+.23,.17,.75,ochre,{bottom:true});
+        if(d>1)for(let i=1;i<5;i++)lathe(out,'trim',[x,z+30],[[y-i*1.24,.549,.549],[y-i*1.24+.116,.549,.549]],12,red,{capBottom:true});
+        for(const s of [-1,1])fbox(out,'trim',F,s*a-.21,s*a+.21,y-.31,y+.28,.17,.75,ochre,{bottom:true});
       }
     }
   }

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bailey_house_museum",
+  "kind": "static-structure",
+  "title": "Bailey House Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bailey_house_museum",
+        "output": "assets/places/8e/8e8/bailey_house_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8dae0e95b52d8f11b0085167b7ed9d9b3156d0442cd406e78cefe9b4fdff11f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bailey_house_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

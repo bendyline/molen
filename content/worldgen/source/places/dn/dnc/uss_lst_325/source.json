@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uss_lst_325",
+  "kind": "static-structure",
+  "title": "USS LST-325",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uss_lst_325",
+        "output": "assets/places/dn/dnc/uss_lst_325/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e8eb5025ddac300a653f54da029d893e8f4bbadfd07c64c625030e30f471d9ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uss_lst_325",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

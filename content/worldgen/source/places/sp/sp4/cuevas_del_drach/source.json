@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cuevas_del_drach",
+  "kind": "static-structure",
+  "title": "Cuevas del Drach",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cuevas_del_drach",
+        "output": "assets/places/sp/sp4/cuevas_del_drach/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dd4d4773e295ad64d98de9825f2c1067b1037a0e9cb204a229d1c91b3916ee10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cuevas_del_drach",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

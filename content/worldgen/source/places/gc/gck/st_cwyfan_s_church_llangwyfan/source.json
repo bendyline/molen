@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_cwyfan_s_church_llangwyfan",
+  "kind": "static-structure",
+  "title": "St Cwyfan's Church, Llangwyfan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_cwyfan_s_church_llangwyfan",
+        "output": "assets/places/gc/gck/st_cwyfan_s_church_llangwyfan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7504d7b8f503beee7f35edcfb0a1493f7893001d7aeb262b67588b69d4838d75"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_cwyfan_s_church_llangwyfan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

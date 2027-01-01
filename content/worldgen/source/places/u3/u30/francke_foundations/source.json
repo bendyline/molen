@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.francke_foundations",
+  "kind": "static-structure",
+  "title": "Francke Foundations",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.francke_foundations",
+        "output": "assets/places/u3/u30/francke_foundations/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87c41d5a6da1ec051cafbbe1c46b5c67cc872d040a1e8308e8b55fde7f7166f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "francke_foundations",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.parton_railway_station",
+  "kind": "static-structure",
+  "title": "Parton railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.parton_railway_station",
+        "output": "assets/places/gc/gct/parton_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:975531ea5d931c7cf4f5230e3878633427dca8154b62b1731352ec39ad9d139a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "parton_railway_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

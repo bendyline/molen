@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.king_s_theatre_edinburgh",
+  "kind": "static-structure",
+  "title": "King's Theatre, Edinburgh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.king_s_theatre_edinburgh",
+        "output": "assets/places/gc/gcv/king_s_theatre_edinburgh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d40bb646433e1b30366358043897877ed70e248971d76c3b6d6dd76ac4c84d35"
+      }
+    ],
+    "generators": [
+      {
+        "id": "king_s_theatre_edinburgh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.legion_field",
+  "kind": "static-structure",
+  "title": "Legion Field",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.legion_field",
+        "output": "assets/places/dj/djf/legion_field/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21a08ee3c7d06cfc52be20f86f6baed0123c38650aafaa378e8fd8e94897c741"
+      }
+    ],
+    "generators": [
+      {
+        "id": "legion_field",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

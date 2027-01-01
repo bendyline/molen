@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_ida_turkey",
+  "kind": "static-structure",
+  "title": "Mount Ida (Turkey)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_ida_turkey",
+        "output": "assets/places/sx/sx5/mount_ida_turkey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:63b4d7996528f75a1ec5c874b6f27b9153663ff965967f52feb9e924861c1d8e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_ida_turkey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

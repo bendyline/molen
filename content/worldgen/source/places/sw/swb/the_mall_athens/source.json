@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_mall_athens",
+  "kind": "static-structure",
+  "title": "The Mall Athens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_mall_athens",
+        "output": "assets/places/sw/swb/the_mall_athens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:41fb290759d3890f6da0e5fb048c16b4768c79674e2cf178f3949c0c43e569d4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_mall_athens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

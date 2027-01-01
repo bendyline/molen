@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_mosque_of_banten",
+  "kind": "static-structure",
+  "title": "Great Mosque of Banten",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_mosque_of_banten",
+        "output": "assets/places/qq/qqg/great_mosque_of_banten/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3857b646a6ed419bf695b4b581e7888b3491a6c2f3a4cb4c209d9d45ec509de9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_mosque_of_banten",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

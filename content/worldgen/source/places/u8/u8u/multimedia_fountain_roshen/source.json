@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.multimedia_fountain_roshen",
+  "kind": "static-structure",
+  "title": "Multimedia Fountain Roshen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.multimedia_fountain_roshen",
+        "output": "assets/places/u8/u8u/multimedia_fountain_roshen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99e8ca6d55c0355ef0b79de45f0e4e2cd2795199e89450640d4a71ad753a204a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "multimedia_fountain_roshen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "medium-fi-report.json",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

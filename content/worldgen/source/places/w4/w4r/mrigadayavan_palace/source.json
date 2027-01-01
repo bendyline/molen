@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mrigadayavan_palace",
+  "kind": "static-structure",
+  "title": "Mrigadayavan Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mrigadayavan_palace",
+        "output": "assets/places/w4/w4r/mrigadayavan_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b885c7dc6b2a784c701b021af8579187b0d2c0b4cc883abdea6cfbb0ace7c2ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mrigadayavan_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

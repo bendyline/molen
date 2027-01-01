@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chateau_de_verteuil",
+  "kind": "static-structure",
+  "title": "Château de Verteuil",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chateau_de_verteuil",
+        "output": "assets/places/u0/u00/chateau_de_verteuil/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:769070dd44482cc90b058a0e451abb5d05b930d7acbe82a68439482f12b25dff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chateau_de_verteuil",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

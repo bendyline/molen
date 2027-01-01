@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.morro_da_igreja",
+  "kind": "static-structure",
+  "title": "Morro da Igreja",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.morro_da_igreja",
+        "output": "assets/places/6g/6gh/morro_da_igreja/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:82f4da035a192a10d99092dd599b63382557f31e683078d1969e89a023f15a86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "morro_da_igreja",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

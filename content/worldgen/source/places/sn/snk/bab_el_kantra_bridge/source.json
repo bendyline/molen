@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bab_el_kantra_bridge",
+  "kind": "static-structure",
+  "title": "Bab El Kantra Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bab_el_kantra_bridge",
+        "output": "assets/places/sn/snk/bab_el_kantra_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa82fa1acc34c240d2c5abddce5d493f55ad4069183e3741eddda49a6559f8ef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bab_el_kantra_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

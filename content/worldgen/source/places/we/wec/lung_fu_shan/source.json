@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lung_fu_shan",
+  "kind": "static-structure",
+  "title": "Lung Fu Shan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lung_fu_shan",
+        "output": "assets/places/we/wec/lung_fu_shan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:948cacd5a55a72bb5fd75a3fec56561f817f5087d5d7e04d85bc0e017a051f40"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lung_fu_shan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wanstead_roman_villa",
+  "kind": "static-structure",
+  "title": "Wanstead Roman Villa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wanstead_roman_villa",
+        "output": "assets/places/u1/u10/wanstead_roman_villa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6e6156a828e869894e4368429c4cc0b050187a0bf488068c5e39c3ad58e6aec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wanstead_roman_villa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

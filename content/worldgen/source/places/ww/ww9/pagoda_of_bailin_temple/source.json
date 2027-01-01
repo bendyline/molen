@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pagoda_of_bailin_temple",
+  "kind": "static-structure",
+  "title": "Pagoda of Bailin Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pagoda_of_bailin_temple",
+        "output": "assets/places/ww/ww9/pagoda_of_bailin_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2fb4f3d9d1245d4b9b687f34b3f36f2605a4a0a0a6b1b7306fce8897434a8fcb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pagoda_of_bailin_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

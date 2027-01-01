@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_mano_de_punta_del_este",
+  "kind": "static-structure",
+  "title": "La Mano de Punta del Este",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_mano_de_punta_del_este",
+        "output": "assets/places/6c/6cb/la_mano_de_punta_del_este/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed3bf1f1d01462103e47d31147c51c5fe4eaf4f80fc6606b398deff98f40c3b7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_mano_de_punta_del_este",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

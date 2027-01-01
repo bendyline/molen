@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.elands_bay_cave",
+  "kind": "static-structure",
+  "title": "Elands Bay Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.elands_bay_cave",
+        "output": "assets/places/k6/k6m/elands_bay_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9fc62ab579357f5e6202a333abe32a24fabf2648be2c2f39a69f61575586effb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "elands_bay_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

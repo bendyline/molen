@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.el_miron_cave",
+  "kind": "static-structure",
+  "title": "El Miron Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.el_miron_cave",
+        "output": "assets/places/ez/ezt/el_miron_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a81105fd47cf97e82c55a40d914b39ff9103c8219aba6399b9ccf28b1f66f924"
+      }
+    ],
+    "generators": [
+      {
+        "id": "el_miron_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

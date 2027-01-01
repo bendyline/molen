@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paigah_tombs",
+  "kind": "static-structure",
+  "title": "Paigah Tombs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paigah_tombs",
+        "output": "assets/places/te/tep/paigah_tombs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:82b68f574ad3c7dcf9e4e2807a78d24b0d5cd464b4b21063ea55a11a10365376"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paigah_tombs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

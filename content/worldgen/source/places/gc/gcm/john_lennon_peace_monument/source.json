@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.john_lennon_peace_monument",
+  "kind": "static-structure",
+  "title": "John Lennon Peace Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.john_lennon_peace_monument",
+        "output": "assets/places/gc/gcm/john_lennon_peace_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72a7374554d9f8e1ca97888f17f2e5437cce33bd2608f9bfa56d8674788c3765"
+      }
+    ],
+    "generators": [
+      {
+        "id": "john_lennon_peace_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_eleth_s_church_amlwch",
+  "kind": "static-structure",
+  "title": "St Eleth's Church, Amlwch",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_eleth_s_church_amlwch",
+        "output": "assets/places/gc/gck/st_eleth_s_church_amlwch/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ce7c9d1edcd6d3ffc8f1e06cefc56d0da492f69cb3f694956efd5b2d7ce7094"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_eleth_s_church_amlwch",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

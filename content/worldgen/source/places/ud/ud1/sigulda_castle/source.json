@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sigulda_castle",
+  "kind": "static-structure",
+  "title": "Sigulda Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sigulda_castle",
+        "output": "assets/places/ud/ud1/sigulda_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d48d65b4eed4a413b28ee49f0258547e82d836feecac8ebe48f354c2e640171"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sigulda_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

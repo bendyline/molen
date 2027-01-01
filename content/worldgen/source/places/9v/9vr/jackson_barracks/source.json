@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jackson_barracks",
+  "kind": "static-structure",
+  "title": "Jackson Barracks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jackson_barracks",
+        "output": "assets/places/9v/9vr/jackson_barracks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a9cb9c721f5e26a85e4a924652a46ca30c75eb1858eda41c42ae5557a08f419"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jackson_barracks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

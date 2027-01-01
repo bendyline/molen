@@ -1,0 +1,171 @@
+{
+  "id": "skamlingsbanken",
+  "title": "Skamlingsbanken",
+  "assetId": "molen.worldgen.structure.skamlingsbanken",
+  "quallaRank": 3676,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.56555556,
+    "latitude": 55.41861111
+  },
+  "visualBrief": "Skamlingsbanken. Rectangular fields surround the green crest and narrow woodland strips. A low grass-covered lookout rises gently above tree belts.",
+  "referencePages": [
+    "https://qualla.com/a/skamlingsbanken-wp",
+    "https://qualla.com/skamlingsbanken/",
+    "https://commons.wikimedia.org/wiki/File:Skamlingsbanken_Bes%C3%B8gscenter_2024_vest.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=9.5538434,55.4119636,9.5772677,55.4252586",
+    "https://www.openstreetmap.org/#map=15/55.418611/9.565556",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8626/5148.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8626/5149.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8627/5148.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8627/5149.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u1y/skamlingsbanken/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1480 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -740,
+      -64.54000091552734,
+      -740
+    ],
+    "max": [
+      740,
+      3.2583742141723633,
+      740
+    ]
+  },
+  "size": [
+    1480,
+    67.7983751296997,
+    1480
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:b7d5242c1094c138bba7373948b8d45bf4699b6098d883872f846d314ada7cf9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        338.1352010131942,
+        975.7591866493226,
+        1668.0733154857933
+      ],
+      "lookAt": [
+        0,
+        -30.64081335067749,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -454.03574602390046,
+        339.3591866493225,
+        1778.1480763233753
+      ],
+      "lookAt": [
+        0,
+        -30.64081335067749,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        186.68720724054,
+        2070.9591866493224,
+        386.4718963297689
+      ],
+      "lookAt": [
+        0,
+        -30.64081335067749,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -64.54000091552734,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -30.64081335067749,
+        0
+      ]
+    },
+    "cameraYaw": -0.25
+  }
+}

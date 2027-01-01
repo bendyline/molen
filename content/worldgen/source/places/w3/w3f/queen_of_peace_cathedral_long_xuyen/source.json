@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.queen_of_peace_cathedral_long_xuyen",
+  "kind": "static-structure",
+  "title": "Queen of Peace Cathedral, Long Xuyên",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.queen_of_peace_cathedral_long_xuyen",
+        "output": "assets/places/w3/w3f/queen_of_peace_cathedral_long_xuyen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d498931148ddcd702af419ce375860095eecaf12f053d94c937711a49a0e779"
+      }
+    ],
+    "generators": [
+      {
+        "id": "queen_of_peace_cathedral_long_xuyen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

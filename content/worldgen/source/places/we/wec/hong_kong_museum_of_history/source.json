@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hong_kong_museum_of_history",
+  "kind": "static-structure",
+  "title": "Hong Kong Museum of History",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hong_kong_museum_of_history",
+        "output": "assets/places/we/wec/hong_kong_museum_of_history/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f221a4107fbc6c67fbfe37d390cd7bd782d4a0c505a470b38c0c296ca6432d98"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hong_kong_museum_of_history",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

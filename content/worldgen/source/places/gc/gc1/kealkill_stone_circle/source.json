@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kealkill_stone_circle",
+  "kind": "static-structure",
+  "title": "Kealkill stone circle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kealkill_stone_circle",
+        "output": "assets/places/gc/gc1/kealkill_stone_circle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3792ab022abb640f3f485c3f9ea3dbf9554b6f6e7b696cfc03cdb336b06934f0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kealkill_stone_circle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

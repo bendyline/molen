@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abbey_theatre",
+  "kind": "static-structure",
+  "title": "Abbey Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abbey_theatre",
+        "output": "assets/places/gc/gc7/abbey_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9f9d1afae46956722d406b52175c5527f005f2213c51f64eae22806d1045e462"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abbey_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.storseisundet_bridge",
+  "kind": "static-structure",
+  "title": "Storseisundet Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.storseisundet_bridge",
+        "output": "assets/places/u5/u5j/storseisundet_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c926de7eb8d0635c5c3a567e2517acf5c1e60a6e337ba09f6a1eb345f4528e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "storseisundet_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

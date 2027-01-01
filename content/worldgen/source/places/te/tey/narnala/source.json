@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.narnala",
+  "kind": "static-structure",
+  "title": "Narnala Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.narnala",
+        "output": "assets/places/te/tey/narnala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2380a54870ace9c8b8f1caffd456d7f5c82cb4e1f5b2916e4b14a5086b680da9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "narnala",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

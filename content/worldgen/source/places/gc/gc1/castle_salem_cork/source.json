@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_salem_cork",
+  "kind": "static-structure",
+  "title": "Castle Salem, Cork",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_salem_cork",
+        "output": "assets/places/gc/gc1/castle_salem_cork/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:03c80424d5e5b067e30b577177acad3fc793d06565a2b25aeb1f1d5dbceb1a9f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_salem_cork",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

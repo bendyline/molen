@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.daxiangguo_temple",
+  "kind": "static-structure",
+  "title": "Daxiangguo Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.daxiangguo_temple",
+        "output": "assets/places/ww/ww1/daxiangguo_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8efc13442287233f6b1f012d2852b283844e03716819d5db6e1a07b8e056705b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "daxiangguo_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

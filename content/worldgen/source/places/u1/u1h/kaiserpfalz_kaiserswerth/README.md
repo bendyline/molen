@@ -1,0 +1,7 @@
+# Kaiserpfalz Kaiserswerth
+
+The ruin of Frederick Barbarossa’s palace at Kaiserswerth on the Rhine: a long wall of dark basalt and tuff with two rows of round arched openings framed in brick, heavier broken blocks at both ends and foundations in the court.
+
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
+
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1h/kaiserpfalz_kaiserswerth/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kaiserpfalz_kaiserswerth`.

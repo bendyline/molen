@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wideford_hill_chambered_cairn",
+  "kind": "static-structure",
+  "title": "Wideford Hill Chambered Cairn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wideford_hill_chambered_cairn",
+        "output": "assets/places/gf/gfm/wideford_hill_chambered_cairn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:abad59d07b6e001802a64738bf865415ac7ab020994b42fdd3d7f8aee0c1c030"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wideford_hill_chambered_cairn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

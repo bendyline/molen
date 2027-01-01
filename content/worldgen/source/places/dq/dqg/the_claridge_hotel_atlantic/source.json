@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_claridge_hotel_atlantic",
+  "kind": "static-structure",
+  "title": "The Claridge Hotel (Atlantic City)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_claridge_hotel_atlantic",
+        "output": "assets/places/dq/dqg/the_claridge_hotel_atlantic/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3d71411f65db4529606d8db6f6120ff27715975bb78f3e884efc6a485e8479d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_claridge_hotel_atlantic",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

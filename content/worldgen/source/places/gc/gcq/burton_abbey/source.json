@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.burton_abbey",
+  "kind": "static-structure",
+  "title": "Burton Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.burton_abbey",
+        "output": "assets/places/gc/gcq/burton_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f6326581756d74296226e6cf1ae32a65943654fc6fbfcc14905edc65f9c25478"
+      }
+    ],
+    "generators": [
+      {
+        "id": "burton_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

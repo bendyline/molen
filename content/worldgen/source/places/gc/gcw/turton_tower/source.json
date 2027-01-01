@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.turton_tower",
+  "kind": "static-structure",
+  "title": "Turton Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.turton_tower",
+        "output": "assets/places/gc/gcw/turton_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab11188f7fc16942f3b62275f5e9ac3b3b71229d9774df8f2d7defb1a0f26d3f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "turton_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

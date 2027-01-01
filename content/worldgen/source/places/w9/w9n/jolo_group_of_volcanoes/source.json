@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jolo_group_of_volcanoes",
+  "kind": "static-structure",
+  "title": "Jolo Group of Volcanoes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jolo_group_of_volcanoes",
+        "output": "assets/places/w9/w9n/jolo_group_of_volcanoes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f069ccbbf8afa48b2dc6129d519ebc5121a847fbe29e84c1fa2e63bded856417"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jolo_group_of_volcanoes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

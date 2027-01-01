@@ -89,7 +89,7 @@ export function build(out, level) {
  }
 
 
- const red='ce4723',bark='563729',cream='f2e6cc',bronze='577062'
+ const red='a42a19',bark='563729',cream='f2e6cc',bronze='576452'
  for(let i=0;i<4;i++){
    const x=i*5.1-7.65
    box(x,-.6,-13,4.23,1.54,6.7,'b29b7e')
@@ -105,6 +105,11 @@ export function build(out, level) {
  const hall=(x,z,w,d,h)=>{
    box(x,-.43,z,w,.92,d,'a69883')
    box(x,h-.57,z,w,.63,d,red)
+   if(L){
+     box(x,.362,z,w+.068,.284,d+.068,'bcb399')
+     box(x,.614,z,w>d?w:.174,1.175,w>d?.173:d,cream)
+     box(x,1.77,z,w>d?w:.314,.154,w>d?.32:d,red)
+   }
    hip(x,h,z,w+.89,1.89,d+.83,bark,.78)
    let N=S(5,10,15,20)
    for(let i=0;i<=N;i++){
@@ -116,6 +121,11 @@ export function build(out, level) {
          const X=a+(w>d?w/N/2:0),Z=b+(w>d?0:d/N/2)
          box(X,h-1.66,Z,.55,.7,.55,'b79753')
          hip(X,h-1.03,Z,.96,.3,.86,bronze)
+          if(L>1){
+            box(X,h-1.733,Z,.686,.142,.679,bronze)
+            box(X,h-.796,Z,.047,.359,.046,bronze)
+            box(X,h-1.912,Z,.164,.186,.164,bronze)
+          }
          if(L>1)for(let j=-2;j<=2;j++)box(X+j*.11,h-1.64,Z+.282,.054,.65,.053,bronze)
        }
      }

@@ -17,7 +17,7 @@ describe('stable named structure identities', () => {
     // Guard the audited corpus against losses while allowing new models and placements.
     expect(result.sources).toBeGreaterThanOrEqual(1136);
     expect(result.placements).toBeGreaterThanOrEqual(1047);
-  }, 30_000); // Reads over 1,000 source specs; filesystem contention can exceed 5 s.
+  }, 120_000); // Reads 12,540 source specs: 26 s on Windows in a full run.
   it('uses readable names while preserving numeric building names and diacritics in display titles', () => {
     expect(structureKeyFromTitle('Edifício Altino Arantes')).toBe('edificio_altino_arantes');
     expect(structureKeyFromTitle("St. Mary's Cathedral, Tokyo")).toBe('st_marys_cathedral_tokyo');

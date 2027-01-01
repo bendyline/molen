@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_talbott_tavern",
+  "kind": "static-structure",
+  "title": "Old Talbott Tavern",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_talbott_tavern",
+        "output": "assets/places/dn/dne/old_talbott_tavern/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c0f5686895f85eb9863d4be4f6a5a6a281e12d1f867ab47db9e3c491aadab66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_talbott_tavern",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

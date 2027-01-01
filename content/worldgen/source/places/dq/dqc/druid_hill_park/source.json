@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.druid_hill_park",
+  "kind": "static-structure",
+  "title": "Druid Hill Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.druid_hill_park",
+        "output": "assets/places/dq/dqc/druid_hill_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69d8f2c4e87ac6c6b5e5acc28bc81ababbe2cc679e4eef8ce41b1883a5cd6585"
+      }
+    ],
+    "generators": [
+      {
+        "id": "druid_hill_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

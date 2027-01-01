@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cimpe_castle",
+  "kind": "static-structure",
+  "title": "Çimpe Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cimpe_castle",
+        "output": "assets/places/sx/sx5/cimpe_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b3c7ab66812b7b89d2bd713278eeadd2b136636af4bc63ba58136a6ba9b58ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cimpe_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

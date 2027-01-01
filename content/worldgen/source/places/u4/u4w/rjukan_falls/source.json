@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rjukan_falls",
+  "kind": "static-structure",
+  "title": "Rjukan Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rjukan_falls",
+        "output": "assets/places/u4/u4w/rjukan_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c25c3ddb7b9a36182d2a936871fcf24c4f0274acad61330359480e1afef5b71"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rjukan_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.klyuchevskaya_sopka",
+  "kind": "static-structure",
+  "title": "Klyuchevskaya Sopka",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.klyuchevskaya_sopka",
+        "output": "assets/places/z9/z9f/klyuchevskaya_sopka/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:138544114ee48a280ebffd6031e1e2fa71f03d77b19fcc47db356c9e3dfd4e91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "klyuchevskaya_sopka",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1578,6 +1578,8 @@ function steepened(
   options: TerrainSemanticMeshOptions,
   cliffs: TerrainCliffField | undefined,
   rockAt: (x: number, z: number) => THREE.Color,
+  /** Ground detail of the rock where a palette area names it; broken rock where none does. */
+  rockDetailAt: (x: number, z: number) => readonly [number, number] | undefined,
 ): LandcoverPaint {
   const steep = options.steepGround;
   const appearance = landcoverAppearance(feature);
@@ -1620,8 +1622,9 @@ function steepened(
       const share = rocky(x, z);
       if (share <= 0) return detail;
       // Below zero is rock, which the ground material beds (`landcoverDetail`).
-      pair[0] = detail[0] * (1 - share) - share;
-      pair[1] = detail[1] * (1 - share);
+      const rock = rockDetailAt(x, z);
+      pair[0] = detail[0] * (1 - share) + (rock?.[0] ?? -1) * share;
+      pair[1] = detail[1] * (1 - share) + (rock?.[1] ?? 0) * share;
       return pair;
     },
   };
@@ -1758,6 +1761,7 @@ function landcoverPainter(
         options,
         cliffs,
         (x, z) => areaAt(rockNative, x, z)?.color ?? areaAt(rockAreas, x, z)?.color ?? rockColor,
+        (x, z) => (areaAt(rockNative, x, z) ?? areaAt(rockAreas, x, z))?.detail,
       );
     // One paving tone for the whole mapped area, from its map id; near-neutral colors take it.
     // Crops and classified cover keep their color, and unmapped ground (no id) stays even.

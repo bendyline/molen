@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hakone_shrine",
+  "kind": "static-structure",
+  "title": "Hakone Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hakone_shrine",
+        "output": "assets/places/xn/xn6/hakone_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:efa6d95d8c2f65829e71d2a8c60341d1be278c61428970e1ffc974f5a5d702de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hakone_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

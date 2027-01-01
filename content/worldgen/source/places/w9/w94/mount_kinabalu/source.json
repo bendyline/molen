@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_kinabalu",
+  "kind": "static-structure",
+  "title": "Mount Kinabalu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_kinabalu",
+        "output": "assets/places/w9/w94/mount_kinabalu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bef7d207fec80a5f6f53d6ff2cf0955fc06ad9d20d82bcc498c740f204b2f8d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_kinabalu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

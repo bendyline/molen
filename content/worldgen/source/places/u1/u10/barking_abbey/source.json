@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barking_abbey",
+  "kind": "static-structure",
+  "title": "Barking Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barking_abbey",
+        "output": "assets/places/u1/u10/barking_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c990fccab769e1266efb52c1b52782d740ab13ff6f1c5102923dab91bda615f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "barking_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

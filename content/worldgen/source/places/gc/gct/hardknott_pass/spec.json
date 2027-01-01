@@ -1,0 +1,170 @@
+{
+  "id": "hardknott_pass",
+  "title": "Hardknott Pass",
+  "assetId": "molen.worldgen.structure.hardknott_pass",
+  "quallaRank": 3598,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.19712,
+    "latitude": 54.4027
+  },
+  "visualBrief": "Hardknott Pass. Dark irregular gills cut across a mottled green saddle. The exposed pass has muted grassy slopes interrupted by long darker ribs.",
+  "referencePages": [
+    "https://qualla.com/a/hardknott-pass-wp",
+    "https://qualla.com/hardknott-pass/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-3.2179542,54.3905727,-3.1762858,54.4148273",
+    "https://www.openstreetmap.org/#map=14/54.402700/-3.197120",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4022/2614.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4022/2615.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4023/2614.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4023/2615.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8046/5229.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gct/hardknott_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2700 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1350,
+      -190.16000366210938,
+      -1350
+    ],
+    "max": [
+      1350,
+      261.3523864746094,
+      1350
+    ]
+  },
+  "size": [
+    2700,
+    451.51239013671875,
+    2700
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:9af84a783e2b77404b4c27a966238e325efdf25621f4d3f9ac25e94807a2f47b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2116.4883498724525,
+        1871.5961914062502,
+        2271.8939378532136
+      ],
+      "lookAt": [
+        0,
+        35.59619140625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        989.4016519021648,
+        710.59619140625,
+        3198.4665655925287
+      ],
+      "lookAt": [
+        0,
+        35.59619140625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        658.871781104583,
+        3869.59619140625,
+        423.0567054947534
+      ],
+      "lookAt": [
+        0,
+        35.59619140625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -190.16000366210938,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        35.59619140625,
+        0
+      ]
+    },
+    "cameraYaw": 0.3
+  }
+}

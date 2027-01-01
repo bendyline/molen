@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_st_mary_draperis_istanbul",
+  "kind": "static-structure",
+  "title": "Church of St. Mary Draperis, Istanbul",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_st_mary_draperis_istanbul",
+        "output": "assets/places/sx/sxk/church_of_st_mary_draperis_istanbul/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3167f09be547c703ad804e7276bebc72fa767ecc13b3410d4e8a0edbb9dd2fa3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_st_mary_draperis_istanbul",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

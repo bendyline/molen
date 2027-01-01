@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.senator_hotel",
+  "kind": "static-structure",
+  "title": "The Senator Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.senator_hotel",
+        "output": "assets/places/9q/9qc/senator_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8bc9b4256ca49be06d4df3d943463c05fb8335f4d208f9cf6a5f7847581f5ebf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "senator_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_george_s_castle_preveza",
+  "kind": "static-structure",
+  "title": "St. George's Castle, Preveza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_george_s_castle_preveza",
+        "output": "assets/places/sq/sqy/st_george_s_castle_preveza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0440a35af1447414d3e2818f34f9e78a9c283111ef24229b7deff8c0d55d005"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_george_s_castle_preveza",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

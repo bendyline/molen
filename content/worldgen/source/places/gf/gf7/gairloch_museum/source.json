@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gairloch_museum",
+  "kind": "static-structure",
+  "title": "Gairloch Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gairloch_museum",
+        "output": "assets/places/gf/gf7/gairloch_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e72e7dd27a065329cce9be6e77c5596582d7c47ed9283803e1d4c3e8698f031b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gairloch_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

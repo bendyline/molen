@@ -1,0 +1,169 @@
+{
+  "id": "aouelloul_crater",
+  "title": "Aouelloul crater",
+  "assetId": "molen.worldgen.structure.aouelloul_crater",
+  "quallaRank": 3545,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -12.675,
+    "latitude": 20.241111
+  },
+  "visualBrief": "Aouelloul crater. A faint circular mark interrupts an almost uniformly bright sandy plain. A muted ochre crescent surrounds a lighter floor, with the south rim clearest.",
+  "referencePages": [
+    "https://qualla.com/a/aouelloul-crater-wp",
+    "https://qualla.com/aouelloul-crater/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-12.6783750,20.2379444,-12.6716250,20.2442776",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15229/14501.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15229/14502.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15230/14501.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15230/14502.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7615/7251.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ee/eew/aouelloul_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 705 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -352.5,
+      -5.369999885559082,
+      -352.5
+    ],
+    "max": [
+      352.5,
+      49.10737228393555,
+      352.5
+    ]
+  },
+  "size": [
+    705,
+    54.47737216949463,
+    705
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589340,
+    "sha256": "sha256:e6dc10f775a378e9c28578891d5c5c10547f4b229873c81742ba014ae30d3234"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -176.92966691281478,
+        501.26868619918827,
+        791.2088570447884
+      ],
+      "lookAt": [
+        0,
+        21.868686199188232,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -542.8659498673605,
+        198.11868619918823,
+        685.2169003130384
+      ],
+      "lookAt": [
+        0,
+        21.868686199188232,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        6.132580016400237,
+        1022.9686861991881,
+        204.3580043999805
+      ],
+      "lookAt": [
+        0,
+        21.868686199188232,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -5.369999885559082,
+    "scale": 5,
+    "focus": {
+      "center": [
+        0,
+        21.868686199188232,
+        0
+      ]
+    },
+    "cameraYaw": -0.67
+  }
+}

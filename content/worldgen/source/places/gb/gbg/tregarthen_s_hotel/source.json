@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tregarthen_s_hotel",
+  "kind": "static-structure",
+  "title": "Tregarthen's Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tregarthen_s_hotel",
+        "output": "assets/places/gb/gbg/tregarthen_s_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b7d4d561b5ee5471da60731a7cbf7d71df9dd139cef52c192c8203ae7100506"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tregarthen_s_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

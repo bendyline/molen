@@ -1,0 +1,168 @@
+{
+  "id": "mount_arapiles",
+  "title": "Mount Arapiles",
+  "assetId": "molen.worldgen.structure.mount_arapiles",
+  "quallaRank": 851,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 141.83277777778,
+    "latitude": -36.750833333333
+  },
+  "visualBrief": "Orange walls of the isolated Arapiles quartzite crag above the Wimmera plains.",
+  "referencePages": [
+    "https://qualla.com/a/mount-arapiles-wp",
+    "https://qualla.com/mount-arapiles/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7323/4995.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7323/4996.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14646/9992.png",
+    "https://commons.wikimedia.org/wiki/File:Mount_Arapiles_Pano.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.33,
+    "module": "content/worldgen/source/places/r1/r1k/mount_arapiles/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.49
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1530,
+      -260,
+      -1700
+    ],
+    "max": [
+      1530,
+      17.10501480102539,
+      1700
+    ]
+  },
+  "size": [
+    3060,
+    277.1050148010254,
+    3400
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:42b0f4ec29a2239ea2c3c8ff7afbe475af25f297ce4867ec98ecc5a99d38926d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3846.2701859120903,
+        1476.5525074005127,
+        703.0687427014284
+      ],
+      "lookAt": [
+        0,
+        -121.4474925994873,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3404.664951307961,
+        728.5525074005127,
+        2486.5463135311106
+      ],
+      "lookAt": [
+        0,
+        -121.4474925994873,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        983.6398919807052,
+        4706.552507400513,
+        -68.18037037290507
+      ],
+      "lookAt": [
+        0,
+        -121.4474925994873,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -260,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        -121.4474925994873,
+        0
+      ]
+    },
+    "cameraYaw": 0.94
+  }
+}

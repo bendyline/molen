@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_nardi",
+  "kind": "static-structure",
+  "title": "Mount Nardi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_nardi",
+        "output": "assets/places/r6/r6v/mount_nardi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1894ce93adab825f725ec6a3f96d256f6e34c304774c40dc216ddc85bd22f4eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_nardi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sault_ste_marie_international_bridge",
+  "kind": "static-structure",
+  "title": "Sault Ste. Marie International Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sault_ste_marie_international_bridge",
+        "output": "assets/places/f0/f0k/sault_ste_marie_international_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe7bb90ebba5cca1f4476b950369dc7fdafa1bd932df87d5b92bdb3fc2d5443e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sault_ste_marie_international_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

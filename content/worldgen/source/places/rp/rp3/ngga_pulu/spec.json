@@ -1,0 +1,177 @@
+{
+  "id": "ngga_pulu",
+  "title": "Ngga Pulu",
+  "assetId": "molen.worldgen.structure.ngga_pulu",
+  "quallaRank": 2718,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 137.18361111111,
+    "latitude": -4.0572222222222
+  },
+  "visualBrief": "Ngga Pulu. Heavy cloud hides much of the ridge. Use mapped points for summit profile. The exposed crest stands above retreating ice and a deeply shadowed flank.",
+  "referencePages": [
+    "https://qualla.com/a/ngga-pulu-wp",
+    "https://qualla.com/ngga-pulu/",
+    "https://commons.wikimedia.org/wiki/File:Sumantri_(center)_with_Ngga_Pulu_(right)_from_Carstensz_Summit_by_Christian_Stangl_flickr.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=137.1683014,-4.0724936,137.1989208,-4.0419509",
+    "https://www.openstreetmap.org/#map=15/-4.057222/137.183611",
+    "https://www.openstreetmap.org/node/5761940215",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14434/8376.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14434/8377.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14435/8376.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14435/8377.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14436/8376.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14436/8377.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rp/rp3/ngga_pulu/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3400 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "DEM voids over upland lakes patched from adjacent cells. Cloud and snow boundaries are difficult to distinguish.",
+    "Snow coverage is an approximate seasonal transition near 4780 m.",
+    "Negative or anomalous terrain outliers in 16 lattice samples were interpolated from adjoining elevations.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1700,
+      -529.6199951171875,
+      -1700
+    ],
+    "max": [
+      1700,
+      367.52838134765625,
+      1700
+    ]
+  },
+  "size": [
+    3400,
+    897.1483764648438,
+    3400
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:e02e87c6f0f3e89a214e571296391ffd1260cfc2c0f303791faedbfcf267c5e4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1413.9163389830014,
+        2230.9541931152344,
+        3645.3999213195943
+      ],
+      "lookAt": [
+        0,
+        -81.04580688476562,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3082.5108181285927,
+        768.9541931152344,
+        2876.2446099245785
+      ],
+      "lookAt": [
+        0,
+        -81.04580688476562,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -118.03623638687448,
+        4746.954193115234,
+        978.9093149519119
+      ],
+      "lookAt": [
+        0,
+        -81.04580688476562,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -529.6199951171875,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        -81.04580688476562,
+        0
+      ]
+    },
+    "cameraYaw": -0.8200000000000001
+  }
+}

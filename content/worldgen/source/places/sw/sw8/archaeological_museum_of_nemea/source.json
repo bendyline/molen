@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_nemea",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Nemea",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_nemea",
+        "output": "assets/places/sw/sw8/archaeological_museum_of_nemea/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a161df927d185e7bdacfad6ba19215400f1b6e34b2744a89a4b428f6f65ac529"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_nemea",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

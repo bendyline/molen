@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.president_james_k_polk_home_museum",
+  "kind": "static-structure",
+  "title": "President James K. Polk Home & Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.president_james_k_polk_home_museum",
+        "output": "assets/places/dn/dn6/president_james_k_polk_home_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:375a1cbae966f89838d3333f6d459cbc19a9780bc7ccd821ab8f6172915547d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "president_james_k_polk_home_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tyzenhauz_palace",
+  "kind": "static-structure",
+  "title": "Tyzenhauz Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tyzenhauz_palace",
+        "output": "assets/places/u9/u99/tyzenhauz_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3fd5750cdbbf8660db971705854f88e260453216f5c7945bf041efbd801a6335"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tyzenhauz_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

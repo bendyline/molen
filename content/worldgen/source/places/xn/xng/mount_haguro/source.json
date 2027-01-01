@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_haguro",
+  "kind": "static-structure",
+  "title": "Mount Haguro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_haguro",
+        "output": "assets/places/xn/xng/mount_haguro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bf8d897da9db306b646ade8a284246f756b8fb5843d41db3ac0328cdbb226ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_haguro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

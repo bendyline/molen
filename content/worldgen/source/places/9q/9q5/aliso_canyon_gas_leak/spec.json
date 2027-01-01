@@ -1,0 +1,170 @@
+{
+  "id": "aliso_canyon_gas_leak",
+  "title": "Aliso Canyon Gas Leak",
+  "assetId": "molen.worldgen.structure.aliso_canyon_gas_leak",
+  "quallaRank": 5305,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -118.56417,
+    "latitude": 34.315
+  },
+  "visualBrief": "Aliso Canyon Gas Leak. A network of interlocking switchbacks follows a series of steep open slopes. Pale disturbed pads and roads mark the gas field.",
+  "referencePages": [
+    "https://qualla.com/a/aliso-canyon-gas-leak-wp",
+    "https://qualla.com/aliso-canyon-gas-leak/",
+    "https://commons.wikimedia.org/wiki/File:Aliso_Canyon_leak_well_pad_4_Credit-_Earthworks_(23863773066).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-118.5765144,34.3048041,-118.5518256,34.3251959",
+    "https://www.openstreetmap.org/#map=15/34.315000/-118.564170",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2795/6527.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2795/6528.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2796/6527.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2796/6528.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.69,
+    "module": "content/worldgen/source/places/9q/9q5/aliso_canyon_gas_leak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.49
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2270 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1135,
+      -365.1600036621094,
+      -1135
+    ],
+    "max": [
+      1135,
+      153.89999389648438,
+      1135
+    ]
+  },
+  "size": [
+    2270,
+    519.0599975585938,
+    2270
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:11557d25d4c09da6f8e5078937b4ccd7ab05b794373b33515476af8796d81c23"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -895.1347263624557,
+        1437.9699951171876,
+        2452.2324668880824
+      ],
+      "lookAt": [
+        0,
+        -105.6300048828125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2019.2139246639767,
+        461.8699951171875,
+        1961.0900454704013
+      ],
+      "lookAt": [
+        0,
+        -105.6300048828125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -65.72033817860695,
+        3117.769995117187,
+        655.0112420025245
+      ],
+      "lookAt": [
+        0,
+        -105.6300048828125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -365.1600036621094,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        -105.6300048828125,
+        0
+      ]
+    },
+    "cameraYaw": -0.8
+  }
+}

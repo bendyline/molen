@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ernesto_bachmann_paleontological_museum",
+  "kind": "static-structure",
+  "title": "Ernesto Bachmann Paleontological Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ernesto_bachmann_paleontological_museum",
+        "output": "assets/places/63/63p/ernesto_bachmann_paleontological_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:da6e829272cdccaf9a6c1df844f11d49ba1bab49cec7c7a5731a3e425717915e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ernesto_bachmann_paleontological_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

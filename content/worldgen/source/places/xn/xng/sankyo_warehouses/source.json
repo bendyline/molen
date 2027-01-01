@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sankyo_warehouses",
+  "kind": "static-structure",
+  "title": "Sankyo Warehouses",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sankyo_warehouses",
+        "output": "assets/places/xn/xng/sankyo_warehouses/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a7a308b32097ba7a7a25900876a49667bb0b74a10e9a91e7d501b1e8dbad289"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sankyo_warehouses",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

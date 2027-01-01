@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_peter_s_cathedral_charlottetown",
+  "kind": "static-structure",
+  "title": "St. Peter's Cathedral (Charlottetown)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_peter_s_cathedral_charlottetown",
+        "output": "assets/places/f8/f85/st_peter_s_cathedral_charlottetown/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64aed6b39eeae62f68b6b54b5ccf260bee121fef0f681529fb57526d95c0e7e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_peter_s_cathedral_charlottetown",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

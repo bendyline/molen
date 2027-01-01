@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.miscou_island_lighthouse",
+  "kind": "static-structure",
+  "title": "Miscou Island Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.miscou_island_lighthouse",
+        "output": "assets/places/f8/f8d/miscou_island_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a5e67f5c36be220683fc6a7778ced1bbe4cb66d28f5d0eb264aa27f8baf7ae0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "miscou_island_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.detour_reef_light",
+  "kind": "static-structure",
+  "title": "DeTour Reef Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.detour_reef_light",
+        "output": "assets/places/f0/f0h/detour_reef_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d228441d34a1a3896e0cf473d051fa843759c1f4c6995ca0897cafe9d38bec8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "detour_reef_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

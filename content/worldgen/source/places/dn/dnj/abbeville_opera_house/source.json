@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abbeville_opera_house",
+  "kind": "static-structure",
+  "title": "Abbeville Opera House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abbeville_opera_house",
+        "output": "assets/places/dn/dnj/abbeville_opera_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39acd315ce0417dd43a4e9197aac96ec35d907a6cb9a116b490a8dc537dbb5e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abbeville_opera_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

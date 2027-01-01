@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.caverna_aroe_jari",
+  "kind": "static-structure",
+  "title": "Caverna Aroe Jari",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.caverna_aroe_jari",
+        "output": "assets/places/6v/6v0/caverna_aroe_jari/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95035ecbec8d0222f9087191e7a7ea233a482557659062ce70c7d9a922943c25"
+      }
+    ],
+    "generators": [
+      {
+        "id": "caverna_aroe_jari",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

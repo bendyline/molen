@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bogenfels",
+  "kind": "static-structure",
+  "title": "Bogenfels",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bogenfels",
+        "output": "assets/places/k7/k74/bogenfels/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:542178e64867e1e6bdb182c4926ae39d1865f5c45457b9c8e41141b1aa510d2d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bogenfels",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

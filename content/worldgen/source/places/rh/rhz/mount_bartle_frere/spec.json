@@ -1,0 +1,171 @@
+{
+  "id": "mount_bartle_frere",
+  "title": "Mount Bartle Frere",
+  "assetId": "molen.worldgen.structure.mount_bartle_frere",
+  "quallaRank": 750,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 145.81666666667,
+    "latitude": -17.383333333333
+  },
+  "visualBrief": "Tropical forest and cloud-cloaked granite rise to roughly 1,611 m at Bartle Frere.",
+  "referencePages": [
+    "https://qualla.com/a/mount-bartle-frere-wp",
+    "https://qualla.com/mount-bartle-frere/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7413/4497.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7414/4497.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7413/4498.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7414/4498.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14828/8995.png",
+    "https://commons.wikimedia.org/wiki/File:Bartle_Frere.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.04,
+    "module": "content/worldgen/source/places/rh/rhz/mount_bartle_frere/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1611 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2625,
+      -777,
+      -2410
+    ],
+    "max": [
+      2625,
+      187.99972534179688,
+      2410
+    ]
+  },
+  "size": [
+    5250,
+    964.9997253417969,
+    4820
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:21bf1b8ec113b7b8c4dcd6128f83c7a2b31173ec23e32d7855e4f8252d60efb1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5766.421415592579,
+        2435.4998626708984,
+        1788.7957702866117
+      ],
+      "lookAt": [
+        0,
+        -294.50013732910156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4759.759351522092,
+        1017.9998626708984,
+        4441.260059442364
+      ],
+      "lookAt": [
+        0,
+        -294.50013732910156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1520.536194202825,
+        7160.499862670898,
+        77.3041533113743
+      ],
+      "lookAt": [
+        0,
+        -294.50013732910156,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -777,
+    "scale": 37,
+    "focus": {
+      "center": [
+        0,
+        -294.50013732910156,
+        0
+      ]
+    },
+    "cameraYaw": 0.8200000000000001
+  }
+}

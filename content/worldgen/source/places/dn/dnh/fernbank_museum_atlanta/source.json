@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fernbank_museum_atlanta",
+  "kind": "static-structure",
+  "title": "Fernbank Museum of Natural History",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fernbank_museum_atlanta",
+        "output": "assets/places/dn/dnh/fernbank_museum_atlanta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b1eb17ead860d9aa6e2f0b9576c7a2947f0eca064af876db4d3abb9d4fd3df99"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fernbank_museum_atlanta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

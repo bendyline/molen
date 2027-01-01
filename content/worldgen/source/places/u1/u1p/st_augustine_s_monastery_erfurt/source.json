@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_augustine_s_monastery_erfurt",
+  "kind": "static-structure",
+  "title": "St. Augustine's Monastery (Erfurt)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_augustine_s_monastery_erfurt",
+        "output": "assets/places/u1/u1p/st_augustine_s_monastery_erfurt/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cf9dcf81a242f7f36477ae4b6b2e99cba53c92bd29740a8de1a5b6132459a589"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_augustine_s_monastery_erfurt",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

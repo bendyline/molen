@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_tzouhalem",
+  "kind": "static-structure",
+  "title": "Mount Tzouhalem",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_tzouhalem",
+        "output": "assets/places/c2/c28/mount_tzouhalem/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36eb9d851639cad0f85d4197fb050ac69e8af6594cdce93608a119d1da81600a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_tzouhalem",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

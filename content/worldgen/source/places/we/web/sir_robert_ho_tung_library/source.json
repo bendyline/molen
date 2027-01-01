@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sir_robert_ho_tung_library",
+  "kind": "static-structure",
+  "title": "Sir Robert Ho Tung Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sir_robert_ho_tung_library",
+        "output": "assets/places/we/web/sir_robert_ho_tung_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39920670367dbfc3a6887d46e3818499ad6661c913a6f3063eb526c867900c8f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sir_robert_ho_tung_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

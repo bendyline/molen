@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_andrew_s_church_bayvil",
+  "kind": "static-structure",
+  "title": "St Andrew's Church, Bayvil",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_andrew_s_church_bayvil",
+        "output": "assets/places/gc/gck/st_andrew_s_church_bayvil/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0692906aed78aaa036f1ca864565844af46f64f2ccdc0cbf7e77e34068ef23ec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_andrew_s_church_bayvil",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stonehenge_cursus",
+  "kind": "static-structure",
+  "title": "Stonehenge Cursus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stonehenge_cursus",
+        "output": "assets/places/gc/gcn/stonehenge_cursus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:377f85b7f2c55cd06ac7bc61fafd41b040d89e836b12450356e7cbca6bd1834c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stonehenge_cursus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

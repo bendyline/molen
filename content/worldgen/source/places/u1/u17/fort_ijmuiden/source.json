@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_ijmuiden",
+  "kind": "static-structure",
+  "title": "Fort IJmuiden",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_ijmuiden",
+        "output": "assets/places/u1/u17/fort_ijmuiden/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4716316f684ce98ee464c9306964e2b3a4826db2807698b05998eb74f24cdf3a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_ijmuiden",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

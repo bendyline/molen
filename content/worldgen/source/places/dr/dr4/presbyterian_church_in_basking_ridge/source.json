@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.presbyterian_church_in_basking_ridge",
+  "kind": "static-structure",
+  "title": "Presbyterian Church in Basking Ridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.presbyterian_church_in_basking_ridge",
+        "output": "assets/places/dr/dr4/presbyterian_church_in_basking_ridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3acf31bb42c4856f91cb8667cb41fedb1e067d48e993a326e65237430c954c96"
+      }
+    ],
+    "generators": [
+      {
+        "id": "presbyterian_church_in_basking_ridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

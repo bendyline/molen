@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rochester_castle",
+  "kind": "static-structure",
+  "title": "Rochester Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rochester_castle",
+        "output": "assets/places/u1/u10/rochester_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:122cdd56a6b69fb25696825e95b87d9c58aaacad3ec938e4691aa0e4fc8d248a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rochester_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

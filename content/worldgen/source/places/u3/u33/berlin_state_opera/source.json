@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.berlin_state_opera",
+  "kind": "static-structure",
+  "title": "Berlin State Opera",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.berlin_state_opera",
+        "output": "assets/places/u3/u33/berlin_state_opera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0bca01055dedbdeea5ea2657432d04d02c03f66b880c06c64bcc9c5b91fae9cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "berlin_state_opera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

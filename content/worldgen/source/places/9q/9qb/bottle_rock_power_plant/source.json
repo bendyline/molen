@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bottle_rock_power_plant",
+  "kind": "static-structure",
+  "title": "Bottle Rock Power Plant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bottle_rock_power_plant",
+        "output": "assets/places/9q/9qb/bottle_rock_power_plant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:150e3bfa0b4301b2c32d5a5ba918fcc4a79338db14d227fc1ff5e0173dd3f233"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bottle_rock_power_plant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

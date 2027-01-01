@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_sanctuary_of_our_lady_of_caravaggio",
+  "kind": "static-structure",
+  "title": "Old Sanctuary of Our Lady of Caravaggio",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_sanctuary_of_our_lady_of_caravaggio",
+        "output": "assets/places/6f/6fg/old_sanctuary_of_our_lady_of_caravaggio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:63c4734d9135461d5670a1d47d16d4ea996883754cbd683fb772f00a5f49bfa6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_sanctuary_of_our_lady_of_caravaggio",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

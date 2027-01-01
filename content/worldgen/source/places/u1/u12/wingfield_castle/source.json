@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wingfield_castle",
+  "kind": "static-structure",
+  "title": "Wingfield Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wingfield_castle",
+        "output": "assets/places/u1/u12/wingfield_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c8d486fc0519acfbc88f9e9c1972d3a76a65fa55d2f3e85b627ca69265323ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wingfield_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

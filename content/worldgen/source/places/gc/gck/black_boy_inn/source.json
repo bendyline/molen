@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.black_boy_inn",
+  "kind": "static-structure",
+  "title": "Black Boy Inn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.black_boy_inn",
+        "output": "assets/places/gc/gck/black_boy_inn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:86d9c65e3796424628eb010892c6f39a94be2b6699317b0775e7b6acdc09f6c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "black_boy_inn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

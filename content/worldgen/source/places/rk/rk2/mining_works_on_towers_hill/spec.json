@@ -1,0 +1,170 @@
+{
+  "id": "mining_works_on_towers_hill",
+  "title": "Mining Works on Towers Hill",
+  "assetId": "molen.worldgen.structure.mining_works_on_towers_hill",
+  "quallaRank": 692,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 146.2517,
+    "latitude": -20.0893
+  },
+  "visualBrief": "Towers Hill granite rise with a red tailings scar on the eastern foot, remnant footings, settling tanks and narrow summit masts.",
+  "referencePages": [
+    "https://qualla.com/a/mining-works-on-towers-hill-wp",
+    "https://qualla.com/mining-works-on-towers-hill/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29695/18250.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29696/18250.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29695/18251.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29696/18251.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14848/9125.png",
+    "https://commons.wikimedia.org/wiki/File:Towers_Hill,_site_of_former_mining_activity_(2011).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.19,
+    "module": "content/worldgen/source/places/rk/rk2/mining_works_on_towers_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Crest raised to the story elevation 421 m. Tailings, mine remnants and communications gear are indicative masses. Individual locations and sizes are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -665,
+      -85,
+      -615
+    ],
+    "max": [
+      665,
+      76.93730163574219,
+      615
+    ]
+  },
+  "size": [
+    1330,
+    161.9373016357422,
+    1230
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:45493622d3a33d543cb20557b160e2a80970052a12c48e15dae217739ca53771"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1446.5766271580699,
+        501.3686508178711,
+        496.7759170491082
+      ],
+      "lookAt": [
+        0,
+        -4.031349182128906,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1171.5146168711187,
+        328.4686508178711,
+        1160.7816945736677
+      ],
+      "lookAt": [
+        0,
+        -4.031349182128906,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        384.44175096304036,
+        1884.568650817871,
+        31.1292485690166
+      ],
+      "lookAt": [
+        0,
+        -4.031349182128906,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -85,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        -4.031349182128906,
+        0
+      ]
+    },
+    "cameraYaw": 0.79
+  }
+}

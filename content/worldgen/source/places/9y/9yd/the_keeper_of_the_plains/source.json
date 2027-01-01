@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_keeper_of_the_plains",
+  "kind": "static-structure",
+  "title": "The Keeper of the Plains",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_keeper_of_the_plains",
+        "output": "assets/places/9y/9yd/the_keeper_of_the_plains/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87a25cd5e9fb1d8ba1feb25366d4084c6fd09ffcbc71783c18cef559af5a4cf4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_keeper_of_the_plains",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

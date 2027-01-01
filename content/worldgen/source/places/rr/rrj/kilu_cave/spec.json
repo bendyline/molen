@@ -1,0 +1,170 @@
+{
+  "id": "kilu_cave",
+  "title": "Kilu Cave",
+  "assetId": "molen.worldgen.structure.kilu_cave",
+  "quallaRank": 3335,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 154.68722222222223,
+    "latitude": -5.335555555555556
+  },
+  "visualBrief": "Kilu Cave. A thin reef edge and pale water follow the tree-lined coast. A straighter road parallels the shore inland. Coastal apron of northern Buka Island.",
+  "referencePages": [
+    "https://qualla.com/a/kilu-cave-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=154.6805909,-5.3421582,154.6938536,-5.3289529",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30463/16869.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30463/16870.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30464/16869.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30464/16870.png",
+    "https://qualla.com/kilu-cave/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15231/8435.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.33,
+    "module": "content/worldgen/source/places/rr/rrj/kilu_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.37
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1470 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 67 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -735,
+      -5.519999980926514,
+      -735
+    ],
+    "max": [
+      735,
+      74.5999984741211,
+      735
+    ]
+  },
+  "size": [
+    1470,
+    80.11999845504761,
+    1470
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:8af38e5c857a3dea7b2d34849649dec770e8f77e20a4ba8dce4c906487a8b0d7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1656.5345777943571,
+        1034.1399992465972,
+        337.16975334639693
+      ],
+      "lookAt": [
+        0,
+        34.53999924659729,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1450.2226330022881,
+        402.0399992465973,
+        1104.2889815297037
+      ],
+      "lookAt": [
+        0,
+        34.53999924659729,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        425.78406764148434,
+        2121.9399992465974,
+        -20.967063282010905
+      ],
+      "lookAt": [
+        0,
+        34.53999924659729,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -5.519999980926514,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        34.53999924659729,
+        0
+      ]
+    },
+    "cameraYaw": 0.9200000000000002
+  }
+}

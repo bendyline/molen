@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cave_of_altxerri",
+  "kind": "static-structure",
+  "title": "Cave of Altxerri",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cave_of_altxerri",
+        "output": "assets/places/ez/ezw/cave_of_altxerri/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bbb89e4c245fec4a9d33c91cf547f7329108ddcc3cfd243794e345cc35c2452c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cave_of_altxerri",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

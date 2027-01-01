@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dr_sun_yat_sen_museum",
+  "kind": "static-structure",
+  "title": "Dr Sun Yat-sen Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dr_sun_yat_sen_museum",
+        "output": "assets/places/we/wec/dr_sun_yat_sen_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cdaf443c2b96ed516cc07bd666d3b6e41608f97760d38e37e4fc7502c3130090"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dr_sun_yat_sen_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tucson_museum_of_art",
+  "kind": "static-structure",
+  "title": "Tucson Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tucson_museum_of_art",
+        "output": "assets/places/9t/9t9/tucson_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39c381f0288a0ca522a7baa9d5a6cf816e721b21db3a1cdc3df7f341a1557fc7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tucson_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

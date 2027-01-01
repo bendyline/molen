@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ray_winder_field",
+  "kind": "static-structure",
+  "title": "Ray Winder Field",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ray_winder_field",
+        "output": "assets/places/9y/9yn/ray_winder_field/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:201b76995597b6eb9d52279e5f234a19edf9b143146cba52faff6b5ce82a6117"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ray_winder_field",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

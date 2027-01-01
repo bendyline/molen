@@ -1,0 +1,169 @@
+{
+  "id": "nutibara_hill",
+  "title": "Nutibara Hill",
+  "assetId": "molen.worldgen.structure.nutibara_hill",
+  "quallaRank": 3846,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.580277777778,
+    "latitude": 6.2366666666667
+  },
+  "visualBrief": "Nutibara Hill. Rounded dark cover surrounds several lighter high clearings amid urban streets. Pale buildings and a small paved square occupy an opening in the trees.",
+  "referencePages": [
+    "https://qualla.com/a/nutibara-hill-wp",
+    "https://qualla.com/nutibara-hill/",
+    "https://commons.wikimedia.org/wiki/File:Pueblopaisa03.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-75.5838021,6.2331632,-75.5767535,6.2401701",
+    "https://www.openstreetmap.org/#map=15/6.236667/-75.580278",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9504/15814.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9504/15815.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4752/7907.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.53,
+    "module": "content/worldgen/source/places/d3/d34/nutibara_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.39
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 780 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -390,
+      -110.27999877929688,
+      -390
+    ],
+    "max": [
+      390,
+      14.473716735839844,
+      390
+    ]
+  },
+  "size": [
+    780,
+    124.75371551513672,
+    780
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:c6078c7b3a990876ed6bf8d3da6ee4a48e2f7f4230de11e6c23f4f49aa257f65"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        282.1662048726576,
+        482.4968589782716,
+        851.4641700199494
+      ],
+      "lookAt": [
+        0,
+        -47.903141021728516,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -125.38214274176887,
+        147.09685897827148,
+        959.0386636009431
+      ],
+      "lookAt": [
+        0,
+        -47.903141021728516,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        122.06476942362386,
+        1059.6968589782714,
+        190.43800058170518
+      ],
+      "lookAt": [
+        0,
+        -47.903141021728516,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -110.27999877929688,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -47.903141021728516,
+        0
+      ]
+    },
+    "cameraYaw": -0.13
+  }
+}

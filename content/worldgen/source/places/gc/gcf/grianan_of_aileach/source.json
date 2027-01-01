@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grianan_of_aileach",
+  "kind": "static-structure",
+  "title": "Grianan of Aileach",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grianan_of_aileach",
+        "output": "assets/places/gc/gcf/grianan_of_aileach/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a6cf74cec6f8c1941e3cb381058f6a15cc9b25213e4409ffc7207e87f246af8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grianan_of_aileach",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

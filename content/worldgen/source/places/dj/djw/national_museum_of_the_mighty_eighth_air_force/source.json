@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_the_mighty_eighth_air_force",
+  "kind": "static-structure",
+  "title": "National Museum of the Mighty Eighth Air Force",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_the_mighty_eighth_air_force",
+        "output": "assets/places/dj/djw/national_museum_of_the_mighty_eighth_air_force/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a6f7de72c8dde9d860afd8b21dedf433150bf0bb27b41393f038f37c2d01a960"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_the_mighty_eighth_air_force",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

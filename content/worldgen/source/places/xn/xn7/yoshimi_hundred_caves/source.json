@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yoshimi_hundred_caves",
+  "kind": "static-structure",
+  "title": "Yoshimi Hundred Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yoshimi_hundred_caves",
+        "output": "assets/places/xn/xn7/yoshimi_hundred_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5d0d0f2676f1d9b56892e69447ad3c7c83ddae578f609493782882745b1daba4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yoshimi_hundred_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

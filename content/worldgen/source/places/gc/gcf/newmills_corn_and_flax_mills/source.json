@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.newmills_corn_and_flax_mills",
+  "kind": "static-structure",
+  "title": "Newmills Corn and Flax Mills",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.newmills_corn_and_flax_mills",
+        "output": "assets/places/gc/gcf/newmills_corn_and_flax_mills/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f00fa8fb3af4b3136719181f423c43950fe0c30d6d2362a452ca3d863348412b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "newmills_corn_and_flax_mills",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

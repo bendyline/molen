@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_coimbra_fort",
+  "kind": "static-structure",
+  "title": "New Coimbra Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_coimbra_fort",
+        "output": "assets/places/6s/6sq/new_coimbra_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d64be0718f1d3e9cc4a86ad1580e3a97ba835d142a9a089d9bf4c47246a8f669"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_coimbra_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

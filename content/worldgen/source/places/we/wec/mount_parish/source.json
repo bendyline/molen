@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_parish",
+  "kind": "static-structure",
+  "title": "Mount Parish",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_parish",
+        "output": "assets/places/we/wec/mount_parish/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad677da45a13ba2f96d3193c5c52d144191155159717699268892093ccd69813"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_parish",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oak_ridge_national_laboratory",
+  "kind": "static-structure",
+  "title": "Oak Ridge National Laboratory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oak_ridge_national_laboratory",
+        "output": "assets/places/dn/dnk/oak_ridge_national_laboratory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80cc1d1f8551d5f89c076ab2121171ae9495b4479871882014d682c97ffbfbd7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oak_ridge_national_laboratory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

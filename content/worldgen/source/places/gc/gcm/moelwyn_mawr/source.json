@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.moelwyn_mawr",
+  "kind": "static-structure",
+  "title": "Moelwyn Mawr",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.moelwyn_mawr",
+        "output": "assets/places/gc/gcm/moelwyn_mawr/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d83d98344b1c38f5001624bc0d2a2150986319090de19917f9a20907f65e1eb1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "moelwyn_mawr",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_ajuda",
+  "kind": "static-structure",
+  "title": "Palace of Ajuda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_ajuda",
+        "output": "assets/places/ey/eyc/palace_of_ajuda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80d3e1c6451749746929b91a8de4d4fd54443bec6d5ea90a54044f97eb7790cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_ajuda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

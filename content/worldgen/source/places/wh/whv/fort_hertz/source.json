@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_hertz",
+  "kind": "static-structure",
+  "title": "Fort Hertz",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_hertz",
+        "output": "assets/places/wh/whv/fort_hertz/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:29fd7ab28390b765e831017f011596dfc9805b87e6d00b913af126d7ec8d4dba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_hertz",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

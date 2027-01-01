@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.island_house_laugharne",
+  "kind": "static-structure",
+  "title": "Island House, Laugharne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.island_house_laugharne",
+        "output": "assets/places/gc/gch/island_house_laugharne/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4add7ad667befd4741a5b695e0d1d07c308ad2e8e071953be4eb714cb86fbf31"
+      }
+    ],
+    "generators": [
+      {
+        "id": "island_house_laugharne",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.qizu_pagoda",
+  "kind": "static-structure",
+  "title": "Qizu Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.qizu_pagoda",
+        "output": "assets/places/ww/ww0/qizu_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d5bfaf088676bc14d4d933f4cc371ce38790b0130f170d679c4f48629477f328"
+      }
+    ],
+    "generators": [
+      {
+        "id": "qizu_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

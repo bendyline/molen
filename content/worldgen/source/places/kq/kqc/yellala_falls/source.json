@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yellala_falls",
+  "kind": "static-structure",
+  "title": "Yellala Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yellala_falls",
+        "output": "assets/places/kq/kqc/yellala_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:56553e0f6555d24e1f7dfa2126a1a3845aa8892a77fbf6c602da029f79b5ef44"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yellala_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

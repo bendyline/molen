@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ballast_point_brewing_company",
+  "kind": "static-structure",
+  "title": "Ballast Point Brewing Company",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ballast_point_brewing_company",
+        "output": "assets/places/9m/9mu/ballast_point_brewing_company/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9a16a97441ff2e55dec9ec9763b455c253e522ed3662aeab2ea03f5cc72acd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ballast_point_brewing_company",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

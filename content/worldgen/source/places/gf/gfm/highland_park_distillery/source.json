@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.highland_park_distillery",
+  "kind": "static-structure",
+  "title": "Highland Park Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.highland_park_distillery",
+        "output": "assets/places/gf/gfm/highland_park_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e125cfe598c8f84a96432e091d3ed75db7c901b64c449ba4ec869c77c6310d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "highland_park_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

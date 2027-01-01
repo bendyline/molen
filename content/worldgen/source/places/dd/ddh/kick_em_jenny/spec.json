@@ -1,0 +1,200 @@
+{
+  "id": "kick_em_jenny",
+  "title": "Kick 'em Jenny",
+  "assetId": "molen.worldgen.structure.kick_em_jenny",
+  "quallaRank": 1310,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -61.64,
+    "latitude": 12.3
+  },
+  "visualBrief": "Kick ’em Jenny. Submarine volcanic section showing a cone rising roughly 1,300 m from the Caribbean floor to a summit crater near 185 m below sea level.",
+  "referencePages": [
+    "https://qualla.com/a/kick-em-jenny-wp",
+    "https://qualla.com/kick-em-jenny/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2692/3813.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2693/3813.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2692/3814.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2693/3814.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5386/7627.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.33,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dd/ddh/kick_em_jenny/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.33,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Interpretive opening in the sea surface. Submarine relief, vent width and erosion channels are illustrative, with the summit kept below water."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1920,
+      -1620,
+      -1770
+    ],
+    "max": [
+      1920,
+      0,
+      1770
+    ]
+  },
+  "size": [
+    3840,
+    1620,
+    3540
+  ],
+  "mesh": {
+    "triangles": 62640,
+    "vertices": 187920,
+    "materials": 2,
+    "bytes": 7518732,
+    "sha256": "sha256:54c9e92fcd6bb21a64c0c5374fd036654468ea2194b37f00b737c4b39aaebc9e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1555.643014142797,
+        1186.8000000000002,
+        4132.92037336176
+      ],
+      "lookAt": [
+        0,
+        -810,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3448.7658094808708,
+        150,
+        3283.1157383430386
+      ],
+      "lookAt": [
+        0,
+        -810,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -122.24911581227785,
+        4642.799999999999,
+        1106.8695106845776
+      ],
+      "lookAt": [
+        0,
+        -810,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1620,
+    "scale": 27,
+    "focus": {
+      "center": [
+        0,
+        -810,
+        0
+      ]
+    },
+    "cameraYaw": -0.81
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.los_angeles_maritime_museum",
+  "kind": "static-structure",
+  "title": "Los Angeles Maritime Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.los_angeles_maritime_museum",
+        "output": "assets/places/9m/9mg/los_angeles_maritime_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d44e2d46dd56b40f18fa146b5353dfa38d1db4a9b928eb7f3f782c4499503a1c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "los_angeles_maritime_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

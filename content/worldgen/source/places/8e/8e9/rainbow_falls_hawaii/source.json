@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rainbow_falls_hawaii",
+  "kind": "static-structure",
+  "title": "Rainbow Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rainbow_falls_hawaii",
+        "output": "assets/places/8e/8e9/rainbow_falls_hawaii/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a307632a9eae558e32fd6aa7f99af6b46a3c777e61aefeace5aafb5697e9cf67"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rainbow_falls_hawaii",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

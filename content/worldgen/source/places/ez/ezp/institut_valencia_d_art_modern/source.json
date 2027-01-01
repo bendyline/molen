@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.institut_valencia_d_art_modern",
+  "kind": "static-structure",
+  "title": "Institut Valencià d'Art Modern",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.institut_valencia_d_art_modern",
+        "output": "assets/places/ez/ezp/institut_valencia_d_art_modern/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b425ef3b37ab19dabe7820e952f19e82c28d3f38c9c3ddab0d7c76b0cf832e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "institut_valencia_d_art_modern",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

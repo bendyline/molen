@@ -1,0 +1,174 @@
+{
+  "id": "auburn_dam_site",
+  "title": "Auburn Dam site",
+  "assetId": "molen.worldgen.structure.auburn_dam_site",
+  "quallaRank": 5320,
+  "category": "dam",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -121.062,
+    "latitude": 38.8819
+  },
+  "visualBrief": "Auburn Dam site. The American River bends sharply from the northeast to the southeast around a bare terraced slope. Pale diagonal cuts show on the west bank and streets occupy the plateau beyond. The upstream Foresthill Bridge view shows dark riparian growth, exposed gravel and a pale dry slope dotted with trees. It gives regional colour context only.",
+  "referencePages": [
+    "https://qualla.com/a/auburn-dam-wp",
+    "https://qualla.com/auburn-dam/",
+    "https://commons.wikimedia.org/wiki/File:Foresthill_Bridge_@_American_River_Confluence_April_27_2008.jpg",
+    "https://en.wikipedia.org/w/index.php?oldid=1373172693",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-121.0763095,38.8707609,-121.0476905,38.8930391",
+    "https://www.openstreetmap.org/#map=15/38.881900/-121.062000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2681/6267.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2681/6268.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2681/6269.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2682/6267.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2682/6268.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2682/6269.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.04,
+    "module": "content/worldgen/source/places/9q/9qc/auburn_dam_site/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.82
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.29
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2480 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "North Fork American River manually traced from Sentinel-2 to fill gaps in the map mask. Its profile approximates the valley minimum."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1240,
+      -13.539999961853027,
+      -1240
+    ],
+    "max": [
+      1240,
+      294.4490661621094,
+      1240
+    ]
+  },
+  "size": [
+    2480,
+    307.9890661239624,
+    2480
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:cde5ba62f0aaa22bb5f790a89c5b42549f28b915960145cc3b1aaf1f84421be7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        705.5960917938994,
+        1826.8545331001283,
+        2763.3382267187585
+      ],
+      "lookAt": [
+        0,
+        140.45453310012817,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -610.9479260609722,
+        760.4545331001282,
+        3013.900740177386
+      ],
+      "lookAt": [
+        0,
+        140.45453310012817,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        344.8028473641428,
+        3662.054533100128,
+        631.157378511556
+      ],
+      "lookAt": [
+        0,
+        140.45453310012817,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -13.539999961853027,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        140.45453310012817,
+        0
+      ]
+    },
+    "cameraYaw": -0.2
+  }
+}

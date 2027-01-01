@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cp_nel_museum",
+  "kind": "static-structure",
+  "title": "CP Nel Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cp_nel_museum",
+        "output": "assets/places/k6/k6p/cp_nel_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:60f60632a04a9bd00e711ff31bd6639246985ded3b3c061594e2d8136fd5f35e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cp_nel_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

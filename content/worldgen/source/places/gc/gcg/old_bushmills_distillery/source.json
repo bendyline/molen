@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_bushmills_distillery",
+  "kind": "static-structure",
+  "title": "Old Bushmills Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_bushmills_distillery",
+        "output": "assets/places/gc/gcg/old_bushmills_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e71ac6b7a50527f1e7ab2f455d33c94aa9845d26a9745f5ec37a275e316b1f6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_bushmills_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bank_of_italy_merced",
+  "kind": "static-structure",
+  "title": "The Mondo Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bank_of_italy_merced",
+        "output": "assets/places/9q/9qd/bank_of_italy_merced/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:860a6ed5d26f0c1a32c43e04ae52207746f9dad68b708aa30ba9b6c735bceba8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bank_of_italy_merced",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

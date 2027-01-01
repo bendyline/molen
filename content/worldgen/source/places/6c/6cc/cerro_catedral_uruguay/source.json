@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cerro_catedral_uruguay",
+  "kind": "static-structure",
+  "title": "Cerro Catedral (Uruguay)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cerro_catedral_uruguay",
+        "output": "assets/places/6c/6cc/cerro_catedral_uruguay/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:491ad6ff87f187f0944d92ae18d5b7087baddde0594a23000876413b59e51d61"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cerro_catedral_uruguay",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

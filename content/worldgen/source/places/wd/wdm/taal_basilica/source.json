@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taal_basilica",
+  "kind": "static-structure",
+  "title": "Taal Basilica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taal_basilica",
+        "output": "assets/places/wd/wdm/taal_basilica/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb8f84b70feb8d19ce7977b27e23bab046d4bf15b5cac4721eaf0ade1e507d59"
+      }
+    ],
+    "generators": [
+      {
+        "id": "taal_basilica",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

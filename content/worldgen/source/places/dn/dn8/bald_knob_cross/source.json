@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bald_knob_cross",
+  "kind": "static-structure",
+  "title": "Bald Knob Cross",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bald_knob_cross",
+        "output": "assets/places/dn/dn8/bald_knob_cross/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b7ca048f91cd6d1dffe5fdfdef43b01f0f7d017f9fecccaed0416180a17ae6b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bald_knob_cross",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

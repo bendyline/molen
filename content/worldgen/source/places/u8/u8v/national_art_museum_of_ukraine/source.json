@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_art_museum_of_ukraine",
+  "kind": "static-structure",
+  "title": "National Art Museum of Ukraine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_art_museum_of_ukraine",
+        "output": "assets/places/u8/u8v/national_art_museum_of_ukraine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b256b7d469f517c0891c5e7c166e180da7ae5519a8bebfb135c0ec6be9f4c5f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_art_museum_of_ukraine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png",
+      "capture-report.json"
+    ]
+  }
+}

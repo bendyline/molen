@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hurst_castle",
+  "kind": "static-structure",
+  "title": "Hurst Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hurst_castle",
+        "output": "assets/places/gc/gcn/hurst_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f7a7680bb24bcb26d9c0c6789f432557140b4e64a7acce29abfc242fd7fcfa7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hurst_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

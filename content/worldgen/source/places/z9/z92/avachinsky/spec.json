@@ -1,0 +1,172 @@
+{
+  "id": "avachinsky",
+  "title": "Avachinsky",
+  "assetId": "molen.worldgen.structure.avachinsky",
+  "quallaRank": 230,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 158.83333333333,
+    "latitude": 53.255555555556
+  },
+  "visualBrief": "Snowbanks streak the flanks of the Avachinsky cone and its 2,741 m summit vent.",
+  "referencePages": [
+    "https://qualla.com/a/avachinsky-wp",
+    "https://qualla.com/avachinsky/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1927/664.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1928/664.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1927/665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1928/665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15420/5317.png",
+    "https://commons.wikimedia.org/wiki/File:Avachinsky_Volcano,_Kamchatka_Peninsula.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.7,
+    "module": "content/worldgen/source/places/z9/z92/avachinsky/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2741 m. The outline and sub-grid crags are approximate.",
+    "Vent radius and depth estimated for the static summit profile at this resolution.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4960,
+      -1997,
+      -4790
+    ],
+    "max": [
+      4960,
+      -6.188549995422363,
+      4790
+    ]
+  },
+  "size": [
+    9920,
+    1990.8114500045776,
+    9580
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:2c2d846cb8f9a8b2a7f80b2d64882b70dfc02cd834228bd3897334c93057d8fa"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5962.81590764096,
+        4553.60572500229,
+        9725.59974765484
+      ],
+      "lookAt": [
+        0,
+        -1001.5942749977112,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1228.0308914893042,
+        1478.4057250022888,
+        12239.347236251939
+      ],
+      "lookAt": [
+        0,
+        -1001.5942749977112,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2063.690002299747,
+        13084.805725002288,
+        2004.285861449925
+      ],
+      "lookAt": [
+        0,
+        -1001.5942749977112,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1997,
+    "scale": 47,
+    "focus": {
+      "center": [
+        0,
+        -1001.5942749977112,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_tombs_of_the_goryeo_dynasty",
+  "kind": "static-structure",
+  "title": "Royal Tombs of the Goryeo Dynasty",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_tombs_of_the_goryeo_dynasty",
+        "output": "assets/places/wy/wyc/royal_tombs_of_the_goryeo_dynasty/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:733702610a06005f60d7284ba3a9ac6337c35eb77f054c6404112ee1e4d20106"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_tombs_of_the_goryeo_dynasty",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

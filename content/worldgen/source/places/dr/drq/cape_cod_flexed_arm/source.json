@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_cod_flexed_arm",
+  "kind": "static-structure",
+  "title": "Cape Cod",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_cod_flexed_arm",
+        "output": "assets/places/dr/drq/cape_cod_flexed_arm/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c3a79588df1fbdd20c234f5da7f2bd1824d8868c26408190b13fd35ea228cb0b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_cod_flexed_arm",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

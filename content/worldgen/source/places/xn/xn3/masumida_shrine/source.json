@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.masumida_shrine",
+  "kind": "static-structure",
+  "title": "Masumida Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.masumida_shrine",
+        "output": "assets/places/xn/xn3/masumida_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d9b32280a5f41fae1722d496053a0c7596f7e4ce615cc7c235b9d4b0619947f3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "masumida_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

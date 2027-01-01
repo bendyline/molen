@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dagu_bridge",
+  "kind": "static-structure",
+  "title": "Dagu Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dagu_bridge",
+        "output": "assets/places/ww/wwg/dagu_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5742560c2ae389cab5b1de6efca8c9495d2508971ec58ee392eb30ead335fb8b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dagu_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

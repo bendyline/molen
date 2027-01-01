@@ -1,0 +1,171 @@
+{
+  "id": "naruko_volcano",
+  "title": "Naruko Volcano",
+  "assetId": "molen.worldgen.structure.naruko_volcano",
+  "quallaRank": 5676,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 140.732,
+    "latitude": 38.733
+  },
+  "visualBrief": "Naruko Volcano. A dark enclosed lake stands south of a curving river corridor. The relief map shows a round crater lake and deeply dissected hills.",
+  "referencePages": [
+    "https://qualla.com/a/naruko-volcano-wp",
+    "https://qualla.com/naruko-volcano/",
+    "https://commons.wikimedia.org/wiki/File:Naruko_Caldera_Relief_Map,_SRTM-1.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=140.6998133,38.7078921,140.7641867,38.7581079",
+    "https://www.openstreetmap.org/#map=13/38.733000/140.732000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3648/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3648/1569.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3649/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3649/1569.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14596/6277.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.49,
+    "module": "content/worldgen/source/places/xn/xnu/naruko_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.54
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5590 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2795,
+      -256.6499938964844,
+      -2795
+    ],
+    "max": [
+      2795,
+      216.9366455078125,
+      2795
+    ]
+  },
+  "size": [
+    5590,
+    473.5866394042969,
+    5590
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:3778177a6408d45b17172fcd63bd30c08d773635e3681eac5f9f36dd61a36843"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3992.008417664524,
+        3781.3433258056643,
+        5038.797579115039
+      ],
+      "lookAt": [
+        0,
+        -19.856674194335938,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1512.6804553473542,
+        1377.643325805664,
+        6764.530759780025
+      ],
+      "lookAt": [
+        0,
+        -19.856674194335938,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1289.749786240953,
+        7917.943325805663,
+        982.0950559347175
+      ],
+      "lookAt": [
+        0,
+        -19.856674194335938,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -256.6499938964844,
+    "scale": 39,
+    "focus": {
+      "center": [
+        0,
+        -19.856674194335938,
+        0
+      ]
+    },
+    "cameraYaw": 0.22000000000000003
+  }
+}

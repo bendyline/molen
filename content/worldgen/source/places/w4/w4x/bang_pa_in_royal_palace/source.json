@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bang_pa_in_royal_palace",
+  "kind": "static-structure",
+  "title": "Bang Pa-In Royal Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bang_pa_in_royal_palace",
+        "output": "assets/places/w4/w4x/bang_pa_in_royal_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:681b723082d25a2b185f00d63775050483f66752c45bc562687a284bd1719658"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bang_pa_in_royal_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "kinnaird_head",
+  "title": "Kinnaird Head",
+  "assetId": "molen.worldgen.structure.kinnaird_head",
+  "quallaRank": 3222,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.0044,
+    "latitude": 57.69866
+  },
+  "visualBrief": "Kinnaird Head. A curved rocky rim encloses a green strip north of bright development. The low broad headland shelters an east inlet.",
+  "referencePages": [
+    "https://qualla.com/a/kinnaird-head-wp",
+    "https://qualla.com/kinnaird-head/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-2.0095273,57.6959201,-1.9992727,57.7013999",
+    "https://www.openstreetmap.org/#map=15/57.698660/-2.004400",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16201/9920.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16201/9921.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16202/9920.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16202/9921.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8100/4960.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.56,
+    "module": "content/worldgen/source/places/gf/gfq/kinnaird_head/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.53
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 610 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 3 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -305,
+      -5.010000228881836,
+      -305
+    ],
+    "max": [
+      305,
+      12.699999809265137,
+      305
+    ]
+  },
+  "size": [
+    610,
+    17.710000038146973,
+    610
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:cd711af71f052bcdc801173147e828fe74b9b93b38998bceca406d2ec75d26a2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        299.80698598403154,
+        418.64499979019166,
+        -634.2066076249683
+      ],
+      "lookAt": [
+        0,
+        3.8449997901916504,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        588.5345661260236,
+        156.34499979019165,
+        -475.15052822747987
+      ],
+      "lookAt": [
+        0,
+        3.8449997901916504,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        33.68576631816568,
+        870.0449997901916,
+        -173.6631197104265
+      ],
+      "lookAt": [
+        0,
+        3.8449997901916504,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -5.010000228881836,
+    "scale": 5,
+    "focus": {
+      "center": [
+        0,
+        3.8449997901916504,
+        0
+      ]
+    },
+    "cameraYaw": 2.25
+  }
+}

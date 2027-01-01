@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.amlwch_lighthouse",
+  "kind": "static-structure",
+  "title": "Amlwch Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.amlwch_lighthouse",
+        "output": "assets/places/gc/gck/amlwch_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:007e1ec0aa782df3adb084e0c6ac42634e8a9260f61b28bf8512521253c5a6ce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "amlwch_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

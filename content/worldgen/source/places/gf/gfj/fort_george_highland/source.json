@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_george_highland",
+  "kind": "static-structure",
+  "title": "Fort George, Highland",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_george_highland",
+        "output": "assets/places/gf/gfj/fort_george_highland/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e9230d44ba2812e6967ba100c4b926cdb56dc730ea171ef59dba5bb558815ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_george_highland",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_sutro",
+  "kind": "static-structure",
+  "title": "Mount Sutro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_sutro",
+        "output": "assets/places/9q/9q8/mount_sutro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:91646851a67537a7ae73fc9441906983a160fec8c3a4a560fd6dc3885d79e0df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_sutro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

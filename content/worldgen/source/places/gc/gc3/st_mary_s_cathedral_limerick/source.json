@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mary_s_cathedral_limerick",
+  "kind": "static-structure",
+  "title": "St Mary's Cathedral, Limerick",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mary_s_cathedral_limerick",
+        "output": "assets/places/gc/gc3/st_mary_s_cathedral_limerick/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:145ca6db88f56626ef9d69504b55adaae81f2180c66df216450a2be337224d30"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mary_s_cathedral_limerick",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

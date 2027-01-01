@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.garrison_point_fort",
+  "kind": "static-structure",
+  "title": "Garrison Point Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.garrison_point_fort",
+        "output": "assets/places/u1/u10/garrison_point_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe491717d79820b0149bf6660a0a315369e9f50ec184e7f37305fe04342996e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "garrison_point_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

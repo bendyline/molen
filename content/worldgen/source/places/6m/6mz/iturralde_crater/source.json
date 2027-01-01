@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iturralde_crater",
+  "kind": "static-structure",
+  "title": "Iturralde Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iturralde_crater",
+        "output": "assets/places/6m/6mz/iturralde_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7d0c41ddc72af05e4dc2e1d75fdf5bbc05a38df52c7f8204868ec636f49a6ea3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iturralde_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

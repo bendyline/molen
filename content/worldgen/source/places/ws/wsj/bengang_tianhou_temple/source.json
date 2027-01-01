@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bengang_tianhou_temple",
+  "kind": "static-structure",
+  "title": "Bengang Tianhou Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bengang_tianhou_temple",
+        "output": "assets/places/ws/wsj/bengang_tianhou_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9f7cc0bcb54ed705435c53a9ea9b8d46e3fbff9df234a1fb4d38f193a83af44b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bengang_tianhou_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

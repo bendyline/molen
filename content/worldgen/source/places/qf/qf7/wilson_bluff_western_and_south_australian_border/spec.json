@@ -1,0 +1,203 @@
+{
+  "id": "wilson_bluff_western_and_south_australian_border",
+  "title": "Wilson Bluff",
+  "assetId": "molen.worldgen.structure.wilson_bluff_western_and_south_australian_border",
+  "quallaRank": 2461,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 129.01861111111,
+    "latitude": -31.684722222222
+  },
+  "visualBrief": "Wilson Bluff. Continuous near-white sea cliffs of the Great Australian Bight.",
+  "referencePages": [
+    "https://qualla.com/a/wilson-bluff-western-and-south-australian-border-wp",
+    "https://www.openstreetmap.org/#map=15/-31.684722222222/129.01861111111",
+    "https://qualla.com/wilson-bluff-western-and-south-australian-border/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7031/4856.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7032/4856.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7031/4857.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7032/4857.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14063/9713.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=128.9964297,-31.7035975,129.0407925,-31.6658469"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qf/qf7/wilson_bluff_western_and_south_australian_border/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shore and inland relief sampled on one lattice. Heights along the waterline, shoal colours and erosion between controls are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1545,
+      -6,
+      -1340
+    ],
+    "max": [
+      1545,
+      98.9911880493164,
+      1340
+    ]
+  },
+  "size": [
+    3090,
+    104.9911880493164,
+    2680
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:df635b0b891bcd8f9b85624dfdc719e17908204d0c1038e4fb2951dcb780d685"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2473.716570462312,
+        1004.3955940246582,
+        2551.0955644624873
+      ],
+      "lookAt": [
+        0,
+        46.4955940246582,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1205.293233656717,
+        818.9955940246582,
+        3637.09042792468
+      ],
+      "lookAt": [
+        0,
+        46.4955940246582,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        763.5739984688241,
+        4434.295594024658,
+        468.98822891660313
+      ],
+      "lookAt": [
+        0,
+        46.4955940246582,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -6,
+    "scale": 22,
+    "focus": {
+      "center": [
+        0,
+        46.4955940246582,
+        0
+      ]
+    },
+    "cameraYaw": 0.32
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_mosque_of_tangier",
+  "kind": "static-structure",
+  "title": "Grand Mosque of Tangier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_mosque_of_tangier",
+        "output": "assets/places/ey/ey7/grand_mosque_of_tangier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff6618e217743f114c31c70a15b9774210d6c9674c6b91662a7d172686625b0c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_mosque_of_tangier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

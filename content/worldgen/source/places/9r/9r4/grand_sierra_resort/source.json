@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_sierra_resort",
+  "kind": "static-structure",
+  "title": "Grand Sierra Resort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_sierra_resort",
+        "output": "assets/places/9r/9r4/grand_sierra_resort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b2297b50df5d42a2136c9fa05a47a76fa84dbd435a823d9cdcf55243722791b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_sierra_resort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

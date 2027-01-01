@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pope_leighey_house",
+  "kind": "static-structure",
+  "title": "Pope–Leighey House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pope_leighey_house",
+        "output": "assets/places/dq/dqc/pope_leighey_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0030d4e242448df1c5aad6587dcd09bdcc74a3e41464a5e48700d6f128297a2e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pope_leighey_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "import-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

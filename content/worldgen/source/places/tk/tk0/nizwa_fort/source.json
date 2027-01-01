@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nizwa_fort",
+  "kind": "static-structure",
+  "title": "Nizwa Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nizwa_fort",
+        "output": "assets/places/tk/tk0/nizwa_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a3899b0562a100b731bef3696ce1efacb000e8547458daa82c3dafe948d2c7fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nizwa_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

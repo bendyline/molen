@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clifton_suspension_bridge",
+  "kind": "static-structure",
+  "title": "Clifton Suspension Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clifton_suspension_bridge",
+        "output": "assets/places/gc/gcn/clifton_suspension_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a1ae0351637aa8e312f0a3ce92faf89531678e2b638770ee0f73b04e7effa19a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clifton_suspension_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

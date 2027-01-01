@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.govan_old_parish_church",
+  "kind": "static-structure",
+  "title": "Govan Old Parish Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.govan_old_parish_church",
+        "output": "assets/places/gc/gcu/govan_old_parish_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6246b7124ea4107e069407fb9227cc38bc4738150bab27062c125e9322896b82"
+      }
+    ],
+    "generators": [
+      {
+        "id": "govan_old_parish_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

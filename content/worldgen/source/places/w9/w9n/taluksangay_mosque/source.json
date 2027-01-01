@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taluksangay_mosque",
+  "kind": "static-structure",
+  "title": "Taluksangay Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taluksangay_mosque",
+        "output": "assets/places/w9/w9n/taluksangay_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:27e04c776b64f44df9b7109f433077fc20a13ddf25a526e2ae664143ec2e4fb2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "taluksangay_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "quinault_canyon",
+  "title": "Quinault Canyon",
+  "assetId": "molen.worldgen.structure.quinault_canyon",
+  "quallaRank": 5263,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -125.133333,
+    "latitude": 47.35
+  },
+  "visualBrief": "The Washington shelf is covered by uninterrupted dark blue water at this scale. Elevation is taken exclusively from the seafloor grid.",
+  "referencePages": [
+    "https://qualla.com/a/quinault-canyon-wp",
+    "https://qualla.com/quinault-canyon/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-125.2427190,47.2758890,-125.0239470,47.4241110",
+    "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60W135_surface.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2497/5739.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0r/quinault_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Offline bathymetric relief, with colours derived from depth. Elevations interpolated from the source cells. Not for navigation."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15200,
+      -191.89999389648438,
+      -15200
+    ],
+    "max": [
+      15200,
+      1377.4000244140625,
+      15200
+    ]
+  },
+  "size": [
+    30400,
+    1569.3000183105469,
+    30400
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589340,
+    "sha256": "sha256:c63548b4ca2a220702d47a62538355ad195985f9da29d8edcdda905d63504537"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        20027.446405112827,
+        27040.75001525879,
+        28654.89470387796
+      ],
+      "lookAt": [
+        0,
+        592.7500152587891,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        6005.659116530615,
+        8192.750015258789,
+        37214.51967412763
+      ],
+      "lookAt": [
+        0,
+        592.7500152587891,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        6681.140034484761,
+        43760.75001525879,
+        5751.888719334281
+      ],
+      "lookAt": [
+        0,
+        592.7500152587891,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -191.89999389648438,
+    "scale": 210,
+    "focus": {
+      "center": [
+        0,
+        592.7500152587891,
+        0
+      ]
+    },
+    "cameraYaw": 0.15999999999999998
+  }
+}

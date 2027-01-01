@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wilpena_pound",
+  "kind": "static-structure",
+  "title": "Wilpena Pound",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wilpena_pound",
+        "output": "assets/places/r4/r46/wilpena_pound/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7a251e1fad2e82c2e8f49ced1dcf3b3070e24be21d1e30a488ec968bb341842"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wilpena_pound",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

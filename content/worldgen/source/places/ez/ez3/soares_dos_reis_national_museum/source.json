@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.soares_dos_reis_national_museum",
+  "kind": "static-structure",
+  "title": "Soares dos Reis National Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.soares_dos_reis_national_museum",
+        "output": "assets/places/ez/ez3/soares_dos_reis_national_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11bfb143190ae07a369fcba801c14d57d37d9f94d3834b8244d7df5fa1be388a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "soares_dos_reis_national_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

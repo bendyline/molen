@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pensacola_dam",
+  "kind": "static-structure",
+  "title": "Pensacola Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pensacola_dam",
+        "output": "assets/places/9y/9yk/pensacola_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:efb63ab1362d7ad158166005bea5aeee92e2b73b68e1f9e97c413cee5aca9f3c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pensacola_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

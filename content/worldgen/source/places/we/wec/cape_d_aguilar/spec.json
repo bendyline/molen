@@ -1,0 +1,172 @@
+{
+  "id": "cape_d_aguilar",
+  "title": "Cape D'Aguilar",
+  "assetId": "molen.worldgen.structure.cape_d_aguilar",
+  "quallaRank": 3185,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.26055556,
+    "latitude": 22.20777778
+  },
+  "visualBrief": "Cape D'Aguilar. A slim spit faces an offshore island across a curved inlet. Bright rounded slabs with deep joints interrupt a green shore.",
+  "referencePages": [
+    "https://qualla.com/a/cape-d-aguilar-wp",
+    "https://qualla.com/cape-d-aguilar/",
+    "https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E6%BE%B3_Shek_O_%E4%BA%94%E5%88%86%E6%B4%B2_Ng_Fan_Chau,_2021.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.2562863,22.2038252,114.2648248,22.2117304",
+    "https://www.openstreetmap.org/#map=15/22.207778/114.260556",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26783/14309.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26783/14310.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26784/14309.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26784/14310.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13392/7154.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.8,
+    "module": "content/worldgen/source/places/we/wec/cape_d_aguilar/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.69
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 880 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 189 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -440,
+      -4.460000038146973,
+      -440
+    ],
+    "max": [
+      440,
+      51.720149993896484,
+      440
+    ]
+  },
+  "size": [
+    880,
+    56.18015003204346,
+    880
+  ],
+  "mesh": {
+    "triangles": 63238,
+    "vertices": 189714,
+    "materials": 1,
+    "bytes": 7590052,
+    "sha256": "sha256:93099c9139300d601f99b2e53b1ad3e376eecdc4c30d2603a684cd38d4daed38"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1011.5201405727448,
+        622.0300749778748,
+        31.16095659145571
+      ],
+      "lookAt": [
+        0,
+        23.630074977874756,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        967.4872890472806,
+        243.63007497787476,
+        504.6640323343282
+      ],
+      "lookAt": [
+        0,
+        23.630074977874756,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        249.09329928994018,
+        1273.2300749778747,
+        -55.49385775788425
+      ],
+      "lookAt": [
+        0,
+        23.630074977874756,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4.460000038146973,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        23.630074977874756,
+        0
+      ]
+    },
+    "cameraYaw": 1.09
+  }
+}

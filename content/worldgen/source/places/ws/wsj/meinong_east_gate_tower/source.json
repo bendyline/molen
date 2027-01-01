@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.meinong_east_gate_tower",
+  "kind": "static-structure",
+  "title": "Meinong East Gate Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.meinong_east_gate_tower",
+        "output": "assets/places/ws/wsj/meinong_east_gate_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:231c297115d8a842c9b42337ad05f334eba4b14ec80736ef19ea59129a5d5800"
+      }
+    ],
+    "generators": [
+      {
+        "id": "meinong_east_gate_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

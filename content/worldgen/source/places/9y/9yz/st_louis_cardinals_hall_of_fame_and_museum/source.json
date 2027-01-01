@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_louis_cardinals_hall_of_fame_and_museum",
+  "kind": "static-structure",
+  "title": "St. Louis Cardinals Hall of Fame and Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_louis_cardinals_hall_of_fame_and_museum",
+        "output": "assets/places/9y/9yz/st_louis_cardinals_hall_of_fame_and_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:59c47e3a4b9a914d804e286d956944f687e82c5b86745449957d19a27addf2b4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_louis_cardinals_hall_of_fame_and_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

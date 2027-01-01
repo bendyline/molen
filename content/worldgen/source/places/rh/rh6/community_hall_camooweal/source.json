@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.community_hall_camooweal",
+  "kind": "static-structure",
+  "title": "Community Hall, Camooweal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.community_hall_camooweal",
+        "output": "assets/places/rh/rh6/community_hall_camooweal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:877f394b65772a0528d131ff58e1d6bfed09c86d42cf46997e161c564ee12e7e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "community_hall_camooweal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

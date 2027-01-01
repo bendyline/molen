@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.olympia_london",
+  "kind": "static-structure",
+  "title": "Olympia London",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.olympia_london",
+        "output": "assets/places/gc/gcp/olympia_london/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:013253c9c6da2f469435f8f94358faee2f99815070ce9c312da2417587776e03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "olympia_london",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

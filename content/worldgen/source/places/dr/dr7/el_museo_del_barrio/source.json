@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.el_museo_del_barrio",
+  "kind": "static-structure",
+  "title": "El Museo del Barrio",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.el_museo_del_barrio",
+        "output": "assets/places/dr/dr7/el_museo_del_barrio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8eee4f2199f89e87e0de0e30318c6b7238d7d262da0a1e796f03c8d0558ccbfb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "el_museo_del_barrio",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

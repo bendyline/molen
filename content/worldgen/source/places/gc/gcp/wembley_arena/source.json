@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wembley_arena",
+  "kind": "static-structure",
+  "title": "Wembley Arena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wembley_arena",
+        "output": "assets/places/gc/gcp/wembley_arena/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ebbb965b570316e7063815644840879779448018a8ccdec55021f33536f99cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wembley_arena",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

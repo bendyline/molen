@@ -284,6 +284,68 @@ it('overlays specified cover classes while preserving other physical cover', () 
   expect(cover?.polygons.some((polygon) => pointInPolygon([0.8, 0.6], polygon))).toBe(false);
 });
 
+it('lies over cover that was only read from imagery', () => {
+  const tile = createEmptyTerrainSemanticTile();
+  const whole = {
+    outer: [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 1],
+    ] as TerrainSemanticRing,
+  };
+  const grassland = { id: 'cells', class: 'grassland', polygons: [whole] };
+  const createTile = vi.fn();
+  const renderer = withEarthLandcoverPatches({ createTile }, readEarthLandcoverPatches(doc), scale);
+  // The same cover from the map keeps its place; classified from imagery it gives way.
+  renderer.createTile({ ...tile, landcover: [grassland] }, context(0));
+  renderer.createTile(
+    { ...tile, landcover: [{ ...grassland, evidence: 'classified' }] },
+    context(0),
+  );
+  const covers = createTile.mock.calls.map(([drawn]) =>
+    (drawn as typeof tile).landcover.find((feature) => feature.id === 'earth-cover:tablelands'),
+  );
+  expect(covers[0]).toBeUndefined();
+  expect(covers[1]?.polygons.some((polygon) => pointInPolygon([0.5, 0.5], polygon))).toBe(true);
+});
+
+it('reaches past the edge of a tile it crosses, so the edge is not softened', () => {
+  const createTile = vi.fn();
+  withEarthLandcoverPatches({ createTile }, readEarthLandcoverPatches(doc), scale).createTile(
+    createEmptyTerrainSemanticTile(),
+    context(0),
+  );
+  const drawn = createTile.mock.calls[0]?.[0] as ReturnType<typeof createEmptyTerrainSemanticTile>;
+  const patch = drawn.landcover.find((feature) => feature.id === 'earth-cover:tablelands');
+  const reach = Math.max(...(patch?.polygons ?? []).flatMap(({ outer }) => outer.map(([x]) => x)));
+  expect(reach).toBeGreaterThan(1.03);
+  expect(reach).toBeLessThan(1.3);
+});
+
+it('gives the cliffs of a bare rock patch the color of the rock', () => {
+  const createTile = vi.fn();
+  const rock = { ...doc, patches: doc.patches.map((patch) => ({ ...patch, rock: 'smooth' })) };
+  for (const catalog of [doc, rock])
+    withEarthLandcoverPatches({ createTile }, readEarthLandcoverPatches(catalog), scale).createTile(
+      createEmptyTerrainSemanticTile(),
+      context(0),
+    );
+  const [plain, stone] = createTile.mock.calls.map(([drawn]) =>
+    (drawn as ReturnType<typeof createEmptyTerrainSemanticTile>).landcover.at(-1),
+  );
+  const cover = stone?.subclass as string;
+  const color = (doc.colors as Record<string, string>)[cover];
+  expect(plain?.landcoverPaletteAreas).toBeUndefined();
+  expect(stone?.landcoverPaletteAreas?.[0]?.colors).toEqual({ [cover]: color, bare_rock: color });
+  expect(() =>
+    readEarthLandcoverPatches({
+      ...doc,
+      patches: doc.patches.map((patch) => ({ ...patch, rock: true })),
+    }),
+  ).toThrow(/Earth landcover patch/);
+});
+
 it('sends planted plots to both render layers and replaces only the overlapping garden cover', () => {
   const tile = createEmptyTerrainSemanticTile();
   tile.landcover = [

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dubose_heyward_house",
+  "kind": "static-structure",
+  "title": "Dubose Heyward House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dubose_heyward_house",
+        "output": "assets/places/dj/djz/dubose_heyward_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:602ae96b486b775f7cc118f5b4e38dc2abcfa360db866c0dff5603fa15695334"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dubose_heyward_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

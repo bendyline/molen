@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shifang_temple",
+  "kind": "static-structure",
+  "title": "Shifang Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shifang_temple",
+        "output": "assets/places/ww/wwb/shifang_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c270af07a643cd96f8ee7244b8fd17579bc5d15f3fd4c89c4a2c92d8b044dbdf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shifang_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

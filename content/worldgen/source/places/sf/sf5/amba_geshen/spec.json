@@ -1,0 +1,172 @@
+{
+  "id": "amba_geshen",
+  "title": "Amba Geshen",
+  "assetId": "molen.worldgen.structure.amba_geshen",
+  "quallaRank": 2984,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.3184,
+    "latitude": 11.4986
+  },
+  "visualBrief": "Amba Geshen. Long brown ridges enclose incised darker valleys, with a distinct flatter green area on the high ground. The historical engraving is used for context only. Current relief comes from elevation data.",
+  "referencePages": [
+    "https://qualla.com/a/amba-geshen-wp",
+    "https://qualla.com/amba-geshen/",
+    "https://commons.wikimedia.org/wiki/File:Amba_Geshen_(Medieval).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=39.2894318,11.4702132,39.3473682,11.5269868",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4990/3831.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4990/3832.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4990/3833.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4991/3831.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4991/3832.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4991/3833.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9981/7665.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.62,
+    "module": "content/worldgen/source/places/sf/sf5/amba_geshen/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.57
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 6320 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3160,
+      -720.4000244140625,
+      -3160
+    ],
+    "max": [
+      3160,
+      444.5877990722656,
+      3160
+    ]
+  },
+  "size": [
+    6320,
+    1164.9878234863281,
+    6320
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:3444205333ec7a0c50b4ffdcc6695a53fb8707379956076aa54b03c3afe1ebe9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5162.847583931173,
+        4159.693887329102,
+        5115.547754160451
+      ],
+      "lookAt": [
+        0,
+        -137.90611267089844,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2613.471643689134,
+        1442.0938873291016,
+        7388.179762812543
+      ],
+      "lookAt": [
+        0,
+        -137.90611267089844,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1580.6144676915908,
+        8836.493887329101,
+        927.8004874562363
+      ],
+      "lookAt": [
+        0,
+        -137.90611267089844,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -720.4000244140625,
+    "scale": 44,
+    "focus": {
+      "center": [
+        0,
+        -137.90611267089844,
+        0
+      ]
+    },
+    "cameraYaw": 0.34
+  }
+}

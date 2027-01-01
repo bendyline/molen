@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.central_police_station_hong_kong",
+  "kind": "static-structure",
+  "title": "Central Police Station (Hong Kong) / Tai Kwun",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.central_police_station_hong_kong",
+        "output": "assets/places/we/wec/central_police_station_hong_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f5edb60ccb34ca973c67bd04bc0bc5a6b8f2ab98cacbf54f3f177c687c0ccdc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "central_police_station_hong_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

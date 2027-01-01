@@ -1,0 +1,169 @@
+{
+  "id": "mount_grenfell",
+  "title": "Mount Grenfell",
+  "assetId": "molen.worldgen.structure.mount_grenfell",
+  "quallaRank": 2142,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 145.30944444444444,
+    "latitude": -31.301111111111112
+  },
+  "visualBrief": "Mount Grenfell, with low reddish ledges beneath a broken ridgeline.",
+  "referencePages": [
+    "https://qualla.com/a/mount-grenfell-wp",
+    "https://qualla.com/mount-grenfell/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14804/9692.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14805/9692.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14804/9693.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14805/9693.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=145.2957182,-31.3128395,145.3231707,-31.2893828"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r4/r4r/mount_grenfell/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -960,
+      -32,
+      -780
+    ],
+    "max": [
+      960,
+      93,
+      780
+    ]
+  },
+  "size": [
+    1920,
+    125,
+    1560
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681460,
+    "sha256": "sha256:5aed62b7dac0537c81528fafce333e59a1f27413eb7fefe0b2e1c9ab5711310d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1191.507563604604,
+        606.5,
+        1858.9173531582894
+      ],
+      "lookAt": [
+        0,
+        30.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        285.0108231134591,
+        510.5,
+        2363.678800240885
+      ],
+      "lookAt": [
+        0,
+        30.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        407.10199799193555,
+        2756.8999999999996,
+        379.8607682177432
+      ],
+      "lookAt": [
+        0,
+        30.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -32,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        30.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.11999999999999994
+  }
+}

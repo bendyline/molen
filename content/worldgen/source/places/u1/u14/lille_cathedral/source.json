@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lille_cathedral",
+  "kind": "static-structure",
+  "title": "Lille Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lille_cathedral",
+        "output": "assets/places/u1/u14/lille_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:15202aaf25792baf0c0e7f2a00532015e3bae143ba8020603bcfbe60834f67ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lille_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

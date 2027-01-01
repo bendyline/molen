@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zuma_rock",
+  "kind": "static-structure",
+  "title": "Zuma Rock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zuma_rock",
+        "output": "assets/places/s1/s1t/zuma_rock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aecb1874fab5a973330af610aa2c9cfd49c5c46f973b845fa93b8e3ad4bbb5d4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zuma_rock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

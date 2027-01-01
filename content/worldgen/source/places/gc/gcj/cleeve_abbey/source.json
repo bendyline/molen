@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cleeve_abbey",
+  "kind": "static-structure",
+  "title": "Cleeve Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cleeve_abbey",
+        "output": "assets/places/gc/gcj/cleeve_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74f8eac0c66144668208e7e927eed2d941eb5e245c276a7384fc714c1ce25726"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cleeve_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

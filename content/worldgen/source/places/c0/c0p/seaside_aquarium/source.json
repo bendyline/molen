@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.seaside_aquarium",
+  "kind": "static-structure",
+  "title": "Seaside Aquarium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.seaside_aquarium",
+        "output": "assets/places/c0/c0p/seaside_aquarium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5bcdc958db40472f05104f57bad8d77cd17f8e4bcc1695788a621ad4080a20c3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "seaside_aquarium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_panagia_chalkeon",
+  "kind": "static-structure",
+  "title": "Church of Panagia Chalkeon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_panagia_chalkeon",
+        "output": "assets/places/sx/sx0/church_of_panagia_chalkeon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:212cc2cf431fe37d860d72bf33a7419080f6ebbf97eba8992cffae3557264b18"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_panagia_chalkeon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

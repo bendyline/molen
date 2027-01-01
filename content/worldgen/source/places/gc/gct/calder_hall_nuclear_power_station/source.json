@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.calder_hall_nuclear_power_station",
+  "kind": "static-structure",
+  "title": "Calder Hall Nuclear Power Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.calder_hall_nuclear_power_station",
+        "output": "assets/places/gc/gct/calder_hall_nuclear_power_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4351da0aba43d6d0d4b2338aad951b1080cc6b436098310a0c54dcba5464d7ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "calder_hall_nuclear_power_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

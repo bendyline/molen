@@ -93,7 +93,13 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d) {
-  const stone=rgb('aa5338'),cap=rgb('c46d49'),dark=rgb('382920'),rust=rgb('834635');
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
+  const stone=rgb('994e39'),cap=rgb('ae6a56'),dark=rgb('382920'),rust=rgb('834635');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const arc=(F,u,y,w,h,c)=>fbox(out,'window',F,u-w,u+w,y,y+h,-.13,.13,c,{bottom:true});
@@ -148,6 +154,14 @@ export function build(out,d) {
       arc(facade([-26.25,34],[0,-1]),i*4.8,h,.73,1.5,dark);
     for(let j=-2;j<=2;j++)box('trim',-27,-18+3.11*j,6.92,.24,6.05,6.31,stone);
   }
+  function exteriorDetails(){
+  if(d)for(let x of [-18,-11,-3,6])if(room(60)){
+   box('wall',x,21,.32,10.16,0,.71,rgb('cba784'));
+   for(let k=0;k<4;k++)box('wall',x+3,11+k*6.5,3,.32,0,.57+.14*Math.sin(x+k),rgb('d6b995'));
+ }
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

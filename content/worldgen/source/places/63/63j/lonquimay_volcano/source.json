@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lonquimay_volcano",
+  "kind": "static-structure",
+  "title": "Lonquimay (volcano)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lonquimay_volcano",
+        "output": "assets/places/63/63j/lonquimay_volcano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95a369f439073d40dfff4de2216b765d64eba3928a91a27beafe0140ca06446e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lonquimay_volcano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

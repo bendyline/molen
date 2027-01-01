@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dajue_temple",
+  "kind": "static-structure",
+  "title": "Dajue Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dajue_temple",
+        "output": "assets/places/wx/wx4/dajue_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ae9a97a2a6ac5b115d8a52baed328c239cfd18310632b99b8593edc7f0c6746c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dajue_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

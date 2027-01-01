@@ -176,7 +176,7 @@ function height(x,z) {
 // Successive rows pass through the same named breaks of slope, at
 // higher resolutions for close views. Close the skirts and bottom.
 function ribbon(out,d,base,profile,surface) {
-  const n=[18,36,72,144][d],floor=base-site.elevation;
+  const n=[18,36,72,162][d],floor=base-site.elevation;
   const rows=Array.from({length:n+1},(_,i)=>profile((i/n-.5)*width,n));
   function face(a,b,c,j){
     const x=(a[0]+b[0]+c[0])/3,y=(a[1]+b[1]+c[1])/3+site.elevation,z=(a[2]+b[2]+c[2])/3;
@@ -241,7 +241,8 @@ function profile(x,n){
       y=Math.max(height(x,z),crest*clamp((z-lip+60)/50))+.7*Math.sin(.06*x+.12*z);
     }else if(v<=13){
       const t=(v-6)/7;
-      z=lip+12*t+6*t*t*t;
+      const seam=.57*Math.sin(.38*x+.8*t)+.43*Math.sin(x*.21+2*t)
+      z=lip+10*t+8*t**6+Math.sin(Math.PI*t)*2.24*seam+5.6*Math.max(0,seam)*Math.sin(Math.PI*t**5);
       y=crest*(1-t)+5*t;
     }else if(v<=14){
       z=lip+18+19*(v-13);
@@ -257,12 +258,13 @@ export function build(out,d) {
   ribbon(out,d,-9,profile,(x,y,z,j,n)=>{
     const v=j*18/n;
     const patch=cover(x,z,147);
-    if(v<6) return ['turf',mix('708141','a0a654',.46+patch*.69+(y-94)*.004)];
+    if(v<6) return ['turf',mix('6e7950','9ea179',.46+patch*.69+(y-94)*.004)];
     if(v<13) {
       const band=y+2.7*patch+x*.005;
       if(Math.abs(band-49)<1.6||Math.abs(band-26)<1.1||Math.abs(band-72)<1.3) return ['flint',mix('837f72','a09885',.44+patch)];
-      const chalk=mix('cec7b6','f5efdd',.67+cover(x,y,58)*.58);
-      return ['rock',mix('b7ac91',chalk,(y-6)/14)];
+      const joint=.57*Math.sin(.38*x+.8*(1-y/90))+.43*Math.sin(x*.21+2*(1-y/90))
+      const chalk=mix('aaab9f','faf6e7',.81+cover(x,y,58)*.46+.54*Math.min(0,joint));
+      return ['rock',mix('d4cbb3',chalk,(y-6)/14)];
     }
     if(v<14) return ['flint',mix('948876','b3a690',y*.21+patch*.3)];
     if(v<14.5) return ['water',mix('96bfb2','d8e1d4',.65+patch)];

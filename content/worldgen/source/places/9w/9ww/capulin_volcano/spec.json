@@ -1,0 +1,171 @@
+{
+  "id": "capulin_volcano",
+  "title": "Capulin Volcano",
+  "assetId": "molen.worldgen.structure.capulin_volcano",
+  "quallaRank": 1136,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -103.97,
+    "latitude": 36.782222222222224
+  },
+  "visualBrief": "Capulin cinder cone. Spiral rim road climbs around the vegetated cone and curves inward at the crater.",
+  "referencePages": [
+    "https://qualla.com/a/capulin-volcano-wp",
+    "https://www.openstreetmap.org/#map=15/36.782222222222224/-103.97",
+    "https://qualla.com/capulin-volcano/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1729/3194.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1730/3194.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1729/3195.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1730/3195.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3460/6389.png",
+    "https://commons.wikimedia.org/wiki/File:Capulin_Volcano_View_from_top_2002.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.16,
+    "module": "content/worldgen/source/places/9w/9ww/capulin_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.11
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1380,
+      -315,
+      -1205
+    ],
+    "max": [
+      1380,
+      111.55265045166016,
+      1205
+    ]
+  },
+  "size": [
+    2760,
+    426.55265045166016,
+    2410
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:52e67518923bf8dceb024bebaf9b00caf55c94cc7561a88bd901105d7c2a0bea"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1971.0095228540406,
+        1250.67632522583,
+        2487.8499675058156
+      ],
+      "lookAt": [
+        0,
+        -101.72367477416992,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        746.8690620319674,
+        588.2763252258301,
+        3339.911430589064
+      ],
+      "lookAt": [
+        0,
+        -101.72367477416992,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        636.7995366771073,
+        3817.47632522583,
+        484.8984533774276
+      ],
+      "lookAt": [
+        0,
+        -101.72367477416992,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -315,
+    "scale": 20,
+    "focus": {
+      "center": [
+        0,
+        -101.72367477416992,
+        0
+      ]
+    },
+    "cameraYaw": 0.22000000000000003
+  }
+}

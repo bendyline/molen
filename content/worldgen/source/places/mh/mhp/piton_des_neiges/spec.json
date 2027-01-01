@@ -1,0 +1,171 @@
+{
+  "id": "piton_des_neiges",
+  "title": "Piton des Neiges",
+  "assetId": "molen.worldgen.structure.piton_des_neiges",
+  "quallaRank": 293,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 55.478888888889,
+    "latitude": -21.098888888889
+  },
+  "visualBrief": "The 3,069 m volcanic crest above Réunion’s deeply incised cirques.",
+  "referencePages": [
+    "https://qualla.com/a/piton-des-neiges-wp",
+    "https://qualla.com/piton-des-neiges/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2678/2293.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2679/2293.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2678/2294.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2679/2294.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10716/9174.png",
+    "https://commons.wikimedia.org/wiki/File:PitonDesNeiges.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.78,
+    "module": "content/worldgen/source/places/mh/mhp/piton_des_neiges/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.16
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.38
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 3069 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4490,
+      -2267,
+      -4130
+    ],
+    "max": [
+      4490,
+      85.99988555908203,
+      4130
+    ]
+  },
+  "size": [
+    8980,
+    2352.999885559082,
+    8260
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:22b7fc7470e354161e0c20c5ef39a29054ee6a35359dee55d7a67d5b64d72731"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5397.791013166918,
+        3938.299942779541,
+        8804.020739308515
+      ],
+      "lookAt": [
+        0,
+        -1090.500057220459,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1111.6650610457611,
+        1154.499942779541,
+        11079.570381203872
+      ],
+      "lookAt": [
+        0,
+        -1090.500057220459,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1868.138731920537,
+        11661.09994277954,
+        1814.363612481888
+      ],
+      "lookAt": [
+        0,
+        -1090.500057220459,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2267,
+    "scale": 43,
+    "focus": {
+      "center": [
+        0,
+        -1090.500057220459,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.smailholm_tower",
+  "kind": "static-structure",
+  "title": "Smailholm Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.smailholm_tower",
+        "output": "assets/places/gc/gcy/smailholm_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce925dbc4a8e9e19b08edb2d0bde7cb98881dd2329582421d12353ffd1405289"
+      }
+    ],
+    "generators": [
+      {
+        "id": "smailholm_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

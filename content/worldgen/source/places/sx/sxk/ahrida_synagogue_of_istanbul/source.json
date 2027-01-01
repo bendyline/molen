@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ahrida_synagogue_of_istanbul",
+  "kind": "static-structure",
+  "title": "Ahrida Synagogue of Istanbul",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ahrida_synagogue_of_istanbul",
+        "output": "assets/places/sx/sxk/ahrida_synagogue_of_istanbul/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5be80bcfbd2beb5715758fec577021d6032fa1c35f8d9659c8b7ca52c82dc10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ahrida_synagogue_of_istanbul",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

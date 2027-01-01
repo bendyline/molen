@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.statue_of_bruce_lee_hong_kong",
+  "kind": "static-structure",
+  "title": "Statue of Bruce Lee (Hong Kong)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.statue_of_bruce_lee_hong_kong",
+        "output": "assets/places/we/wec/statue_of_bruce_lee_hong_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73225983ec83dc45d7158d17038d75de504b2a7127412684534ede8bb909b6e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "statue_of_bruce_lee_hong_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

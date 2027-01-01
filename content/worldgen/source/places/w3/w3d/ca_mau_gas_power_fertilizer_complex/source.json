@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ca_mau_gas_power_fertilizer_complex",
+  "kind": "static-structure",
+  "title": "Cà Mau Gas-Power-Fertilizer Complex",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ca_mau_gas_power_fertilizer_complex",
+        "output": "assets/places/w3/w3d/ca_mau_gas_power_fertilizer_complex/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:776d2fa7118c965b764ff75f9f47827d47da24ad4e7b667a040332555905bd9b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ca_mau_gas_power_fertilizer_complex",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

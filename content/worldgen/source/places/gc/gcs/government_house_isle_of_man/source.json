@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.government_house_isle_of_man",
+  "kind": "static-structure",
+  "title": "Government House, Isle of Man",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.government_house_isle_of_man",
+        "output": "assets/places/gc/gcs/government_house_isle_of_man/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96a2115e69980aa937ad66b328ce0e09a48ad311c962d2b535d8d6527d60eeec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "government_house_isle_of_man",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

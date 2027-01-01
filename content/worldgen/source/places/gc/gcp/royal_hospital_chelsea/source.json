@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_hospital_chelsea",
+  "kind": "static-structure",
+  "title": "Royal Hospital Chelsea",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_hospital_chelsea",
+        "output": "assets/places/gc/gcp/royal_hospital_chelsea/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6b7c08bd722df10dbe5475477f75d7cd3fb82e926d33035978ee4c476fa7fa28"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_hospital_chelsea",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

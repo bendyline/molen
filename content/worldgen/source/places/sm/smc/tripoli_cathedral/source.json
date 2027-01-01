@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tripoli_cathedral",
+  "kind": "static-structure",
+  "title": "Tripoli Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tripoli_cathedral",
+        "output": "assets/places/sm/smc/tripoli_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd259c75a66190c9a573b0b7a7da52ab1e2e614c6097c5db84fbbe9e6ac45499"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tripoli_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

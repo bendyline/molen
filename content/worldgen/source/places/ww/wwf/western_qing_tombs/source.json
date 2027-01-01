@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.western_qing_tombs",
+  "kind": "static-structure",
+  "title": "Western Qing Tombs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.western_qing_tombs",
+        "output": "assets/places/ww/wwf/western_qing_tombs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:903c02e6a4047fd775f7656cab5a39861a2c7f874ea4e0580931e918fb1a8ccb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "western_qing_tombs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

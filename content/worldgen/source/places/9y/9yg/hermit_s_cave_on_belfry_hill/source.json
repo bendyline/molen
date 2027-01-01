@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hermit_s_cave_on_belfry_hill",
+  "kind": "static-structure",
+  "title": "Hermit's Cave on Belfry Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hermit_s_cave_on_belfry_hill",
+        "output": "assets/places/9y/9yg/hermit_s_cave_on_belfry_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e4e54abe68d0bcefa59b9a4566860d3dc615b423f594b5c68527cbe111251d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hermit_s_cave_on_belfry_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

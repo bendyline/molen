@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.le_petit_trianon",
+  "kind": "static-structure",
+  "title": "Le Petit Trianon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.le_petit_trianon",
+        "output": "assets/places/9q/9q9/le_petit_trianon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4433063f82236ba289a4e02c0649dc730a98e3c0119859a0ea5499867afdd28a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "le_petit_trianon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

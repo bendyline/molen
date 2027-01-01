@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rua_reidh_lighthouse",
+  "kind": "static-structure",
+  "title": "Rua Reidh Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rua_reidh_lighthouse",
+        "output": "assets/places/gf/gf7/rua_reidh_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c579f2a6100d1f64c03615fc54584e9817ccab971459d81ea9e7784a7c86f4b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rua_reidh_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

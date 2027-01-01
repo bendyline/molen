@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.flooded_belfry",
+  "kind": "static-structure",
+  "title": "Flooded Belfry",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.flooded_belfry",
+        "output": "assets/places/uf/uf4/flooded_belfry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0955b747af807b737447782688a00eb2c50473cc8b5667557dd318701a3b9c9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "flooded_belfry",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

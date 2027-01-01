@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sanctuary_of_demeter_and_kore_on_acrocorinth",
+  "kind": "static-structure",
+  "title": "Sanctuary of Demeter and Kore on Acrocorinth",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sanctuary_of_demeter_and_kore_on_acrocorinth",
+        "output": "assets/places/sw/sw8/sanctuary_of_demeter_and_kore_on_acrocorinth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:382ca4cc4447931dee27215628e77d74f8946dea21770fd10192620383f09f4b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sanctuary_of_demeter_and_kore_on_acrocorinth",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

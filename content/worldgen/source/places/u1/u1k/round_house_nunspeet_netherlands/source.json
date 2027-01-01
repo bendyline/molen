@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.round_house_nunspeet_netherlands",
+  "kind": "static-structure",
+  "title": "Round House (Nunspeet, Netherlands)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.round_house_nunspeet_netherlands",
+        "output": "assets/places/u1/u1k/round_house_nunspeet_netherlands/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ab4afd4645f57f65c84ce46b3f89acb7d6b04a2627319e61dc6a1dfcc5d2230"
+      }
+    ],
+    "generators": [
+      {
+        "id": "round_house_nunspeet_netherlands",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.statue_of_liberty_finland",
+  "kind": "static-structure",
+  "title": "Statue of Liberty (Finland)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.statue_of_liberty_finland",
+        "output": "assets/places/u7/u7p/statue_of_liberty_finland/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e050bdbfa46a6ee6319ae006e9e2e0cd8aced3c4fe204f4db12dfb1d89b2d1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "statue_of_liberty_finland",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

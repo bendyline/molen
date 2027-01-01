@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_mosque_of_malang",
+  "kind": "static-structure",
+  "title": "Where Teak Meets Minaret",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_mosque_of_malang",
+        "output": "assets/places/qw/qw8/great_mosque_of_malang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:19cc136a720c47aae3d5da0985afd4c8253ce2b11f5cb3fc4d40fa5e7bd6dad9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_mosque_of_malang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

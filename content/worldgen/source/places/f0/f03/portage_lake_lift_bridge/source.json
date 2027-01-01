@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.portage_lake_lift_bridge",
+  "kind": "static-structure",
+  "title": "Portage Lake Lift Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.portage_lake_lift_bridge",
+        "output": "assets/places/f0/f03/portage_lake_lift_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5c0a352dfe67db4dbd579b135d729af7f897d8def9a048fade1704b3438e7f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "portage_lake_lift_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

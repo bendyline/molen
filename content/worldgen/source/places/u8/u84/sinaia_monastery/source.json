@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sinaia_monastery",
+  "kind": "static-structure",
+  "title": "Sinaia Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sinaia_monastery",
+        "output": "assets/places/u8/u84/sinaia_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d4d722604175dec3e78adbbca6f37e1804f7c009d850f38f00dbf7a94dcc1883"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sinaia_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

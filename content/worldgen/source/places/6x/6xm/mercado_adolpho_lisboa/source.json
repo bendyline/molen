@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mercado_adolpho_lisboa",
+  "kind": "static-structure",
+  "title": "Mercado Adolpho Lisboa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mercado_adolpho_lisboa",
+        "output": "assets/places/6x/6xm/mercado_adolpho_lisboa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fc3e28e9493264456b6f4224628e254cfce49f80802918d6c7eed42d88b033b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mercado_adolpho_lisboa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

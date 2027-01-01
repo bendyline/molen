@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_pilar",
+  "kind": "static-structure",
+  "title": "Fort Pilar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_pilar",
+        "output": "assets/places/w9/w9n/fort_pilar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eabab7c7bb9d5c5815712f0acdfb42a1a270ff715e361b0ff3268a2903928015"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_pilar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

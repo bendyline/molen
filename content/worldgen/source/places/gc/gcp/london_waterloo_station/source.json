@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.london_waterloo_station",
+  "kind": "static-structure",
+  "title": "London Waterloo station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.london_waterloo_station",
+        "output": "assets/places/gc/gcp/london_waterloo_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f728048d47e67487075e6d165326f0a369d4b6485cbc279eecfce5331cb1d6c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "london_waterloo_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

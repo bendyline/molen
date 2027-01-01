@@ -1,0 +1,235 @@
+{
+  "id": "santa_maria_volcano",
+  "title": "Santa María Volcano",
+  "assetId": "molen.worldgen.structure.santa_maria_volcano",
+  "quallaRank": 128,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -91.551944,
+    "latitude": 14.755833
+  },
+  "visualBrief": "The open southwest face of Santa María and the overlapping domes of Santiaguito, Guatemala.",
+  "referencePages": [
+    "https://qualla.com/a/santa-maria-volcano-wp",
+    "https://qualla.com/santa-maria-volcano/",
+    "https://en.wikipedia.org/wiki/Santa_Mar%C3%ADa_(volcano)",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2011/3755.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2012/3755.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2013/3755.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2011/3756.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2012/3756.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2013/3756.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2011/3757.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2012/3757.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2013/3757.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4025/7512.png",
+    "https://commons.wikimedia.org/wiki/File:Santa_Maria_Volcano.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "ash": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "forest": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "lava": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.39,
+    "module": "content/worldgen/source/places/9f/9fw/santa_maria_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "ash": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lava": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.91
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "ash": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lava": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "ash": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "forest": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "lava": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The high point is tied to the story summit altitude and the nearest DEM crest. The southwest scarp is sharpened within the measured depression.",
+    "Four overlapping domes follow the secondary ridge in the DEM. Heights, radial gullies, colours and patterns of ash cover are interpreted. No active eruption is implied.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3800,
+      -2537,
+      -4040
+    ],
+    "max": [
+      3800,
+      54.999977111816406,
+      4040
+    ]
+  },
+  "size": [
+    7600,
+    2591.9999771118164,
+    8080
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 3,
+    "bytes": 7682424,
+    "sha256": "sha256:9fb5489948ea10fdbd4ecf1c9f191a78bb04778937b985c22df9c2488d4be93a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4856.809731223685,
+        3283.7999885559084,
+        7921.657858976926
+      ],
+      "lookAt": [
+        0,
+        -1241.0000114440918,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1000.2509680679009,
+        778.9999885559082,
+        9969.145732753595
+      ],
+      "lookAt": [
+        0,
+        -1241.0000114440918,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1680.9087921957616,
+        10232.599988555907,
+        1632.5231613422777
+      ],
+      "lookAt": [
+        0,
+        -1241.0000114440918,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2537,
+    "scale": 38,
+    "focus": {
+      "center": [
+        0,
+        -1241.0000114440918,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

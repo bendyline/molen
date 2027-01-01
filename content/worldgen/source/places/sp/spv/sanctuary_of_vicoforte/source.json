@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sanctuary_of_vicoforte",
+  "kind": "static-structure",
+  "title": "Sanctuary of Vicoforte",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sanctuary_of_vicoforte",
+        "output": "assets/places/sp/spv/sanctuary_of_vicoforte/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81114f8222895d32e2d382f5fd4d89d841f4c7373b0def39d098ea8f55baddd5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sanctuary_of_vicoforte",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

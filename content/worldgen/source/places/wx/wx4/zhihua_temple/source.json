@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zhihua_temple",
+  "kind": "static-structure",
+  "title": "Zhihua Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zhihua_temple",
+        "output": "assets/places/wx/wx4/zhihua_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f2c9ef601ca5bc339921cc8c15df061221ba44b6a306df40b44407136f7631b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zhihua_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

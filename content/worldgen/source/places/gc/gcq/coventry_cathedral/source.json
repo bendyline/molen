@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.coventry_cathedral",
+  "kind": "static-structure",
+  "title": "Coventry Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.coventry_cathedral",
+        "output": "assets/places/gc/gcq/coventry_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02416a496a49f77d2e8502a63828390f802f2d8ddb99efecea2fffa22f437bce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "coventry_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

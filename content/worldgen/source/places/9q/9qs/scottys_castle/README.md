@@ -1,0 +1,7 @@
+# Scotty's Castle
+
+Scotty’s Castle (Death Valley Ranch), 1920s: the main house and the annex, two parallel blocks of tan stucco with red tile roofs round a narrow patio, joined by an arched passage; a front gable with round vents, a square belvedere tower at the west end and the eight-sided stair tower with a band of patterned tile, small tiled buttress roofs, a dark metal lantern and the weathervane with a prospector and his mule. The open photographs show only that tower and details; outline is mapped, the rest of the fronts, the storeys and all heights are inferred from the type and general knowledge. Chimes tower, cookhouse and stables are separate buildings.
+
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
+
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qs/scottys_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=scottys_castle`.

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_lower_lighthouse",
+  "kind": "static-structure",
+  "title": "Old Lower Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_lower_lighthouse",
+        "output": "assets/places/gb/gby/old_lower_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e9fddc9abf940d91b1a1560083df0cc9b9b7553b35aca0abc823a4f137f5acd1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_lower_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

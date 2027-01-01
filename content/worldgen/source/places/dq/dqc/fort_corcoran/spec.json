@@ -1,0 +1,264 @@
+{
+  "id": "fort_corcoran",
+  "title": "Fort Corcoran",
+  "assetId": "molen.worldgen.structure.fort_corcoran",
+  "quallaRank": 4286,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.0747,
+    "latitude": 38.897
+  },
+  "visualBrief": "Fort Corcoran. Historical ditch enclosure and one gabled timber range after Civil War photographs.",
+  "referencePages": [
+    "https://qualla.com/a/fort-corcoran-wp",
+    "https://commons.wikimedia.org/wiki/File:Arlington,_Va._Band_of_107th_U.S._Colored_Infantry_at_Fort_Corcoran_LOC_cwpb.04279.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arlington,_Va._Soldiers_with_24-pdr._siege_gun_on_wooden_barbette_carriage_at_Fort_Corcoran_LOC_cwpb.01492.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4684/6267.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dq/dqc/fort_corcoran/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted.",
+    "Earthworks lost beneath modern Arlington. Historical reconstruction excluded from the current world."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -37.5,
+      -0.6809999942779541,
+      -31.5
+    ],
+    "max": [
+      37.5,
+      6.403398036956787,
+      31.5
+    ]
+  },
+  "size": [
+    75,
+    7.084398031234741,
+    63
+  ],
+  "mesh": {
+    "triangles": 47804,
+    "vertices": 95608,
+    "materials": 4,
+    "bytes": 4018400,
+    "sha256": "sha256:8f7a6f5300aa36395f72c3f03002f4d87568e1d90440ba10f06b6d250be5d6eb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        45.08177349526935,
+        44.861199021339424,
+        73.53024002763236
+      ],
+      "lookAt": [
+        0,
+        2.8611990213394165,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        9.28450774815502,
+        21.611199021339417,
+        92.5353873708564
+      ],
+      "lookAt": [
+        0,
+        2.8611990213394165,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        15.60249497706462,
+        109.36119902133942,
+        15.153370928300845
+      ],
+      "lookAt": [
+        0,
+        2.8611990213394165,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6809999942779541,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.8611990213394165,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "status": "historical-proposal"
+  },
+  "appearance": {
+    "kind": "historical",
+    "currentWorldEligible": false,
+    "representedDate": "1864-10-01",
+    "validFrom": "1864-09-01",
+    "validUntil": "1864-11-30"
+  }
+}

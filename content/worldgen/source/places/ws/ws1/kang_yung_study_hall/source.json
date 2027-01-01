@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kang_yung_study_hall",
+  "kind": "static-structure",
+  "title": "Kang Yung Study Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kang_yung_study_hall",
+        "output": "assets/places/ws/ws1/kang_yung_study_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:404c7bd53669efa99624b7dd2feb44699ba74b8d13656ebac2d15093c10154fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kang_yung_study_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

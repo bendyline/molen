@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anahuacalli_museum",
+  "kind": "static-structure",
+  "title": "Anahuacalli Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anahuacalli_museum",
+        "output": "assets/places/9g/9g3/anahuacalli_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ecb9173e2c92ccc89263857c6bc3784f84d7315c33339572c6c333be62f95116"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anahuacalli_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

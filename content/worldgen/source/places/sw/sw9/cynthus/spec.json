@@ -1,0 +1,202 @@
+{
+  "id": "cynthus",
+  "title": "Mount Cynthus",
+  "assetId": "molen.worldgen.structure.cynthus",
+  "quallaRank": 1146,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 25.272,
+    "latitude": 37.395
+  },
+  "visualBrief": "Granite eminence of Delos above the Aegean with dusty, sparsely covered shoulders.",
+  "referencePages": [
+    "https://qualla.com/a/cynthus-wp",
+    "https://qualla.com/cynthus/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18683/12708.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18684/12708.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18683/12709.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18684/12709.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9342/6354.png",
+    "https://commons.wikimedia.org/wiki/File:Mount_Cynthus,_Delos.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.11,
+    "module": "content/worldgen/source/places/sw/sw9/cynthus/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -565,
+      -3,
+      -545
+    ],
+    "max": [
+      565,
+      102.44796752929688,
+      545
+    ]
+  },
+  "size": [
+    1130,
+    105.44796752929688,
+    1090
+  ],
+  "mesh": {
+    "triangles": 60066,
+    "vertices": 180198,
+    "materials": 2,
+    "bytes": 7209860,
+    "sha256": "sha256:ed683476b82debcd040d16df46f3ce13833fcf0fd7b317c899e7dbe07f80201d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1134.6363068700175,
+        625.9446228027343,
+        -633.4829919835
+      ],
+      "lookAt": [
+        0,
+        49.644622802734375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1398.7450616979386,
+        332.1446228027344,
+        -82.90773411226468
+      ],
+      "lookAt": [
+        0,
+        49.644622802734375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        237.70846377287677,
+        1654.2446228027343,
+        -225.57033548483042
+      ],
+      "lookAt": [
+        0,
+        49.644622802734375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -13.56,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        49.644622802734375,
+        0
+      ]
+    },
+    "cameraYaw": 1.6300000000000001
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

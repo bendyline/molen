@@ -1,0 +1,203 @@
+{
+  "id": "inwood_hill_park",
+  "title": "Inwood Hill Park",
+  "assetId": "molen.worldgen.structure.inwood_hill_park",
+  "quallaRank": 1491,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.925,
+    "latitude": 40.8725
+  },
+  "visualBrief": "Inwood Hill Park. Wooded ridge above Manhattan’s western waterfront and an inlet at the north end of the island.",
+  "referencePages": [
+    "https://qualla.com/a/inwood-hill-park-wp",
+    "https://www.openstreetmap.org/#map=15/40.8725/-73.925",
+    "https://qualla.com/inwood-hill-park/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9654/12300.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9655/12300.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9654/12301.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9655/12301.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4827/6150.png",
+    "https://commons.wikimedia.org/wiki/File:Inwoodhillpark.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.4,
+    "module": "content/worldgen/source/places/dr/dr7/inwood_hill_park/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.72
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.28
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shore and inland relief sampled on one lattice. Heights along the waterline, shoal colours and erosion between controls are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -477.5,
+      -3,
+      -385
+    ],
+    "max": [
+      477.5,
+      72.464111328125,
+      385
+    ]
+  },
+  "size": [
+    955,
+    75.464111328125,
+    770
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:0d69f063f7bdbbfc4b451b81bd9d7df58015d5ee4d8571777d0d6233687b4f7d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1042.7725765250802,
+        502.6820556640625,
+        -344.6424468158924
+      ],
+      "lookAt": [
+        0,
+        34.7320556640625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -850.8060079524593,
+        273.4820556640625,
+        -823.6860911973686
+      ],
+      "lookAt": [
+        0,
+        34.7320556640625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -276.28708730634514,
+        1390.8320556640624,
+        -19.150662854742457
+      ],
+      "lookAt": [
+        0,
+        34.7320556640625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        34.7320556640625,
+        0
+      ]
+    },
+    "cameraYaw": -2.34
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

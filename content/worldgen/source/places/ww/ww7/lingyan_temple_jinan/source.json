@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lingyan_temple_jinan",
+  "kind": "static-structure",
+  "title": "Lingyan Temple (Jinan)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lingyan_temple_jinan",
+        "output": "assets/places/ww/ww7/lingyan_temple_jinan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f6ed8bb24bd46752f565fcb82b8458abd8142f0a4013f46e63edf250f82f7e94"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lingyan_temple_jinan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

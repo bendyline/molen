@@ -1,0 +1,170 @@
+{
+  "id": "north_fork_mountain",
+  "title": "North Fork Mountain",
+  "assetId": "molen.worldgen.structure.north_fork_mountain",
+  "quallaRank": 1923,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.4378,
+    "latitude": 38.6675
+  },
+  "visualBrief": "North Fork Mountain quartzite ridge above a succession of wooded hollows.",
+  "referencePages": [
+    "https://qualla.com/a/north-fork-mountain-wp",
+    "https://qualla.com/north-fork-mountain/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1143/1569.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1144/1569.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1143/1570.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1144/1570.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4576/6281.png",
+    "https://commons.wikimedia.org/wiki/File:North_Fork_Mountain_-_Looking_South_from_Nelson_Sods.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.7,
+    "module": "content/worldgen/source/places/dn/dnz/north_fork_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4590,
+      -759,
+      -4490
+    ],
+    "max": [
+      4590,
+      0.7950606346130371,
+      4490
+    ]
+  },
+  "size": [
+    9180,
+    759.795060634613,
+    8980
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:dfb62e78127e86ee27a90fb3f5b462a6aa527f1b75cd2b54ecd68700f4440dbc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -10344.889404185169,
+        2558.4975303173064,
+        2105.5907045713766
+      ],
+      "lookAt": [
+        0,
+        -379.1024696826935,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -11031.563035872012,
+        1915.8975303173065,
+        -2807.4649108372314
+      ],
+      "lookAt": [
+        0,
+        -379.1024696826935,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -2396.2473971622917,
+        12656.497530317305,
+        1159.873808477863
+      ],
+      "lookAt": [
+        0,
+        -379.1024696826935,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -759,
+    "scale": 64,
+    "focus": {
+      "center": [
+        0,
+        -379.1024696826935,
+        0
+      ]
+    },
+    "cameraYaw": -1.82
+  }
+}

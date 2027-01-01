@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_naxos",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Naxos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_naxos",
+        "output": "assets/places/sw/swd/archaeological_museum_of_naxos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45ff54155ca987c62b2b1a82bf85c115bad751b54d3dd45e6adb2be9a4f35901"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_naxos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

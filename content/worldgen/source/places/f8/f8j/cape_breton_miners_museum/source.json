@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_breton_miners_museum",
+  "kind": "static-structure",
+  "title": "Cape Breton Miners Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_breton_miners_museum",
+        "output": "assets/places/f8/f8j/cape_breton_miners_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb75a759c60952f139c15afb6b24566cc082c0d8d27d729b4a998adebdcc5788"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_breton_miners_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

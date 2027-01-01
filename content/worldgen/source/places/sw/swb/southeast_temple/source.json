@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.southeast_temple",
+  "kind": "static-structure",
+  "title": "Southeast Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.southeast_temple",
+        "output": "assets/places/sw/swb/southeast_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba243760800d0a5ad65823c0cddb1fcaa0adfd880f1989bdafdd48eddb97412d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "southeast_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

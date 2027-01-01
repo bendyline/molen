@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isova",
+  "kind": "static-structure",
+  "title": "Isova",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isova",
+        "output": "assets/places/sq/sqx/isova/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea7f3e7ad55bfd0a6e07a94da5c72d518b7020b5f3aeca560864e4e48e840e8e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isova",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

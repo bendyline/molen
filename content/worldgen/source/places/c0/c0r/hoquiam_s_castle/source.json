@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hoquiam_s_castle",
+  "kind": "static-structure",
+  "title": "Hoquiam's Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hoquiam_s_castle",
+        "output": "assets/places/c0/c0r/hoquiam_s_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bdc791ceb3d15c0186792ddb07d83090a06b7c1df26610d644f1304df7ab1141"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hoquiam_s_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

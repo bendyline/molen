@@ -1,0 +1,148 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.flemish_parliament",
+  "status": "completed",
+  "reviewedOn": "2026-12-27",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:f439ad9790cba03f16355487538ff4c5f72ce94a415d40804476ec4158961187",
+  "sourceHash": "sha256:9e9cc370d21dddab2ca9e0bf007969a5c4b73dad05d9ec8131425f8ac19cb35e",
+  "runtimeHash": "sha256:35b2b28a33902bd44435d83001044f05fad764b3cdb2bb4d2d6683a69a336d3b",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:fb172a159252522c3112532d12d479b310031e1bfdfde6fd60054b3582291e0e",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/overview.png",
+      "shots/profile.png",
+      "shots/above.png"
+    ],
+    "notes": "Tapered plan above grid facade."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:94655c1e7711954cc527637d4acd2d096f694ed523c714baad7bf4769056f522",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/overview.png",
+      "shots/shared/profile.png",
+      "shots/shared/above.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "Tapered plan above grid facade."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:975d49bb272bd0edf7b11554db56b0e5ab542f2e7f7ad2212c8320dc98c808e0",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/overview.png",
+      "medium-fi/profile.png",
+      "medium-fi/above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Tapered plan above grid facade."
+  },
+  "captureReportHash": "sha256:fb172a159252522c3112532d12d479b310031e1bfdfde6fd60054b3582291e0e",
+  "geographicReview": {
+    "status": "passed",
+    "inputHash": "sha256:74a4378cacd265663f5cd545d2361bd03bd625a744420bb0acdc46d46b9c20c1",
+    "sourceHash": "sha256:892f452b85849ad606e5b32cb2ecb93119f6cb10ed4d460c01fb80820859cf78",
+    "runtimeHash": "sha256:12354278343aff7fecd12f368808e14eef90e5de8039fc09b887828aeef82293",
+    "placementHash": "sha256:2259cb02f8c9b67571bce1f756fb3d26b9eb8d31846efc3b54f96d86d18f91b5",
+    "placementId": "flemish-parliament",
+    "reviewedOn": "2026-12-28",
+    "reviewedBy": "Codex",
+    "approximateGeographicPreview": true,
+    "groundContactVerified": false,
+    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/225779389 and https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=4.363581,50.8449424,4.3719468,50.8502245. Flemish Parliament — Fit this mapped building only, using the full OpenStreetMap perimeter in the original local frame. Preserve surrounding structures and open ground. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. Tight urban blocks and crossing streets surround this site. Retain the skewed block and the smaller changes of direction at the corners of the mapped wall. The streamed terrain, vegetation and neighbors were not inspected."
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "scope": "Flemish Parliament — 4-level study with cornice, arch.",
+    "notes": "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 15 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites. Tapered plan above grid facade."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:6ef339f9b9e7cbf115f68e037b703e43912f9c85405f646635aa1f66c91e9adb",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:5132e814b1f49d5145b40cb94b367ddcff1194c4e75ba93f27fef15ceb6d1d3f",
+        "bytes": 79084,
+        "gzipBytes": 19355,
+        "triangles": 996,
+        "cpuBytes": 75240,
+        "gpuBytes": 75240,
+        "errorMeters": 1,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:3802dbd47635301f97e707ea43f3ad25180a2e4975400ef5185b9edc4786067f",
+        "bytes": 312520,
+        "gzipBytes": 60676,
+        "triangles": 3996,
+        "cpuBytes": 308664,
+        "gpuBytes": 308664,
+        "errorMeters": 0.25,
+        "drawCalls": 3
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:8c702e7bb6df28ca25e665965c2b8fcb8aca8f41dcddc3299141c3104767fce5",
+        "bytes": 1248536,
+        "gzipBytes": 218434,
+        "triangles": 15996,
+        "cpuBytes": 1244664,
+        "gpuBytes": 1244664,
+        "errorMeters": 0.06,
+        "drawCalls": 3
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:17b12a3c3eba8ab8dc046ecbe7ba820eecb41057449378332cbd0a7d0a276ada",
+        "bytes": 5375228,
+        "gzipBytes": 855228,
+        "triangles": 63996,
+        "cpuBytes": 5371344,
+        "gpuBytes": 5371344,
+        "errorMeters": 0,
+        "drawCalls": 3
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Inspected 8 portable, 8 shared geographic and 20 synthetic context frames on contact sheets, including all four detail transitions. Checked captured files against the reports and the installed GLBs."
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 15 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ]
+}

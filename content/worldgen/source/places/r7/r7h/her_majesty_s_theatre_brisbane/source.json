@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.her_majesty_s_theatre_brisbane",
+  "kind": "static-structure",
+  "title": "Her Majesty's Theatre, Brisbane",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.her_majesty_s_theatre_brisbane",
+        "output": "assets/places/r7/r7h/her_majesty_s_theatre_brisbane/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1106e3a23bea9e24fb43e6cab211ef618fb4f74a872ee38d236d8234fb84e05"
+      }
+    ],
+    "generators": [
+      {
+        "id": "her_majesty_s_theatre_brisbane",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

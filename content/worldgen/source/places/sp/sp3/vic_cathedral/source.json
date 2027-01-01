@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vic_cathedral",
+  "kind": "static-structure",
+  "title": "Vic Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vic_cathedral",
+        "output": "assets/places/sp/sp3/vic_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61fb3be3ea924db6b46d72123e4fd9b3994e805fbea2e2721f35127cdca84c80"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vic_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

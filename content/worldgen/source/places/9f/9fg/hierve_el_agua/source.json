@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hierve_el_agua",
+  "kind": "static-structure",
+  "title": "Hierve el Agua",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hierve_el_agua",
+        "output": "assets/places/9f/9fg/hierve_el_agua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e21b33aefbe53f3013d2c883172c95485165578a0cd221a3d00900e0b36083e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hierve_el_agua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

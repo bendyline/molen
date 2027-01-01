@@ -1,0 +1,171 @@
+{
+  "id": "aberglaslyn_pass",
+  "title": "Aberglaslyn Pass",
+  "assetId": "molen.worldgen.structure.aberglaslyn_pass",
+  "quallaRank": 3923,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.0944,
+    "latitude": 52.9978
+  },
+  "visualBrief": "Aberglaslyn Pass. The stream corridor passes through a steep, green-edged cleft. Deciduous woodland and dark rock banks enclose the waterway.",
+  "referencePages": [
+    "https://qualla.com/a/aberglaslyn-pass-wp",
+    "https://qualla.com/aberglaslyn-pass/",
+    "https://commons.wikimedia.org/wiki/File:BwlchAberglaslyn01LB.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.1105947,52.9880533,-4.0782053,53.0075467",
+    "https://www.openstreetmap.org/#map=14/52.997800/-4.094400",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4002/2668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4002/2669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4003/2668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4003/2669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8005/5337.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcm/aberglaslyn_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2170 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1085,
+      -65.87999725341797,
+      -1085
+    ],
+    "max": [
+      1085,
+      231.26666259765625,
+      1085
+    ]
+  },
+  "size": [
+    2170,
+    297.1466598510742,
+    2170
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:79e7a49f7f6f60ccdc1fcae5ef146ea91c1d556ab66818c4111f2d122cec916b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -808.649377359394,
+        1558.2933326721193,
+        2360.8486682750895
+      ],
+      "lookAt": [
+        0,
+        82.69333267211914,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1892.3842611844636,
+        625.1933326721191,
+        1912.9261480834357
+      ],
+      "lookAt": [
+        0,
+        82.69333267211914,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -50.290316914800385,
+        3164.093332672119,
+        627.2873137762383
+      ],
+      "lookAt": [
+        0,
+        82.69333267211914,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -65.87999725341797,
+    "scale": 15,
+    "focus": {
+      "center": [
+        0,
+        82.69333267211914,
+        0
+      ]
+    },
+    "cameraYaw": -0.78
+  }
+}

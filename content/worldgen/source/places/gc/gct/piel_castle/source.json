@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.piel_castle",
+  "kind": "static-structure",
+  "title": "Piel Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.piel_castle",
+        "output": "assets/places/gc/gct/piel_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1da7ad7babeed540ba7996421aa1022c14ccfcc107f573e2bbfac9d6a6d0b166"
+      }
+    ],
+    "generators": [
+      {
+        "id": "piel_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

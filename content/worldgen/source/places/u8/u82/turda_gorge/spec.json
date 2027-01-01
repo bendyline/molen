@@ -1,0 +1,170 @@
+{
+  "id": "turda_gorge",
+  "title": "Turda Gorge",
+  "assetId": "molen.worldgen.structure.turda_gorge",
+  "quallaRank": 2731,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.67916667,
+    "latitude": 46.56388889
+  },
+  "visualBrief": "Turda Gorge. The gorge cuts through a darker wedge bordered by fields on the east and west. Two pale near-vertical limestone faces rise from a densely wooded green cleft.",
+  "referencePages": [
+    "https://qualla.com/a/turda-gorge-wp",
+    "https://qualla.com/turda-gorge/",
+    "https://commons.wikimedia.org/wiki/File:Looking_east_through_the_Turda_gorge,_Romania,_2017.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=23.6612015,46.5515371,23.6971318,46.5762407",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4634/2895.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4634/2896.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4635/2895.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4635/2896.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9269/5791.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u8/u82/turda_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.37
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2750 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1375,
+      -148.5,
+      -1375
+    ],
+    "max": [
+      1375,
+      245.27630615234375,
+      1375
+    ]
+  },
+  "size": [
+    2750,
+    393.77630615234375,
+    2750
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589324,
+    "sha256": "sha256:b7daae1f3f1ac0ebdeaa44bc07016317473e0f29dfb6eb66d9034c7d678e7bd2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        934.5826535664862,
+        1918.388153076172,
+        3021.2516468597287
+      ],
+      "lookAt": [
+        0,
+        48.388153076171875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -509.5840317349734,
+        735.8881530761719,
+        3371.7093757619045
+      ],
+      "lookAt": [
+        0,
+        48.388153076171875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        416.8430650722007,
+        3953.388153076172,
+        679.8883063424557
+      ],
+      "lookAt": [
+        0,
+        48.388153076171875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -148.5,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        48.388153076171875,
+        0
+      ]
+    },
+    "cameraYaw": -0.15000000000000002
+  }
+}

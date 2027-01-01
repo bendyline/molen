@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.patras_castle",
+  "kind": "static-structure",
+  "title": "Patras Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.patras_castle",
+        "output": "assets/places/sq/sqz/patras_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c441475e28f6ff662617f8fb2556d0f8bb09c7defe71acd74d50d00ad69db56"
+      }
+    ],
+    "generators": [
+      {
+        "id": "patras_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

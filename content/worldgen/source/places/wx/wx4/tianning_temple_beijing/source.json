@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tianning_temple_beijing",
+  "kind": "static-structure",
+  "title": "Tianning Temple (Beijing)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tianning_temple_beijing",
+        "output": "assets/places/wx/wx4/tianning_temple_beijing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:49b4b65072a4328d31e9b1259b42bbaa9a126925be13be0c4741ec77f749aa9e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tianning_temple_beijing",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

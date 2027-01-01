@@ -1,0 +1,169 @@
+{
+  "id": "mount_ena",
+  "title": "Mount Ena",
+  "assetId": "molen.worldgen.structure.mount_ena",
+  "quallaRank": 2370,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 137.59694444444446,
+    "latitude": 35.44305555555555
+  },
+  "visualBrief": "Mount Ena ridge and wooded high country above the Kiso valleys.",
+  "referencePages": [
+    "https://qualla.com/a/mount-ena-wp",
+    "https://qualla.com/mount-ena/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3613/1615.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3613/1616.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14454/6464.png",
+    "https://commons.wikimedia.org/wiki/File:Mount_Fujimidai_from_Mount_Ena_2010-12-12.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.3,
+    "module": "content/worldgen/source/places/xn/xn3/mount_ena/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.59
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A weighted local interpolation reduces stepping between quantized elevation controls while retaining the original outer boundaries. Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2191 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3170,
+      -1336,
+      -3365
+    ],
+    "max": [
+      3170,
+      9.999580383300781,
+      3365
+    ]
+  },
+  "size": [
+    6340,
+    1345.9995803833008,
+    6730
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:76f36fe93496673411624b44a9485f4057d900dc99bb6588813245df4d470a72"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -5218.651292046028,
+        1692.4997901916504,
+        5715.377410287645
+      ],
+      "lookAt": [
+        0,
+        -663.0002098083496,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -7747.424705487745,
+        1019.4997901916504,
+        3101.5759659886
+      ],
+      "lookAt": [
+        0,
+        -663.0002098083496,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -918.520545943649,
+        8893.59979019165,
+        1722.049040149374
+      ],
+      "lookAt": [
+        0,
+        -663.0002098083496,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1336,
+    "scale": 47,
+    "focus": {
+      "center": [
+        0,
+        -663.0002098083496,
+        0
+      ]
+    },
+    "cameraYaw": -1.19
+  }
+}

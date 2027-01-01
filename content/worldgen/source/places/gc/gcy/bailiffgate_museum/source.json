@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bailiffgate_museum",
+  "kind": "static-structure",
+  "title": "Bailiffgate Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bailiffgate_museum",
+        "output": "assets/places/gc/gcy/bailiffgate_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3573326b730c69c487039d758ab49fbae80b24962d18a01ce38a78f1c7edf0a9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bailiffgate_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rancho_mirage_library_and_observatory",
+  "kind": "static-structure",
+  "title": "Rancho Mirage Library and Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rancho_mirage_library_and_observatory",
+        "output": "assets/places/9m/9mv/rancho_mirage_library_and_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f78246cf728715fca7e932dd4db75eae648f29f8b70537ed07a3b1aaacf3eaba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rancho_mirage_library_and_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png",
+      "capture-report.json"
+    ]
+  }
+}

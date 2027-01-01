@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_baker_theatre",
+  "kind": "static-structure",
+  "title": "Mount Baker Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_baker_theatre",
+        "output": "assets/places/c2/c28/mount_baker_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37747d484056ab39a68986e9cd0bd569a55eabdeb40e216ee35e9ada79800045"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_baker_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

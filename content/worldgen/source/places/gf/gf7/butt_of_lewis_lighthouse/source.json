@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.butt_of_lewis_lighthouse",
+  "kind": "static-structure",
+  "title": "Butt of Lewis Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.butt_of_lewis_lighthouse",
+        "output": "assets/places/gf/gf7/butt_of_lewis_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9041d419a7100ca76029d926d76221b8c1e87fa058bf0d7cefb1a36eadf05535"
+      }
+    ],
+    "generators": [
+      {
+        "id": "butt_of_lewis_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

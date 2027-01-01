@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santa_maria_volcano",
+  "kind": "static-structure",
+  "title": "Santa María Volcano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santa_maria_volcano",
+        "output": "assets/places/9f/9fw/santa_maria_volcano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9fb5489948ea10fdbd4ecf1c9f191a78bb04778937b985c22df9c2488d4be93a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santa_maria_volcano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

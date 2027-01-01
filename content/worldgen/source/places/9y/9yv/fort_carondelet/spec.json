@@ -1,0 +1,263 @@
+{
+  "id": "fort_carondelet",
+  "title": "Fort Carondelet",
+  "assetId": "molen.worldgen.structure.fort_carondelet",
+  "quallaRank": 4582,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -94.2111969,
+    "latitude": 38.0370052
+  },
+  "visualBrief": "Fort Carondelet. River bluff covered in woods. Historical timber post, enclosure and trading lodge conjectural.",
+  "referencePages": [
+    "https://qualla.com/a/fort-carondelet-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-94.2154169,38.0336814,-94.2069769,38.040329",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3904/6317.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1.44,
+    "module": "content/worldgen/source/places/9y/9yv/fort_carondelet/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.68
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted.",
+    "Abandoned timber trading enclosure. Location approximate, no visible remains. Historical reconstruction excluded from the current world."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.200000762939453,
+      -0.9710000157356262,
+      -13.199999809265137
+    ],
+    "max": [
+      16.200000762939453,
+      6.396304130554199,
+      14.741000175476074
+    ]
+  },
+  "size": [
+    32.400001525878906,
+    7.367304146289825,
+    27.94099998474121
+  ],
+  "mesh": {
+    "triangles": 31445,
+    "vertices": 61523,
+    "materials": 4,
+    "bytes": 2595088,
+    "sha256": "sha256:036537a331a2e518fade890456b91d5494d3863a274e9e978048f78b59935d20"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        19.47532706714739,
+        20.856652911901477,
+        32.53556537101921
+      ],
+      "lookAt": [
+        0,
+        2.7126520574092865,
+        0.7705001831054688
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4.010907536096763,
+        10.812652438879013,
+        40.74578940995271
+      ],
+      "lookAt": [
+        0,
+        2.7126520574092865,
+        0.7705001831054688
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        6.740278147525489,
+        48.72065422415733,
+        7.316756732427555
+      ],
+      "lookAt": [
+        0,
+        2.7126520574092865,
+        0.7705001831054688
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9710000157356262,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.7126520574092865,
+        0.7705001831054688
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "status": "historical-proposal"
+  },
+  "appearance": {
+    "kind": "historical",
+    "currentWorldEligible": false,
+    "representedDate": "1797-10-01",
+    "validFrom": "1797-09-01",
+    "validUntil": "1797-11-30"
+  }
+}

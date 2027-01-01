@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.disney_s_wilderness_lodge",
+  "kind": "static-structure",
+  "title": "Disney's Wilderness Lodge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.disney_s_wilderness_lodge",
+        "output": "assets/places/dj/djj/disney_s_wilderness_lodge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:954d430d8852c6ed83dc3c59221778762a53075dafd78950f28607ab708cdaae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "disney_s_wilderness_lodge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

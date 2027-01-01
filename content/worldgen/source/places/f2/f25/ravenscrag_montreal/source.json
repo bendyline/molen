@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ravenscrag_montreal",
+  "kind": "static-structure",
+  "title": "Ravenscrag, Montreal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ravenscrag_montreal",
+        "output": "assets/places/f2/f25/ravenscrag_montreal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e224df7b6346bfbd7db65d7232b65f596dbfbdc757a09b4d68c474eaee03d0f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ravenscrag_montreal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

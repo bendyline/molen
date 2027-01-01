@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.haseki_sultan_complex",
+  "kind": "static-structure",
+  "title": "Haseki Sultan Complex",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.haseki_sultan_complex",
+        "output": "assets/places/sx/sxk/haseki_sultan_complex/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d0e7bdc91c712476d2c111519ba9ba1ce0bb4423dce36e6ede5be5b2e0fa8c8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "haseki_sultan_complex",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

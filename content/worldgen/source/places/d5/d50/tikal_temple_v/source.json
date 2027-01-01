@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tikal_temple_v",
+  "kind": "static-structure",
+  "title": "Tikal Temple V",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tikal_temple_v",
+        "output": "assets/places/d5/d50/tikal_temple_v/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8ec9703d68dc098b80c344516bca84d1f033679359cbe2f22ab1a1c8484f62c8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tikal_temple_v",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

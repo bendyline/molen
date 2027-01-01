@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_cod_canal_shortcut",
+  "kind": "static-structure",
+  "title": "The Cape Cod Canal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_cod_canal_shortcut",
+        "output": "assets/places/dr/drm/cape_cod_canal_shortcut/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c730369409d43d88b4b4e0455593ecdcdd787a635c640d0e41681eb538ff256d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_cod_canal_shortcut",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

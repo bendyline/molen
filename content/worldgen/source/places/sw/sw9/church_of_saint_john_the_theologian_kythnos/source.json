@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_saint_john_the_theologian_kythnos",
+  "kind": "static-structure",
+  "title": "Church of Saint John the Theologian, Kythnos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_saint_john_the_theologian_kythnos",
+        "output": "assets/places/sw/sw9/church_of_saint_john_the_theologian_kythnos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:418b7303a7646af6df34b4c3bc23ea0004e61bf8ea23f0f85fbbf365d9841b18"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_saint_john_the_theologian_kythnos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

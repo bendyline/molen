@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.llao_llao_hotel",
+  "kind": "static-structure",
+  "title": "Llao Llao Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.llao_llao_hotel",
+        "output": "assets/places/62/62t/llao_llao_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:790cca6a3603d40785e8dd7512d041d298d6885d8215804a3cac037134ce2c29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "llao_llao_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

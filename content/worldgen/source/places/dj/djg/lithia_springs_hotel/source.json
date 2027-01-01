@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lithia_springs_hotel",
+  "kind": "static-structure",
+  "title": "Lithia Springs Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lithia_springs_hotel",
+        "output": "assets/places/dj/djg/lithia_springs_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b686cc98897e9dc415c22beeaaeeffbf029955a380de227f0a522d4890984cc8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lithia_springs_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

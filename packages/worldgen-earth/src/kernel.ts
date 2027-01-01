@@ -276,6 +276,20 @@ export {
   validateSignage,
 } from './kernel/signage-schema';
 export {
+  type PackedSiteGradeGrid,
+  packSiteGradeGrid,
+  packSiteGradeRegion,
+  readSiteGrade,
+  readSiteGradeIndex,
+  readSiteGradeRegion,
+  SITE_GRADE_GRID_LIMIT,
+  type SiteGrade,
+  type SiteGradeIndex,
+  type SiteGradeRegion,
+  type SiteGradeRegionDocument,
+  unpackSiteGradeGrid,
+} from './kernel/site-grades';
+export {
   type HistoricalStructureAppearance,
   isHistoricalStructureAppearance,
   isStructureViewingDate,

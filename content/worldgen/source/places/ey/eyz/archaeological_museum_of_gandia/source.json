@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_gandia",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Gandia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_gandia",
+        "output": "assets/places/ey/eyz/archaeological_museum_of_gandia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:faf02f9a050b35c5c6e262710c909b993436eb2154ea0af80acbc96d648754c3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_gandia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

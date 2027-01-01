@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.umbrella_rock",
+  "kind": "static-structure",
+  "title": "Umbrella Rock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.umbrella_rock",
+        "output": "assets/places/ec/ecp/umbrella_rock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76c8169986723a29a7b8190b5e09136ffdd592743024f5a6181d03b086df2dba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "umbrella_rock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

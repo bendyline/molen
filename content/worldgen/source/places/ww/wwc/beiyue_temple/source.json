@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beiyue_temple",
+  "kind": "static-structure",
+  "title": "Beiyue Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beiyue_temple",
+        "output": "assets/places/ww/wwc/beiyue_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:629f89467f70c2c6c52c82833379ecb1c85a91c2e02d7246ed29ee00a1b3dab6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beiyue_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

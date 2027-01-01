@@ -55,6 +55,7 @@ import {
   type PlateLibrary,
   type RegionAtlasDoc,
   type RegionalEnvironmentDocs,
+  readSiteGradeIndex,
   regionalCatalogSchema,
   type StructureCatalogDoc,
   type StructureDirectory,
@@ -79,7 +80,12 @@ import {
   readEarthRoadAlignments,
 } from './road-alignments';
 import type { EarthRoadSignContent } from './road-signs';
-import { type EarthSiteGrades, readEarthSiteGrades } from './site-grades';
+import { createEarthSiteGradeRegions } from './site-grade-regions';
+import {
+  type EarthSiteGradeRegions,
+  type EarthSiteGrades,
+  readEarthSiteGrades,
+} from './site-grades';
 import { readTypeLibrary } from './type-catalog';
 import { type EarthWaterFeatures, readEarthWaterFeatures } from './water-features';
 
@@ -216,7 +222,8 @@ export interface EarthContent {
   waterFeatures?: EarthWaterFeatures;
   /** Observed, geographically bounded ground cover missing from the native vector tiles. */
   landcoverPatches?: EarthLandcoverPatches;
-  siteGrades?: EarthSiteGrades;
+  /** Surveyed ground under landmarks: read by region as it is needed, or a small pack's list. */
+  siteGrades?: EarthSiteGrades | EarthSiteGradeRegions;
   /** Low, flat towns whose elevation data measured their roofs, and the level of their canals. */
   levelGround?: EarthLevelGround;
   /** Source-checked corrections to selected mapped approaches and their landmark origins. */
@@ -815,11 +822,23 @@ export async function loadEarthContent(
     earthPack && landcoverPath
       ? earthPack.readJson(landcoverPath).then(readEarthLandcoverPatches)
       : Promise.resolve(undefined);
+  // By region, or one list of them all: a role of its own, which an older engine skips.
+  const gradeIndexPath = earthPack?.manifest.provides['site-grade-regions']?.[0];
   const gradePath = earthPack?.manifest.provides['site-grades']?.[0];
-  const siteGradesRead =
-    earthPack && gradePath
-      ? earthPack.readJson(gradePath).then(readEarthSiteGrades)
-      : Promise.resolve(undefined);
+  const siteGradesRead: Promise<EarthContent['siteGrades']> =
+    earthPack && gradeIndexPath
+      ? earthPack
+          .readJson(gradeIndexPath)
+          .then((index) =>
+            createEarthSiteGradeRegions(
+              readSiteGradeIndex(index),
+              (path) => earthPack.readJson(path),
+              { onWarning: warn },
+            ),
+          )
+      : earthPack && gradePath
+        ? earthPack.readJson(gradePath).then(readEarthSiteGrades)
+        : Promise.resolve(undefined);
   const levelPath = earthPack?.manifest.provides['level-ground']?.[0];
   const levelGroundRead =
     earthPack && levelPath

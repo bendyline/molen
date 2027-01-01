@@ -1,0 +1,225 @@
+{
+  "id": "kents_cavern",
+  "title": "Kents Cavern",
+  "assetId": "molen.worldgen.structure.kents_cavern",
+  "quallaRank": 3031,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.50264517,
+    "latitude": 50.46764084
+  },
+  "visualBrief": "Kents Cavern has a single-storey glazed reception wing, dark blue fascias and white metal window framing.",
+  "referencePages": [
+    "https://qualla.com/a/kents-cavern-wp",
+    "https://qualla.com/kents-cavern/",
+    "https://commons.wikimedia.org/wiki/File:Entrance_to_Kents_Cavern_-_geograph.org.uk_-_6309390.jpg",
+    "https://www.openstreetmap.org/way/132794133",
+    "https://commons.wikimedia.org/wiki/File:Kents_Cavern_entrance_and_Car_Park_-_geograph.org.uk_-_1873300.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8032/5523.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1.59,
+    "module": "content/worldgen/source/places/gb/gbv/kents_cavern/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.68
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The articulated plan connects a two-storey house to the entrance hall and low cafe wing. Heights, trim and unseen elevations inferred from the visible exterior."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -26.329999923706055,
+      -0.07000000029802322,
+      -8.3149995803833
+    ],
+    "max": [
+      26.670000076293945,
+      9.9399995803833,
+      8.484999656677246
+    ]
+  },
+  "size": [
+    53,
+    10.009999580681324,
+    16.799999237060547
+  ],
+  "mesh": {
+    "triangles": 6672,
+    "vertices": 13346,
+    "materials": 3,
+    "bytes": 562964,
+    "sha256": "sha256:65d4ba4771ee3ec2695b77b5416947c99d3452b94b85465237053a771c4ba0fb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -25.23827533176645,
+        27.724999790042638,
+        55.486462480831214
+      ],
+      "lookAt": [
+        0.1700000762939453,
+        4.934999790042639,
+        0.08500003814697266
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -50.48295904494632,
+        18.18499979004264,
+        41.95857323487766
+      ],
+      "lookAt": [
+        0.1700000762939453,
+        4.934999790042639,
+        0.08500003814697266
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -2.581684467260972,
+        80.19499979004263,
+        15.2066775963004
+      ],
+      "lookAt": [
+        0.1700000762939453,
+        4.934999790042639,
+        0.08500003814697266
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.07000000029802322,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.1700000762939453,
+        4.934999790042639,
+        0.08500003814697266
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

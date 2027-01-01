@@ -1,0 +1,170 @@
+{
+  "id": "cape_henry",
+  "title": "Cape Henry",
+  "assetId": "molen.worldgen.structure.cape_henry",
+  "quallaRank": 3427,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.0224598,
+    "latitude": 36.930639
+  },
+  "visualBrief": "Cape Henry. A pale beach arc borders a dark belt of trees and sparse inland blocks. A low wooded point curls around a long sandy beach with shallow water off the tip.",
+  "referencePages": [
+    "https://qualla.com/a/cape-henry-wp",
+    "https://qualla.com/cape-henry/",
+    "https://commons.wikimedia.org/wiki/File:CapeHenry.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-76.0307758,36.9239915,-76.0141438,36.9372865",
+    "https://www.openstreetmap.org/#map=15/36.930639/-76.022460",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4731/6380.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4731/6381.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4732/6380.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4732/6381.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.92,
+    "module": "content/worldgen/source/places/dq/dq9/cape_henry/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.63
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1480 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -740,
+      -8.4399995803833,
+      -740
+    ],
+    "max": [
+      740,
+      10.80761432647705,
+      740
+    ]
+  },
+  "size": [
+    1480,
+    19.24761390686035,
+    1480
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589328,
+    "sha256": "sha256:fad0e799578b01dd6fca8149ce19de02ec0e532544bdcc6a79bb1e57084744ce"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1072.3121322530085,
+        1007.583807373047,
+        -1321.7226225736647
+      ],
+      "lookAt": [
+        0,
+        1.183807373046875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1661.0222018144088,
+        371.1838073730469,
+        -780.3616373705289
+      ],
+      "lookAt": [
+        0,
+        1.183807373046875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        179.54206013799282,
+        2102.783807373047,
+        -389.8426460014416
+      ],
+      "lookAt": [
+        0,
+        1.183807373046875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -8.4399995803833,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        1.183807373046875,
+        0
+      ]
+    },
+    "cameraYaw": 2.01
+  }
+}

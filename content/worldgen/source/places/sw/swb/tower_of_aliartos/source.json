@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tower_of_aliartos",
+  "kind": "static-structure",
+  "title": "Tower of Aliartos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tower_of_aliartos",
+        "output": "assets/places/sw/swb/tower_of_aliartos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a94ebbb97c1f8eb4643b9d3fbc039932dcf6990f8e3ba82ac487065cd1b339c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tower_of_aliartos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

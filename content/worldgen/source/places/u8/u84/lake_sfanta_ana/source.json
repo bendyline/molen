@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lake_sfanta_ana",
+  "kind": "static-structure",
+  "title": "Lake Sfânta Ana",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lake_sfanta_ana",
+        "output": "assets/places/u8/u84/lake_sfanta_ana/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:455f3b666bb8211e44f50cdaa12661d5742e64056e0a52c949ce5029975bcb3f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lake_sfanta_ana",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

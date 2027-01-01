@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chongshan_temple_shanxi",
+  "kind": "static-structure",
+  "title": "Chongshan Temple (Shanxi)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chongshan_temple_shanxi",
+        "output": "assets/places/ww/ww8/chongshan_temple_shanxi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8443047d400bf4528327fda1a8007e9f977cd0c9a7e02395836b617a7f057d96"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chongshan_temple_shanxi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

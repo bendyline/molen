@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_palace_oslo",
+  "kind": "static-structure",
+  "title": "Royal Palace, Oslo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_palace_oslo",
+        "output": "assets/places/u4/u4x/royal_palace_oslo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ba4b336a87a30016eae769f5b91859098a13aba0fa07937d608cb20f2d838e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_palace_oslo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

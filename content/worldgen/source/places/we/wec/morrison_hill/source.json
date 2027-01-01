@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.morrison_hill",
+  "kind": "static-structure",
+  "title": "Morrison Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.morrison_hill",
+        "output": "assets/places/we/wec/morrison_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:866c868bc64dd301ce84948dabdd028c6e1835ba512651100991df7368437ce0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "morrison_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.burrard_bridge",
+  "kind": "static-structure",
+  "title": "Burrard Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.burrard_bridge",
+        "output": "assets/places/c2/c2b/burrard_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a64b13b7c6314daf51348330e3beb6e55dcf911db46efbf5f13e7b6da19e3f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "burrard_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

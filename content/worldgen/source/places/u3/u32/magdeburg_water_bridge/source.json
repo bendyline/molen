@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.magdeburg_water_bridge",
+  "kind": "static-structure",
+  "title": "Magdeburg Water Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.magdeburg_water_bridge",
+        "output": "assets/places/u3/u32/magdeburg_water_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ec4201ee4ca6e313fcf1909967ccb66f085af934177b6e2b704cbf7eca61e1b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "magdeburg_water_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

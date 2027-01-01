@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peerless_building",
+  "kind": "static-structure",
+  "title": "The Peerless Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peerless_building",
+        "output": "assets/places/9q/9qd/peerless_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e26a1e4de73585a9f80f0f39e592ea2f9c2d15fefec484232eb7ba3424039cc5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peerless_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

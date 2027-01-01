@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spreckels_theatre",
+  "kind": "static-structure",
+  "title": "Spreckels Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spreckels_theatre",
+        "output": "assets/places/9m/9mu/spreckels_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3ebd5f76a3bfc8bcd2c44a3871f441ffb3e3cbba9776939dda3ceab8220080cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spreckels_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

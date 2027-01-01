@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.flying_heritage_combat_armor_museum",
+  "kind": "static-structure",
+  "title": "Flying Heritage & Combat Armor Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.flying_heritage_combat_armor_museum",
+        "output": "assets/places/c2/c29/flying_heritage_combat_armor_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:30f7f47f1ad12649aef3992757d0c96af31cad676557019e3be7982cd1ae96ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "flying_heritage_combat_armor_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

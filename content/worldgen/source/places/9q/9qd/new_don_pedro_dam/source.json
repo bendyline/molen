@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_don_pedro_dam",
+  "kind": "static-structure",
+  "title": "New Don Pedro Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_don_pedro_dam",
+        "output": "assets/places/9q/9qd/new_don_pedro_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04c1b1988445382452a362395b19ddb7edb68041e7cc50b26bf50876c480fddb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_don_pedro_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,578 @@
+// Taft Museum of Art: A wooden villa of about 1820 in the Federal style at the east edge of downtown Cincinnati. A tall white portico stands before a two-storey middle block with oval windows, and low wings with green shutters extend on both sides; the museum added a brick building with a garden terrace behind it in 2004.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
+
+export const site = {
+  id: 'taft_museum_of_art',
+  title: 'Taft Museum of Art',
+  anchor: [-84.5025296,39.1022606],
+  heading: 0.667246,
+  description: 'A wooden villa of about 1820 in the Federal style at the east edge of downtown Cincinnati. A tall white portico stands before a two-storey middle block with oval windows, and low wings with green shutters extend on both sides; the museum added a brick building with a garden terrace behind it in 2004.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -54.2,
+    z: -27.3,
+    step: 6,
+    nx: 18,
+    h: [0.5,0.4,0.3,0,-0.3,-0.7,-1,-1.3,-1.7,-2.2,-2.7,-3.5,-4.4,-5.6,-6.9,-8,-9.2,-10.2,0.8,0.7,0.7,0.4,0.1,-0.2,-0.4,-0.6,-0.8,-1.3,-1.8,-2.3,-3.2,-4.4,-5.7,-7.1,-8.4,-9.4,0.9,1.1,0.9,0.7,0.5,0.2,0,-0.2,-0.2,-0.3,-0.8,-1.4,-2.3,-3.2,-4.5,-6.2,-7.6,-8.8,1,1.1,1.2,0.9,0.7,0.4,0.3,0.1,0,0.1,0.2,-0.9,-1.8,-2.5,-3.8,-5.5,-7,-8.4,1,1,1,1,0.6,0.3,0.2,0.2,0.2,0.2,-0.2,-0.6,-1.4,-2.7,-4.1,-5.2,-6.8,-8.4,0.6,0.7,0.7,0.4,0.2,-0.1,-0.3,-0.3,0,-0.2,-0.8,-1.3,-1.9,-3.2,-4.6,-5.9,-7.2,-8.7,0.1,0.3,0.1,-0.2,-0.5,-0.8,-0.9,-1,-1,-1.3,-1.6,-2.2,-3.3,-4.3,-5.4,-6.8,-8.1,-9.5,-0.4,-0.4,-0.6,-1,-1.3,-1.6,-1.8,-1.9,-2.2,-2.5,-2.8,-3.6,-4.6,-5.7,-6.6,-7.8,-9.1,-9.7,-0.9,-1.1,-1.3,-1.7,-2.1,-2.5,-2.8,-3,-3.3,-3.6,-4.1,-4.9,-6,-6.8,-7.7,-8.8,-9.6,-9.9,-1.6,-1.7,-2,-2.2,-2.7,-3.3,-3.7,-3.8,-4.1,-4.6,-5.2,-5.9,-6.8,-7.6,-8.6,-9.4,-9.7,-10,-2,-2.2,-2.4,-2.7,-3.1,-3.5,-4,-4.6,-4.8,-5.2,-5.9,-6.7,-7.3,-8.1,-9.1,-9.4,-9.7,-10]
+  }
+};
+
+const design = {
+  front: 3,
+  tone: {
+    wall: 'ebe1bd',
+    wall2: 'b39f86',
+    trim: 'f5f1e4',
+    roof: '7f8f8b',
+    base: 'cfbf92',
+    glass: '3a474d',
+    door: '27493f',
+    metal: '23282a'
+  },
+  mat: {
+    wall: 'wood_painted_lap',
+    wall2: 'brick',
+    trim: 'wood_painted_lap',
+    roof: 'metal_standing_seam',
+    base: 'stone_limestone'
+  },
+  masses: [
+    {
+      of: { rect: [-34.375,0.9000000000000004,18.75,16.8,0] },
+      h: 8.3,
+      floors: [1.9,6.4],
+      face: {
+        style: 'georgian',
+        bay: 3.3,
+        w: 1.2,
+        h: 0.42,
+        sillAt: 0.1,
+        lights: [3,4],
+        surround: 'flat',
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
+      faces: { "3": 'blank' },
+      base: { h: 1.9, out: 0.08 },
+      cornice: 'classical',
+      corniceScale: 0.7,
+      roof: { type: 'hip', pitch: 14, over: 0.15 }
+    },
+    {
+      of: { rect: [-32.4,-13.05,18.400000000000002,11.5,0] },
+      h: 5.1,
+      floors: [1.9,3.2],
+      face: {
+        style: 'georgian',
+        bay: 2.8,
+        n: 4,
+        w: 1.05,
+        h: 0.62,
+        sillAt: 0.2,
+        lights: [3,4],
+        surround: 'flat',
+        rows: { "0": { none: true } },
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
+      base: { h: 1.9, out: 0.08 },
+      cornice: 'simple',
+      roof: { type: 'hip', pitch: 17, over: 0.25 }
+    },
+    {
+      of: { rect: [-32.05,14.5,18.1,10.799999999999999,0] },
+      h: 5.1,
+      floors: [1.9,3.2],
+      face: {
+        style: 'georgian',
+        bay: 2.7,
+        n: 4,
+        w: 1.05,
+        h: 0.62,
+        sillAt: 0.2,
+        lights: [3,4],
+        surround: 'flat',
+        rows: { "0": { none: true } },
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
+      base: { h: 1.9, out: 0.08 },
+      cornice: 'simple',
+      roof: { type: 'hip', pitch: 17, over: 0.25 }
+    },
+    {
+      of: { rect: [-24.4,0.9000000000000004,2.400000000000002,17,0] },
+      h: 5.1,
+      floors: [1.9,3.2],
+      face: {
+        style: 'georgian',
+        bay: 3,
+        w: 1.2,
+        h: 0.62,
+        sillAt: 0.2,
+        lights: [3,4],
+        surround: 'flat',
+        rows: { "0": { none: true } },
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
+      base: { h: 1.9, out: 0.08 },
+      cornice: 'simple',
+      roof: { type: 'flat' }
+    },
+    {
+      of: {
+        ring: [[-23.5,-14.6],[-23.5,-10.4],[-18.4,-10.4],[-18.4,-9.3],[-9.9,-9.3],[-9.9,-7.3],[-0.6,-7.3],[-0.6,-9.2],[14.6,-9.2],[14.6,-14.7]]
+      },
+      h: 6.4,
+      floors: 1,
+      slot: 'wall2',
+      face: { style: 'modern', bay: 3.4, w: 2.2, h: 0.5, sillAt: 0.22, lights: [2,2] },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.5 }
+    },
+    {
+      of: { ring: [[3.1,-9.2],[3,22.7],[38.5,22.8],[38.5,-9.2]] },
+      h: 6,
+      floors: 2,
+      slot: 'wall2',
+      face: { style: 'modern', bay: 5, w: 3, h: 0.46, sillAt: 0.3, lights: [3,1] },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 1, color: 'b7b2a4' }
+    },
+    {
+      of: { ring: [[14.6,-22.9],[14.5,-9],[38.5,-9],[38.5,-18.1],[37.6,-18.1],[37.5,-22.8]] },
+      h: 12,
+      floors: 3,
+      slot: 'wall2',
+      face: { style: 'modern', bay: 5, w: 2.4, h: 0.5, sillAt: 0.24, lights: [2,2] },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.7 }
+    },
+    {
+      of: { rect: [26.55,-3.9000000000000004,23.9,11,0] },
+      h: 14.4,
+      floors: 4,
+      slot: 'wall2',
+      face: { style: 'modern', bay: 5, w: 2.4, h: 0.5, sillAt: 0.24, lights: [2,2] },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.7 }
+    }
+  ],
+  parts: [
+    {
+      t: 'portico',
+      mass: 0,
+      edge: 3,
+      x: 8.1,
+      w: 6.6,
+      depth: 2.7,
+      y: 1.9,
+      h: 7.4,
+      n: 2,
+      r: 0.3,
+      order: 'doric',
+      entab: 0.85,
+      ped: 1.75,
+      back: 5,
+      steps: 0,
+      rows: 1,
+      tympanum: 'ebe1bd',
+      stepColor: 'cfbf92'
+    },
+    { t: 'column', at: [-46.12,-1.5499999999999998], y: 1.9, h: 6.55, r: 0.3, order: 'doric' },
+    { t: 'column', at: [-46.12,2.75], y: 1.9, h: 6.55, r: 0.3, order: 'doric' },
+    { t: 'steps', mass: 0, edge: 3, x: 8.1, n: 10, w: 3.6, h: 1.9, out: 3.1, sides: false, color: 'cdbb94' },
+    { t: 'door', mass: 0, edge: 3, x: 8.1, y: 1.9, w: 1.35, h: 2.75, surround: 'flat', lights: [2,3] },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 8.1,
+      y: 4.95,
+      w: 3.7,
+      h: 1.05,
+      head: 'round',
+      lights: [6,1],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 6.75,
+      y: 2.4,
+      w: 0.55,
+      h: 2.2,
+      head: 'flat',
+      lights: [1,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 9.45,
+      y: 2.4,
+      w: 0.55,
+      h: 2.2,
+      head: 'flat',
+      lights: [1,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', mass: 0, edge: 3, x: 8.1, w: 4.6, y: 6.15, h: 0.22, d: 0.3, color: 'f5f1e4' },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 1.9,
+      y: 2.75,
+      w: 1.15,
+      h: 2.5,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', near: 1, mass: 0, edge: 3, x: 1.9, w: 1.6, y: 5.4, h: 0.26, d: 0.2, color: 'f5f1e4' },
+    { t: 'relief', mass: 0, edge: 3, x: 1.02, w: 0.5, y: 2.7, h: 2.55, d: 0.09, color: '2f5a4c' },
+    { t: 'relief', mass: 0, edge: 3, x: 2.78, w: 0.5, y: 2.7, h: 2.55, d: 0.09, color: '2f5a4c' },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 4.05,
+      y: 2.75,
+      w: 1.15,
+      h: 2.5,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', near: 1, mass: 0, edge: 3, x: 4.05, w: 1.6, y: 5.4, h: 0.26, d: 0.2, color: 'f5f1e4' },
+    { t: 'relief', mass: 0, edge: 3, x: 3.17, w: 0.5, y: 2.7, h: 2.55, d: 0.09, color: '2f5a4c' },
+    { t: 'relief', mass: 0, edge: 3, x: 4.93, w: 0.5, y: 2.7, h: 2.55, d: 0.09, color: '2f5a4c' },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 12.2,
+      y: 2.75,
+      w: 1.15,
+      h: 2.5,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', near: 1, mass: 0, edge: 3, x: 12.2, w: 1.6, y: 5.4, h: 0.26, d: 0.2, color: 'f5f1e4' },
+    { t: 'relief', mass: 0, edge: 3, x: 11.319999999999999, w: 0.5, y: 2.7, h: 2.55, d: 0.09, color: '2f5a4c' },
+    { t: 'relief', mass: 0, edge: 3, x: 13.08, w: 0.5, y: 2.7, h: 2.55, d: 0.09, color: '2f5a4c' },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 14.9,
+      y: 2.75,
+      w: 1.15,
+      h: 2.5,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', near: 1, mass: 0, edge: 3, x: 14.9, w: 1.6, y: 5.4, h: 0.26, d: 0.2, color: 'f5f1e4' },
+    { t: 'relief', mass: 0, edge: 3, x: 14.02, w: 0.5, y: 2.7, h: 2.55, d: 0.09, color: '2f5a4c' },
+    { t: 'relief', mass: 0, edge: 3, x: 15.780000000000001, w: 0.5, y: 2.7, h: 2.55, d: 0.09, color: '2f5a4c' },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 2.3,
+      y: 6.45,
+      w: 1.3,
+      h: 0.75,
+      head: 'round',
+      lights: [3,1],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 4.3,
+      y: 6.45,
+      w: 1.3,
+      h: 0.75,
+      head: 'round',
+      lights: [3,1],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 12.4,
+      y: 6.45,
+      w: 1.3,
+      h: 0.75,
+      head: 'round',
+      lights: [3,1],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    {
+      t: 'window',
+      mass: 0,
+      edge: 3,
+      x: 14.4,
+      y: 6.45,
+      w: 1.3,
+      h: 0.75,
+      head: 'round',
+      lights: [3,1],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', near: 1, mass: 0, edge: 3, x: 2.3, w: 1.1, y: 0.5, h: 0.9, d: 0.1, slot: 'glass', color: '2e3639' },
+    { t: 'relief', near: 1, mass: 0, edge: 3, x: 4.4, w: 1.1, y: 0.5, h: 0.9, d: 0.1, slot: 'glass', color: '2e3639' },
+    { t: 'relief', near: 1, mass: 0, edge: 3, x: 12.2, w: 1.1, y: 0.5, h: 0.9, d: 0.1, slot: 'glass', color: '2e3639' },
+    { t: 'relief', near: 1, mass: 0, edge: 3, x: 14.5, w: 1.1, y: 0.5, h: 0.9, d: 0.1, slot: 'glass', color: '2e3639' },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 1.06, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 2.64, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 3.66, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 5.24, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 6.26, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 7.84, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 8.86, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    {
+      t: 'relief',
+      near: 1,
+      mass: 1,
+      edge: 3,
+      x: 10.440000000000001,
+      w: 0.42,
+      y: 2.45,
+      h: 2.05,
+      d: 0.08,
+      color: '2f5a4c'
+    },
+    {
+      t: 'relief',
+      near: 1,
+      mass: 2,
+      edge: 3,
+      x: 0.9725000000000001,
+      w: 0.42,
+      y: 2.45,
+      h: 2.05,
+      d: 0.08,
+      color: '2f5a4c'
+    },
+    { t: 'relief', near: 1, mass: 2, edge: 3, x: 2.5525, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 2, edge: 3, x: 3.3975, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 2, edge: 3, x: 4.9775, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 2, edge: 3, x: 5.822500000000001, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 2, edge: 3, x: 7.402500000000001, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 2, edge: 3, x: 8.247500000000002, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    { t: 'relief', near: 1, mass: 2, edge: 3, x: 9.8275, w: 0.42, y: 2.45, h: 2.05, d: 0.08, color: '2f5a4c' },
+    {
+      t: 'window',
+      mass: 1,
+      edge: 3,
+      x: 1.85,
+      y: 2.5,
+      w: 1.05,
+      h: 1.95,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 1.85, w: 1.1, y: 0.5, h: 0.9, d: 0.1, slot: 'glass', color: '2e3639' },
+    {
+      t: 'window',
+      mass: 1,
+      edge: 3,
+      x: 4.45,
+      y: 2.5,
+      w: 1.05,
+      h: 1.95,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 4.45, w: 1.1, y: 0.5, h: 0.9, d: 0.1, slot: 'glass', color: '2e3639' },
+    {
+      t: 'window',
+      mass: 1,
+      edge: 3,
+      x: 7.05,
+      y: 2.5,
+      w: 1.05,
+      h: 1.95,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 7.05, w: 1.1, y: 0.5, h: 0.9, d: 0.1, slot: 'glass', color: '2e3639' },
+    {
+      t: 'window',
+      mass: 1,
+      edge: 3,
+      x: 9.65,
+      y: 2.5,
+      w: 1.05,
+      h: 1.95,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', near: 1, mass: 1, edge: 3, x: 9.65, w: 1.1, y: 0.5, h: 0.9, d: 0.1, slot: 'glass', color: '2e3639' },
+    {
+      t: 'window',
+      mass: 2,
+      edge: 3,
+      x: 1.7625000000000002,
+      y: 2.5,
+      w: 1.05,
+      h: 1.95,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    {
+      t: 'relief',
+      near: 1,
+      mass: 2,
+      edge: 3,
+      x: 1.7625000000000002,
+      w: 1.1,
+      y: 0.5,
+      h: 0.9,
+      d: 0.1,
+      slot: 'glass',
+      color: '2e3639'
+    },
+    {
+      t: 'window',
+      mass: 2,
+      edge: 3,
+      x: 4.1875,
+      y: 2.5,
+      w: 1.05,
+      h: 1.95,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    { t: 'relief', near: 1, mass: 2, edge: 3, x: 4.1875, w: 1.1, y: 0.5, h: 0.9, d: 0.1, slot: 'glass', color: '2e3639' },
+    {
+      t: 'window',
+      mass: 2,
+      edge: 3,
+      x: 6.612500000000001,
+      y: 2.5,
+      w: 1.05,
+      h: 1.95,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    {
+      t: 'relief',
+      near: 1,
+      mass: 2,
+      edge: 3,
+      x: 6.612500000000001,
+      w: 1.1,
+      y: 0.5,
+      h: 0.9,
+      d: 0.1,
+      slot: 'glass',
+      color: '2e3639'
+    },
+    {
+      t: 'window',
+      mass: 2,
+      edge: 3,
+      x: 9.037500000000001,
+      y: 2.5,
+      w: 1.05,
+      h: 1.95,
+      head: 'flat',
+      lights: [3,4],
+      surround: 'none',
+      trim: 'f5f1e4'
+    },
+    {
+      t: 'relief',
+      near: 1,
+      mass: 2,
+      edge: 3,
+      x: 9.037500000000001,
+      w: 1.1,
+      y: 0.5,
+      h: 0.9,
+      d: 0.1,
+      slot: 'glass',
+      color: '2e3639'
+    },
+    { t: 'relief', near: 1, mass: 1, edge: 3, w: 10, y: 1.86, h: 0.14, d: 0.14, color: 'f5f1e4' },
+    { t: 'relief', near: 1, mass: 2, edge: 3, w: 10, y: 1.86, h: 0.14, d: 0.14, color: 'f5f1e4' },
+    {
+      t: 'rods',
+      near: 1,
+      color: '23282a',
+      lines: [
+        [[-46.8,2.85,-1.35],[-50.2,1,-1.8375],0.045],
+        [[-50.2,0,-1.8375],[-50.2,1,-1.8375],0.045],
+        [[-46.8,1.9,-1.35],[-46.8,2.85,-1.35],0.045],
+        [[-46.7,2.85,-1.35],[-46.7,2.85,-2.4],0.04],
+        [[-46.7,1.9,-1.5],[-46.7,2.85,-1.5],0.02],
+        [[-46.7,1.9,-1.7200000000000002],[-46.7,2.85,-1.7200000000000002],0.02],
+        [[-46.7,1.9,-1.94],[-46.7,2.85,-1.94],0.02],
+        [[-46.7,1.9,-2.16],[-46.7,2.85,-2.16],0.02],
+        [[-46.7,1.9,-2.38],[-46.7,2.85,-2.38],0.02],
+        [[-46.8,2.85,2.55],[-50.2,1,3.0375],0.045],
+        [[-50.2,0,3.0375],[-50.2,1,3.0375],0.045],
+        [[-46.8,1.9,2.55],[-46.8,2.85,2.55],0.045],
+        [[-46.7,2.85,2.55],[-46.7,2.85,3.6],0.04],
+        [[-46.7,1.9,2.7],[-46.7,2.85,2.7],0.02],
+        [[-46.7,1.9,2.9200000000000004],[-46.7,2.85,2.9200000000000004],0.02],
+        [[-46.7,1.9,3.14],[-46.7,2.85,3.14],0.02],
+        [[-46.7,1.9,3.3600000000000003],[-46.7,2.85,3.3600000000000003],0.02],
+        [[-46.7,1.9,3.58],[-46.7,2.85,3.58],0.02]
+      ]
+    },
+    { t: 'chimneys', at: [[-38.5,-5.6,10.8,1,2],[-38.5,7.4,10.8,1,2]], color: 'ddd0a6', trim: 'ddd0a6', pots: 0 },
+    { t: 'balustrade', mass: 5, edges: 'all', y: 7, d: -0.25, kind: 1, color: '3a3f41' },
+    { t: 'relief', mass: 5, edge: 0, x: 16, w: 12, y: 0.4, h: 4.6, d: 0.08, slot: 'glass', color: '3a474d' }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
+export const buildMaster = closeup;

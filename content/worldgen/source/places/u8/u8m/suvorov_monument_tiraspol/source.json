@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suvorov_monument_tiraspol",
+  "kind": "static-structure",
+  "title": "Suvorov Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suvorov_monument_tiraspol",
+        "output": "assets/places/u8/u8m/suvorov_monument_tiraspol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:12752da325c2b776b87e7c99f1df906926e55eb529900e4e8d1db2037b7e2300"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suvorov_monument_tiraspol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

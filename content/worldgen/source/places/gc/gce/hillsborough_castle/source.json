@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hillsborough_castle",
+  "kind": "static-structure",
+  "title": "Hillsborough Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hillsborough_castle",
+        "output": "assets/places/gc/gce/hillsborough_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:89490eebfc857a4453c63cca450e1bb373b3a60d0aeb1d75ad53b361cd2b367e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hillsborough_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.british_library_philatelic_collections",
+  "kind": "static-structure",
+  "title": "British Library Philatelic Collections",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.british_library_philatelic_collections",
+        "output": "assets/places/gc/gcp/british_library_philatelic_collections/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0e096f7b3818a2ef5d6b1bde118cbfb5c9e1c32699c4dd869eedb7683c0cb8b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "british_library_philatelic_collections",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

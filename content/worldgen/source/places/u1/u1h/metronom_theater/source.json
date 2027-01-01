@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.metronom_theater",
+  "kind": "static-structure",
+  "title": "Metronom Theater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.metronom_theater",
+        "output": "assets/places/u1/u1h/metronom_theater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02cc3e3904bd52593730c7e4894d5a027a1ba3492f832d8f5e67a9c2af08e27e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "metronom_theater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

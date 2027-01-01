@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.horsetail_fall_yosemite",
+  "kind": "static-structure",
+  "title": "Horsetail Fall (Yosemite)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.horsetail_fall_yosemite",
+        "output": "assets/places/9q/9qd/horsetail_fall_yosemite/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:af1a25f2155a0cbf82753167823fadb89170bcc0aed1796a99a8f7bcc6efb502"
+      }
+    ],
+    "generators": [
+      {
+        "id": "horsetail_fall_yosemite",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

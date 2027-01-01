@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_mota_castle_medina_del_campo",
+  "kind": "static-structure",
+  "title": "La Mota Castle (Medina del Campo)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_mota_castle_medina_del_campo",
+        "output": "assets/places/ez/ezk/la_mota_castle_medina_del_campo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f346767bb9ece0e360e91031afe2d31900f03932933cd4777917dd754e23cee5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_mota_castle_medina_del_campo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

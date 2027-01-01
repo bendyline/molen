@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_lee_historic_park",
+  "kind": "static-structure",
+  "title": "Fort Lee Historic Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_lee_historic_park",
+        "output": "assets/places/dr/dr7/fort_lee_historic_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe257b1576f3511c128ce433f6664adc54f7fde06df10082d90daa9c2d0920af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_lee_historic_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

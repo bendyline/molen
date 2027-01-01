@@ -1,0 +1,200 @@
+{
+  "id": "ponta_do_seixas",
+  "title": "Ponta do Seixas",
+  "assetId": "molen.worldgen.structure.ponta_do_seixas",
+  "quallaRank": 1258,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -34.793138888889,
+    "latitude": -7.1552777777778
+  },
+  "visualBrief": "Ponta do Seixas. A low strip of pale sand beneath the triangular Cabo Branco light on the higher land north of the point.",
+  "referencePages": [
+    "https://qualla.com/a/ponta-do-seixas-wp",
+    "https://www.openstreetmap.org/#map=15/-7.1552777777778/-34.793138888889",
+    "https://qualla.com/ponta-do-seixas/",
+    "https://en.wikipedia.org/wiki/Cabo_Branco_Lighthouse",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/6608/8518.png",
+    "https://commons.wikimedia.org/wiki/File:Apr2024._Ponta_do_Seixas,_near_the_city_of_Jo%C3%A3o_Pessoa,_state_of_Para%C3%ADba,_Brazil_02.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/7n/7nx/ponta_do_seixas/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Wing angles and thickness, sandy beach and cliff texture are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -905,
+      -7,
+      -975
+    ],
+    "max": [
+      905,
+      44.79999923706055,
+      975
+    ]
+  },
+  "size": [
+    1810,
+    51.79999923706055,
+    1950
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:4edf640fe95024484ea22047fa0dc05fc50eab05af1b59060f2bfee27dce83bd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2205.949077214287,
+        584.3999996185303,
+        403.2306024317015
+      ],
+      "lookAt": [
+        0,
+        18.899999618530273,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1952.675486779566,
+        506.3999996185303,
+        1426.1074445251957
+      ],
+      "lookAt": [
+        0,
+        18.899999618530273,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        564.1464086359927,
+        2787.8999996185303,
+        -39.10344771387203
+      ],
+      "lookAt": [
+        0,
+        18.899999618530273,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        18.899999618530273,
+        0
+      ]
+    },
+    "cameraYaw": 0.94
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

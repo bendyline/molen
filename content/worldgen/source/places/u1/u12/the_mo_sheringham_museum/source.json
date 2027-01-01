@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_mo_sheringham_museum",
+  "kind": "static-structure",
+  "title": "The Mo Sheringham Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_mo_sheringham_museum",
+        "output": "assets/places/u1/u12/the_mo_sheringham_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ed2c7e3fcc12d17dba9545b5eb864c41fae521b03cf8eb0266ecdc188ed3a6e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_mo_sheringham_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

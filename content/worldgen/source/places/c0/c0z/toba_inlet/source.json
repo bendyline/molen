@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.toba_inlet",
+  "kind": "static-structure",
+  "title": "Toba Inlet",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.toba_inlet",
+        "output": "assets/places/c0/c0z/toba_inlet/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:24956445b6e56eca7faba1097701542f2df825446f40dd1fca17d04b2461611b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "toba_inlet",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

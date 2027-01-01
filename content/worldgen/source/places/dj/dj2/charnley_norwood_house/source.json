@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.charnley_norwood_house",
+  "kind": "static-structure",
+  "title": "Charnley–Norwood House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.charnley_norwood_house",
+        "output": "assets/places/dj/dj2/charnley_norwood_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c866f7de906859b54528516743b7ca7d127ebb81f01c9d8d4f841e6fc3e613e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "charnley_norwood_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

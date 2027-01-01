@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.governor_joseph_johnson_house",
+  "kind": "static-structure",
+  "title": "Governor Joseph Johnson House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.governor_joseph_johnson_house",
+        "output": "assets/places/dn/dny/governor_joseph_johnson_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3fa31aea71b7c38098ffe8bd8cc286bf2a3c8220dd14784e7504f8229aa6a2f4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "governor_joseph_johnson_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

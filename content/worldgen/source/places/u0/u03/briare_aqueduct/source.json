@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.briare_aqueduct",
+  "kind": "static-structure",
+  "title": "Briare aqueduct",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.briare_aqueduct",
+        "output": "assets/places/u0/u03/briare_aqueduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f7b8120d09ea0548a53583580cfb56adb5d3b5c2ec1c1e169d72a40717058a2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "briare_aqueduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

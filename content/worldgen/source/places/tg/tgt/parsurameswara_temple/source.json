@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.parsurameswara_temple",
+  "kind": "static-structure",
+  "title": "Parsurameswara Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.parsurameswara_temple",
+        "output": "assets/places/tg/tgt/parsurameswara_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce31b81aae9e2a87ad12c533e02a51e2a8dd4f6d68195de83e9fc0786148bc7e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "parsurameswara_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

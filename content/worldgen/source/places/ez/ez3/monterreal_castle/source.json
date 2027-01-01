@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monterreal_castle",
+  "kind": "static-structure",
+  "title": "Monterreal Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monterreal_castle",
+        "output": "assets/places/ez/ez3/monterreal_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2ae76620a860ef410182955a24c7b3a40e345f354d5e458690e34dd77742dfb6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monterreal_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

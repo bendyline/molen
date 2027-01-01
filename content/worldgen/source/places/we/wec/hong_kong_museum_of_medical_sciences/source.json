@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hong_kong_museum_of_medical_sciences",
+  "kind": "static-structure",
+  "title": "Hong Kong Museum of Medical Sciences",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hong_kong_museum_of_medical_sciences",
+        "output": "assets/places/we/wec/hong_kong_museum_of_medical_sciences/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83a7edc458181934ccc8ab4aa8b62c1fca595da0b6a31239d65e1f976db95c21"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hong_kong_museum_of_medical_sciences",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

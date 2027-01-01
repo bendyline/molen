@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_beale_light",
+  "kind": "static-structure",
+  "title": "Cape Beale Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_beale_light",
+        "output": "assets/places/c0/c0w/cape_beale_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:740e039197b4b349e35cb5fc56591cc0cb77367b1f25e33adb93ba8887865662"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_beale_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

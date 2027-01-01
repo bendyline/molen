@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mel_yv_r_fortress",
+  "kind": "static-structure",
+  "title": "Meløyvær Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mel_yv_r_fortress",
+        "output": "assets/places/uk/uk7/mel_yv_r_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1bd39203fe8ba7ab0d6aa8ada944bc8c25cf1ae5f8b144808db4ebb64d6edcba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mel_yv_r_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

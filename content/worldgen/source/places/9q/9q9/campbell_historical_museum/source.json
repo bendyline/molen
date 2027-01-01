@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.campbell_historical_museum",
+  "kind": "static-structure",
+  "title": "Campbell Historical Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.campbell_historical_museum",
+        "output": "assets/places/9q/9q9/campbell_historical_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c5245ef869a4f8b04cd51e8c7c345367555327f4896d2eac347fd0c69cccb9e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "campbell_historical_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

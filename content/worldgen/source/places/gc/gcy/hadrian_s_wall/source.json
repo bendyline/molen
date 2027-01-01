@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hadrian_s_wall",
+  "kind": "static-structure",
+  "title": "Hadrian's Wall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hadrian_s_wall",
+        "output": "assets/places/gc/gcy/hadrian_s_wall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6bf411b11555cf5638f05cd7bd0c0dfdbf360cfe69fcfeff094946d00a2a5daa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hadrian_s_wall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

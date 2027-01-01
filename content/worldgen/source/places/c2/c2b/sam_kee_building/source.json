@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sam_kee_building",
+  "kind": "static-structure",
+  "title": "Sam Kee Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sam_kee_building",
+        "output": "assets/places/c2/c2b/sam_kee_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5134d4fad75045379cd53ec1c4e5989d351ae333fe4567fba820290801b61ad3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sam_kee_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

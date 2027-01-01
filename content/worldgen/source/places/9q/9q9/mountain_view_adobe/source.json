@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mountain_view_adobe",
+  "kind": "static-structure",
+  "title": "Mountain View Adobe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mountain_view_adobe",
+        "output": "assets/places/9q/9q9/mountain_view_adobe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e9cc23a130859e3226c558a4cd314b37e4259af980e05cc87949ff9f7791cbf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mountain_view_adobe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

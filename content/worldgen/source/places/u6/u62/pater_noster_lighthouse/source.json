@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pater_noster_lighthouse",
+  "kind": "static-structure",
+  "title": "Pater Noster Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pater_noster_lighthouse",
+        "output": "assets/places/u6/u62/pater_noster_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:86fb8cce96cba442648527620a72c980b97de42086567a44ae5a6d49f513f283"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pater_noster_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.statue_of_louis_riel",
+  "kind": "static-structure",
+  "title": "Statue of Louis Riel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.statue_of_louis_riel",
+        "output": "assets/places/cb/cbf/statue_of_louis_riel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fa1d75b2405db33c3a2d882de151c08d3ad298951b3d0e6a82ba244649611c4f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "statue_of_louis_riel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

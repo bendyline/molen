@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santa_susana_field_laboratory",
+  "kind": "static-structure",
+  "title": "Santa Susana Field Laboratory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santa_susana_field_laboratory",
+        "output": "assets/places/9q/9q5/santa_susana_field_laboratory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:155a5cb3ff72dc45b29b3ed67a3b15da41a807a434d04a44faf3397e1094f1f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santa_susana_field_laboratory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

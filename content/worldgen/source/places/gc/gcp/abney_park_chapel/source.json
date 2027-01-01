@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abney_park_chapel",
+  "kind": "static-structure",
+  "title": "Abney Park Chapel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abney_park_chapel",
+        "output": "assets/places/gc/gcp/abney_park_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4529e653bab10fbf8a0030d4d5cb38584b7fb079ca6c757154e1bcf05c60b57d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abney_park_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

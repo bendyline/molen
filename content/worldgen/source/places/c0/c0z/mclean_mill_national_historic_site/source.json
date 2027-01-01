@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mclean_mill_national_historic_site",
+  "kind": "static-structure",
+  "title": "McLean Mill National Historic Site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mclean_mill_national_historic_site",
+        "output": "assets/places/c0/c0z/mclean_mill_national_historic_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb6127ec584e84f0abcf393aae0449b026a6ef18621e46aa9f8d37d1941f1539"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mclean_mill_national_historic_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

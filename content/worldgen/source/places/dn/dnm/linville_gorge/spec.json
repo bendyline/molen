@@ -1,0 +1,171 @@
+{
+  "id": "linville_gorge",
+  "title": "Linville Gorge",
+  "assetId": "molen.worldgen.structure.linville_gorge",
+  "quallaRank": 5611,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.9143,
+    "latitude": 35.9062
+  },
+  "visualBrief": "Linville Gorge. Dark, deeply divided forest surrounds a long narrow valley. Pale broken cliffs stand above a strongly wooded gorge.",
+  "referencePages": [
+    "https://qualla.com/a/linville-gorge-wk",
+    "https://qualla.com/linville-gorge/",
+    "https://commons.wikimedia.org/wiki/File:Linville_Gorge_banner_Linville_Falls_and_river.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-81.9484591,35.8785319,-81.8801409,35.9338681",
+    "https://www.openstreetmap.org/#map=13/35.906200/-81.914300",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1115/1609.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1115/1610.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1116/1609.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1116/1610.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4463/6439.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.95,
+    "module": "content/worldgen/source/places/dn/dnm/linville_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.04
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.28
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 6160 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3080,
+      -526.75,
+      -3080
+    ],
+    "max": [
+      3080,
+      203.39077758789062,
+      3080
+    ]
+  },
+  "size": [
+    6160,
+    730.1407775878906,
+    6160
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589324,
+    "sha256": "sha256:d646b8019b0a4b0c7acc84839cff2b507acce023872332830504b0276cbcdfa4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3081.295843643955,
+        4027.1203887939455,
+        6378.767273066363
+      ],
+      "lookAt": [
+        0,
+        -161.6796112060547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5983.364266498569,
+        1378.3203887939453,
+        4748.105581638643
+      ],
+      "lookAt": [
+        0,
+        -161.6796112060547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -354.9028925322973,
+        8585.520388793944,
+        1750.7909346555941
+      ],
+      "lookAt": [
+        0,
+        -161.6796112060547,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -526.75,
+    "scale": 43,
+    "focus": {
+      "center": [
+        0,
+        -161.6796112060547,
+        0
+      ]
+    },
+    "cameraYaw": -0.9
+  }
+}

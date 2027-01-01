@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_pike",
+  "kind": "static-structure",
+  "title": "Fort Pike",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_pike",
+        "output": "assets/places/dj/dj2/fort_pike/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d253a408486b7c1738820943ed71da7558efbba3861d14cf9343fa041537ae3f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_pike",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

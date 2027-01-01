@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kebir_mosque_simferopol",
+  "kind": "static-structure",
+  "title": "Kebir Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kebir_mosque_simferopol",
+        "output": "assets/places/sz/szb/kebir_mosque_simferopol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72668f403e8591a2f490b8a552b7c5d4e614ea8ab52c24727ec50213556818b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kebir_mosque_simferopol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

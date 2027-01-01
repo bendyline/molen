@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_nome",
+  "kind": "static-structure",
+  "title": "Cape Nome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_nome",
+        "output": "assets/places/b7/b76/cape_nome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:24c211b2bd691ecbf4d469baf1af41f547c58e9f952200a64768e7ce9409d28d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_nome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

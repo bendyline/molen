@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bunda_cliffs",
+  "kind": "static-structure",
+  "title": "Bunda Cliffs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bunda_cliffs",
+        "output": "assets/places/qf/qfk/bunda_cliffs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a6106c9934666c6ae76ddb8bd6eb6da21e47528b3989db184c5804071c13531d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bunda_cliffs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

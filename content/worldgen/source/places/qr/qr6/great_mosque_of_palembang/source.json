@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_mosque_of_palembang",
+  "kind": "static-structure",
+  "title": "Great Mosque of Palembang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_mosque_of_palembang",
+        "output": "assets/places/qr/qr6/great_mosque_of_palembang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93564efd2eb77ade07a906252124205f33a2ff6a52b305b6b228280fd0592395"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_mosque_of_palembang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

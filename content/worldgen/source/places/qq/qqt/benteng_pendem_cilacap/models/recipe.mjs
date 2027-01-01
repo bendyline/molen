@@ -81,7 +81,7 @@ export const surfaces = {
 
 
 export function build(out,d){
-  const grass=rgb('74804a'),moss=rgb('656e41'),stone=rgb('bdab8d'),brick=rgb('904c36'),dark=rgb('382d25'),base=rgb('8c806d');
+  const grass=rgb('74804a'),moss=rgb('656e41'),stone=rgb('bdab8d'),brick=rgb('9c553e'),dark=rgb('382d25'),base=rgb('8c806d');
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
   function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
@@ -131,7 +131,7 @@ export function build(out,d){
         arch(F,u,.04,w+.31,3.89,brick,'trim',.29);
         for(const sign of [-1,1])band('foundation',F,u+sign*w*.85,.11,.19,2.34,base,.53);
         band('trim',F,u,.22,3.39,3.94,stone,.56);
-        if(d===3)for(let k=0;k<7;k++)band('trim',F,u-w*.79,.16,k*.37+.07,k*.37+.36,brick,.63);
+        if(d===3)for(let k=0;k<7;k++)for(let side of [-1,1])band('trim',F,u+side*w*.93,.18,k*.37+.07,k*.37+.36,k%2?brick:rgb('854734'),.63);
       }
     }
   }

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.east_building_athenian_agora",
+  "kind": "static-structure",
+  "title": "East Building (Athenian Agora)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.east_building_athenian_agora",
+        "output": "assets/places/sw/swb/east_building_athenian_agora/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8281c3d6fcb495173e81719f472bae7db67e8d29cf26ace9fc08441fac192d35"
+      }
+    ],
+    "generators": [
+      {
+        "id": "east_building_athenian_agora",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -47,11 +47,19 @@
       "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3182/6378.png",
       "license": "Mapzen Terrain Tiles, open data (USGS, SRTM and other sources). https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "facts": "Terrarium elevations at model control points, metres. See terrainSamples."
+    },
+    {
+      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-110.1135887,36.9605659,-110.0524113,37.0094341",
+      "license": "CC BY 4.0",
+      "creator": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
+      "date": "2026-12-28",
+      "facts": "Orange sand and three isolated darker rock shoulders, each with a short shadow."
     }
   ],
   "estimates": [
     "Anchor chosen between the three buttes. Top widths and axes fitted to high DEM cells near the published summits. Thumb outlines and stepped joints are interpreted.",
-    "Ground clipped locally to substitute profile geometry for the coarse DEM cliffs. Colour and stratal spacing are estimates."
+    "Ground clipped locally to substitute profile geometry for the coarse DEM cliffs. Colour and stratal spacing are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "terrainSamples": [
     {

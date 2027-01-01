@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xumi_fushou_temple",
+  "kind": "static-structure",
+  "title": "Xumi Fushou Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xumi_fushou_temple",
+        "output": "assets/places/wx/wx7/xumi_fushou_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d604470751d6320418c64e4d4f74d5685fb07ea78d1f15a8db8e04d6db5d1857"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xumi_fushou_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

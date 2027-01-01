@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_sumter",
+  "kind": "static-structure",
+  "title": "Fort Sumter",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_sumter",
+        "output": "assets/places/dj/djz/fort_sumter/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:907cc3bf5619291a33d3d0130a592f2b54f4693abf8c5174449137ac8b89b320"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_sumter",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

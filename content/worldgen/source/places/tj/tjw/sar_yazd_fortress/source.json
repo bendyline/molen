@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sar_yazd_fortress",
+  "kind": "static-structure",
+  "title": "Sar Yazd Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sar_yazd_fortress",
+        "output": "assets/places/tj/tjw/sar_yazd_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d171745e85eb2559770213c84ef51679cab72e718e46941816363d4f4a42437a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sar_yazd_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

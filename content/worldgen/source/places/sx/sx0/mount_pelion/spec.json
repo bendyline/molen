@@ -1,0 +1,173 @@
+{
+  "id": "mount_pelion",
+  "title": "Mount Pelion",
+  "assetId": "molen.worldgen.structure.mount_pelion",
+  "quallaRank": 5650,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.046387,
+    "latitude": 39.437751
+  },
+  "visualBrief": "Mount Pelion. Dark green forest is cut by narrow ridges and isolated pale clearings. Wooded slopes reach nearly to the summit around a light central clearing.",
+  "referencePages": [
+    "https://qualla.com/a/mount-pelion-wk",
+    "https://qualla.com/mount-pelion/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=22.9982328,39.4005607,23.0945412,39.4749413",
+    "https://www.openstreetmap.org/#map=13/39.437751/23.046387",
+    "https://www.openstreetmap.org/node/26864354",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2309/1558.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2309/1559.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2310/1558.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2310/1559.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9240/6235.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.7,
+    "module": "content/worldgen/source/places/sx/sx0/mount_pelion/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 8280 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "The article coordinate is offshore. Pourianos Stavros, the highest summit of Pelion, provides the anchor.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4140,
+      -1366.780029296875,
+      -4140
+    ],
+    "max": [
+      4140,
+      0,
+      4140
+    ]
+  },
+  "size": [
+    8280,
+    1366.780029296875,
+    8280
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589320,
+    "sha256": "sha256:0b581d9ee8562747b81c68e7c23285b205d2e6baa4e016e5d7797815b8f82af8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        8942.10407087016,
+        4947.009985351563,
+        3272.1947964214
+      ],
+      "lookAt": [
+        0,
+        -683.3900146484375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        7147.359722034797,
+        1386.6099853515625,
+        7370.932427029478
+      ],
+      "lookAt": [
+        0,
+        -683.3900146484375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2389.0123486859275,
+        11074.209985351561,
+        241.62251100870046
+      ],
+      "lookAt": [
+        0,
+        -683.3900146484375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1366.780029296875,
+    "scale": 58,
+    "focus": {
+      "center": [
+        0,
+        -683.3900146484375,
+        0
+      ]
+    },
+    "cameraYaw": 0.77
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.huoyan_mountain",
+  "kind": "static-structure",
+  "title": "Huoyan Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.huoyan_mountain",
+        "output": "assets/places/ws/wsm/huoyan_mountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed346185adbc98db805b58f5e41576df0d1523157ba89930833a5e0d387b29c2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "huoyan_mountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

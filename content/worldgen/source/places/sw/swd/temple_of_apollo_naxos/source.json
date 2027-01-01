@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_apollo_naxos",
+  "kind": "static-structure",
+  "title": "Temple of Apollo (Naxos)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_apollo_naxos",
+        "output": "assets/places/sw/swd/temple_of_apollo_naxos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21dbd6382bf821c347a03bd6b61dfb680874d9c51365316b4c0a045e3f27d79d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_apollo_naxos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

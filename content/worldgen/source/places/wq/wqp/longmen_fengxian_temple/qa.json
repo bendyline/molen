@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:1f961aa9d8122c14593cd5e938469e5ca9dfd2748134a37df38ad61447b87d18",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:e8394bdbdb4ba407442642452fa3307b00214b7752b01fc55619fd64548dc623",
+    "sourceHash": "sha256:138f9ee5d241f4630121161dd2b4554e0284af399c0acb677dd57bf96bc05fe9",
+    "runtimeHash": "sha256:f008bf1ecf211c50b038dbdd9c2d84fe1fae20471efaa0db9ef87659420c4dcc",
+    "captureReportHash": "sha256:2a78a7693b1a6ce88fa5d76ecf26682c093dc8c32a6ea59ad2f9baa25aaaa839",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The big seated figure is centered over the stair with the guardians on either side. The close views show the ears, halo recess and niche rows. Distant tiers simplify the outermost figures and preserve the stepped silhouette."
+    "notes": "The central seated figure and rows of attendants occupy a recessed rock face. The rounded back is exposed without the surrounding cliff."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:7003c7faa57d8bf6f7d17c5c6eba7d0f767cde83c661905de15fa145cb796a75",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:4e00d958bf54bd8e8221272cc0b1661398389bd8bc4222a0c363772144ed66ca",
-    "sourceHash": "sha256:361ac145fc1732dbeb0d5d11fed5d98b0ede3c94de10d764f2b7e284b7a79bdd",
-    "runtimeHash": "sha256:e7d6274414b99ffab73af4c0545c804410b8eb942b00338be86bcc8de226f8cc",
-    "placementHash": "sha256:e82546fb1687112c25aa262cbd4fb7c6fb55542017be904870e39812205617b6",
-    "placementId": "longmen-fengxian-temple",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:e8394bdbdb4ba407442642452fa3307b00214b7752b01fc55619fd64548dc623",
+    "sourceHash": "sha256:138f9ee5d241f4630121161dd2b4554e0284af399c0acb677dd57bf96bc05fe9",
+    "runtimeHash": "sha256:f008bf1ecf211c50b038dbdd9c2d84fe1fae20471efaa0db9ef87659420c4dcc",
+    "placementId": "longmen-fengxian-temple",
+    "placementHash": "sha256:5ab4364ed74a102c8929a13423afe87983f9fc97abcf8cfbf324367a304f9f04",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap node/4223817597 is the plan control. Use the Fengxian Temple point, south of the Ten Thousand Buddha Cave. The open court faces the river to the east. The anchor sample is 166.26 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Seat the base on the existing longmen-fengxian-temple terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. The central seated figure and rows of attendants occupy a recessed rock face. The rounded back is exposed without the surrounding cliff. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/node/4223817597"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Model the monumental group only. Set a 55 m cliff front around a central figure of the stated height. The guardian poses, smaller niches, stepped court and weathered limestone tints are interpretive."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:1f961aa9d8122c14593cd5e938469e5ca9dfd2748134a37df38ad61447b87d18",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The big seated figure is centered over the stair with the guardians on either side. The close views show the ears, halo recess and niche rows. Distant tiers simplify the outermost figures and preserve the stepped silhouette."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:e8394bdbdb4ba407442642452fa3307b00214b7752b01fc55619fd64548dc623",
+        "sourceHash": "sha256:138f9ee5d241f4630121161dd2b4554e0284af399c0acb677dd57bf96bc05fe9",
+        "runtimeHash": "sha256:f008bf1ecf211c50b038dbdd9c2d84fe1fae20471efaa0db9ef87659420c4dcc",
+        "placementHash": "sha256:19dc0a08725f404ff59f833f7bb1392347a548c82325b423a23abb63d33059a5",
+        "placementId": "longmen-fengxian-temple",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/node/4223817597 and https://commons.wikimedia.org/wiki/File:Boddhisatvas_in_Longmen_Grottoes.JPG. Expanded placement bounds by up to 0.030 m to enclose the rotated extents of the four levels. Existing cutout retained. A light central seated figure with rounded cheeks and low brows dominates the open grotto. Smaller flanking carvings stand against the darker recesses. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

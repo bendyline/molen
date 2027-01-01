@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_jose_museum_of_quilts_textiles",
+  "kind": "static-structure",
+  "title": "San Jose Museum of Quilts & Textiles",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_jose_museum_of_quilts_textiles",
+        "output": "assets/places/9q/9q9/san_jose_museum_of_quilts_textiles/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1215e7c4c3975f0b0cd5b2bb9babb8e4df2e6acf81dcde6fc07f7cd30a822f46"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_jose_museum_of_quilts_textiles",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

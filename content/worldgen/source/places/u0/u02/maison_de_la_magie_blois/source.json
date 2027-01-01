@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maison_de_la_magie_blois",
+  "kind": "static-structure",
+  "title": "Maison de la Magie (Blois)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maison_de_la_magie_blois",
+        "output": "assets/places/u0/u02/maison_de_la_magie_blois/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:28b6d790ecf5e02bd971d0eee682c41cb4b22dbb27a05282a43f6b130e109adf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maison_de_la_magie_blois",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

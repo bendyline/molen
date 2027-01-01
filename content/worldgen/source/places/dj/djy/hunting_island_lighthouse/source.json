@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hunting_island_lighthouse",
+  "kind": "static-structure",
+  "title": "Hunting Island Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hunting_island_lighthouse",
+        "output": "assets/places/dj/djy/hunting_island_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f747eacb9d5ba276d0873609671ec13a4151fa1e4bd8194f39f951057675721"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hunting_island_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

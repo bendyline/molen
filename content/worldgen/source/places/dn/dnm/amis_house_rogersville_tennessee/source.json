@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.amis_house_rogersville_tennessee",
+  "kind": "static-structure",
+  "title": "Amis House (Rogersville, Tennessee)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.amis_house_rogersville_tennessee",
+        "output": "assets/places/dn/dnm/amis_house_rogersville_tennessee/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e9b97c02a615236481443bd049111fc9c1d14cf0f3bd2cd9c1e6885d1b26d4c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "amis_house_rogersville_tennessee",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

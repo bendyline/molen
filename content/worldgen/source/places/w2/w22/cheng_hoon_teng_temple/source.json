@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cheng_hoon_teng_temple",
+  "kind": "static-structure",
+  "title": "Cheng Hoon Teng Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cheng_hoon_teng_temple",
+        "output": "assets/places/w2/w22/cheng_hoon_teng_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bf65a08cc918f2dbb17ab82aa0dbba6ea97aee06a2bad86b6f13a2afc5ba43ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cheng_hoon_teng_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

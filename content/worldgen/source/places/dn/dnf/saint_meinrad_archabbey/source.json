@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_meinrad_archabbey",
+  "kind": "static-structure",
+  "title": "Saint Meinrad Archabbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_meinrad_archabbey",
+        "output": "assets/places/dn/dnf/saint_meinrad_archabbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45d9b47db8b75ccfdbbd527445887392b6c8ce6e790b37d08fe40af95dcb5336"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_meinrad_archabbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.charleston_light",
+  "kind": "static-structure",
+  "title": "Charleston Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.charleston_light",
+        "output": "assets/places/dj/djz/charleston_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b218aed6711d839a9f1bf7858a96e7aba85ce6f1d890382b1334f2d6b0753f6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "charleston_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

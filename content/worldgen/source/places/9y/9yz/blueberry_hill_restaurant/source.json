@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.blueberry_hill_restaurant",
+  "kind": "static-structure",
+  "title": "Blueberry Hill (restaurant)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.blueberry_hill_restaurant",
+        "output": "assets/places/9y/9yz/blueberry_hill_restaurant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e36a6d9bf2c4bc4ac5f2b0165a1d4eb998da77b7cc4eb948f8c0e427c05493b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blueberry_hill_restaurant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

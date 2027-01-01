@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yuribey_bridge",
+  "kind": "static-structure",
+  "title": "Yuribey Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yuribey_bridge",
+        "output": "assets/places/vs/vs3/yuribey_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2d68e40e7b333863e6aabd6bf7a612bc07360fe447a281e5d11db784688b0605"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yuribey_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

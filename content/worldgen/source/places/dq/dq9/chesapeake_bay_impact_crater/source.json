@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chesapeake_bay_impact_crater",
+  "kind": "static-structure",
+  "title": "Chesapeake Bay Impact Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chesapeake_bay_impact_crater",
+        "output": "assets/places/dq/dq9/chesapeake_bay_impact_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fa2c7395d9948a3d40797adc19133f1083384a6415ac58d05f88813461bb9ad1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chesapeake_bay_impact_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_canaveral_space_force_museum",
+  "kind": "static-structure",
+  "title": "Cape Canaveral Space Force Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_canaveral_space_force_museum",
+        "output": "assets/places/dj/djn/cape_canaveral_space_force_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce48e1419719f98670cbda34b602b4d26c3e2c86ff4f543051c60f8e0560cd5f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_canaveral_space_force_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

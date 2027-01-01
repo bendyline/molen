@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cerralbo_museum",
+  "kind": "static-structure",
+  "title": "Cerralbo Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cerralbo_museum",
+        "output": "assets/places/ez/ezj/cerralbo_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13e9e7b64407b898e31a265f12761b535f4e1e66a70ef734c139c60f0eb7e89d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cerralbo_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

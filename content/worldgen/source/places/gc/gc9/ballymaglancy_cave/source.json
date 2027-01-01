@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ballymaglancy_cave",
+  "kind": "static-structure",
+  "title": "Ballymaglancy Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ballymaglancy_cave",
+        "output": "assets/places/gc/gc9/ballymaglancy_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:006b5e800853df08b5577b39e751d43494d11b22c7cb4515ac16d4195806902c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ballymaglancy_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

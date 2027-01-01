@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.droescher_s_mill",
+  "kind": "static-structure",
+  "title": "Droescher's Mill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.droescher_s_mill",
+        "output": "assets/places/dr/dr5/droescher_s_mill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b615945b560c2c5732a0e5393b69c866563f388bf34b23329294bd035d9aa3a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "droescher_s_mill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cockspur_island_light",
+  "kind": "static-structure",
+  "title": "Cockspur Island Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cockspur_island_light",
+        "output": "assets/places/dj/djw/cockspur_island_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8ab698c0e5aa117a36d47c4e0925b6576fa02126b3be5799d5c4ada7e2c0030e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cockspur_island_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

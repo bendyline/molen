@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lake_edward_sanatorium",
+  "kind": "static-structure",
+  "title": "Lake Edward Sanatorium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lake_edward_sanatorium",
+        "output": "assets/places/f2/f2k/lake_edward_sanatorium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:928a502eb9188c20f2908b0482633ac10981ee0d1c11475194a34f0ec0cb829a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lake_edward_sanatorium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

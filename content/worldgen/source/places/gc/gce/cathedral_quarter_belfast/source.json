@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_quarter_belfast",
+  "kind": "static-structure",
+  "title": "Cathedral Quarter, Belfast",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_quarter_belfast",
+        "output": "assets/places/gc/gce/cathedral_quarter_belfast/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a9e169392d54fd7d0c9a287f193d30f619d0223e6341c1e9eaca1480a3614414"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_quarter_belfast",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

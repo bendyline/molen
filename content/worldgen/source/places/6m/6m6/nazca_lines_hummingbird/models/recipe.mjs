@@ -9,7 +9,7 @@ export const site = {
   "heading": 0,
   "description": "Colibrí geoglyph traced against a patch of desert pavement, with a long bill and radiating feather cuts.",
   "estimates": [
-    "Raise the light interior a few centimetres above a dark, level, stony field to keep the mapped cut visible from altitude. Small rocks use a deterministic scattering pattern. One figure represents the wider group."
+    "Raise the narrow scraped line a few centimetres above a dark, level, stony field to keep the mapped cut visible from altitude. Small rocks use a deterministic scattering pattern. One figure represents the wider group."
   ],
   "sources": [
     {
@@ -69,24 +69,34 @@ export function build(out, level) {
 
 
  const bird=[[-2,-1],[1,-3],[4,-6],[5,-6],[23,-44],[24,-43],[7,-6],[9,-3],[5,-1],[5,1],[32,6],[34,7],[32,8],[6,3],[5,4],[6,5],[23,8],[24,9],[23,10],[5,7],[4,7],[5,8],[18,10],[18,12],[17,12],[4,10],[3,10],[3,11],[4,12],[6,11],[11,15],[11,16],[6,13],[5,14],[11,18],[10,18],[4,14],[4,17],[9,19],[7,19],[2,16],[2,14],[0,14],[-3,27],[-4,27],[-4,25],[-2,17],[-2,16],[-4,17],[-7,31],[-9,32],[-9,30],[-5,16],[-5,15],[-6,16],[-14,43],[-15,44],[-15,42],[-7,15],[-8,14],[-9,14],[-13,30],[-14,31],[-15,30],[-10,14],[-11,14],[-14,24],[-15,25],[-15,23],[-11,10],[-12,9],[-13,11],[-17,12],[-17,11],[-14,10],[-14,9],[-18,10],[-19,9],[-13,7],[-15,6],[-20,7],[-18,6],[-14,5],[-8,7],[-7,4],[-16,0],[-17,-1],[-16,-1],[-5,3],[-4,3],[-5,2],[-22,-5],[-23,-5],[-21,-6],[-5,0],[-4,0],[-5,-1],[-31,-11],[-32,-12],[-30,-12],[-2,-1]]
- box(0,-3,0,91,3,103,'8d563d')
- const faces=[98,99,0,1,2,3,3,4,5,3,5,6,3,6,7,3,7,8,9,10,11,9,11,12,9,12,13,9,13,14,15,16,17,15,17,18,15,18,19,15,19,20,21,22,23,21,23,24,21,24,25,21,25,26,28,29,30,30,31,32,33,34,35,33,35,36,37,38,39,37,39,40,37,40,41,42,43,44,42,44,45,42,45,46,42,46,47,42,47,48,48,49,50,48,50,51,48,51,52,48,52,53,54,55,56,54,56,57,54,57,58,60,61,62,60,62,63,60,63,64,65,66,67,65,67,68,65,68,69,70,71,72,72,73,74,75,76,77,75,77,78,79,80,81,79,81,82,79,82,83,84,85,86,84,86,87,84,87,88,84,88,89,91,92,93,91,93,94,96,97,98,96,98,0,1,3,8,1,8,9,1,9,14,14,15,20,20,21,26,28,30,32,28,32,33,28,33,36,36,37,41,42,48,53,53,54,58,53,58,59,64,65,69,70,72,74,70,74,75,70,75,78,78,79,83,83,84,89,90,91,94,90,94,95,95,96,0,0,1,14,0,14,20,0,20,26,0,26,27,27,28,36,27,36,41,27,41,42,27,42,53,27,53,59,27,59,60,27,60,64,27,64,69,27,69,70,27,70,78,27,78,83,27,83,89,89,90,95,89,95,0,89,0,27]
- const p=(i,y)=>[bird[i][0],y,bird[i][1]],c=rgb('edcc94')
- for(let i=0;i<faces.length;i+=3){
- const [a,b,d]=faces.slice(i,i+3)
- tri(out,'trim',p(a,.081),p(d,.081),p(b,.081),c)
- tri(out,'trim',p(a,-.12),p(b,-.12),p(d,-.12),c)
+ box(0,-3,0,91,3,103,'776557')
+ // One continuous scraped outline. Endpoints are shared to keep the fine cuts joined.
+ const n=bird.length-1
+ function rail(i,side,y){
+   const [x,z]=bird[i%n], [x0,z0]=bird[(i+n-1)%n], [x1,z1]=bird[(i+1)%n]
+   const normal=(u,v)=>[-v/Math.hypot(u,v),u/Math.hypot(u,v)]
+   const [a,b]=normal(x-x0,z-z0),[c,d]=normal(x1-x,z1-z)
+   const u=a+c,v=b+d,f=side*S(.39,.32,.26,.245)/Math.max(.01,Math.hypot(u,v))
+   return [x+f*u,y,z+f*v]
  }
- for(let i=0;i<bird.length-1;i++)quad4(out,'trim',p(i,-.12),p(i,.081),p(i+1,.081),p(i+1,-.12),c)
+ const row=i=>[rail(i,1,.071),rail(i,-1,.071),rail(i,-1,-.113),rail(i,1,-.113)]
+ for(let i=0;i<n;i++){
+   const A=row(i),B=row(i+1)
+   for(let j=0;j<4;j++){const k=(j+1)%4
+    const col=shade('d5c3a5',.97+.046*cos(i*17))
+    tri(out,'trim',A[j],B[j],B[k],col)
+    tri(out,'trim',A[j],B[k],A[k],col)
+   }
+ }
  // Pebbles only outside the hummingbird.
  function inside(x,z){let on=false
  for(let i=1;i<bird.length;i++){
  const [u,v]=bird[i-1],[p,q]=bird[i]
  if((v>z)!==(q>z)&&x<(p-u)*(z-v)/(q-v)+u)on=!on}
  return on}
- for(let i=1;i<S(11,93,404,1620);i++){
+ for(let i=1;i<S(9,180,922,3790);i++){
    const x=44.9*sin(i*117.4),z=50.9*sin(i*34.75),w=.05+.26*cos(i)**2
-   if(!inside(x,z))profile(x,z,[[-.09,w*1.5,w],[.044+w*.07,w*.64,w*.46]],i%2?'78452e':'a96d50',5,.18)
+   if(!inside(x,z))profile(x,z,[[-.09,w*1.5,w],[.044+w*.07,w*.64,w*.46]],i%2?'665951':'877568',5,.18)
  }
 
 }

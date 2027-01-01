@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.puy_de_sancy",
+  "kind": "static-structure",
+  "title": "Puy de Sancy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.puy_de_sancy",
+        "output": "assets/places/u0/u04/puy_de_sancy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb1d53e21d8ad6343cb4bce329f1c20f7e28433938cd4efb09edbc4d639a58d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "puy_de_sancy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

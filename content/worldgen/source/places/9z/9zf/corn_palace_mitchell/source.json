@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.corn_palace_mitchell",
+  "kind": "static-structure",
+  "title": "The Corn Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.corn_palace_mitchell",
+        "output": "assets/places/9z/9zf/corn_palace_mitchell/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dbffca3e420df41f374258f1695d8b00d8d82259b9574af44974a40a2215a242"
+      }
+    ],
+    "generators": [
+      {
+        "id": "corn_palace_mitchell",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

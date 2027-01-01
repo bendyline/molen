@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_fugui",
+  "kind": "static-structure",
+  "title": "Cape Fugui",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_fugui",
+        "output": "assets/places/ws/wsq/cape_fugui/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5d540648d8696299aefd9b5b9d8cbfe099a5d2d45a143d14fc98a27fad0ab124"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_fugui",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

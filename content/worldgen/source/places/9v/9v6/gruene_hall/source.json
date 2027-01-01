@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gruene_hall",
+  "kind": "static-structure",
+  "title": "Gruene Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gruene_hall",
+        "output": "assets/places/9v/9v6/gruene_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68994477c18452b969c591c81cd80f669dca70776d33368422136243ea102a97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gruene_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

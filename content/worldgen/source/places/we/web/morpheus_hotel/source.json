@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.morpheus_hotel",
+  "kind": "static-structure",
+  "title": "Morpheus Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.morpheus_hotel",
+        "output": "assets/places/we/web/morpheus_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a501e58d2ff6aa3be2930a569fbddd3f989e128fe1691b4e74cfe12202f48b1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "morpheus_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

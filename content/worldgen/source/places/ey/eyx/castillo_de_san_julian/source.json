@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castillo_de_san_julian",
+  "kind": "static-structure",
+  "title": "Castillo de San Julián",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castillo_de_san_julian",
+        "output": "assets/places/ey/eyx/castillo_de_san_julian/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:841488c95b9d231215dc456e38c2d09ff4e6474c95398c88189b68bb9469acd6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castillo_de_san_julian",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

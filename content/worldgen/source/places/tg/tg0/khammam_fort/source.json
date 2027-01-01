@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.khammam_fort",
+  "kind": "static-structure",
+  "title": "Khammam Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.khammam_fort",
+        "output": "assets/places/tg/tg0/khammam_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2093ced0d7671d906a8844df51bbb8c238c8b423c86a795b5ec05a649281dd1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "khammam_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

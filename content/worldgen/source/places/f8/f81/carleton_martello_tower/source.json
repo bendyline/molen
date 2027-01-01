@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.carleton_martello_tower",
+  "kind": "static-structure",
+  "title": "Carleton Martello Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.carleton_martello_tower",
+        "output": "assets/places/f8/f81/carleton_martello_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e9bd98f866409bee6d9ebd492fbac278839143858160eba81a235a04212e80a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "carleton_martello_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

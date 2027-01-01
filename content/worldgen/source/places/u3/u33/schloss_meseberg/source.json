@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.schloss_meseberg",
+  "kind": "static-structure",
+  "title": "Schloss Meseberg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.schloss_meseberg",
+        "output": "assets/places/u3/u33/schloss_meseberg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c8e73e2564908b132b90c6f7ce629359e9abb1154568f4f50ba5a475668f8185"
+      }
+    ],
+    "generators": [
+      {
+        "id": "schloss_meseberg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.musee_de_cluny",
+  "kind": "static-structure",
+  "title": "Musée de Cluny",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.musee_de_cluny",
+        "output": "assets/places/u0/u09/musee_de_cluny/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:412c68756175eb331968834ffd2c365debdae48186b6efa33377f59ebfcb6998"
+      }
+    ],
+    "generators": [
+      {
+        "id": "musee_de_cluny",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

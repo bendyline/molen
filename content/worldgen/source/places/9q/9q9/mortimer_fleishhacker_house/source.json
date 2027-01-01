@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mortimer_fleishhacker_house",
+  "kind": "static-structure",
+  "title": "Mortimer Fleishhacker House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mortimer_fleishhacker_house",
+        "output": "assets/places/9q/9q9/mortimer_fleishhacker_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5cf133692408756758993e9b7e78b83c0754f852edddc29fefc491d61ae95ccb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mortimer_fleishhacker_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

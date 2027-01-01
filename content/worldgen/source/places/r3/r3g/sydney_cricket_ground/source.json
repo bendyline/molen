@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sydney_cricket_ground",
+  "kind": "static-structure",
+  "title": "Sydney Cricket Ground",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sydney_cricket_ground",
+        "output": "assets/places/r3/r3g/sydney_cricket_ground/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d4f2156e5d0395663dc243c1f3be26685e0809460b9dff0a65021b9944f39605"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sydney_cricket_ground",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

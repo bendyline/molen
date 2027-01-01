@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.harry_s_truman_presidential_library_and_museum",
+  "kind": "static-structure",
+  "title": "Harry S. Truman Presidential Library and Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.harry_s_truman_presidential_library_and_museum",
+        "output": "assets/places/9y/9yu/harry_s_truman_presidential_library_and_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e898ab393b07da7a15f6ee5562c9455774126248e525ad5e765b2b516b76fd1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "harry_s_truman_presidential_library_and_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

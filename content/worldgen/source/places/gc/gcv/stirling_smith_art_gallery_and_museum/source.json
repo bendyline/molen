@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stirling_smith_art_gallery_and_museum",
+  "kind": "static-structure",
+  "title": "Stirling Smith Art Gallery and Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stirling_smith_art_gallery_and_museum",
+        "output": "assets/places/gc/gcv/stirling_smith_art_gallery_and_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:18544c72d6612329914bb58b46e6ee7c7dd4a2ae619766cc18219e099baf7e06"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stirling_smith_art_gallery_and_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

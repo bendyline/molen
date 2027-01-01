@@ -1,0 +1,175 @@
+{
+  "id": "sha_tin_pass",
+  "title": "Sha Tin Pass",
+  "assetId": "molen.worldgen.structure.sha_tin_pass",
+  "quallaRank": 4430,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.199,
+    "latitude": 22.3553
+  },
+  "visualBrief": "Sha Tin Pass. A narrow break in woodland separates dense hillside housing from the interior. A pavilion and low tree-lined clearing mark the pass.",
+  "referencePages": [
+    "https://qualla.com/a/sha-tin-pass-wp",
+    "https://qualla.com/sha-tin-pass/",
+    "https://commons.wikimedia.org/wiki/File:Lions_Pavilion,_Sha_Tin_Pass_1.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.1914237,22.3482931,114.2065763,22.3623069",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26777/14294.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26777/14295.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26777/14296.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26778/14294.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26778/14295.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26778/14296.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26779/14294.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26779/14295.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26779/14296.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13389/7147.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.37,
+    "module": "content/worldgen/source/places/we/wec/sha_tin_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1560 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -780,
+      -223.8699951171875,
+      -780
+    ],
+    "max": [
+      780,
+      198.65554809570312,
+      780
+    ]
+  },
+  "size": [
+    1560,
+    422.5255432128906,
+    1560
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:55201942022a222eccb161affdd6336191815df3c81a309298355c8c90e189a4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        747.866219558004,
+        1048.192776489258,
+        1630.6845549167438
+      ],
+      "lookAt": [
+        0,
+        -12.607223510742188,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -38.685420851583544,
+        377.3927764892578,
+        1934.0131328958282
+      ],
+      "lookAt": [
+        0,
+        -12.607223510742188,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        284.4659640659551,
+        2202.5927764892576,
+        351.77389796291976
+      ],
+      "lookAt": [
+        0,
+        -12.607223510742188,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -223.8699951171875,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -12.607223510742188,
+        0
+      ]
+    },
+    "cameraYaw": -0.020000000000000018
+  }
+}

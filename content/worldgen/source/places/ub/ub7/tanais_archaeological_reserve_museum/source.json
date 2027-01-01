@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tanais_archaeological_reserve_museum",
+  "kind": "static-structure",
+  "title": "Tanais Archaeological Reserve Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tanais_archaeological_reserve_museum",
+        "output": "assets/places/ub/ub7/tanais_archaeological_reserve_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a8872ce873c9866d732d64d33c5514496e5dc9e74751f77df4c5776bebbb0c9e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tanais_archaeological_reserve_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

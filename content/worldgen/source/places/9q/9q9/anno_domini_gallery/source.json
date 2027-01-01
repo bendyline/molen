@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anno_domini_gallery",
+  "kind": "static-structure",
+  "title": "Anno Domini (gallery)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anno_domini_gallery",
+        "output": "assets/places/9q/9q9/anno_domini_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5818b1c612d282f06bbc89f6f4d075e395cb7e30e28af7607e2127298520dd49"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anno_domini_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

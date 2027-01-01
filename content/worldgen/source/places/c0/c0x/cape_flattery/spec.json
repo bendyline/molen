@@ -1,0 +1,171 @@
+{
+  "id": "cape_flattery",
+  "title": "Cape Flattery",
+  "assetId": "molen.worldgen.structure.cape_flattery",
+  "quallaRank": 3084,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -124.7237386,
+    "latitude": 48.3849865
+  },
+  "visualBrief": "Cape Flattery. White surf reveals an irregular broken green coastline. Wind-shaped conifers fringe a rocky shore facing a low island.",
+  "referencePages": [
+    "https://qualla.com/a/cape-flattery-wp",
+    "https://qualla.com/cape-flattery/",
+    "https://commons.wikimedia.org/wiki/File:Picea_sitchensis_Cape_Flattery.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-124.7376031,48.3757788,-124.7098741,48.3941942",
+    "https://www.openstreetmap.org/#map=15/48.384986/-124.723739",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2515/5668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2515/5669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2516/5668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2516/5669.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.36,
+    "module": "content/worldgen/source/places/c0/c0x/cape_flattery/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.58
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2050 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 179 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1025,
+      -22.540000915527344,
+      -1025
+    ],
+    "max": [
+      1025,
+      179.2041778564453,
+      1025
+    ]
+  },
+  "size": [
+    2050,
+    201.74417877197266,
+    2050
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:23d3fc983ecf56319f93ffd26439c214b2e9603518998c514a59b49c35da5c00"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2230.9024567230795,
+        1472.332088470459,
+        -762.1551538807091
+      ],
+      "lookAt": [
+        0,
+        78.33208847045898,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1808.5652627943261,
+        590.832088470459,
+        -1786.2966411583739
+      ],
+      "lookAt": [
+        0,
+        78.33208847045898,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -592.6362594158547,
+        2989.332088470459,
+        -47.03736839560328
+      ],
+      "lookAt": [
+        0,
+        78.33208847045898,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -22.540000915527344,
+    "scale": 15,
+    "focus": {
+      "center": [
+        0,
+        78.33208847045898,
+        0
+      ]
+    },
+    "cameraYaw": -2.35
+  }
+}

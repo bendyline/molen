@@ -75,7 +75,13 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d) {
-  const stone=rgb('b09b78'), pale=rgb('c9b794'), base=rgb('82765e'), shade=rgb('39352b');
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
+  const stone=rgb('a18a79'), pale=rgb('bda998'), base=rgb('82765e'), shade=rgb('39352b');
   const block=(x,z,w,b,y,h,color=stone,slot='wall')=>abox(out,slot,[x-w,y,z-b],[x+w,h,z+b],color);
   const slit=(F,x,y,w=.18,h=1.1)=>{
     fbox(out,'window',F,x-w,x+w,y,y+h,-.22,.08,shade,{bottom:true});
@@ -139,6 +145,18 @@ export function build(out,d) {
       }
     }
   }
+  function exteriorDetails(){
+  if(!d)return;
+ for(let s of [-1,1]){
+   for(let z of [-23,23])if(room(52))lathe(out,'trim',[21*s,z],[[2.42,4.67,4.67],[2.76,4.38,4.38]],14,pale,{capBottom:true});
+   if(d>1)for(let j=-3;j<4&&room(24);j++){
+     block(5*s+j*.84,-27.88,.18,.19,11.98,12.86,pale,'trim');
+     block(5*s+j*.84,-27.97,.25,.28,12.81,13.18,pale,'trim');
+   }
+ }
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

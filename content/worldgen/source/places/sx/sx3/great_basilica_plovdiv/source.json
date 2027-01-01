@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_basilica_plovdiv",
+  "kind": "static-structure",
+  "title": "Great Basilica, Plovdiv",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_basilica_plovdiv",
+        "output": "assets/places/sx/sx3/great_basilica_plovdiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0f9124fc2849268d926800fb434abe2f622cb8efc2a8fdfc4e13ff2a369512f4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_basilica_plovdiv",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

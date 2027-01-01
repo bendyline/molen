@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oostende_castle",
+  "kind": "static-structure",
+  "title": "Oostende Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oostende_castle",
+        "output": "assets/places/u1/u14/oostende_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4fc17c94b514980697b628822e4e9ea6571892c2c7a1b179db929304f43d456f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oostende_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rockville_stone_chapel",
+  "kind": "static-structure",
+  "title": "The Stone Chapel That Survived Everything",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rockville_stone_chapel",
+        "output": "assets/places/9q/9qc/rockville_stone_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:776cabe49e0555da0938c2d18daa6b08c857c68f5cba5364dd0e2f81496621b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rockville_stone_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

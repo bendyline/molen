@@ -1,0 +1,171 @@
+{
+  "id": "palo_duro_canyon",
+  "title": "Palo Duro Canyon",
+  "assetId": "molen.worldgen.structure.palo_duro_canyon",
+  "quallaRank": 2822,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -101.66666666666667,
+    "latitude": 34.95
+  },
+  "visualBrief": "Palo Duro Canyon. A dense orange network of tributary cuts divides the broad brown upland. Rust-red cliffs have pale horizontal bands and sparse green scrub on the surrounding flats.",
+  "referencePages": [
+    "https://qualla.com/a/palo-duro-canyon-wp",
+    "https://qualla.com/palo-duro-canyon/",
+    "https://commons.wikimedia.org/wiki/File:Palo_Duro_Lighthouse.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-101.7042037,34.9192327,-101.6291297,34.9807673",
+    "https://www.openstreetmap.org/#map=13/34.950000/-101.666667",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/890/1622.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/890/1623.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/891/1622.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/891/1623.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3565/6492.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.01,
+    "module": "content/worldgen/source/places/9w/9wp/palo_duro_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.99
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 6850 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3425,
+      -39.279998779296875,
+      -3425
+    ],
+    "max": [
+      3425,
+      207.3000030517578,
+      3425
+    ]
+  },
+  "size": [
+    6850,
+    246.5800018310547,
+    6850
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:3a6227788f2725b32391d13b0f2a64e21256cf3885c24d2128036698ef93387f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -7590.429605623936,
+        4742.0100021362305,
+        2107.2220224901866
+      ],
+      "lookAt": [
+        0,
+        84.01000213623047,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -8357.97663274722,
+        1796.5100021362305,
+        -1514.0219966867858
+      ],
+      "lookAt": [
+        0,
+        84.01000213623047,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1723.1362376425147,
+        9811.01000213623,
+        988.4248866369155
+      ],
+      "lookAt": [
+        0,
+        84.01000213623047,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -39.279998779296875,
+    "scale": 48,
+    "focus": {
+      "center": [
+        0,
+        84.01000213623047,
+        0
+      ]
+    },
+    "cameraYaw": -1.75
+  }
+}

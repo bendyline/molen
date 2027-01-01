@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.foam_fotografiemuseum_amsterdam",
+  "kind": "static-structure",
+  "title": "Foam Fotografiemuseum Amsterdam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.foam_fotografiemuseum_amsterdam",
+        "output": "assets/places/u1/u17/foam_fotografiemuseum_amsterdam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:08b5134ef7bad63a10a9d1bd8a3d8b6620cca51759f71396563893a78a2f5cb3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "foam_fotografiemuseum_amsterdam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fan_lau_fort",
+  "kind": "static-structure",
+  "title": "Fan Lau Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fan_lau_fort",
+        "output": "assets/places/we/web/fan_lau_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:29588b4e00e720a56b3df12cce57f0974668d283dfe35f9d3fba585daf99ed38"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fan_lau_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

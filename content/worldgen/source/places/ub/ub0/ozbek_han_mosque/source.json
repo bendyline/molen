@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ozbek_han_mosque",
+  "kind": "static-structure",
+  "title": "Ozbek Han Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ozbek_han_mosque",
+        "output": "assets/places/ub/ub0/ozbek_han_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6aff64361fb4b23c7c1bd0ea494cef30330f8e1a758eb25a02d3d86519ce4cf1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ozbek_han_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

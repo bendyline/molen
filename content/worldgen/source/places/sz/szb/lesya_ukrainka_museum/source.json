@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lesya_ukrainka_museum",
+  "kind": "static-structure",
+  "title": "Lesya Ukrainka Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lesya_ukrainka_museum",
+        "output": "assets/places/sz/szb/lesya_ukrainka_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4915e1985597dc60bf7b26102059c758e74848f21e354144794372553f085811"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lesya_ukrainka_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

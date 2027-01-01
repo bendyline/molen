@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.miraikan",
+  "kind": "static-structure",
+  "title": "Miraikan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.miraikan",
+        "output": "assets/places/xn/xn7/miraikan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0faf4a0e6e4a0018d302975869259a2385f537bd440a627f45aef6d0d4e02be6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "miraikan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "id": "serra_gaucha",
+  "title": "Serra Gaúcha",
+  "assetId": "molen.worldgen.structure.serra_gaucha",
+  "quallaRank": 766,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -51.25,
+    "latitude": -29
+  },
+  "visualBrief": "Valley-cut forested highland of the Serra Gaúcha in southern Brazil.",
+  "referencePages": [
+    "https://qualla.com/a/serra-gaucha-wp",
+    "https://qualla.com/serra-gaucha/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/365/597.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/366/597.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/365/598.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/366/598.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5859/9572.png",
+    "https://commons.wikimedia.org/wiki/File:Cascata_dos_Ven%C3%A2ncios.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.16,
+    "module": "content/worldgen/source/places/6f/6fg/serra_gaucha/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.52
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12550,
+      -547,
+      -9550
+    ],
+    "max": [
+      12550,
+      183.99378967285156,
+      9550
+    ]
+  },
+  "size": [
+    25100,
+    730.9937896728516,
+    19100
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:bc818548b966dec9d0ac5d68a1374b188d47547f28727cbde11b4249d094e3aa"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        15087.366863083478,
+        13874.496894836428,
+        24608.120329247628
+      ],
+      "lookAt": [
+        0,
+        -181.50310516357422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3107.2152597158806,
+        6093.496894836426,
+        30968.509640113272
+      ],
+      "lookAt": [
+        0,
+        -181.50310516357422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        5221.634985657626,
+        35460.496894836426,
+        5071.328137338016
+      ],
+      "lookAt": [
+        0,
+        -181.50310516357422,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -547,
+    "scale": 174,
+    "focus": {
+      "center": [
+        0,
+        -181.50310516357422,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quincy_smelter",
+  "kind": "static-structure",
+  "title": "Quincy Smelter",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quincy_smelter",
+        "output": "assets/places/f0/f03/quincy_smelter/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d00238a4b299945a3d008d82cd8b8dd44854c256f5753dded6755ea7a2799e6e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quincy_smelter",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

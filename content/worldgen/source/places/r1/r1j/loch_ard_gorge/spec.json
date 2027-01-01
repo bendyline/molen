@@ -1,0 +1,208 @@
+{
+  "id": "loch_ard_gorge",
+  "title": "Loch Ard Gorge",
+  "assetId": "molen.worldgen.structure.loch_ard_gorge",
+  "quallaRank": 1715,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 143.0696,
+    "latitude": -38.6474
+  },
+  "visualBrief": "Loch Ard Gorge. Steep yellow limestone inlet and stacks cut deep into a low coastal plateau.",
+  "referencePages": [
+    "https://qualla.com/a/loch-ard-gorge-wp",
+    "https://www.openstreetmap.org/#map=15/-38.6474/143.0696",
+    "https://qualla.com/loch-ard-gorge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29405/20202.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29406/20202.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29407/20202.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29405/20203.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29406/20203.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29407/20203.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29405/20204.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29406/20204.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29407/20204.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14703/10101.png",
+    "https://commons.wikimedia.org/wiki/File:Loch_Ard_Gorge_Panorama_July_2005.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.52,
+    "module": "content/worldgen/source/places/r1/r1j/loch_ard_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.29
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped incisions and stacks use the local shoreline. Narrow limestone blades and cliff heights are interpolated to restore edges blurred by the elevation grid.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -545,
+      -3,
+      -550
+    ],
+    "max": [
+      545,
+      40.49825668334961,
+      550
+    ]
+  },
+  "size": [
+    1090,
+    43.49825668334961,
+    1100
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:424c1ebbe37f0e6be7cc555734fbbefd032f15189d00348000b8d8634091e672"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -966.8761053372639,
+        700.7491283416748,
+        815.7055822586015
+      ],
+      "lookAt": [
+        0,
+        18.749128341674805,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1321.3273965613137,
+        293.7491283416748,
+        338.5113160538366
+      ],
+      "lookAt": [
+        0,
+        18.749128341674805,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -185.35021621140032,
+        1580.7491283416748,
+        259.6272276753483
+      ],
+      "lookAt": [
+        0,
+        18.749128341674805,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        18.749128341674805,
+        0
+      ]
+    },
+    "cameraYaw": -1.32
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

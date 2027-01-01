@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kelantan_royal_mausoleum",
+  "kind": "static-structure",
+  "title": "Kelantan Royal Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kelantan_royal_mausoleum",
+        "output": "assets/places/w3/w30/kelantan_royal_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4b94a1854eef12e8b1807516764174c9fc177e9bf4254a6b7505f25375c6cdd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kelantan_royal_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cullen_viaduct",
+  "kind": "static-structure",
+  "title": "Cullen Viaduct",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cullen_viaduct",
+        "output": "assets/places/gf/gfm/cullen_viaduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fba2e85ef9230935c98336afee09afc6c532a9af2db6a352d0bd0ba9a0856e5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cullen_viaduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

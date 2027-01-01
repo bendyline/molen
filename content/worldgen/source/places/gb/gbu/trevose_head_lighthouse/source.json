@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trevose_head_lighthouse",
+  "kind": "static-structure",
+  "title": "Trevose Head Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trevose_head_lighthouse",
+        "output": "assets/places/gb/gbu/trevose_head_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:91e16f3891655614604ed6cfe4d1ad327944bba6810a7176b4f29a9dc613cacc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trevose_head_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

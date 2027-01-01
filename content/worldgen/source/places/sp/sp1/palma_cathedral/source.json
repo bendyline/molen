@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palma_cathedral",
+  "kind": "static-structure",
+  "title": "Palma Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palma_cathedral",
+        "output": "assets/places/sp/sp1/palma_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd928d7eca4177b0dcefcf5e947db69a50e102cf698661862055e114529d22cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palma_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

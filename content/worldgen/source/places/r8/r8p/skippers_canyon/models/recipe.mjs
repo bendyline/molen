@@ -241,20 +241,38 @@ function relief(out,d,base,ground,surface) {
   const n = [18,36,72,144][d];
   const face = (a,b,c,i,j) => {
     const x=(a[0]+b[0]+c[0])/3, y=(a[1]+b[1]+c[1])/3+site.elevation, z=(a[2]+b[2]+c[2])/3;
+    // Triangle sizes vary at breaklines. Normalize by the projected area of this face.
     const dx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]);
     const dz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
-    const slope=Math.hypot(dx,dz)/Math.abs((b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0]));
+    const slope=Math.hypot(dx,dz)/Math.abs((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]));
     const [slot,color]=surface(x,y,z,slope,i,n);
-    tri(out,slot,a,b,c,typeof color==='string'?rgb(color):color);
+    const baseColor=typeof color==='string'?rgb(color):color;
+    const tone=mix('8b8c47','635745',clamp((slope-.18)*1.7));
+    const weight=/water|river|lake|foam|sea|surf|building|beacon/i.test(slot)?0:0.235*clamp((.84-Math.max(...baseColor))/.36);
+    tri(out,slot,a,b,c,mix(baseColor,tone,weight));
   };
   const rows = Array.from({length:n+1},(_,j)=>Array.from({length:n+1},(_,i)=>{
     const [x,y,z]=ground(i,j,n);
     return [x,y-site.elevation,z];
   }));
+  // Compare both possible diagonals with a fresh center sample of the source
+  // elevation field. Add a center vertex only where neither diagonal resolves the shape.
+  // Boundary samples are unchanged, so the terrain skirt shares all of its edge vertices.
+  const cells=[], limit=[68,488,2384,10400][d];
+  const tolerance=Math.max(.015,Math.min(width,depth)/n*.009);
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){
-    const a=rows[j][i], b=rows[j+1][i], c=rows[j+1][i+1], e=rows[j][i+1];
-    if(Math.abs(a[1]-c[1])<Math.abs(e[1]-b[1])){face(a,b,c,i,j);face(c,e,a,i,j);}
-    else {face(a,b,e,i,j);face(b,c,e,i,j);}
+    const a=rows[j][i],b=rows[j+1][i],c=rows[j+1][i+1],e=rows[j][i+1];
+    const x=(a[0]+c[0])*.5,z=(a[2]+c[2])*.5;
+    const y=i===n/2 ? (a[1]+b[1]+c[1]+e[1])*.25 : ground(i+.5,j+.5,n)[1]-site.elevation;
+    const ac=Math.abs(y-(a[1]+c[1])*.5), be=Math.abs(y-(b[1]+e[1])*.5);
+    cells.push({i,row:j,a,b,c,e,x,y,z,ac,be,error:Math.min(ac,be)});
+  }
+  cells.sort((a,b)=>b.error-a.error);
+  for(const [rank,{i,row:j,a,b,c,e,x,y,z,ac,be,error}] of cells.entries()){
+    if(rank<limit && error>tolerance){
+      const m=[x,y,z];face(a,b,m,i,j);face(b,c,m,i,j);face(c,e,m,i,j);face(e,a,m,i,j);
+    }else if(ac<be){face(a,b,c,i,j);face(c,e,a,i,j);}
+    else{face(a,b,e,i,j);face(b,c,e,i,j);}
   }
   const floor=base-site.elevation, center=[width*.0173,floor,depth*.0237], bed=Object.keys(surfaces)[0];
   const edge=(a,b)=>{
@@ -315,3 +333,4 @@ export const district = (out)=>build(out,1);
 export const street = (out)=>build(out,2);
 export const closeup = (out)=>build(out,3);
 export const buildMaster = closeup;
+

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bywell_castle",
+  "kind": "static-structure",
+  "title": "Bywell Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bywell_castle",
+        "output": "assets/places/gc/gcy/bywell_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd96722ef4e6ce43f72a7f73667be2a702744c4b3bd6a6e2fbfbc1516a6a66dc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bywell_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

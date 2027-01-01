@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wufengqi_waterfall",
+  "kind": "static-structure",
+  "title": "Wufengqi Waterfall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wufengqi_waterfall",
+        "output": "assets/places/ws/wsq/wufengqi_waterfall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e3eeb7fa58b5c16eb585812a8fe02a40dcfb1dc0d791fbb0b83b03280401a503"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wufengqi_waterfall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

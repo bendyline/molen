@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kyoto_international_manga_museum",
+  "kind": "static-structure",
+  "title": "Kyoto International Manga Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kyoto_international_manga_museum",
+        "output": "assets/places/xn/xn0/kyoto_international_manga_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c4992a766cec703e301cfc5048afe9ec69b79a081ddab35e1fdc2a4e3578305"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kyoto_international_manga_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

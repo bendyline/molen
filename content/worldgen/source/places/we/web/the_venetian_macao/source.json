@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_venetian_macao",
+  "kind": "static-structure",
+  "title": "The Venetian Macao",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_venetian_macao",
+        "output": "assets/places/we/web/the_venetian_macao/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:183a406dc78eea402c287ae882c297618a066901214b2b149dd1da6c8a10d52d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_venetian_macao",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "shared-capture-report.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.madai_cave",
+  "kind": "static-structure",
+  "title": "Madai Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.madai_cave",
+        "output": "assets/places/w8/w8u/madai_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aad82903e875c793042cc31e64b9859bf9b50e3070f7951b7d1d5b82f3e97cc7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "madai_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

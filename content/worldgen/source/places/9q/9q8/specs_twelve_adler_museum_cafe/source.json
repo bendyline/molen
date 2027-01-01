@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.specs_twelve_adler_museum_cafe",
+  "kind": "static-structure",
+  "title": "Specs' Twelve Adler Museum Cafe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.specs_twelve_adler_museum_cafe",
+        "output": "assets/places/9q/9q8/specs_twelve_adler_museum_cafe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ad121b395c9e0c4830590c9a53c9dbb0e83de815d1826eb7225b3eddc5a9c76"
+      }
+    ],
+    "generators": [
+      {
+        "id": "specs_twelve_adler_museum_cafe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

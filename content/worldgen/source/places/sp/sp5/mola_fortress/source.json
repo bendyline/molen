@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mola_fortress",
+  "kind": "static-structure",
+  "title": "Mola Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mola_fortress",
+        "output": "assets/places/sp/sp5/mola_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5778f9784a006302a97affc9008d500ddb0ff81ea056e6d4b69ab58b94d77010"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mola_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

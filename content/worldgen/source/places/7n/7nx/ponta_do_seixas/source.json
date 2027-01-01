@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ponta_do_seixas",
+  "kind": "static-structure",
+  "title": "Ponta do Seixas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ponta_do_seixas",
+        "output": "assets/places/7n/7nx/ponta_do_seixas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4edf640fe95024484ea22047fa0dc05fc50eab05af1b59060f2bfee27dce83bd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ponta_do_seixas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

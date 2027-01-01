@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_chania",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Chania",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_chania",
+        "output": "assets/places/sw/sw3/archaeological_museum_of_chania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53a8fb150273636755671a38721228e8f72b294e48362f824ab0c8f266a949a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_chania",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

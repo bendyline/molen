@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wenshu_temple_mount_wutai",
+  "kind": "static-structure",
+  "title": "Wenshu Temple (Mount Wutai)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wenshu_temple_mount_wutai",
+        "output": "assets/places/ww/wwb/wenshu_temple_mount_wutai/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eaad28b36179257b4f614189b72e1dd1369bf5076f50e34d5c5b19e4e58f2c66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wenshu_temple_mount_wutai",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.james_e_roberts_bridge",
+  "kind": "static-structure",
+  "title": "The Curve Over the Canyon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.james_e_roberts_bridge",
+        "output": "assets/places/9q/9qd/james_e_roberts_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:248041dea09cd1789f9617be9cdae772f57a62437729aeaa2fee2ae9d41d1f00"
+      }
+    ],
+    "generators": [
+      {
+        "id": "james_e_roberts_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

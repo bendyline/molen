@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lepida_gorge",
+  "kind": "static-structure",
+  "title": "Lepida Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lepida_gorge",
+        "output": "assets/places/sw/sw8/lepida_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5490ea21ffb96f8b959c783309b4c693bbf2cc4a1de93e74c8cd3ed1036a5c4e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lepida_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

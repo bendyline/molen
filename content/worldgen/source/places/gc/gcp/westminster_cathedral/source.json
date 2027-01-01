@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.westminster_cathedral",
+  "kind": "static-structure",
+  "title": "Westminster Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.westminster_cathedral",
+        "output": "assets/places/gc/gcp/westminster_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9830d3f2ec74bfb41160325f41ba7f7cabaed42edace1c8a475c89c3b99a7466"
+      }
+    ],
+    "generators": [
+      {
+        "id": "westminster_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

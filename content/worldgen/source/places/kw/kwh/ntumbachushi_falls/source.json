@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ntumbachushi_falls",
+  "kind": "static-structure",
+  "title": "Ntumbachushi Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ntumbachushi_falls",
+        "output": "assets/places/kw/kwh/ntumbachushi_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a497915be48c7752084adbcdb3870c5d8890f8b565039698afd4322f434c5754"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ntumbachushi_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

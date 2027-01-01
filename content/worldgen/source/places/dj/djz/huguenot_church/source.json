@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.huguenot_church",
+  "kind": "static-structure",
+  "title": "Huguenot Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.huguenot_church",
+        "output": "assets/places/dj/djz/huguenot_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:15c03a05c6a391bf1455a5ac0ac31084056e0c8e145d1cd941405d9b77b5ab12"
+      }
+    ],
+    "generators": [
+      {
+        "id": "huguenot_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

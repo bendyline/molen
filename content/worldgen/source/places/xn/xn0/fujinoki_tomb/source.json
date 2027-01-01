@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fujinoki_tomb",
+  "kind": "static-structure",
+  "title": "Fujinoki Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fujinoki_tomb",
+        "output": "assets/places/xn/xn0/fujinoki_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f3b8dd013d0caec96191cb06efa9aa1fb74dffb0005808aa1545e54e844039a2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fujinoki_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

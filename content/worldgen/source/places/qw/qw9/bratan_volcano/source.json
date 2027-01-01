@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bratan_volcano",
+  "kind": "static-structure",
+  "title": "The Sleeping Caldera of a Thousand Temples",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bratan_volcano",
+        "output": "assets/places/qw/qw9/bratan_volcano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f2c72c4d26b6a5bf01d3dff3c2ddeb353ccafbf50360364e8ec384ba3d98e46"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bratan_volcano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

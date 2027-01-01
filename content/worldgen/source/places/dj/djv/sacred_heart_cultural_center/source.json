@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sacred_heart_cultural_center",
+  "kind": "static-structure",
+  "title": "Sacred Heart Cultural Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sacred_heart_cultural_center",
+        "output": "assets/places/dj/djv/sacred_heart_cultural_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:08d73e31647d5299454c3adf7ad39f3f36acb3ac52cb7174f1cb1c9a01dc154e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sacred_heart_cultural_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

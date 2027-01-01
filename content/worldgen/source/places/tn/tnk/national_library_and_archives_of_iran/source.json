@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_library_and_archives_of_iran",
+  "kind": "static-structure",
+  "title": "National Library and Archives of Iran",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_library_and_archives_of_iran",
+        "output": "assets/places/tn/tnk/national_library_and_archives_of_iran/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e80c7bede96f587e70481a9d79575a21afa41e1846089fcad5321f000ee65247"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_library_and_archives_of_iran",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

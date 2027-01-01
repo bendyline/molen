@@ -1,0 +1,171 @@
+{
+  "id": "mount_tzouhalem",
+  "title": "Mount Tzouhalem",
+  "assetId": "molen.worldgen.structure.mount_tzouhalem",
+  "quallaRank": 3840,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.614,
+    "latitude": 48.7783
+  },
+  "visualBrief": "Mount Tzouhalem. The crest is almost entirely forested with a few small openings. A brown cliff lip and trees form an abrupt break above a wooded coastal plain.",
+  "referencePages": [
+    "https://qualla.com/a/mount-tzouhalem-wp",
+    "https://qualla.com/mount-tzouhalem/",
+    "https://commons.wikimedia.org/wiki/File:Mt_Tzouhalem_(289984175).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-123.6324032,48.7661727,-123.5955968,48.7904273",
+    "https://www.openstreetmap.org/#map=14/48.778300/-123.614000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1282/2820.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1282/2821.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1283/2820.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1283/2821.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2566/5641.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.4,
+    "module": "content/worldgen/source/places/c2/c28/mount_tzouhalem/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.47
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2700 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1350,
+      -490.8599853515625,
+      -1350
+    ],
+    "max": [
+      1350,
+      19.501331329345703,
+      1350
+    ]
+  },
+  "size": [
+    2700,
+    510.3613166809082,
+    2700
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:36eb9d851639cad0f85d4197fb050ac69e8af6594cdce93608a119d1da81600a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1542.8128280048027,
+        1600.3206729888918,
+        2694.5785528991028
+      ],
+      "lookAt": [
+        0,
+        -235.6793270111084,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        234.1686528860597,
+        439.3206729888916,
+        3339.8007488479802
+      ],
+      "lookAt": [
+        0,
+        -235.6793270111084,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        545.0738918452203,
+        3598.3206729888916,
+        562.1240543053686
+      ],
+      "lookAt": [
+        0,
+        -235.6793270111084,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -490.8599853515625,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        -235.6793270111084,
+        0
+      ]
+    },
+    "cameraYaw": 0.07
+  }
+}

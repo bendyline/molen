@@ -1,0 +1,171 @@
+{
+  "id": "mount_chambers_gorge",
+  "title": "Mount Chambers Gorge",
+  "assetId": "molen.worldgen.structure.mount_chambers_gorge",
+  "quallaRank": 2031,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.280672,
+    "latitude": -30.971193
+  },
+  "visualBrief": "Mount Chambers Gorge. Stony creek bed winding through narrow ribs of sun-bleached Flinders rock.",
+  "referencePages": [
+    "https://qualla.com/a/mount-chambers-gorge-wp",
+    "https://www.openstreetmap.org/#map=15/-30.971193/139.280672",
+    "https://qualla.com/mount-chambers-gorge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7264/4837.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7265/4837.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7264/4838.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7265/4838.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14530/9675.png",
+    "https://commons.wikimedia.org/wiki/File:Ancient_Aboriginal_symbols,_Chambers_Gorge,_South_Australia_(49664870858).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.52,
+    "module": "content/worldgen/source/places/r4/r47/mount_chambers_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.57
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel width, erosion, geology and ground cover interpolated from the terrain controls. The channel is wider at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1725,
+      -116,
+      -1760
+    ],
+    "max": [
+      1725,
+      186,
+      1760
+    ]
+  },
+  "size": [
+    3450,
+    302,
+    3520
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:24943682265fda42dc2c87415f7cd4d75194f824b319f5ea63ce5ee96f9ce834"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2643.508962364528,
+        2358.2000000000003,
+        -3065.642569820953
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4004.4331872140433,
+        915,
+        -1736.6617083182261
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        454.63843714834206,
+        5033.4,
+        -913.9674674009535
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -116,
+    "scale": 25,
+    "focus": {
+      "center": [
+        0,
+        35,
+        0
+      ]
+    },
+    "cameraYaw": 1.9800000000000002
+  }
+}

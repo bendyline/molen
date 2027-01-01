@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kong_chow_temple",
+  "kind": "static-structure",
+  "title": "Kong Chow Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kong_chow_temple",
+        "output": "assets/places/9q/9q8/kong_chow_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36788eb997cbf8fbf500813bea6a44e532a2f6b60a0346718827dad5b84c5789"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kong_chow_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

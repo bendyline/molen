@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.universal_islands_of_adventure",
+  "kind": "static-structure",
+  "title": "Universal Islands of Adventure",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.universal_islands_of_adventure",
+        "output": "assets/places/dj/djn/universal_islands_of_adventure/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:adec0c243db79e8f2c00da073079a2994324ac4d67c5fabb4d1145364707b842"
+      }
+    ],
+    "generators": [
+      {
+        "id": "universal_islands_of_adventure",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

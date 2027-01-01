@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.genoese_fortress_sudak",
+  "kind": "static-structure",
+  "title": "Genoese Fortress of Sudak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.genoese_fortress_sudak",
+        "output": "assets/places/sz/szb/genoese_fortress_sudak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed81a3d2d04e60f9b91d4776026a2eaf8af358799d70db906601ba40e3765e69"
+      }
+    ],
+    "generators": [
+      {
+        "id": "genoese_fortress_sudak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

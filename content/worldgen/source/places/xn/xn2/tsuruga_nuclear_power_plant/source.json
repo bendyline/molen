@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tsuruga_nuclear_power_plant",
+  "kind": "static-structure",
+  "title": "Tsuruga Nuclear Power Plant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tsuruga_nuclear_power_plant",
+        "output": "assets/places/xn/xn2/tsuruga_nuclear_power_plant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:341b9ce17ab172ee131f03b475d080eda754e21542e86988cb7ceffde79c1ea9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tsuruga_nuclear_power_plant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

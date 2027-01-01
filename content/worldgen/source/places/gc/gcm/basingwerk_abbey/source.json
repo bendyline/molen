@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basingwerk_abbey",
+  "kind": "static-structure",
+  "title": "Basingwerk Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basingwerk_abbey",
+        "output": "assets/places/gc/gcm/basingwerk_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7d59fd09f1e3132965319a85328ced657457bb26322942a13a505f4d6b24cf8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basingwerk_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

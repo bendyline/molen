@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gonbad_kabud_mosque",
+  "kind": "static-structure",
+  "title": "Gonbad Kabud Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gonbad_kabud_mosque",
+        "output": "assets/places/tq/tqd/gonbad_kabud_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2fe23d33f8ac30208f7c7cf141fe0f4a2ca2ba24c41d3ca737640527f910bd52"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gonbad_kabud_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

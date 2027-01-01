@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pachmarhi",
+  "kind": "static-structure",
+  "title": "Pachmarhi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pachmarhi",
+        "output": "assets/places/te/tez/pachmarhi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c08d2980ffd56f60f3ebe55e81d09163a5dd24a79740fbcf426716a1839afae2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pachmarhi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

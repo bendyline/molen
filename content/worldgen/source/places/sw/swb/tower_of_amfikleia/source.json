@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tower_of_amfikleia",
+  "kind": "static-structure",
+  "title": "Tower of Amfikleia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tower_of_amfikleia",
+        "output": "assets/places/sw/swb/tower_of_amfikleia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b086c25d96a272d99d56624978ab202df84470037d68c4ab924f250b71ad214"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tower_of_amfikleia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

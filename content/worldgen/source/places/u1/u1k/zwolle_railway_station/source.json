@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zwolle_railway_station",
+  "kind": "static-structure",
+  "title": "Zwolle railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zwolle_railway_station",
+        "output": "assets/places/u1/u1k/zwolle_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6f5ea74fbd3c0d952c5df976a92bd3062e0d47f4f6659e7c289b3f52d6127c9d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zwolle_railway_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

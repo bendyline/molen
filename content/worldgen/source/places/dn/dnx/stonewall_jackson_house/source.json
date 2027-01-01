@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stonewall_jackson_house",
+  "kind": "static-structure",
+  "title": "Stonewall Jackson House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stonewall_jackson_house",
+        "output": "assets/places/dn/dnx/stonewall_jackson_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:409ff8b23174e6846998d9c3e141688b7667a92777970cc443886a69615ebbd5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stonewall_jackson_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

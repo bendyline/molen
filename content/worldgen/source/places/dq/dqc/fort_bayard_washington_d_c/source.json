@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_bayard_washington_d_c",
+  "kind": "static-structure",
+  "title": "Fort Bayard (Washington, D.C.)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_bayard_washington_d_c",
+        "output": "assets/places/dq/dqc/fort_bayard_washington_d_c/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a331726d386a3e25cf743d28f864f93a9e7a831d8441cdfb50bc039cf136986d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_bayard_washington_d_c",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

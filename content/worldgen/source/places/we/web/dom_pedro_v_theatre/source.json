@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dom_pedro_v_theatre",
+  "kind": "static-structure",
+  "title": "Dom Pedro V Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dom_pedro_v_theatre",
+        "output": "assets/places/we/web/dom_pedro_v_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a7510cedf60e0eaa5fadcb0e6616771f1334ef300d2db36a7533ff8699987c3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dom_pedro_v_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

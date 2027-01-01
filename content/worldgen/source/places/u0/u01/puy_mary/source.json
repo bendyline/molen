@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.puy_mary",
+  "kind": "static-structure",
+  "title": "Puy Mary",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.puy_mary",
+        "output": "assets/places/u0/u01/puy_mary/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b34f751471f91c15bafeb8bcdb06f84d4d0faeed3e631015a0106b10d700ad4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "puy_mary",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

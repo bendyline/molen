@@ -2019,7 +2019,7 @@ a coarse elevation grid may contain the road surface or smooth the gorge across 
 Increasing tile zoom cannot recover relief absent from the source elevation data.
 
 For a bounded site with several mapped levels, an Earth pack can supply `elevationProfile`
-in its `site-grades` data. Supply two or more `[station, elevation]` pairs in increasing
+in its site grades. Supply two or more `[station, elevation]` pairs in increasing
 local Z order. The terrain grade interpolates between the elevations and keeps the endpoint
 levels outside the station range. The existing `bounds`, `blend` and `repairBelow` fields
 control where the profile applies.
@@ -2051,6 +2051,21 @@ Set `beforeRoads: true` when the site grade corrects the provider's ground eleva
 and bridge approaches in that area sample the corrected ground. A tunnel with an affected
 portal uses consistent ground samples at both ends across tile boundaries. The default applies
 the site grade after road grading, which preserves finished surfaces such as plazas and entrances.
+Where two grades of the same kind cover the same ground, the one with the higher `priority`
+(default 0) stands, and the first of two equals.
+
+An Earth pack provides its grades in one of two roles. `site-grades` names a
+`molen/earth-site-grades@1` document, whose `sites` list is read whole when the content loads; it
+suits a pack with a few sites. `site-grade-regions` names a `molen/earth-site-grade-index@1`
+directory of region files, which the view reads as ground near them loads, and is used when a pack
+has both. The stock Earth pack is built that way: its grades were about 5 MB of every first visit, and a
+view now reads an 11 KB directory and then, in most cities, 10 to 40 KB. The
+directory gives each region's `bounds`, around everything its grades reach, and the coarsest grid
+`spacing` any of them shows at, so open ground and distant tiles ask for nothing. A tile waits for
+the regions under it, and one whose region cannot be read is retried like one whose elevation
+cannot. About 4 MiB of regions are kept. `EarthContent.siteGrades` is either form, and
+`createEarthSiteGradingStages` takes both. An engine from before the regions does not know their
+role, and draws such a pack's ground ungraded.
 
 For a measured model origin, use `datum: 'sea-level'` and set `elevation` to its absolute height
 in the same vertical reference as the host terrain. This bypasses terrain sampling and gives every

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_van_deinze_en_de_leiestreek",
+  "kind": "static-structure",
+  "title": "Museum van Deinze en de Leiestreek",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_van_deinze_en_de_leiestreek",
+        "output": "assets/places/u1/u14/museum_van_deinze_en_de_leiestreek/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f14b5be3db46862d1933905c76428de8d12ff8013739a3b879091bf6b7f4ef90"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_van_deinze_en_de_leiestreek",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.independence_temple",
+  "kind": "static-structure",
+  "title": "Independence Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.independence_temple",
+        "output": "assets/places/9y/9yu/independence_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9219010369371dbc2acfad4b43a76f6dd8112f4f8f6bc5e3305bf9008e8dc7e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "independence_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_toys_and_miniatures",
+  "kind": "static-structure",
+  "title": "National Museum of Toys and Miniatures",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_toys_and_miniatures",
+        "output": "assets/places/9y/9yu/national_museum_of_toys_and_miniatures/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1c766a99957b1150096440aa51764cdf0ada2df19171d1c3db731cf2d59f3416"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_toys_and_miniatures",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

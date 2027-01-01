@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vaxholm_fortress",
+  "kind": "static-structure",
+  "title": "Vaxholm Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vaxholm_fortress",
+        "output": "assets/places/u6/u6t/vaxholm_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d3a3e8515236f2020a07afd5ecffef77f341a808b7566614bfef68e442a6e4f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vaxholm_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

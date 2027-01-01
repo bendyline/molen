@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fairy_pools",
+  "kind": "static-structure",
+  "title": "Fairy Pools",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fairy_pools",
+        "output": "assets/places/gf/gf5/fairy_pools/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:05b743984546efb505c0f4242e6573ef7fd33291af6945c8d12b5a35e72ff170"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fairy_pools",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

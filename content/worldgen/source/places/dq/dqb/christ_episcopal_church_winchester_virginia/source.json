@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.christ_episcopal_church_winchester_virginia",
+  "kind": "static-structure",
+  "title": "Christ Episcopal Church (Winchester, Virginia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.christ_episcopal_church_winchester_virginia",
+        "output": "assets/places/dq/dqb/christ_episcopal_church_winchester_virginia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e071462acbc3d0f172f52cec2f1eb14f3c39c5e3bb6c3630de537f77162c3d12"
+      }
+    ],
+    "generators": [
+      {
+        "id": "christ_episcopal_church_winchester_virginia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

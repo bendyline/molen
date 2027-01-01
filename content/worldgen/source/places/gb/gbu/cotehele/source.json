@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cotehele",
+  "kind": "static-structure",
+  "title": "Cotehele",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cotehele",
+        "output": "assets/places/gb/gbu/cotehele/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7d5746f5ebccd58b681874d2112b0edfaec5e5d63d9272c174d7792e7e54684"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cotehele",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

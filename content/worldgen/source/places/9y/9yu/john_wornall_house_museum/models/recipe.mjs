@@ -89,7 +89,7 @@ function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
 
 
 export function build(out,d){
-  const brick=rgb('9c5041'),frame=rgb('f4ecd9'),glass=rgb('35454a'),slate=rgb('474748'),base=rgb('baad94');
+  const brick=rgb('9c5041'),frame=rgb('efefea'),glass=rgb('35454a'),slate=rgb('474748'),base=rgb('baad94');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
 
@@ -105,7 +105,7 @@ export function build(out,d){
   hip(out,'roof',-8.43,0,7.69,1.52,2.16,3.62,2.16,.064,slate);
   for(const u of [-2.88,-1.69,1.69,2.88]){
     box('trim',-9.84,u,.21,.21,.52,7.04,frame);
-    if(d)for(let y of [.66,6.59])box('trim',-9.84,u,.34,.34,y,y+.31,frame);
+    if(d)for(let y of [.66,6.59])box('trim',-9.84,u,.374,.374,y,y+.358,frame);
   }
   box('door',-6.99,0,.13,.72,.66,3.34,rgb('564139'));
   for(const z of [-7.19,7.19]){
@@ -130,6 +130,7 @@ export function build(out,d){
     }
   }
   for(let i=0;i<4;i++)box('foundation',-10.42-i*.32,0,.174,1.42,0,.62-.159*i,base);
+  if(d){box('trim',-8.432,0,1.832,2.794,3.716,3.936,frame);box('door',-9.806,0,.067,1.755,4.853,4.965,rgb('454142'));if(d>1)for(let j=-8;j<=8;j++)box('door',-9.806,.195*j,.049,.031,3.866,4.927,rgb('454142'))}
 }
 
 export const skyline = (out)=>build(out,0);

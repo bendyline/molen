@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_fort_of_nassau",
+  "kind": "static-structure",
+  "title": "Old Fort of Nassau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_fort_of_nassau",
+        "output": "assets/places/dk/dk2/old_fort_of_nassau/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2174f3e065dedc5f024da65e65735f18fed4700545cc6e8fc3c1b9bbb3ddf595"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_fort_of_nassau",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

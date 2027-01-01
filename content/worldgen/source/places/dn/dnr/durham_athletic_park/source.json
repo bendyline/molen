@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.durham_athletic_park",
+  "kind": "static-structure",
+  "title": "Durham Athletic Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.durham_athletic_park",
+        "output": "assets/places/dn/dnr/durham_athletic_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2773eed1670c18b727a9be36b7e26b1644917431807c22782e1df5ef61331529"
+      }
+    ],
+    "generators": [
+      {
+        "id": "durham_athletic_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

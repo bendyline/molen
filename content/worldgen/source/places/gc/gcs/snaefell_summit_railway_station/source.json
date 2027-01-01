@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.snaefell_summit_railway_station",
+  "kind": "static-structure",
+  "title": "Snaefell Summit railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.snaefell_summit_railway_station",
+        "output": "assets/places/gc/gcs/snaefell_summit_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5e07d62445205035a376c1dbeef3cb58a29f673d2978c9bb3706fdd43254877d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "snaefell_summit_railway_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

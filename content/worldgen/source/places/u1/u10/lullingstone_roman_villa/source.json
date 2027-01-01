@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lullingstone_roman_villa",
+  "kind": "static-structure",
+  "title": "Lullingstone Roman Villa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lullingstone_roman_villa",
+        "output": "assets/places/u1/u10/lullingstone_roman_villa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:070632f45a7d6b6f191db08f6e42e93bc202c44d94bcfc39aa028ce368a76bfb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lullingstone_roman_villa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

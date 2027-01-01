@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_fine_arts_ghent",
+  "kind": "static-structure",
+  "title": "Museum of Fine Arts, Ghent",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_fine_arts_ghent",
+        "output": "assets/places/u1/u14/museum_of_fine_arts_ghent/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:511a1a14f84cea46ff5ec5b1da278e4dca8f428379f0886363e0dae9cd32b6af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_fine_arts_ghent",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

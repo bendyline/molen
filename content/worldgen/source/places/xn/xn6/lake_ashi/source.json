@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lake_ashi",
+  "kind": "static-structure",
+  "title": "Lake Ashi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lake_ashi",
+        "output": "assets/places/xn/xn6/lake_ashi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7176d1d2ade0d35eb434572da7a65171075ccb956f650c44823707913a61205e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lake_ashi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nezu_museum",
+  "kind": "static-structure",
+  "title": "Nezu Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nezu_museum",
+        "output": "assets/places/xn/xn7/nezu_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dc546e6a00f5eea4c3d83c1a1e22cc88109b6ee16e7269192aa9d08202790bd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nezu_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cork_courthouse_washington_street",
+  "kind": "static-structure",
+  "title": "Cork Courthouse, Washington Street",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cork_courthouse_washington_street",
+        "output": "assets/places/gc/gc1/cork_courthouse_washington_street/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ec25383eac980d820185f9b27a052b187c14ce67e2677c519c8a8dd65cd6129d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cork_courthouse_washington_street",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

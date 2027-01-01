@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bangka_qingshui_temple",
+  "kind": "static-structure",
+  "title": "Bangka Qingshui Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bangka_qingshui_temple",
+        "output": "assets/places/ws/wsq/bangka_qingshui_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8eb8caae46af977d12521b2563b78cc431a83f4d695e828bc0cd7b381c306b2b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bangka_qingshui_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

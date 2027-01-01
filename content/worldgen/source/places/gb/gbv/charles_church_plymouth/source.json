@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.charles_church_plymouth",
+  "kind": "static-structure",
+  "title": "Charles Church, Plymouth",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.charles_church_plymouth",
+        "output": "assets/places/gb/gbv/charles_church_plymouth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7701ae4551e8d9b804b953ba6763f2a4fc2e9367c0589a2ed86a03447e5e8350"
+      }
+    ],
+    "generators": [
+      {
+        "id": "charles_church_plymouth",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

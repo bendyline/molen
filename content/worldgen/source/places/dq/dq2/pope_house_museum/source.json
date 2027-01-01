@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pope_house_museum",
+  "kind": "static-structure",
+  "title": "Pope House Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pope_house_museum",
+        "output": "assets/places/dq/dq2/pope_house_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a152a85d15d1bef2beaa85d9ce6c20869c2864f06fd531640fd913cd6156ce95"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pope_house_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

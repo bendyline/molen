@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.disney_s_animal_kingdom_lodge",
+  "kind": "static-structure",
+  "title": "Disney's Animal Kingdom Lodge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.disney_s_animal_kingdom_lodge",
+        "output": "assets/places/dj/djj/disney_s_animal_kingdom_lodge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b21b1cb0c205fa74a08fe8d2fab29e651bfe8f7fd18e29668201e09a0466f6fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "disney_s_animal_kingdom_lodge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

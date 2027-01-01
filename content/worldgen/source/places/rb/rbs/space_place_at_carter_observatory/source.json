@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.space_place_at_carter_observatory",
+  "kind": "static-structure",
+  "title": "Space Place at Carter Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.space_place_at_carter_observatory",
+        "output": "assets/places/rb/rbs/space_place_at_carter_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee27e763c256aca90f9863979f1d36cdfa964a94d0dc82502f9068ca1321d137"
+      }
+    ],
+    "generators": [
+      {
+        "id": "space_place_at_carter_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

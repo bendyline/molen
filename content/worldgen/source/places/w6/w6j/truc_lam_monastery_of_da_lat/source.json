@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.truc_lam_monastery_of_da_lat",
+  "kind": "static-structure",
+  "title": "Trúc Lâm Monastery of Đà Lạt",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.truc_lam_monastery_of_da_lat",
+        "output": "assets/places/w6/w6j/truc_lam_monastery_of_da_lat/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0709f05978676abf8d72bbff0fc1f27f923e5d7d91cf292bce31715ebce5945c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "truc_lam_monastery_of_da_lat",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

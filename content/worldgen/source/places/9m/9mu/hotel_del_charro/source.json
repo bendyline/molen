@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_del_charro",
+  "kind": "static-structure",
+  "title": "Hotel Del Charro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_del_charro",
+        "output": "assets/places/9m/9mu/hotel_del_charro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:416f097544260e4493776d97b6b2b6baa6b66f53a288781d8118a0f001798c43"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hotel_del_charro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

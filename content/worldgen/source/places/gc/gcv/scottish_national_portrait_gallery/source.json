@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.scottish_national_portrait_gallery",
+  "kind": "static-structure",
+  "title": "Scottish National Portrait Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.scottish_national_portrait_gallery",
+        "output": "assets/places/gc/gcv/scottish_national_portrait_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:960a04c5f8c9016728f1a14c4612afe2d5f877d21c2a4f7e9a60446c9a5bc449"
+      }
+    ],
+    "generators": [
+      {
+        "id": "scottish_national_portrait_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

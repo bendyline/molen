@@ -1,0 +1,169 @@
+{
+  "id": "commonwealth_hill_station",
+  "title": "Commonwealth Hill Station",
+  "assetId": "molen.worldgen.structure.commonwealth_hill_station",
+  "quallaRank": 5198,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 134.152,
+    "latitude": -29.9431
+  },
+  "visualBrief": "Commonwealth Hill Station. Fine parallel ridges intersect pale access lines across sparsely vegetated red sand. Low red dunefields and long straight tracks occupy this station sector.",
+  "referencePages": [
+    "https://qualla.com/a/commonwealth-hill-station-wp",
+    "https://qualla.com/commonwealth-hill-station/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=134.1221433,-29.9689715,134.1818567,-29.9172285",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7148/4810.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7148/4811.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7149/4810.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7149/4811.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14297/9621.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qf/qfx/commonwealth_hill_station/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5760 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2880,
+      -28.1299991607666,
+      -2880
+    ],
+    "max": [
+      2880,
+      14.44444465637207,
+      2880
+    ]
+  },
+  "size": [
+    5760,
+    42.57444381713867,
+    5760
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:2383aef8567a9f7b596b69e956c8b8cd75e9d2ca11d3a2418d3001e4cdd1f938"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2271.3550765849095,
+        3909.957222747803,
+        6222.404849901037
+      ],
+      "lookAt": [
+        0,
+        -6.842777252197266,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5123.644143640751,
+        1433.1572227478027,
+        4976.158000841194
+      ],
+      "lookAt": [
+        0,
+        -6.842777252197266,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -166.7617391668617,
+        8172.357222747803,
+        1662.0549576804144
+      ],
+      "lookAt": [
+        0,
+        -6.842777252197266,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -28.1299991607666,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        -6.842777252197266,
+        0
+      ]
+    },
+    "cameraYaw": -0.8
+  }
+}

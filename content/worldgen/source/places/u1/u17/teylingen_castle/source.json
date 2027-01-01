@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teylingen_castle",
+  "kind": "static-structure",
+  "title": "Teylingen Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teylingen_castle",
+        "output": "assets/places/u1/u17/teylingen_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4251e39919c11b27985012f57b2f9bff0b4f1f71fefd941a5397e9afe6891ddc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "teylingen_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.george_washington_house_barbados",
+  "kind": "static-structure",
+  "title": "George Washington House (Barbados)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.george_washington_house_barbados",
+        "output": "assets/places/dd/ddm/george_washington_house_barbados/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:198b58d023bb7738e3f8e4e610a28467903414c6cd8e6fa58f6ae8d77c587d8e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "george_washington_house_barbados",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

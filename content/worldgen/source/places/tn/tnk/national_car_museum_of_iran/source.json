@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_car_museum_of_iran",
+  "kind": "static-structure",
+  "title": "National Car Museum of Iran",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_car_museum_of_iran",
+        "output": "assets/places/tn/tnk/national_car_museum_of_iran/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c39c849bd18e77aedc8a69cc34760c41ee1438e7e5a10d30fc550b3aee4d4dbe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_car_museum_of_iran",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

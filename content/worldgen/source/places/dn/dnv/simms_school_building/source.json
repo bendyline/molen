@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.simms_school_building",
+  "kind": "static-structure",
+  "title": "Simms School Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.simms_school_building",
+        "output": "assets/places/dn/dnv/simms_school_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d13c4874d96561b6145c4645d81c46f335a66bde1dc4a2d40348d08de49538b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "simms_school_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

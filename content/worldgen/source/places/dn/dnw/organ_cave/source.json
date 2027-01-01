@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.organ_cave",
+  "kind": "static-structure",
+  "title": "Organ Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.organ_cave",
+        "output": "assets/places/dn/dnw/organ_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c12a8c8c383fa22a5e57254dedd01bbcad552a73cc1e36ed32478a2105afe437"
+      }
+    ],
+    "generators": [
+      {
+        "id": "organ_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

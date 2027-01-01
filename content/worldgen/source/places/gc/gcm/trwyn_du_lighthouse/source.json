@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trwyn_du_lighthouse",
+  "kind": "static-structure",
+  "title": "Trwyn Du Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trwyn_du_lighthouse",
+        "output": "assets/places/gc/gcm/trwyn_du_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bfd4fb3fc488dafd29b83119843c0a1490c4995d0c199f29ab93ea8f96b0bf97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trwyn_du_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

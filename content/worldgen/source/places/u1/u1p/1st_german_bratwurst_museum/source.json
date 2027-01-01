@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.1st_german_bratwurst_museum",
+  "kind": "static-structure",
+  "title": "1st German Bratwurst Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.1st_german_bratwurst_museum",
+        "output": "assets/places/u1/u1p/1st_german_bratwurst_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1655fd3a2111286728d303a8a582e26e4f4026efd6d50cf24d5b8fb0794dc414"
+      }
+    ],
+    "generators": [
+      {
+        "id": "first_german_bratwurst_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

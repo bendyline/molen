@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.marienstatt_abbey",
+  "kind": "static-structure",
+  "title": "Marienstatt Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.marienstatt_abbey",
+        "output": "assets/places/u1/u1j/marienstatt_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:16089dccc75fa68d278e4fe8ea6bd56c748aa5e0db1d2fa2a8a92ff17c2ecea7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "marienstatt_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

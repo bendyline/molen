@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mykolaiv_observatory",
+  "kind": "static-structure",
+  "title": "Mykolaiv Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mykolaiv_observatory",
+        "output": "assets/places/u8/u8q/mykolaiv_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:725e260b00f85a9bc87725b4ec6956ea2d74fbdcbbbe043c4ab693850a7861b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mykolaiv_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

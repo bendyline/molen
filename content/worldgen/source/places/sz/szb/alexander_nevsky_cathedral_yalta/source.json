@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alexander_nevsky_cathedral_yalta",
+  "kind": "static-structure",
+  "title": "Alexander Nevsky Cathedral, Yalta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral_yalta",
+        "output": "assets/places/sz/szb/alexander_nevsky_cathedral_yalta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9cc58a746e5890529e8d26380ee74e84dde68ac34529f7da9177a472ea1aefa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alexander_nevsky_cathedral_yalta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

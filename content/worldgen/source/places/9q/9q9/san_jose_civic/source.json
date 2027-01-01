@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_jose_civic",
+  "kind": "static-structure",
+  "title": "San Jose Civic",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_jose_civic",
+        "output": "assets/places/9q/9q9/san_jose_civic/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d24b12e0ee3a5ef8416a43a7d538d33409b975eb76204debc50daa93f838c376"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_jose_civic",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.roman_bridge_of_salamanca",
+  "kind": "static-structure",
+  "title": "Roman bridge of Salamanca",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.roman_bridge_of_salamanca",
+        "output": "assets/places/ez/ez7/roman_bridge_of_salamanca/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a11cb8c314ec6320e8be71218d73e3144c96417592d99038591d0dbc514f9a5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "roman_bridge_of_salamanca",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

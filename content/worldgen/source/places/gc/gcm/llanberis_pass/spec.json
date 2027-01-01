@@ -1,0 +1,170 @@
+{
+  "id": "llanberis_pass",
+  "title": "Llanberis Pass",
+  "assetId": "molen.worldgen.structure.llanberis_pass",
+  "quallaRank": 3465,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.0517,
+    "latitude": 53.0903
+  },
+  "visualBrief": "Llanberis Pass. A narrow corridor between shadowed rocky spurs follows the pass. Yellow-green valley floor and long grey talus slopes separate dark cliffs.",
+  "referencePages": [
+    "https://qualla.com/a/llanberis-pass-wp",
+    "https://qualla.com/llanberis-pass/",
+    "https://commons.wikimedia.org/wiki/File:Llanberis-P4121156.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.0632925,53.0833381,-4.0401075,53.0972619",
+    "https://www.openstreetmap.org/#map=15/53.090300/-4.051700",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8007/5329.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8007/5330.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8008/5329.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8008/5330.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcm/llanberis_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1550 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -775,
+      -56.7400016784668,
+      -775
+    ],
+    "max": [
+      775,
+      587.5999755859375,
+      775
+    ]
+  },
+  "size": [
+    1550,
+    644.3399772644043,
+    1550
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:6c499c44c17bdf7437cff953c816685ed361f7053ce28cc78a869d8b5cd3a54d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1418.1598877148224,
+        1319.4299869537354,
+        1079.8744292169724
+      ],
+      "lookAt": [
+        0,
+        265.42998695373535,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        870.4474404985693,
+        652.9299869537354,
+        1713.5942499114224
+      ],
+      "lookAt": [
+        0,
+        265.42998695373535,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        413.87739368239295,
+        2466.4299869537354,
+        175.3731820965495
+      ],
+      "lookAt": [
+        0,
+        265.42998695373535,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -56.7400016784668,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        265.42998695373535,
+        0
+      ]
+    },
+    "cameraYaw": 0.47000000000000003
+  }
+}

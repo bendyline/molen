@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dragon_s_breath_cave",
+  "kind": "static-structure",
+  "title": "Dragon's Breath Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dragon_s_breath_cave",
+        "output": "assets/places/kk/kks/dragon_s_breath_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bdaea7001d645a664bb6c8d308df9e7aa73d28a83a375abc90fae7d5020ffbc0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dragon_s_breath_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

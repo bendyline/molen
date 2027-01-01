@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jackson_ferry_shot_tower",
+  "kind": "static-structure",
+  "title": "Jackson Ferry Shot Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jackson_ferry_shot_tower",
+        "output": "assets/places/dn/dnw/jackson_ferry_shot_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df23c2335b829f12373dd33d2594ab00b10d78bca03923abbb590c4881029f86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jackson_ferry_shot_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

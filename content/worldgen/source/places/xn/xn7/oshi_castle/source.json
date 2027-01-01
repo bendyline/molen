@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oshi_castle",
+  "kind": "static-structure",
+  "title": "Oshi Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oshi_castle",
+        "output": "assets/places/xn/xn7/oshi_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8bffdce1b897469e6929ae636de546efc7d8887dcaa78ec9835a29503d2f08b1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oshi_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

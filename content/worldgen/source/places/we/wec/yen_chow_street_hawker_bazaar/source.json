@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yen_chow_street_hawker_bazaar",
+  "kind": "static-structure",
+  "title": "Yen Chow Street Hawker Bazaar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yen_chow_street_hawker_bazaar",
+        "output": "assets/places/we/wec/yen_chow_street_hawker_bazaar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:831c433e4e5df0521a5cca6e5de1d6c83028492de8efabcdd735c4360674ba04"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yen_chow_street_hawker_bazaar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

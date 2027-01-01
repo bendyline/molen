@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.emmett_kelly_museum",
+  "kind": "static-structure",
+  "title": "Emmett Kelly Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.emmett_kelly_museum",
+        "output": "assets/places/9y/9ye/emmett_kelly_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:322c80c4b167389a19011ee900a16cb4808e7e8e25411ff306076bebed280826"
+      }
+    ],
+    "generators": [
+      {
+        "id": "emmett_kelly_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

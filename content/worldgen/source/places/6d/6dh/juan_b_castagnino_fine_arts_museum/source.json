@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.juan_b_castagnino_fine_arts_museum",
+  "kind": "static-structure",
+  "title": "Juan B. Castagnino Fine Arts Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.juan_b_castagnino_fine_arts_museum",
+        "output": "assets/places/6d/6dh/juan_b_castagnino_fine_arts_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:350e233518b6cd5bf39d321d4c2abf10ca140232cb1adb70e3c8cfa8404e373d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "juan_b_castagnino_fine_arts_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

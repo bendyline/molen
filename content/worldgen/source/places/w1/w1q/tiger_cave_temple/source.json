@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tiger_cave_temple",
+  "kind": "static-structure",
+  "title": "Tiger Cave Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tiger_cave_temple",
+        "output": "assets/places/w1/w1q/tiger_cave_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb3f341444f7d912696f4683c8aefcc4c806b99ff869f956a5b9632e56b05c37"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tiger_cave_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

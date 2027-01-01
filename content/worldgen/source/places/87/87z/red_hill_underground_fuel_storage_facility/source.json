@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.red_hill_underground_fuel_storage_facility",
+  "kind": "static-structure",
+  "title": "Red Hill Underground Fuel Storage Facility",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.red_hill_underground_fuel_storage_facility",
+        "output": "assets/places/87/87z/red_hill_underground_fuel_storage_facility/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bee60531d20e49408f59fb572c1a4accc7f2e1de00fbbaa482002479c8ade1ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "red_hill_underground_fuel_storage_facility",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

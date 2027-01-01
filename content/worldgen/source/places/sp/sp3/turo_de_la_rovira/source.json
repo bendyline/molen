@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.turo_de_la_rovira",
+  "kind": "static-structure",
+  "title": "Turó de la Rovira",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.turo_de_la_rovira",
+        "output": "assets/places/sp/sp3/turo_de_la_rovira/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:be0e4523f723d349dbed024e8da5ffe7a2e16e459d6de17cc9b3827608a01660"
+      }
+    ],
+    "generators": [
+      {
+        "id": "turo_de_la_rovira",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.phong_nha_cave",
+  "kind": "static-structure",
+  "title": "Phong Nha Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.phong_nha_cave",
+        "output": "assets/places/w7/w75/phong_nha_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:922b874a84625ce14e2d3839b606079af0f23e65c921c68353d0e725fd3e56ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "phong_nha_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

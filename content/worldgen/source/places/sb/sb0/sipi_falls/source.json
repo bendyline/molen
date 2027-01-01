@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sipi_falls",
+  "kind": "static-structure",
+  "title": "Sipi Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sipi_falls",
+        "output": "assets/places/sb/sb0/sipi_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b154954851428200dbf2eb52f897c0fad867ec0250fec130b611e66672de7e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sipi_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.red_lodge_museum_bristol",
+  "kind": "static-structure",
+  "title": "Red Lodge Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.red_lodge_museum_bristol",
+        "output": "assets/places/gc/gcn/red_lodge_museum_bristol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ff2181682877a3783a53ee1776645e6ca95ca3501fb1d6a2a6f9e0b68e01a4c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "red_lodge_museum_bristol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

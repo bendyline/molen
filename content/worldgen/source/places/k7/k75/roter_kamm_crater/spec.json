@@ -1,0 +1,170 @@
+{
+  "id": "roter_kamm_crater",
+  "title": "Roter Kamm Crater",
+  "assetId": "molen.worldgen.structure.roter_kamm_crater",
+  "quallaRank": 1196,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.288888888889,
+    "latitude": -27.766666666667
+  },
+  "visualBrief": "Roter Kamm, a 2.5 km impact rim rising from the red sands of the Namib.",
+  "referencePages": [
+    "https://qualla.com/a/roter-kamm-crater-wp",
+    "https://qualla.com/roter-kamm-crater/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4466/4753.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4467/4753.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4466/4754.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4467/4754.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8933/9508.png",
+    "https://commons.wikimedia.org/wiki/File:RoterkammHpB.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/k7/k75/roter_kamm_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2580,
+      -66,
+      -2810
+    ],
+    "max": [
+      2580,
+      149.1114501953125,
+      2810
+    ]
+  },
+  "size": [
+    5160,
+    215.1114501953125,
+    5620
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:deb564f0f94b8c3e27902490176b4b1b5ed4b5952e74d02d0b7ae617bc7a7fc0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3541.8787034858788,
+        3020.1557250976566,
+        5406.0581064018525
+      ],
+      "lookAt": [
+        0,
+        41.55572509765625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        903.3944130881291,
+        1446.5557250976562,
+        6909.996524919616
+      ],
+      "lookAt": [
+        0,
+        41.55572509765625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1202.680548635017,
+        8021.955725097656,
+        1099.912513764151
+      ],
+      "lookAt": [
+        0,
+        41.55572509765625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -66,
+    "scale": 39,
+    "focus": {
+      "center": [
+        0,
+        41.55572509765625,
+        0
+      ]
+    },
+    "cameraYaw": 0.12999999999999995
+  }
+}

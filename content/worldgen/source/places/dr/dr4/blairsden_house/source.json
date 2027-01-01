@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.blairsden_house",
+  "kind": "static-structure",
+  "title": "Blairsden (house)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.blairsden_house",
+        "output": "assets/places/dr/dr4/blairsden_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e0d1bd7aad12fb2ff62e0618dd687c0f13af89ddbf1b5beaa52b14039da3003"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blairsden_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

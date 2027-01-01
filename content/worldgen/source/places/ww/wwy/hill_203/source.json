@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hill_203",
+  "kind": "static-structure",
+  "title": "Hill 203",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hill_203",
+        "output": "assets/places/ww/wwy/hill_203/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07a13323d92c3a0c7f61ffff5be51cc348d1c022ce815232e7791533f1f530d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hill_203",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

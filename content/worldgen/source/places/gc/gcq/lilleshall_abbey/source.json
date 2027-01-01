@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lilleshall_abbey",
+  "kind": "static-structure",
+  "title": "Lilleshall Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lilleshall_abbey",
+        "output": "assets/places/gc/gcq/lilleshall_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11a5e6ccedce6263083e70067cf77ba5ab441f4794b5bb174dce08d83b4185fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lilleshall_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

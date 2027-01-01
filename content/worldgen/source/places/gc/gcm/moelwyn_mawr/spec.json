@@ -1,0 +1,171 @@
+{
+  "id": "moelwyn_mawr",
+  "title": "Moelwyn Mawr",
+  "assetId": "molen.worldgen.structure.moelwyn_mawr",
+  "quallaRank": 3629,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.0004388888889,
+    "latitude": 52.983688888889
+  },
+  "visualBrief": "Moelwyn Mawr. A pale broken ridge crosses the centre above steep, darker gullies. The crest is grey-green with scattered bare rock and small dark lakes.",
+  "referencePages": [
+    "https://qualla.com/a/moelwyn-mawr-wp",
+    "https://qualla.com/moelwyn-mawr/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.0281922,52.9669802,-3.9726856,53.0003976",
+    "https://www.openstreetmap.org/#map=14/52.983689/-4.000439",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4004/2668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4004/2669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4005/2668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4005/2669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8009/5338.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.53,
+    "module": "content/worldgen/source/places/gc/gcm/moelwyn_mawr/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3720 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1860,
+      -571.02001953125,
+      -1860
+    ],
+    "max": [
+      1860,
+      40.33289337158203,
+      1860
+    ]
+  },
+  "size": [
+    3720,
+    611.352912902832,
+    3720
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:d83d98344b1c38f5001624bc0d2a2150986319090de19917f9a20907f65e1eb1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1058.394137690849,
+        2264.2564369201664,
+        4145.007340078138
+      ],
+      "lookAt": [
+        0,
+        -265.343563079834,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -916.4218890914583,
+        664.656436920166,
+        4520.85111026608
+      ],
+      "lookAt": [
+        0,
+        -265.343563079834,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        517.2042710462142,
+        5017.056436920166,
+        946.736067767334
+      ],
+      "lookAt": [
+        0,
+        -265.343563079834,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -571.02001953125,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        -265.343563079834,
+        0
+      ]
+    },
+    "cameraYaw": -0.2
+  }
+}

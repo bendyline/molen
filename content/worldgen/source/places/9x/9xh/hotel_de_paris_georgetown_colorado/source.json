@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_de_paris_georgetown_colorado",
+  "kind": "static-structure",
+  "title": "Hotel de Paris (Georgetown, Colorado)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_de_paris_georgetown_colorado",
+        "output": "assets/places/9x/9xh/hotel_de_paris_georgetown_colorado/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa0c12b3bcf958cf448fe0b9f9716c654c25e1a81a68a0e80313f96adc36ece5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hotel_de_paris_georgetown_colorado",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

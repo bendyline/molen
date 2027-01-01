@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.engels_haus",
+  "kind": "static-structure",
+  "title": "Engels-Haus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.engels_haus",
+        "output": "assets/places/u1/u1j/engels_haus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ab78c38e0016170974a37b28712f46bd9b1b6b050a2850de39e7e83f10c4490"
+      }
+    ],
+    "generators": [
+      {
+        "id": "engels_haus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

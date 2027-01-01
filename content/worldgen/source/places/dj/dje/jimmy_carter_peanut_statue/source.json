@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jimmy_carter_peanut_statue",
+  "kind": "static-structure",
+  "title": "Jimmy Carter Peanut Statue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jimmy_carter_peanut_statue",
+        "output": "assets/places/dj/dje/jimmy_carter_peanut_statue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d2653fccc4e331dea47f12eafb4f2c30fad0e90c7bccbe1a1c7c86ddf9ab1383"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jimmy_carter_peanut_statue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.scone_abbey",
+  "kind": "static-structure",
+  "title": "Scone Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.scone_abbey",
+        "output": "assets/places/gf/gfj/scone_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ffd7d68e9a4feaddf2a749d95bd47fecc79c8ae708e52bfc5ca56c08164ea508"
+      }
+    ],
+    "generators": [
+      {
+        "id": "scone_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

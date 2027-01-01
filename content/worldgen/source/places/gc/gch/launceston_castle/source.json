@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.launceston_castle",
+  "kind": "static-structure",
+  "title": "Launceston Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.launceston_castle",
+        "output": "assets/places/gc/gch/launceston_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11e49d18cc1ed722a72bff617958c9107c3454a4cabb9231446cdceba2fa9926"
+      }
+    ],
+    "generators": [
+      {
+        "id": "launceston_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

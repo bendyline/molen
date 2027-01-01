@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.acrisure_arena",
+  "kind": "static-structure",
+  "title": "Acrisure Arena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.acrisure_arena",
+        "output": "assets/places/9q/9qj/acrisure_arena/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7ed2a2c03da8ca137f252d3435d8d25a737fa9773c324ec63ceddb3649ca764b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "acrisure_arena",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

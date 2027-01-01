@@ -89,7 +89,13 @@ function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
 
 
 export function build(out,d){
-  const gold=rgb('efca76'),frame=rgb('f8e5ae'),glass=rgb('384541'),roof=rgb('635954'),ochre=rgb('ba8449'),door=rgb('623c28');
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
+  const gold=rgb('e0b061'),frame=rgb('f6d48b'),glass=rgb('384541'),roof=rgb('635954'),ochre=rgb('ba8449'),door=rgb('623c28');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -155,6 +161,16 @@ export function build(out,d){
     }
     if(d>=2)for(let j=0;j<5;j++)box('trim',s*3.92,19.72,.68,.66,12.35+j*.31,12.59+j*.31,frame);
   }
+  function exteriorDetails(){
+  if(d)for(let s of [-1,1])for(let [x,z,h] of [[19.13,-8.64,11.42],[19.13,8.64,11.42],[3.92,19.76,11.88]])if(room(48)){
+   box('wall',s*x,z,.63,.64,.01,h+.22,gold);
+   box('trim',s*x,z,.76,.77,h-.62,h-.36,frame);
+   box('trim',s*x,z,.87,.88,h-.33,h+.05,frame);
+   box('trim',s*x,z,.79,.78,h+.07,h+.48,frame);
+ }
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_aviation_warner_robins",
+  "kind": "static-structure",
+  "title": "Museum of Aviation (Warner Robins)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_aviation_warner_robins",
+        "output": "assets/places/dj/dju/museum_of_aviation_warner_robins/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:416e5f894e0f68c38b1859631e74ea0e1e20b980541ef2c37277a23e5a84a02d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_aviation_warner_robins",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

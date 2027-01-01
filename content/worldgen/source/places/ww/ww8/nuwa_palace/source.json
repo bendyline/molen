@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nuwa_palace",
+  "kind": "static-structure",
+  "title": "Nüwa Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nuwa_palace",
+        "output": "assets/places/ww/ww8/nuwa_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2955e41ca823d2a18aac7095861d7a7b06050714519d96fb71a095159a79255"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nuwa_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

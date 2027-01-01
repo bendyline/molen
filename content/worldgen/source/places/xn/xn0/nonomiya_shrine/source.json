@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nonomiya_shrine",
+  "kind": "static-structure",
+  "title": "Nonomiya Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nonomiya_shrine",
+        "output": "assets/places/xn/xn0/nonomiya_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:03a113d65972fb86778ac1babf9ec45107d76de0aef4c23fd955411614338d15"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nonomiya_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

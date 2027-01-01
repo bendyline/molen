@@ -1,0 +1,169 @@
+{
+  "id": "methana_volcano",
+  "title": "Methana Volcano",
+  "assetId": "molen.worldgen.structure.methana_volcano",
+  "quallaRank": 3472,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.336,
+    "latitude": 37.615
+  },
+  "visualBrief": "Methana Volcano. A pale western spur protrudes from the rough brown coast. Several peaks and saddles share the uneven skyline above a broad marine base.",
+  "referencePages": [
+    "https://qualla.com/a/methana-volcano-wp",
+    "https://qualla.com/methana-volcano/",
+    "https://commons.wikimedia.org/wiki/File:20090608_Methana_peninsula_Peloponnese_view_from_the_sea_Greece.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=23.3038497,37.5895328,23.3681503,37.6404672",
+    "https://www.openstreetmap.org/#map=13/37.615000/23.336000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2313/1585.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9254/6341.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.15,
+    "module": "content/worldgen/source/places/sw/sw8/methana_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5670 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 170 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2835,
+      -259.5799865722656,
+      -2835
+    ],
+    "max": [
+      2835,
+      473.53961181640625,
+      2835
+    ]
+  },
+  "size": [
+    5670,
+    733.1195983886719,
+    5670
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:30ed289f6580cc2030415022adc77886fda9b1b7091947f8fa27a298ea1b1d55"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -6007.798341770994,
+        3962.5798126220707,
+        -2534.4189343148655
+      ],
+      "lookAt": [
+        0,
+        106.97981262207031,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4644.414309953804,
+        1524.4798126220703,
+        -5278.4054749039815
+      ],
+      "lookAt": [
+        0,
+        106.97981262207031,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1626.0314422415304,
+        8158.37981262207,
+        -244.42634645620325
+      ],
+      "lookAt": [
+        0,
+        106.97981262207031,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -259.5799865722656,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        106.97981262207031,
+        0
+      ]
+    },
+    "cameraYaw": -2.42
+  }
+}

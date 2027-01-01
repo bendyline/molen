@@ -1,0 +1,170 @@
+{
+  "id": "mount_isa",
+  "title": "Mount Isa",
+  "assetId": "molen.worldgen.structure.mount_isa",
+  "quallaRank": 5646,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.495,
+    "latitude": -20.725277777778
+  },
+  "visualBrief": "Mount Isa. Dense light development lies along a dark north-south river beside large pale cuts. A historical house provides context for the mine settlement.",
+  "referencePages": [
+    "https://qualla.com/a/mount-isa-wk",
+    "https://qualla.com/mount-isa/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=139.4745900,-20.7443670,139.5154100,-20.7061886",
+    "https://www.openstreetmap.org/#map=14/-20.725278/139.495000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7269/4577.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7269/4578.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7270/4577.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7270/4578.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14540/9156.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.17,
+    "module": "content/worldgen/source/places/rh/rh7/mount_isa/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.18
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4250 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2125,
+      -91.5,
+      -2125
+    ],
+    "max": [
+      2125,
+      105.42610931396484,
+      2125
+    ]
+  },
+  "size": [
+    4250,
+    196.92610931396484,
+    4250
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589324,
+    "sha256": "sha256:db93ddc9faaf97e9ccce5e8d7422c9e6505ffcdea8e9697df2f3c90ec52a1aec"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1537.4440650112754,
+        2896.9630546569824,
+        4639.38810587793
+      ],
+      "lookAt": [
+        0,
+        6.963054656982422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3668.6327075661698,
+        1069.4630546569824,
+        3783.389228849672
+      ],
+      "lookAt": [
+        0,
+        6.963054656982422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -86.20455934350912,
+        6041.963054656982,
+        1229.481607812167
+      ],
+      "lookAt": [
+        0,
+        6.963054656982422,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -91.5,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        6.963054656982422,
+        0
+      ]
+    },
+    "cameraYaw": -0.77
+  }
+}

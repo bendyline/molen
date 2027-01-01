@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.our_lady_of_the_isles",
+  "kind": "static-structure",
+  "title": "Our Lady of the Isles",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.our_lady_of_the_isles",
+        "output": "assets/places/gf/gf4/our_lady_of_the_isles/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74f59b8d3463f2ce473c6eb3b3bec898e9f0828db9212d286ad16929e4944096"
+      }
+    ],
+    "generators": [
+      {
+        "id": "our_lady_of_the_isles",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

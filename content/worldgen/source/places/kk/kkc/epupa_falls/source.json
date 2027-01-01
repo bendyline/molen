@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epupa_falls",
+  "kind": "static-structure",
+  "title": "Epupa Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epupa_falls",
+        "output": "assets/places/kk/kkc/epupa_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:166f6e6751be2b32dc8f15587b2a1a676d2c1a2862b1982aa5c686efa8780ae6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epupa_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

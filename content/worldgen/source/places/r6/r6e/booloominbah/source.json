@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.booloominbah",
+  "kind": "static-structure",
+  "title": "Booloominbah",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.booloominbah",
+        "output": "assets/places/r6/r6e/booloominbah/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a4fa0e7b46dbce7fba5557cba23f5c23499a163db0cfee76409b8e8ec9e3ed5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "booloominbah",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

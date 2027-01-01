@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.neon_museum",
+  "kind": "static-structure",
+  "title": "The Neon Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.neon_museum",
+        "output": "assets/places/9q/9qq/neon_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4171600f8d645c5e4ff63191ad73b44560beaf810840bddcffe8e004a8d9ce24"
+      }
+    ],
+    "generators": [
+      {
+        "id": "neon_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "athabasca_glacier_retreat",
+  "title": "Athabasca Glacier",
+  "assetId": "molen.worldgen.structure.athabasca_glacier_retreat",
+  "quallaRank": 1128,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -117.23,
+    "latitude": 52.22
+  },
+  "visualBrief": "Athabasca Glacier extends northeast from the icefield down the trough, fading into pale moraine and a meltwater pool.",
+  "referencePages": [
+    "https://qualla.com/a/athabasca-glacier-retreat-wk",
+    "https://www.openstreetmap.org/#map=15/52.22/-117.23",
+    "https://qualla.com/athabasca-glacier-retreat/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/356/673.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/357/673.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/356/674.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/357/674.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2856/5395.png",
+    "https://commons.wikimedia.org/wiki/File:Melting_Toe_of_Athabasca_Glacier.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.37,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.83,
+    "module": "content/worldgen/source/places/c3/c3k/athabasca_glacier_retreat/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.37,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.85
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.37,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.37,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The terminus and crevasse texture are artistic estimates for a retreating glacier. The moraine lake and snow line are schematic.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5260,
+      -405,
+      -5705
+    ],
+    "max": [
+      5260,
+      1442.355712890625,
+      5705
+    ]
+  },
+  "size": [
+    10520,
+    1847.355712890625,
+    11410
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:6394f888e8a1c9ce3728e09688dc0249a13fc94a79f5ad654273f14d23f6790b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        7208.367359078541,
+        8391.577856445312,
+        -10964.178139129765
+      ],
+      "lookAt": [
+        0,
+        518.6778564453125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        12140.99430080513,
+        3371.1778564453125,
+        -7264.535769601341
+      ],
+      "lookAt": [
+        0,
+        518.6778564453125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1077.2101929851542,
+        16720.87785644531,
+        -3128.6478565234675
+      ],
+      "lookAt": [
+        0,
+        518.6778564453125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -405,
+    "scale": 79,
+    "focus": {
+      "center": [
+        0,
+        518.6778564453125,
+        0
+      ]
+    },
+    "cameraYaw": 2.11
+  }
+}

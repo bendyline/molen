@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_saltpetre_cave",
+  "kind": "static-structure",
+  "title": "Great Saltpetre Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_saltpetre_cave",
+        "output": "assets/places/dn/dns/great_saltpetre_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b60bf1b0c53e951dc2122fd9980bfa883117f333312c07c5b79831495f63ebb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_saltpetre_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

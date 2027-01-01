@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dalkeith_palace",
+  "kind": "static-structure",
+  "title": "Dalkeith Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dalkeith_palace",
+        "output": "assets/places/gc/gcv/dalkeith_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:58c5b154d231304893f47642525922865d748d2658f43783abdd0cdf64f44989"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dalkeith_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

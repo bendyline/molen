@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.prince_of_wales_theatre",
+  "kind": "static-structure",
+  "title": "Prince of Wales Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.prince_of_wales_theatre",
+        "output": "assets/places/gc/gcp/prince_of_wales_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:491e0e47ad40ad5445674fe076a89768a63caa837fbb8cefe2f8e2626e09d33e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "prince_of_wales_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

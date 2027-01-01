@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.selimiye_barracks",
+  "kind": "static-structure",
+  "title": "Selimiye Barracks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.selimiye_barracks",
+        "output": "assets/places/sx/sxk/selimiye_barracks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b94d8834b390a9cff6ba5c79fc363a7da58095aa28bef3b2a9415560715a98a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "selimiye_barracks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

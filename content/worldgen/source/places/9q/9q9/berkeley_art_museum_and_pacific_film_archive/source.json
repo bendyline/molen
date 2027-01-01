@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.berkeley_art_museum_and_pacific_film_archive",
+  "kind": "static-structure",
+  "title": "Berkeley Art Museum and Pacific Film Archive",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.berkeley_art_museum_and_pacific_film_archive",
+        "output": "assets/places/9q/9q9/berkeley_art_museum_and_pacific_film_archive/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0460babcfb7c110ac5d6bcdf4c3dd5f14c4200dabd11a782bec29bf5cfcd91b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "berkeley_art_museum_and_pacific_film_archive",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

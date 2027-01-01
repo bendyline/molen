@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rosyth_dockyard",
+  "kind": "static-structure",
+  "title": "Rosyth Dockyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rosyth_dockyard",
+        "output": "assets/places/gc/gcv/rosyth_dockyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5606ab9a5878421b11c950ed3c015607d5b7590aeb7327d4d399e5d1fe00f891"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rosyth_dockyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

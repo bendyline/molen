@@ -1,0 +1,167 @@
+{
+  "id": "agrour_amogjar",
+  "title": "Agrour Amogjar",
+  "assetId": "molen.worldgen.structure.agrour_amogjar",
+  "quallaRank": 807,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -12.775222222222222,
+    "latitude": 20.54
+  },
+  "visualBrief": "Weathered rock and sheltered ledges along the Adrar escarpment near Amogjar Pass.",
+  "referencePages": [
+    "https://qualla.com/a/agrour-amogjar-wp",
+    "https://qualla.com/agrour-amogjar/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7610/7236.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7611/7236.png",
+    "https://commons.wikimedia.org/wiki/File:AgrourAmogjar1.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.52,
+    "module": "content/worldgen/source/places/ee/eew/agrour_amogjar/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Colours and erosion interpreted from the scarp profile. The model omits individual shelters and archaeological paintings.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1230,
+      -175,
+      -1065
+    ],
+    "max": [
+      1230,
+      36.905914306640625,
+      1065
+    ]
+  },
+  "size": [
+    2460,
+    211.90591430664062,
+    2130
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:3e3c846e62065627cac3ec16b9104b724370db1b4d53806aed3b8ad7902e2027"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1478.682170644835,
+        1308.5529571533204,
+        2411.7918729063413
+      ],
+      "lookAt": [
+        0,
+        -69.04704284667969,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        304.53185413948466,
+        545.9529571533203,
+        3035.1607057640895
+      ],
+      "lookAt": [
+        0,
+        -69.04704284667969,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        511.7618352477195,
+        3424.15295715332,
+        497.03056644826773
+      ],
+      "lookAt": [
+        0,
+        -69.04704284667969,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -175,
+    "scale": 17,
+    "focus": {
+      "center": [
+        0,
+        -69.04704284667969,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

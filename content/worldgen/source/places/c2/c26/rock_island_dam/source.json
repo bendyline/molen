@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rock_island_dam",
+  "kind": "static-structure",
+  "title": "Rock Island Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rock_island_dam",
+        "output": "assets/places/c2/c26/rock_island_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04d63709b3d632fddb10b01fabb025616fb92554cc13ffecba13603ab5a66f77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rock_island_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

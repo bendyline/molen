@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.laugharne_castle",
+  "kind": "static-structure",
+  "title": "Laugharne Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.laugharne_castle",
+        "output": "assets/places/gc/gch/laugharne_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c870288c9acb5399ec5d9b48b99e3959701175e52110d2d335f8044354ec287b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "laugharne_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

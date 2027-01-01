@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dnipro_art_museum",
+  "kind": "static-structure",
+  "title": "Dnipro Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dnipro_art_museum",
+        "output": "assets/places/ub/ub8/dnipro_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:949a56a8e223a47efa823df0156296c1b14481f888efb6c13256965f225222c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dnipro_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.r_a_world_golf_museum",
+  "kind": "static-structure",
+  "title": "R&A World Golf Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.r_a_world_golf_museum",
+        "output": "assets/places/gf/gfn/r_a_world_golf_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ae401af7dc68f313c427a29523d8217f7e7ddeeff41f6c03d0a14bf5b6a02d75"
+      }
+    ],
+    "generators": [
+      {
+        "id": "r_a_world_golf_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

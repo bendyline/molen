@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hackney_empire",
+  "kind": "static-structure",
+  "title": "Hackney Empire",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hackney_empire",
+        "output": "assets/places/gc/gcp/hackney_empire/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0213467f1ba501a27168c36679adb9194bc36870cd4b0d9b24b7708bd060f8cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hackney_empire",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

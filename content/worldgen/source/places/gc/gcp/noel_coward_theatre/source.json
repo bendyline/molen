@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.noel_coward_theatre",
+  "kind": "static-structure",
+  "title": "Noël Coward Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.noel_coward_theatre",
+        "output": "assets/places/gc/gcp/noel_coward_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0dc3a7f00d93661fc1a46ef3134c5147b8174d7c791f1ea40d655b62b905353b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "noel_coward_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

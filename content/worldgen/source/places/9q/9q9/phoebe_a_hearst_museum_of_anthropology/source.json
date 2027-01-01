@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.phoebe_a_hearst_museum_of_anthropology",
+  "kind": "static-structure",
+  "title": "Phoebe A. Hearst Museum of Anthropology",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.phoebe_a_hearst_museum_of_anthropology",
+        "output": "assets/places/9q/9q9/phoebe_a_hearst_museum_of_anthropology/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f8ccad4d472098242f8084b8a9f6f265d04fa6127337582e9ac02ddbaabb182"
+      }
+    ],
+    "generators": [
+      {
+        "id": "phoebe_a_hearst_museum_of_anthropology",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

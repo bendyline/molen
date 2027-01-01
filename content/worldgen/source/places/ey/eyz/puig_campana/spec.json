@@ -1,0 +1,177 @@
+{
+  "id": "puig_campana",
+  "title": "Puig Campana",
+  "assetId": "molen.worldgen.structure.puig_campana",
+  "quallaRank": 3145,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.19583333,
+    "latitude": 38.59722222
+  },
+  "visualBrief": "Puig Campana. Dark cuts flank the pale spine and fan outward into foothills. A sharp notch splits a steep grey peak above russet spurs.",
+  "referencePages": [
+    "https://qualla.com/a/puig-campana-wp",
+    "https://qualla.com/puig-campana/",
+    "https://commons.wikimedia.org/wiki/File:Puig_Campana_desde_Villajoyosa,_Espa%C3%B1a,_2014-07-03,_DD_20.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-0.2257752,38.5738211,-0.1658914,38.6206233",
+    "https://www.openstreetmap.org/#map=14/38.597222/-0.195833",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4090/3141.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4090/3142.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4090/3143.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4091/3141.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4091/3142.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4091/3143.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4092/3141.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4092/3142.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4092/3143.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8183/6285.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.25,
+    "module": "content/worldgen/source/places/ey/eyz/puig_campana/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.69
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5210 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2605,
+      -1110.0899658203125,
+      -2605
+    ],
+    "max": [
+      2605,
+      90.51043701171875,
+      2605
+    ]
+  },
+  "size": [
+    5210,
+    1200.6004028320312,
+    5210
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:f57f6fbcacd3d003de69b5dd05c6849753530e6b2a33bffd34593b23a895281a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3767.413403406654,
+        3033.0102355957033,
+        4658.826944396184
+      ],
+      "lookAt": [
+        0,
+        -509.7897644042969,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1472.8259930467314,
+        792.7102355957031,
+        6290.274378292723
+      ],
+      "lookAt": [
+        0,
+        -509.7897644042969,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1211.167568681299,
+        6888.410235595703,
+        903.2673638378787
+      ],
+      "lookAt": [
+        0,
+        -509.7897644042969,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1110.0899658203125,
+    "scale": 36,
+    "focus": {
+      "center": [
+        0,
+        -509.7897644042969,
+        0
+      ]
+    },
+    "cameraYaw": 0.23000000000000004
+  }
+}

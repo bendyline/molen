@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.four_corners_monument",
+  "kind": "static-structure",
+  "title": "Four Corners Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.four_corners_monument",
+        "output": "assets/places/9w/9wd/four_corners_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c3bb592234a6f339f82880d9bc78f2915eccf95e5a0f9a4480ef2ef78c11fd90"
+      }
+    ],
+    "generators": [
+      {
+        "id": "four_corners_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_marshall_house_savannah_georgia",
+  "kind": "static-structure",
+  "title": "The Marshall House (Savannah, Georgia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_marshall_house_savannah_georgia",
+        "output": "assets/places/dj/djw/the_marshall_house_savannah_georgia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5b016e6092c4acee28765298675b966ff981267d1074c2cbc5b08929a9c5696"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_marshall_house_savannah_georgia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

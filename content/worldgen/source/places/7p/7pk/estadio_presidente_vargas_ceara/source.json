@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.estadio_presidente_vargas_ceara",
+  "kind": "static-structure",
+  "title": "Estádio Presidente Vargas (Ceará)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.estadio_presidente_vargas_ceara",
+        "output": "assets/places/7p/7pk/estadio_presidente_vargas_ceara/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fba4860cce5abcb7a52c215e4f6b15f3c9936289130eb906a165741bf28f42e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "estadio_presidente_vargas_ceara",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

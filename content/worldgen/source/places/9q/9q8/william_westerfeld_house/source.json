@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.william_westerfeld_house",
+  "kind": "static-structure",
+  "title": "William Westerfeld House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.william_westerfeld_house",
+        "output": "assets/places/9q/9q8/william_westerfeld_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:489782427dcfdda4a20f112a14670cb86e46ae4675b0bdc3b489ad2526bbd580"
+      }
+    ],
+    "generators": [
+      {
+        "id": "william_westerfeld_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

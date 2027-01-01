@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_augustus_station",
+  "kind": "static-structure",
+  "title": "Mount Augustus Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_augustus_station",
+        "output": "assets/places/qe/qee/mount_augustus_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6216d27a07ea8d64621048e3d067f4df04be5e8814cab32c99e548fb1ccaac97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_augustus_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

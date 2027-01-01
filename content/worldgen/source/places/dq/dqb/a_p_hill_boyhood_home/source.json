@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.a_p_hill_boyhood_home",
+  "kind": "static-structure",
+  "title": "A. P. Hill Boyhood Home",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.a_p_hill_boyhood_home",
+        "output": "assets/places/dq/dqb/a_p_hill_boyhood_home/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a479614f14c59346b2f2e960ee315de4664e73a5adb58a9b25a99a5e41e68746"
+      }
+    ],
+    "generators": [
+      {
+        "id": "a_p_hill_boyhood_home",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.afi_mountain_wildlife_sanctuary",
+  "kind": "static-structure",
+  "title": "Afi Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.afi_mountain_wildlife_sanctuary",
+        "output": "assets/places/s1/s1n/afi_mountain_wildlife_sanctuary/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca70ed6a32311826a5bcfc33d3d141389f1fc37ef9e0ee166035888a05b64b07"
+      }
+    ],
+    "generators": [
+      {
+        "id": "afi_mountain_wildlife_sanctuary",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

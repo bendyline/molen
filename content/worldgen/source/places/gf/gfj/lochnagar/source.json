@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lochnagar",
+  "kind": "static-structure",
+  "title": "Lochnagar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lochnagar",
+        "output": "assets/places/gf/gfj/lochnagar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11919d61f0568b2e4d6ed4dbe4ddb4f9082054cafb6b8798d1e0b8e0f456bece"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lochnagar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

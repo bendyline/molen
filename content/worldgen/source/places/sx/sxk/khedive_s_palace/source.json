@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.khedive_s_palace",
+  "kind": "static-structure",
+  "title": "Khedive's Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.khedive_s_palace",
+        "output": "assets/places/sx/sxk/khedive_s_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4222c9b3263c5285df8663605ea17b2144830c638fc17ee0b54c374205fb4af7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "khedive_s_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

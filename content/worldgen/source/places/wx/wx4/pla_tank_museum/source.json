@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pla_tank_museum",
+  "kind": "static-structure",
+  "title": "PLA Tank Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pla_tank_museum",
+        "output": "assets/places/wx/wx4/pla_tank_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2dc83814f9eea8d31cb22d676749945581e9a07cdd0ec6b0871bef10bd35b92"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pla_tank_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

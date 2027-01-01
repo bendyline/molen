@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.usuda_deep_space_center",
+  "kind": "static-structure",
+  "title": "Usuda Deep Space Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.usuda_deep_space_center",
+        "output": "assets/places/xn/xn6/usuda_deep_space_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1491d49a8c6f8f5f4205097fc6a391753eaef6071eee3f606d66f50bd2259c06"
+      }
+    ],
+    "generators": [
+      {
+        "id": "usuda_deep_space_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

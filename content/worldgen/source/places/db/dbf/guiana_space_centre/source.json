@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guiana_space_centre",
+  "kind": "static-structure",
+  "title": "Guiana Space Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guiana_space_centre",
+        "output": "assets/places/db/dbf/guiana_space_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:82e54320d50c410b39786846af200a5848238d621dc2d1320d9d234504d48dcd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "guiana_space_centre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

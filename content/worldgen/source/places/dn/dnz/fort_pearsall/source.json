@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_pearsall",
+  "kind": "static-structure",
+  "title": "Fort Pearsall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_pearsall",
+        "output": "assets/places/dn/dnz/fort_pearsall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:acc0d1fdb3074c3a852eac6df3526f01d6249f97bd744cf720de6ed6a7bca0fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_pearsall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

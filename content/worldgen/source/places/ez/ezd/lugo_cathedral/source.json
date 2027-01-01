@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lugo_cathedral",
+  "kind": "static-structure",
+  "title": "Lugo Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lugo_cathedral",
+        "output": "assets/places/ez/ezd/lugo_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87db3ae996b06b35a3f2887a794d309daca606fa0a9c6289577e752e8c039fd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lugo_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

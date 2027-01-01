@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.albrechtsburg",
+  "kind": "static-structure",
+  "title": "Albrechtsburg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.albrechtsburg",
+        "output": "assets/places/u3/u31/albrechtsburg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:120a21ff393733bcc60d34b80fb1dc3fb59b266ffb7f1f3f27620423bb3842f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "albrechtsburg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

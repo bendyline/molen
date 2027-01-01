@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_aphrodite_sparta",
+  "kind": "static-structure",
+  "title": "Temple of Aphrodite, Sparta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_aphrodite_sparta",
+        "output": "assets/places/sq/sqx/temple_of_aphrodite_sparta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97cb5fcfec5f568e4f865cece88babfb38fd38f92d057af7a9b01da708f356ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_aphrodite_sparta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

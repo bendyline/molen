@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pont_y_cafnau",
+  "kind": "static-structure",
+  "title": "Pont-y-Cafnau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pont_y_cafnau",
+        "output": "assets/places/gc/gcj/pont_y_cafnau/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1e16227218ef2f84f42e5f3f0b0bf6e76ddf4644ae12701e458ef1291cf4112"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pont_y_cafnau",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

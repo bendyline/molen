@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_museum_of_innocence_museum",
+  "kind": "static-structure",
+  "title": "The Museum of Innocence (museum)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_museum_of_innocence_museum",
+        "output": "assets/places/sx/sxk/the_museum_of_innocence_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:780ea47ed84b678e3d43eb932fc02874f14a05afd9d6bebf28f5253f5255521b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_museum_of_innocence_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

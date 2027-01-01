@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.star_castle_isles_of_scilly",
+  "kind": "static-structure",
+  "title": "Star Castle, Isles of Scilly",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.star_castle_isles_of_scilly",
+        "output": "assets/places/gb/gbg/star_castle_isles_of_scilly/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72631be2bdfca3655a01a56eccff287ad473d5bb3d250368a08c170c46f67ddc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "star_castle_isles_of_scilly",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

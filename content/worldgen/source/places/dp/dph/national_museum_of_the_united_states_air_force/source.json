@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_the_united_states_air_force",
+  "kind": "static-structure",
+  "title": "National Museum of the United States Air Force",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_the_united_states_air_force",
+        "output": "assets/places/dp/dph/national_museum_of_the_united_states_air_force/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0d7b0374c23b8c2623c921eee10162ee2283354b1c793da0f653e5d2e8aa260"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_the_united_states_air_force",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

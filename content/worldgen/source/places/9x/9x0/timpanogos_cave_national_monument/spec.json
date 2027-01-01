@@ -1,0 +1,170 @@
+{
+  "id": "timpanogos_cave_national_monument",
+  "title": "Timpanogos Cave National Monument",
+  "assetId": "molen.worldgen.structure.timpanogos_cave_national_monument",
+  "quallaRank": 5831,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -111.709444,
+    "latitude": 40.440556
+  },
+  "visualBrief": "Timpanogos Cave National Monument. A strong diagonal of pale exposed rock and dark wooded gullies tracks the bend of the canyon. Timpanogos Cave National Monument and American Fork Canyon.",
+  "referencePages": [
+    "https://qualla.com/a/timpanogos-cave-national-monument-wk",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-111.7365913,40.4198947,-111.6822967,40.4612173",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1553/3087.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1553/3088.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1554/3087.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1554/3088.png",
+    "https://qualla.com/timpanogos-cave-national-monument/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3107/6176.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.22,
+    "module": "content/worldgen/source/places/9x/9x0/timpanogos_cave_national_monument/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.94
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4600 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Only the aboveground terrain of the named park is modelled. No cave formation or building is represented."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2300,
+      -321.5799865722656,
+      -2300
+    ],
+    "max": [
+      2300,
+      964.5,
+      2300
+    ]
+  },
+  "size": [
+    4600,
+    1286.0799865722656,
+    4600
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589324,
+    "sha256": "sha256:26f5777af648efb07de478499faaa785a9abae2de1e7319fcefd335a2e2b364d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        790.5277207853399,
+        3449.460006713867,
+        5230.599002281663
+      ],
+      "lookAt": [
+        0,
+        321.4600067138672,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1685.6472587962812,
+        1471.4600067138672,
+        5449.239333972457
+      ],
+      "lookAt": [
+        0,
+        321.4600067138672,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        519.4840686397397,
+        6853.460006713867,
+        1228.6953659998485
+      ],
+      "lookAt": [
+        0,
+        321.4600067138672,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -321.5799865722656,
+    "scale": 32,
+    "focus": {
+      "center": [
+        0,
+        321.4600067138672,
+        0
+      ]
+    },
+    "cameraYaw": -0.30000000000000004
+  }
+}

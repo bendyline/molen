@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zuidwal_volcano",
+  "kind": "static-structure",
+  "title": "Zuidwal Volcano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zuidwal_volcano",
+        "output": "assets/places/u1/u17/zuidwal_volcano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:239b04cba0be564e6e52812c26a73045d42fbf74423c6481b3354896cd6db06a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zuidwal_volcano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

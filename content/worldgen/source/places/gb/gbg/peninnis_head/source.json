@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peninnis_head",
+  "kind": "static-structure",
+  "title": "Peninnis Head",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peninnis_head",
+        "output": "assets/places/gb/gbg/peninnis_head/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b386801141e8e23ceec1f631d492966f4ef27bae7c14c306a41b05a856487c12"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peninnis_head",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

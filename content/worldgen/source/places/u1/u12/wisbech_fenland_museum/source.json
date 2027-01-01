@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wisbech_fenland_museum",
+  "kind": "static-structure",
+  "title": "Wisbech & Fenland Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wisbech_fenland_museum",
+        "output": "assets/places/u1/u12/wisbech_fenland_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:47574e5ed79801ddb82bf1e9f735d36fa45b2bae88410b61043e190f00d5d5a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wisbech_fenland_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

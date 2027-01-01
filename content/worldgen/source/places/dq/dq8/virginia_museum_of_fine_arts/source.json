@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.virginia_museum_of_fine_arts",
+  "kind": "static-structure",
+  "title": "Virginia Museum of Fine Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.virginia_museum_of_fine_arts",
+        "output": "assets/places/dq/dq8/virginia_museum_of_fine_arts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:03baa8512a06c06f070a54fb88e17e72bfa4605bfa5cd8a08afbfb066c17b0a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "virginia_museum_of_fine_arts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

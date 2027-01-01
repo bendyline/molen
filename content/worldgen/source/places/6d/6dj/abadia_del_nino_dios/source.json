@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abadia_del_nino_dios",
+  "kind": "static-structure",
+  "title": "Abadía del Niño Dios",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abadia_del_nino_dios",
+        "output": "assets/places/6d/6dj/abadia_del_nino_dios/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c04f9e22d295535955d77bf75c7ab8e4de889dfb6aa85926d6e55e8e469bda98"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abadia_del_nino_dios",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

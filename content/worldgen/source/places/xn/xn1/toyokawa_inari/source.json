@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.toyokawa_inari",
+  "kind": "static-structure",
+  "title": "Toyokawa Inari",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.toyokawa_inari",
+        "output": "assets/places/xn/xn1/toyokawa_inari/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ec71a501f9c5009700668d2dd1b757ec4f466f322eb567003aac16512b18fdca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "toyokawa_inari",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

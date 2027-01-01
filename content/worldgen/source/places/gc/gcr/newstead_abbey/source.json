@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.newstead_abbey",
+  "kind": "static-structure",
+  "title": "Newstead Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.newstead_abbey",
+        "output": "assets/places/gc/gcr/newstead_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1770ec8c0c43830f778dbb0e09cf7e55dd86b902c1ef82d5964746970aae07e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "newstead_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

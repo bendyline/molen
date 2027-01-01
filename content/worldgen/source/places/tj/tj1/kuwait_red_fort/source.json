@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kuwait_red_fort",
+  "kind": "static-structure",
+  "title": "Kuwait Red Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kuwait_red_fort",
+        "output": "assets/places/tj/tj1/kuwait_red_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd83840a0e713981f4ca30ff386348e4eec5e97b2d114bfc0a3e7491baf66a21"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kuwait_red_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

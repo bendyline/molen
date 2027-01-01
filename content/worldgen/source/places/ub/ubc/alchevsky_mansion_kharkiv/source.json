@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alchevsky_mansion_kharkiv",
+  "kind": "static-structure",
+  "title": "Alchevsky Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alchevsky_mansion_kharkiv",
+        "output": "assets/places/ub/ubc/alchevsky_mansion_kharkiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e99c6d5efe4ef1c3fa1ea307c34acc180e6b60bf3457d6de91fca8428543261"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alchevsky_mansion_kharkiv",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

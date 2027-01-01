@@ -1,0 +1,172 @@
+{
+  "id": "droop_mountain",
+  "title": "Droop Mountain",
+  "assetId": "molen.worldgen.structure.droop_mountain",
+  "quallaRank": 1996,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -80.2647,
+    "latitude": 38.0467
+  },
+  "visualBrief": "Rounded ridge of Droop Mountain falls away into the folds of the Greenbrier country.",
+  "referencePages": [
+    "https://qualla.com/a/droop-mountain-wp",
+    "https://qualla.com/droop-mountain/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2268/3158.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2269/3158.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2270/3158.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2268/3159.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2269/3159.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2270/3159.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4539/6317.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-80.300226,38.018723,-80.229174,38.074677"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dny/droop_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2290,
+      -529,
+      -1885
+    ],
+    "max": [
+      2290,
+      4.755242824554443,
+      1885
+    ]
+  },
+  "size": [
+    4580,
+    533.7552428245544,
+    3770
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:bd70afa1b235cc4b484bc2e33df210ffff68b08e6f1ad4186f699a9b4fc872bf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5181.152191610992,
+        1386.6776214122772,
+        947.0749534036888
+      ],
+      "lookAt": [
+        0,
+        -262.1223785877228,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4586.283963820724,
+        882.8776214122772,
+        3349.5241517566133
+      ],
+      "lookAt": [
+        0,
+        -262.1223785877228,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1325.0207956681265,
+        6241.477621412277,
+        -91.84296950232508
+      ],
+      "lookAt": [
+        0,
+        -262.1223785877228,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -529,
+    "scale": 32,
+    "focus": {
+      "center": [
+        0,
+        -262.1223785877228,
+        0
+      ]
+    },
+    "cameraYaw": 0.94
+  }
+}

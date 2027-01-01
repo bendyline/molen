@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gallagher_stadium",
+  "kind": "static-structure",
+  "title": "Gallagher Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gallagher_stadium",
+        "output": "assets/places/u1/u10/gallagher_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b8ce6dad5b31f0218499322eeb80a3e08737a7e5bf30f9b57780426e75fc89c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gallagher_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

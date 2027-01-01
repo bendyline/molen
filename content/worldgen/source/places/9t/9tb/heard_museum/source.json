@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.heard_museum",
+  "kind": "static-structure",
+  "title": "Heard Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.heard_museum",
+        "output": "assets/places/9t/9tb/heard_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c432d085bdc407d320d8cb89f26e097c810b7c3ea87c7ec5460c607396d61e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "heard_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

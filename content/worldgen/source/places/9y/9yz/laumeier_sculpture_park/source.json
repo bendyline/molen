@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.laumeier_sculpture_park",
+  "kind": "static-structure",
+  "title": "Laumeier Sculpture Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.laumeier_sculpture_park",
+        "output": "assets/places/9y/9yz/laumeier_sculpture_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7d375b2c4c1d95995982b3ade0d6cfa0900fb87a745f35f920581508d1e658b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "laumeier_sculpture_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

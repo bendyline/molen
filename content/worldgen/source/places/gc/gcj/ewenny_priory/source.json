@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ewenny_priory",
+  "kind": "static-structure",
+  "title": "Ewenny Priory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ewenny_priory",
+        "output": "assets/places/gc/gcj/ewenny_priory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7c0a428ddec15979bdf48f298298ecbe040e8c4338a7cdca9a114f9114c11ce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ewenny_priory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

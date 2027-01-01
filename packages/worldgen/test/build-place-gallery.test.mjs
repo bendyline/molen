@@ -24,6 +24,11 @@ function bundle(changes = {}) {
 }
 
 describe('geographic gallery review labels', () => {
+  it('labels a symbolic exhibit even when its old placement passed review', () => {
+    const symbolic = { label: 'Symbolic representation of the experience' };
+    expect(placeReviewLabel({ ...bundle(), symbolic })).toBe(symbolic.label);
+  });
+
   it('keeps model approval after a rebuild and accepts older hash-bound records without placementId', () => {
     const record = bundle();
     expect(placeReviewLabel(record)).toBe('Model and placement reviewed');

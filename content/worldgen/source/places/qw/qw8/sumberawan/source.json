@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sumberawan",
+  "kind": "static-structure",
+  "title": "Sumberawan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sumberawan",
+        "output": "assets/places/qw/qw8/sumberawan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2ca0337e5cc168907307deb5774ebfdffbfb0ad7c0f5c74151e5df66b8758d97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sumberawan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

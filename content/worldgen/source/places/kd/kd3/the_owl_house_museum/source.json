@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_owl_house_museum",
+  "kind": "static-structure",
+  "title": "The Owl House (museum)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_owl_house_museum",
+        "output": "assets/places/kd/kd3/the_owl_house_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53090db61f796ef344b2e3ff250bbf3abf23ab6eee5186ddccac1c613b1b3de9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_owl_house_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

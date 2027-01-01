@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jackie_robinson_ballpark",
+  "kind": "static-structure",
+  "title": "Jackie Robinson Ballpark",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jackie_robinson_ballpark",
+        "output": "assets/places/dj/djn/jackie_robinson_ballpark/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bfa03ad39e78428d000b1685a09e4cfc73ccfc7e0dec43465deeb313cfc091da"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jackie_robinson_ballpark",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

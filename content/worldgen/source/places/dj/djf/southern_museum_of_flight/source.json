@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.southern_museum_of_flight",
+  "kind": "static-structure",
+  "title": "Southern Museum of Flight",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.southern_museum_of_flight",
+        "output": "assets/places/dj/djf/southern_museum_of_flight/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b39190878614f02dee60f2b08b117428edee6cc3398f2177d4b0cbcd9ea2d703"
+      }
+    ],
+    "generators": [
+      {
+        "id": "southern_museum_of_flight",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

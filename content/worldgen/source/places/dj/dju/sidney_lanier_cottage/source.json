@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sidney_lanier_cottage",
+  "kind": "static-structure",
+  "title": "Sidney Lanier Cottage",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sidney_lanier_cottage",
+        "output": "assets/places/dj/dju/sidney_lanier_cottage/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0eb57abe6fb6b3025f078040ce7e1f8f8cb3ad61fea2559319c2a2246dcf4049"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sidney_lanier_cottage",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

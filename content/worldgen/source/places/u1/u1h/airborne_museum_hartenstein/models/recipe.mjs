@@ -100,7 +100,7 @@ function bay(out,d,x,y,z,w,h,s,c,t){
 }
 
 export function build(out,d){
- const wall=rgb('ebd7a2'),white=rgb('f4edd9'),roof=rgb('4c5555'),stone=rgb('ad9d86'),glass=rgb('36494a');
+ const wall=rgb('e4ddbf'),white=rgb('f4edd9'),roof=rgb('4c5555'),stone=rgb('948e87'),glass=rgb('36494a');
  const b=(...a)=>block(out,...a);
  b('base',0,-.7,0,36.51,1.47,14.32,stone);
  b('stone',0,.72,0,36.17,7.28,14.04,wall);
@@ -133,6 +133,7 @@ export function build(out,d){
   b('trim',x,7.75,s*7.13,5.76,.26,.33,white);
  }
  if(d===3)for(const s of [-1,1])for(let i=0;i<64;i++)b('trim',-17.64+i*.56,7.66,7.13*s,.17,.22,.26,white);
+  if(d>1)for(let s of [-1,1])for(let x of [-14,0,14])for(let y of [1.497,4.189,5.366,7.632])b('trim',x,y,s*8.107-.52,8.731,.147,.255,white)
 }
 
 export const skyline = (out)=>build(out,0);

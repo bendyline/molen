@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dhammikarama_burmese_temple",
+  "kind": "static-structure",
+  "title": "Dhammikarama Burmese Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dhammikarama_burmese_temple",
+        "output": "assets/places/w0/w0z/dhammikarama_burmese_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:14c3d398d129552469383d8cb7a604acb3e37457b58c7c94460b726f4bf05a49"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dhammikarama_burmese_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

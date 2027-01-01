@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hanna_honeycomb_house",
+  "kind": "static-structure",
+  "title": "Hanna-Honeycomb House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hanna_honeycomb_house",
+        "output": "assets/places/9q/9q9/hanna_honeycomb_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9022b3ccfc78b441d831c735aafa4b30bd06fb174abd07d11ad758a67f7c54f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hanna_honeycomb_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

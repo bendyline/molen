@@ -1,0 +1,199 @@
+{
+  "id": "southern_patagonian_ice_field",
+  "title": "Southern Patagonian Ice Field",
+  "assetId": "molen.worldgen.structure.southern_patagonian_ice_field",
+  "quallaRank": 297,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.270633,
+    "latitude": -49.493953
+  },
+  "visualBrief": "Southern Patagonian ice sheet, exposed ridges, outlet valleys and meltwater margins.",
+  "referencePages": [
+    "https://qualla.com/a/southern-patagonian-ice-field-wp",
+    "https://qualla.com/southern-patagonian-ice-field/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/151/336.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/152/336.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/151/337.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/152/337.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4857/10791.png",
+    "https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_2023.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.22,
+    "module": "content/worldgen/source/places/4r/4r5/southern_patagonian_ice_field/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.03
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -27760,
+      -1313,
+      -32060
+    ],
+    "max": [
+      27760,
+      2277.952880859375,
+      32060
+    ]
+  },
+  "size": [
+    55520,
+    3590.952880859375,
+    64120
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681952,
+    "sha256": "sha256:5dbac36969237ddc4f41e7b6f83062a48a126325ac8640be0883def3c1975b87"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        38541.910886888945,
+        36389.67644042969,
+        62863.453207623825
+      ],
+      "lookAt": [
+        0,
+        482.4764404296875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        7937.635157489332,
+        16512.476440429688,
+        79111.5871762575
+      ],
+      "lookAt": [
+        0,
+        482.4764404296875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        13339.093039058445,
+        91532.87644042968,
+        12955.121918968669
+      ],
+      "lookAt": [
+        0,
+        482.4764404296875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1313,
+    "scale": 305,
+    "focus": {
+      "center": [
+        0,
+        482.4764404296875,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

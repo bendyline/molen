@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.haverfordwest_castle",
+  "kind": "static-structure",
+  "title": "Haverfordwest Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.haverfordwest_castle",
+        "output": "assets/places/gc/gch/haverfordwest_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e00334a67c82528de9fdaa3d0fac2e18b228ba4a1bb232f07cb7e1a7739d7d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "haverfordwest_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

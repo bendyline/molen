@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_argos",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Argos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_argos",
+        "output": "assets/places/sw/sw8/archaeological_museum_of_argos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21e09ae8d54417a498cd8650c83e7e264122149c623e585f1f4ecbffe6b8382d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_argos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

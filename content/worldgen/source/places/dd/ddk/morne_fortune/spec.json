@@ -1,0 +1,171 @@
+{
+  "id": "morne_fortune",
+  "title": "Morne Fortune",
+  "assetId": "molen.worldgen.structure.morne_fortune",
+  "quallaRank": 2030,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -60.99361905797244,
+    "latitude": 13.99690997923892
+  },
+  "visualBrief": "Morne Fortune. Hilltop campus at the former garrison above Castries.",
+  "referencePages": [
+    "https://qualla.com/a/morne-fortune-wp",
+    "https://www.openstreetmap.org/#map=15/13.99690997923892/-60.99361905797244",
+    "https://qualla.com/morne-fortune/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10831/15096.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10832/15096.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10831/15097.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10832/15097.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5416/7548.png",
+    "https://commons.wikimedia.org/wiki/File:Morne_Fortune%27s_Shipley_Battery_on_Fort_Charlotte_with_the_grave_of_Derek_Walcott_and_the_Inniskilling_Monument.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dd/ddk/morne_fortune/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.44
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative building profiles on the local terrain. Roofs, facade details, heights, grading and vegetation are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -535,
+      -200,
+      -515
+    ],
+    "max": [
+      535,
+      14.670005798339844,
+      515
+    ]
+  },
+  "size": [
+    1070,
+    214.67000579833984,
+    1030
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:f01f8888cdf8f762e8062cda9405045c4f96b3c0909134a383509cb03bdb6964"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1206.1662137656897,
+        196.23500289916996,
+        -243.5021863765086
+      ],
+      "lookAt": [
+        0,
+        -92.66499710083008,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1285.2911948369142,
+        174.83500289916992,
+        329.2791892523683
+      ],
+      "lookAt": [
+        0,
+        -92.66499710083008,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        279.5161273294712,
+        1426.7350028991698,
+        -134.74726180050865
+      ],
+      "lookAt": [
+        0,
+        -92.66499710083008,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -200,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        -92.66499710083008,
+        0
+      ]
+    },
+    "cameraYaw": 1.32
+  }
+}

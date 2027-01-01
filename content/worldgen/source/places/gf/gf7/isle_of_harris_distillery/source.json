@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isle_of_harris_distillery",
+  "kind": "static-structure",
+  "title": "Isle of Harris Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isle_of_harris_distillery",
+        "output": "assets/places/gf/gf7/isle_of_harris_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11298353871f98b94ba689eb4e3cdd2d58b6f401d51fa4de670668cbdb740446"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isle_of_harris_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

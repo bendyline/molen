@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mclean_museum",
+  "kind": "static-structure",
+  "title": "McLean Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mclean_museum",
+        "output": "assets/places/gc/gcu/mclean_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c765c0908fc921e5be88f9d177a550d6fc8ec82167e96bf68c6b212bd53ffb74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mclean_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

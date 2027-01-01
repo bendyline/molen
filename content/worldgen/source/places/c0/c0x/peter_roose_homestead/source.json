@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peter_roose_homestead",
+  "kind": "static-structure",
+  "title": "Peter Roose Homestead",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peter_roose_homestead",
+        "output": "assets/places/c0/c0x/peter_roose_homestead/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc74008f73e80cb44ef423f13ebef968341c71aa5109ec2f3fa610d678982105"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peter_roose_homestead",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

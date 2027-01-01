@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kota_intan_bridge",
+  "kind": "static-structure",
+  "title": "Kota Intan Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kota_intan_bridge",
+        "output": "assets/places/qq/qqg/kota_intan_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:498cb648271f2f3b25e1723961e52e26f0ce949ce739b48d3ade37c51f7a1b03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kota_intan_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

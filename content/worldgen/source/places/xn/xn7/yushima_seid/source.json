@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yushima_seid",
+  "kind": "static-structure",
+  "title": "Yushima Seidō",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yushima_seid",
+        "output": "assets/places/xn/xn7/yushima_seid/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:103d40f97fee548e77b87da83a1acf6dcbba3e813dcbc26bc72b004c40325841"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yushima_seid",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

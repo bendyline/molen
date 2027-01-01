@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nariai_ji",
+  "kind": "static-structure",
+  "title": "Nariai-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nariai_ji",
+        "output": "assets/places/xn/xn2/nariai_ji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef6e3638857cff3d893da0f43902c573d6d2d752fa92643bc18944eaa874f4cc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nariai_ji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "middlesboro_crater",
+  "title": "Middlesboro crater",
+  "assetId": "molen.worldgen.structure.middlesboro_crater",
+  "quallaRank": 4671,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -83.7333,
+    "latitude": 36.6167
+  },
+  "visualBrief": "Middlesboro crater. A dense pale centre and several radial clearings sit in an extensive wooded basin. A low developed plain lies beneath a broken ring of high wooded hills.",
+  "referencePages": [
+    "https://qualla.com/a/middlesboro-crater-wp",
+    "https://qualla.com/middlesboro-crater/",
+    "https://commons.wikimedia.org/wiki/File:Cumberland_Gap_Pinnacle_Overlook.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-83.7864058,36.5740749,-83.6801942,36.6593251",
+    "https://www.openstreetmap.org/#map=13/36.616700/-83.733300",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1094/1599.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1094/1600.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1095/1599.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1095/1600.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4381/6398.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.48,
+    "module": "content/worldgen/source/places/dn/dns/middlesboro_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.87
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.37
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 9490 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4745,
+      -40.66999816894531,
+      -4745
+    ],
+    "max": [
+      4745,
+      578.3763427734375,
+      4745
+    ]
+  },
+  "size": [
+    9490,
+    619.0463409423828,
+    9490
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:4e11cdb30faa3955f6d4b89b7ff841e4619563d8ce3cc66a82d116e08447cc8e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3844.544844847694,
+        6722.053172302247,
+        10213.90998520914
+      ],
+      "lookAt": [
+        0,
+        268.8531723022461,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1057.654815542515,
+        2641.353172302246,
+        11719.973380991943
+      ],
+      "lookAt": [
+        0,
+        268.8531723022461,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1576.5885369425346,
+        13744.653172302245,
+        2255.753309912544
+      ],
+      "lookAt": [
+        0,
+        268.8531723022461,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -40.66999816894531,
+    "scale": 66,
+    "focus": {
+      "center": [
+        0,
+        268.8531723022461,
+        0
+      ]
+    },
+    "cameraYaw": -0.09000000000000002
+  }
+}

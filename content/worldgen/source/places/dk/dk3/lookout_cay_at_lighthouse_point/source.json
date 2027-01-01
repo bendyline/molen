@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lookout_cay_at_lighthouse_point",
+  "kind": "static-structure",
+  "title": "Lookout Cay at Lighthouse Point",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lookout_cay_at_lighthouse_point",
+        "output": "assets/places/dk/dk3/lookout_cay_at_lighthouse_point/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3af94d28bc80abbd07cdf3e93feed6a87d96dc538d91b714c9198048e62035c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lookout_cay_at_lighthouse_point",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

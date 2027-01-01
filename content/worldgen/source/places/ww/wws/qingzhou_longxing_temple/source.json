@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.qingzhou_longxing_temple",
+  "kind": "static-structure",
+  "title": "Qingzhou Longxing Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.qingzhou_longxing_temple",
+        "output": "assets/places/ww/wws/qingzhou_longxing_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b7e4d927ae3d7b0e1e3a679e6df54b937f684d6357a8dd6e41f52906304dfa4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "qingzhou_longxing_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

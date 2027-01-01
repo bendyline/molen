@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.space_mountain_magic_kingdom",
+  "kind": "static-structure",
+  "title": "Space Mountain (Magic Kingdom)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.space_mountain_magic_kingdom",
+        "output": "assets/places/dj/djj/space_mountain_magic_kingdom/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46750212a6c7d23487cbd78a4f7748a0fe8bb6b8ba33fba461ad28b1c589fe8b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "space_mountain_magic_kingdom",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iona_nunnery",
+  "kind": "static-structure",
+  "title": "Iona Nunnery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iona_nunnery",
+        "output": "assets/places/gf/gf5/iona_nunnery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36e8a1d5ce60e1fafc5ca98646cc8cd0c5127f922194b998e10b0dcde949f690"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iona_nunnery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

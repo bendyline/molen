@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kanishka_stupa",
+  "kind": "static-structure",
+  "title": "Kanishka Stupa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kanishka_stupa",
+        "output": "assets/places/tw/tw4/kanishka_stupa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a23d96e4f600dc6aac7dcc84c82d3fdd69446ead6a627dac8d965318242f5af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kanishka_stupa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

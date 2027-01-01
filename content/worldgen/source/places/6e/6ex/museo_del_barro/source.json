@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museo_del_barro",
+  "kind": "static-structure",
+  "title": "Museo del Barro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museo_del_barro",
+        "output": "assets/places/6e/6ex/museo_del_barro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76812fd5a377d23afb21fc3078577329863ccbda6ee1e57a64ddc5faf235ce55"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museo_del_barro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

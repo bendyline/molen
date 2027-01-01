@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monument_of_liberty_istanbul",
+  "kind": "static-structure",
+  "title": "Monument of Liberty, Istanbul",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monument_of_liberty_istanbul",
+        "output": "assets/places/sx/sxk/monument_of_liberty_istanbul/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9798548731ae49f1a98dc9a8523b174e2ddafd9f3e4f441b35d56ac6da374b6a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monument_of_liberty_istanbul",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png",
+      "shared-capture-report.json"
+    ]
+  }
+}

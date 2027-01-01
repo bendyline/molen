@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.haltdalen_stave_church",
+  "kind": "static-structure",
+  "title": "Haltdalen Stave Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.haltdalen_stave_church",
+        "output": "assets/places/u5/u5r/haltdalen_stave_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7fe0cae60ecf0308912f65956966feea7c790f3408d42f6bf5734ddbeafc6d4e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "haltdalen_stave_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

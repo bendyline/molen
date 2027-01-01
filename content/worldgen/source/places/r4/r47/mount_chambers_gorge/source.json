@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_chambers_gorge",
+  "kind": "static-structure",
+  "title": "Mount Chambers Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_chambers_gorge",
+        "output": "assets/places/r4/r47/mount_chambers_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:24943682265fda42dc2c87415f7cd4d75194f824b319f5ea63ce5ee96f9ce834"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_chambers_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

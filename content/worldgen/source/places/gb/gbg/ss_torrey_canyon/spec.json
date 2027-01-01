@@ -1,0 +1,224 @@
+{
+  "id": "ss_torrey_canyon",
+  "title": "SS Torrey Canyon",
+  "assetId": "molen.worldgen.structure.ss_torrey_canyon",
+  "quallaRank": 2728,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.128833,
+    "latitude": 50.041667
+  },
+  "visualBrief": "The Seven Stones image shows open dark water, not a hull. A pre-loss tanker study uses published overall dimensions and an estimated deck arrangement.",
+  "referencePages": [
+    "https://qualla.com/a/ss-torrey-canyon-wp",
+    "https://qualla.com/ss-torrey-canyon/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-6.1638014,50.0192092,-6.0938646,50.0641248",
+    "https://en.wikipedia.org/wiki/SS_Torrey_Canyon",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7913/5553.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 2.7,
+    "module": "content/worldgen/source/places/gb/gbg/ss_torrey_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.93
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Historical silhouette, not a survey of the wreck. Fittings, hull lines, rigging, paint and orientation are approximated. No verified freely usable photograph of the intact vessel was located. Details interpreted from tanker type."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -148.5733184814453,
+      -20.73101806640625,
+      -19.100000381469727
+    ],
+    "max": [
+      148.56007385253906,
+      22.09000015258789,
+      19.19499969482422
+    ]
+  },
+  "size": [
+    297.1333923339844,
+    42.82101821899414,
+    38.295000076293945
+  ],
+  "mesh": {
+    "triangles": 29922,
+    "vertices": 72678,
+    "materials": 3,
+    "bytes": 2977928,
+    "sha256": "sha256:05d91d9a3ebce29e0bbd3e3d7d3e51af438cd2706ff5c036bfbc4a5ed45cbf43"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        263.35747403013096,
+        98.73351051330567,
+        217.76421269766158
+      ],
+      "lookAt": [
+        -0.006622314453125,
+        0.6794910430908203,
+        0.047499656677246094
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        153.58750994211601,
+        74.96283912658691,
+        334.95175478489153
+      ],
+      "lookAt": [
+        -0.006622314453125,
+        0.6794910430908203,
+        0.047499656677246094
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        77.92538563606443,
+        422.6089081573486,
+        36.812213726504865
+      ],
+      "lookAt": [
+        -0.006622314453125,
+        0.6794910430908203,
+        0.047499656677246094
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -20.73101806640625,
+    "scale": 3,
+    "focus": {
+      "center": [
+        -0.006622314453125,
+        0.6794910430908203,
+        0.047499656677246094
+      ]
+    },
+    "cameraYaw": 0.43
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.imashirozuka_kofun",
+  "kind": "static-structure",
+  "title": "The Emperor's Tomb That Bureaucracy Forgot",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.imashirozuka_kofun",
+        "output": "assets/places/xn/xn0/imashirozuka_kofun/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:baca1d157c305c344f5617bbb52a51e607ff2fcc12baaf24e7ccc0409ba49e7c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "imashirozuka_kofun",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

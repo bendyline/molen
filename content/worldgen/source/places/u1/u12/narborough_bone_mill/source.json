@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.narborough_bone_mill",
+  "kind": "static-structure",
+  "title": "Narborough Bone Mill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.narborough_bone_mill",
+        "output": "assets/places/u1/u12/narborough_bone_mill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5a617544250b19623538d1381692fd0de22641696ff83ab51700117fb8fc122"
+      }
+    ],
+    "generators": [
+      {
+        "id": "narborough_bone_mill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

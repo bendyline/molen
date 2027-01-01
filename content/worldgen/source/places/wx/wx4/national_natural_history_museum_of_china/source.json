@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_natural_history_museum_of_china",
+  "kind": "static-structure",
+  "title": "National Natural History Museum of China",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_natural_history_museum_of_china",
+        "output": "assets/places/wx/wx4/national_natural_history_museum_of_china/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dad4d6deacde323dd6c87f76319a4d53dcb2a3a5f13685e6f1ee3d566fec607c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_natural_history_museum_of_china",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

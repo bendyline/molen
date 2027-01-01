@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.west_kennet_long_barrow",
+  "kind": "static-structure",
+  "title": "West Kennet Long Barrow",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.west_kennet_long_barrow",
+        "output": "assets/places/gc/gcn/west_kennet_long_barrow/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9be312bc80c96d2b099f3b5d00b9afc5bdf13a7fedc171cc4cd24d3f8e946a2e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "west_kennet_long_barrow",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

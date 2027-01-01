@@ -119,7 +119,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const robe=rgb('dedad0'),light=rgb('f0ede3'),veil=rgb('c8c6bb'),limestone=rgb('e7e1d4'),base=rgb('aea99d'),glass=rgb('4a5151'),pale=rgb('f5f4ec');
+ const robe=rgb('b4b8ba'),light=rgb('f0ede3'),veil=rgb('9da4a9'),limestone=rgb('c6cbcb'),base=rgb('aea99d'),glass=rgb('4a5151'),pale=rgb('f5f4ec');
  const b=(...a)=>block(out,...a),N=[8,16,28,44][d];
  const form=(rows,c,n=N,k=0,slot='gown')=>carve(out,slot,rows,n,c,k);
  form([[-.74,0,0,8.05,9],[.69,0,0,8.03,9],[1.15,0,0,7.83,8.76]],base,N,0,'base');
@@ -176,6 +176,11 @@ export function build(out,d){
    beam(out,'trim',[-5.55-.66*f,28.16,6.19+s*.71],[-6.62-.79*f,31.13-.71*f,6.22+s*1.73],.196,.26,pale);
   }
  }
+  function exteriorDetails(){
+    if(d>1)for(let s of [-1,1])beam(out,'trim',[s*2.17,44.36,2.28],[s*3.93,31.47,2.74],.34,.39,veil);
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

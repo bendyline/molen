@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.northern_dynasties_tombs_of_ci_county",
+  "kind": "static-structure",
+  "title": "Northern Dynasties Tombs of Ci County",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.northern_dynasties_tombs_of_ci_county",
+        "output": "assets/places/ww/ww3/northern_dynasties_tombs_of_ci_county/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ccabef88845f2b18141a45b99534240c17af54ba61f8b38fa2a18c000c03e06b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "northern_dynasties_tombs_of_ci_county",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.turner_ashby_monument",
+  "kind": "static-structure",
+  "title": "Turner Ashby Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.turner_ashby_monument",
+        "output": "assets/places/dn/dnz/turner_ashby_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0eba37ecf7dc557b7aea55646b769bf4f936d0f3b80921dc2c9dce89f3019053"
+      }
+    ],
+    "generators": [
+      {
+        "id": "turner_ashby_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dragon_and_tiger_pagoda",
+  "kind": "static-structure",
+  "title": "Dragon-and-Tiger Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dragon_and_tiger_pagoda",
+        "output": "assets/places/ww/ww7/dragon_and_tiger_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:35c44497aa2bceb84ba2a2d77dca9b843cd52992c4a4da94c1b5e27de260b998"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dragon_and_tiger_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

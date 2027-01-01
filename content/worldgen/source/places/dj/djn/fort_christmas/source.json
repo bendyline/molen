@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_christmas",
+  "kind": "static-structure",
+  "title": "Fort Christmas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_christmas",
+        "output": "assets/places/dj/djn/fort_christmas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a524cbc43426f20638457166693de357d193fdeef3052ca093c852af57391de2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_christmas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

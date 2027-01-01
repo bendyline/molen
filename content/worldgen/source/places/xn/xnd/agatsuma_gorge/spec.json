@@ -1,0 +1,172 @@
+{
+  "id": "agatsuma_gorge",
+  "title": "Agatsuma Gorge",
+  "assetId": "molen.worldgen.structure.agatsuma_gorge",
+  "quallaRank": 4492,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.72222222222223,
+    "latitude": 36.562777777777775
+  },
+  "visualBrief": "Agatsuma Gorge. Short pale cuts follow the stream across a continuous green slope. A rock-strewn river winds between steep wooded walls.",
+  "referencePages": [
+    "https://qualla.com/a/agatsuma-gorge-wp",
+    "https://qualla.com/agatsuma-gorge/",
+    "https://commons.wikimedia.org/wiki/File:Agatsuma_Valley_01.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=138.7071796,36.5506954,138.7372649,36.5748601",
+    "https://www.openstreetmap.org/#map=15/36.562778/138.722222",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14504/6401.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14504/6402.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14505/6401.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14505/6402.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14506/6401.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14506/6402.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.77,
+    "module": "content/worldgen/source/places/xn/xnd/agatsuma_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2690 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1345,
+      -75.7300033569336,
+      -1345
+    ],
+    "max": [
+      1345,
+      400.4491271972656,
+      1345
+    ]
+  },
+  "size": [
+    2690,
+    476.1791305541992,
+    2690
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:6e3b92f16584ecf96a8e15baf205c72f9e4c88b0a0620dd2b60abe68f07472bc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1345.5658797730907,
+        1991.559561920166,
+        2785.5331111280057
+      ],
+      "lookAt": [
+        0,
+        162.35956192016602,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        0,
+        834.859561920166,
+        3335.6
+      ],
+      "lookAt": [
+        0,
+        162.35956192016602,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        502.55421781412275,
+        3982.1595619201657,
+        596.6533903006294
+      ],
+      "lookAt": [
+        0,
+        162.35956192016602,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -75.7300033569336,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        162.35956192016602,
+        0
+      ]
+    },
+    "cameraYaw": 0
+  }
+}

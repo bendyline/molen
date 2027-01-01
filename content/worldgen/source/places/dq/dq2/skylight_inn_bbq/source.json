@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skylight_inn_bbq",
+  "kind": "static-structure",
+  "title": "Skylight Inn BBQ",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skylight_inn_bbq",
+        "output": "assets/places/dq/dq2/skylight_inn_bbq/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:243b1a5ccc661d21f18f9b1ece27b0d98c4e0521aa345bff85ee14fac78a318c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skylight_inn_bbq",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png",
+      "shared-capture-report.json"
+    ]
+  }
+}

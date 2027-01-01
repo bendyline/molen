@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fairy_bridge_isle_of_man",
+  "kind": "static-structure",
+  "title": "Fairy Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fairy_bridge_isle_of_man",
+        "output": "assets/places/gc/gcs/fairy_bridge_isle_of_man/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cf6d65498ed6408ba54ca03ccf1aa4335ef55521b597b0e545ce9c5eab98203f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fairy_bridge_isle_of_man",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.keta_taisha",
+  "kind": "static-structure",
+  "title": "Keta Taisha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.keta_taisha",
+        "output": "assets/places/xn/xn9/keta_taisha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9dca52ebb5f3f82e9e4f82bc7d731f2c5a91d7457ddc1074d92e1d6afb6e0205"
+      }
+    ],
+    "generators": [
+      {
+        "id": "keta_taisha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

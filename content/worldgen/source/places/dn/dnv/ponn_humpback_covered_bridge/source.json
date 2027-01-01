@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ponn_humpback_covered_bridge",
+  "kind": "static-structure",
+  "title": "Ponn Humpback Covered Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ponn_humpback_covered_bridge",
+        "output": "assets/places/dn/dnv/ponn_humpback_covered_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d9ec472589504fb4aa6468704005c3f4c764c91224498f4ac488d63d52a64377"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ponn_humpback_covered_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

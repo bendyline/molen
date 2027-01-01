@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_piraeus",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Piraeus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_piraeus",
+        "output": "assets/places/sw/sw8/archaeological_museum_of_piraeus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17677c73b0eef1b3c8409667e000b04b83ec66473dee9a5805db9d70ac0d13c3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_piraeus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

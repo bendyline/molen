@@ -1,0 +1,172 @@
+{
+  "id": "aurlandsfjord",
+  "title": "Aurlandsfjord",
+  "assetId": "molen.worldgen.structure.aurlandsfjord",
+  "quallaRank": 2698,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.04772,
+    "latitude": 61.01106
+  },
+  "visualBrief": "Aurlandsfjord. A broad bend divides a rugged western shore from spurred east banks. Blue-grey water turns beneath dark wooded slopes with pale snow confined to the higher ridges in this view.",
+  "referencePages": [
+    "https://qualla.com/a/aurlandsfjord-wp",
+    "https://qualla.com/aurlandsfjord/",
+    "https://commons.wikimedia.org/wiki/File:View_of_the_Aurlandsfjord,_Aurlandsvangen_and_Flam_from_below_the_Prest_Summit.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=6.9884058,60.9823139,7.1070342,61.0398061",
+    "https://www.openstreetmap.org/#map=13/61.011060/7.047720",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2127/1165.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2127/1166.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1165.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1166.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8512/4664.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.45,
+    "module": "content/worldgen/source/places/u4/u4v/aurlandsfjord/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.61
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 6400 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Snow coverage is an approximate seasonal transition near 1070 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3200,
+      -17.920000076293945,
+      -3200
+    ],
+    "max": [
+      3200,
+      1139.880615234375,
+      3200
+    ]
+  },
+  "size": [
+    6400,
+    1157.800615310669,
+    6400
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:c1899f729eac704bade7e807d4a887178bff10fffebebb6c0fb99bc5e4ae8056"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2729.974654879552,
+        4912.9803075790405,
+        6834.971717843115
+      ],
+      "lookAt": [
+        0,
+        560.9803075790405,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5856.223361128665,
+        2160.9803075790405,
+        5355.814031925574
+      ],
+      "lookAt": [
+        0,
+        560.9803075790405,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -240.60096870215366,
+        9648.98030757904,
+        1840.3388747346464
+      ],
+      "lookAt": [
+        0,
+        560.9803075790405,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -17.920000076293945,
+    "scale": 45,
+    "focus": {
+      "center": [
+        0,
+        560.9803075790405,
+        0
+      ]
+    },
+    "cameraYaw": -0.8300000000000001
+  }
+}

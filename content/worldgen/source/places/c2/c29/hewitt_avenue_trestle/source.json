@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hewitt_avenue_trestle",
+  "kind": "static-structure",
+  "title": "Hewitt Avenue Trestle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hewitt_avenue_trestle",
+        "output": "assets/places/c2/c29/hewitt_avenue_trestle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:373f6972ee3b47d0e7998d8985f9ad85ff927e8992a2ddeb9431524e2d609eb0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hewitt_avenue_trestle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

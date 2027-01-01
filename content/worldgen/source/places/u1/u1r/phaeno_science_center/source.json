@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.phaeno_science_center",
+  "kind": "static-structure",
+  "title": "Phaeno Science Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.phaeno_science_center",
+        "output": "assets/places/u1/u1r/phaeno_science_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4b67442d2d907507149d34bbaa7368746a1d6b88668bfa27abd071b8f7cf3267"
+      }
+    ],
+    "generators": [
+      {
+        "id": "phaeno_science_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.salford_museum_and_art_gallery",
+  "kind": "static-structure",
+  "title": "Salford Museum and Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.salford_museum_and_art_gallery",
+        "output": "assets/places/gc/gcw/salford_museum_and_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e370c6e9eb869f60e8d448038d48d63c3efede2b355b543e49eb7ab3eb16bfaa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "salford_museum_and_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

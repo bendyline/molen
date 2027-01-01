@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.keswick_dam",
+  "kind": "static-structure",
+  "title": "Keswick Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.keswick_dam",
+        "output": "assets/places/9r/9r0/keswick_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea6de0738fba4f97a4b9d79df2418007b4f7bdab6e0d9c9b9d79f95351a07319"
+      }
+    ],
+    "generators": [
+      {
+        "id": "keswick_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

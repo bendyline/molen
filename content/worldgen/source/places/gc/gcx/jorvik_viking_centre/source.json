@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jorvik_viking_centre",
+  "kind": "static-structure",
+  "title": "Jorvik Viking Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jorvik_viking_centre",
+        "output": "assets/places/gc/gcx/jorvik_viking_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:228f030ff262d2bc72a8eb8ecd9b23a61aaec00a4d7af75f327f79c9b1af55dc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jorvik_viking_centre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

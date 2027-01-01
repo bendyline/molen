@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fredrikstad_fortress",
+  "kind": "static-structure",
+  "title": "Fredrikstad Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fredrikstad_fortress",
+        "output": "assets/places/u4/u4x/fredrikstad_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b7b485ec32d8240252334804966c384a98ef79b7c1ea6c5041c11b964e60ea29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fredrikstad_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

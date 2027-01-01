@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.emfietzoglou_gallery_museum",
+  "kind": "static-structure",
+  "title": "Emfietzoglou Gallery Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.emfietzoglou_gallery_museum",
+        "output": "assets/places/sw/swb/emfietzoglou_gallery_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d7f11cc949fa564c782b2dacc51f2007178ecbc926bc3e05c5212b67b918f8d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "emfietzoglou_gallery_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

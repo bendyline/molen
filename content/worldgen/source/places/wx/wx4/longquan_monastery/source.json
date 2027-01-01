@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.longquan_monastery",
+  "kind": "static-structure",
+  "title": "Longquan Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.longquan_monastery",
+        "output": "assets/places/wx/wx4/longquan_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:543220187e7e627134ee5db921123a15df9e4af985c6a0a4039dce63e36ac4f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "longquan_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

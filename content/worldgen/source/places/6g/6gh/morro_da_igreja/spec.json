@@ -1,0 +1,172 @@
+{
+  "id": "morro_da_igreja",
+  "title": "Morro da Igreja",
+  "assetId": "molen.worldgen.structure.morro_da_igreja",
+  "quallaRank": 3130,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -49.474444444444,
+    "latitude": -28.125
+  },
+  "visualBrief": "Morro da Igreja. A pale clearing stands north of deeply shaded folds. An abrupt dark scarp falls from a grassy summit plain.",
+  "referencePages": [
+    "https://qualla.com/a/morro-da-igreja-wp",
+    "https://qualla.com/morro-da-igreja/",
+    "https://commons.wikimedia.org/wiki/File:Morro_da_Igreja.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-49.4933393,-28.1416637,-49.4555496,-28.1083363",
+    "https://www.openstreetmap.org/#map=14/-28.125000/-49.474444",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2969/4762.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2969/4763.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2970/4762.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2970/4763.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5940/9526.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.15,
+    "module": "content/worldgen/source/places/6g/6gh/morro_da_igreja/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3710 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1855,
+      -770.8900146484375,
+      -1855
+    ],
+    "max": [
+      1855,
+      58.20299530029297,
+      1855
+    ]
+  },
+  "size": [
+    3710,
+    829.0930099487305,
+    3710
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:82f4da035a192a10d99092dd599b63382557f31e683078d1969e89a023f15a86"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2045.469060454832,
+        2166.456490325928,
+        3744.206000305275
+      ],
+      "lookAt": [
+        0,
+        -356.34350967407227,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3742.0366882330345,
+        571.1564903259277,
+        2675.9748847696496
+      ],
+      "lookAt": [
+        0,
+        -356.34350967407227,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -266.1819197619412,
+        4911.856490325928,
+        1042.4528745184825
+      ],
+      "lookAt": [
+        0,
+        -356.34350967407227,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -770.8900146484375,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        -356.34350967407227,
+        0
+      ]
+    },
+    "cameraYaw": -0.95
+  }
+}

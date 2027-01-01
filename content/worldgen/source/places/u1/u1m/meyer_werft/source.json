@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.meyer_werft",
+  "kind": "static-structure",
+  "title": "Meyer Werft",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.meyer_werft",
+        "output": "assets/places/u1/u1m/meyer_werft/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe98aa58da50b334a3e87872999835bd49bea69b24fbbe099cf4541cb09259fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "meyer_werft",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beijing_street_church",
+  "kind": "static-structure",
+  "title": "Beijing Street Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beijing_street_church",
+        "output": "assets/places/ww/wwy/beijing_street_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2d28e01e3b79a8f47ae4f546718b0128738db39d92d14a18241baaff49a8212f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beijing_street_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

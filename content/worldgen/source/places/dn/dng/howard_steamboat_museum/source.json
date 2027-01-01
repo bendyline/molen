@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.howard_steamboat_museum",
+  "kind": "static-structure",
+  "title": "Howard Steamboat Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.howard_steamboat_museum",
+        "output": "assets/places/dn/dng/howard_steamboat_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0af47a1c380d4090433c93afb34d2e2c16cd5f7b78e1342eefb1e92a62b8f1d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "howard_steamboat_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

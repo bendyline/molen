@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ralston_hall",
+  "kind": "static-structure",
+  "title": "Ralston Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ralston_hall",
+        "output": "assets/places/9q/9q9/ralston_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:740c7a0ecf2151164bb85f56938d50b559de7d57df254aa5b0cbf289a09b441a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ralston_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

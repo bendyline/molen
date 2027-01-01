@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rustigian_building",
+  "kind": "static-structure",
+  "title": "The Rustigian Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rustigian_building",
+        "output": "assets/places/9q/9qd/rustigian_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f476ced57710a4650506a0c2743a9903df337fb8d1a8b883c3139abb8559db54"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rustigian_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

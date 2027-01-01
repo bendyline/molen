@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isis_downs_woolshed",
+  "kind": "static-structure",
+  "title": "Isis Downs Woolshed",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isis_downs_woolshed",
+        "output": "assets/places/r5/r5w/isis_downs_woolshed/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:254dc2c42a2f4d4b1b5f210c75884d2290757839e65e43295c2935e0802b02c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isis_downs_woolshed",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

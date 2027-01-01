@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dalwhinnie_distillery",
+  "kind": "static-structure",
+  "title": "Dalwhinnie distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dalwhinnie_distillery",
+        "output": "assets/places/gf/gfh/dalwhinnie_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04539707bb2b78799952e5ab033c83a6e225b15441bd9a4a7844c6c22fe4917a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dalwhinnie_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

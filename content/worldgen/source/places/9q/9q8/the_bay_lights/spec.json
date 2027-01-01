@@ -1,0 +1,291 @@
+{
+  "id": "the_bay_lights",
+  "title": "The Bay Lights",
+  "assetId": "molen.worldgen.structure.the_bay_lights",
+  "quallaRank": 5281,
+  "category": "monument",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.3779,
+    "latitude": 37.7982
+  },
+  "visualBrief": "The Bay Lights. Static strands fitted to the existing west-span suspension profile along its north cable plane. Unlit daytime representation. Distant sleeves broaden to compensate for subpixel coverage. The existing bridge supports the individual strands, which can disappear at full-span scale.",
+  "referencePages": [
+    "https://qualla.com/a/the-bay-lights-wp",
+    "https://en.wikipedia.org/w/index.php?oldid=1380707686",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.3532075,37.8156762,-122.3447925,37.8223238",
+    "https://www.openstreetmap.org/way/8921938",
+    "https://illuminate.org/projects/thebaylights/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2622/6331.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.28,
+        "metallic": 0.21
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.21
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 3,
+    "module": "content/worldgen/source/places/9q/9q8/the_bay_lights/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Match existing Molen c07 west span anchor, profile and hanger spacing.",
+    "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -923.0855102539062,
+      45.89099884033203,
+      -1085.83447265625
+    ],
+    "max": [
+      908.2764892578125,
+      154.28599548339844,
+      1078.33447265625
+    ]
+  },
+  "size": [
+    1831.3619995117188,
+    108.3949966430664,
+    2164.1689453125
+  ],
+  "mesh": {
+    "triangles": 63792,
+    "vertices": 127584,
+    "materials": 1,
+    "bytes": 5360064,
+    "sha256": "sha256:cca3f84854259d93d824e39c4dd198159cd9a2fe2f40743754a18fcc7f1cc3ec"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1293.4564788096077,
+        1312.0231065368653,
+        2118.008160122348
+      ],
+      "lookAt": [
+        -7.404510498046875,
+        100.08849716186523,
+        -3.75
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        260.5054007162249,
+        641.1307334899902,
+        2666.412822539599
+      ],
+      "lookAt": [
+        -7.404510498046875,
+        100.08849716186523,
+        -3.75
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        442.81462415205334,
+        3173.208399505615,
+        433.5093970643992
+      ],
+      "lookAt": [
+        -7.404510498046875,
+        100.08849716186523,
+        -3.75
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 15,
+    "focus": {
+      "center": [
+        -7.404510498046875,
+        100.08849716186523,
+        -3.75
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

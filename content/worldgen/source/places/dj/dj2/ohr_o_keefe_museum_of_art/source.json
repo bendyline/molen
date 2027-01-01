@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ohr_o_keefe_museum_of_art",
+  "kind": "static-structure",
+  "title": "Ohr–O'Keefe Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ohr_o_keefe_museum_of_art",
+        "output": "assets/places/dj/dj2/ohr_o_keefe_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3fd767d183b735b8d8d5c69bf68b445937a8d29de88dca2441e19463fa91f6f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ohr_o_keefe_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

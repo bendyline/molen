@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brill_building",
+  "kind": "static-structure",
+  "title": "Brill Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brill_building",
+        "output": "assets/places/dr/dr5/brill_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d9b395647aa7f8dfcdd4a5fe703961c123f5d5746020367b354f74a79d2df509"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brill_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "capture-report.json",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

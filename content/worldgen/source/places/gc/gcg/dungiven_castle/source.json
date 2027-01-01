@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dungiven_castle",
+  "kind": "static-structure",
+  "title": "Dungiven Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dungiven_castle",
+        "output": "assets/places/gc/gcg/dungiven_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e6efb13eb26b8015b0bb5d2c515ece81bb58425b105dc078053860eb48f374fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dungiven_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

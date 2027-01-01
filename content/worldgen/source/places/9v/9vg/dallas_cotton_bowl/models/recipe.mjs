@@ -123,7 +123,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const white=rgb('eae8df'),silver=rgb('d6d4cc'),shaded=rgb('878a87'),dark=rgb('494e50'),gray=rgb('abaeab'),blue=rgb('3d5562'),grass=rgb('4c853e'),green=rgb('598f48'),seats=rgb('bfc1bd');
+ const white=rgb('eae8df'),silver=rgb('d8d4c9'),shaded=rgb('878a87'),dark=rgb('494e50'),gray=rgb('abaeab'),blue=rgb('3d5562'),grass=rgb('4c853e'),green=rgb('598f48'),seats=rgb('bfc1bd');
  const b=(...a)=>block(out,...a),N=[24,56,96,160][d],tau=2*Math.PI;
  // Interpolate between the squarer bowl opening and a rounder outer wall.
  const power=(x,n)=>Math.sign(x)*Math.abs(x)**n;
@@ -196,6 +196,7 @@ export function build(out,d){
   for(const t of [-1,1])for(let i=-50;i<51;i++)if(i%5)b('frame',i*.9144,.182,6.1*t,.119,.05,.65,white);
   for(let i=0;i<6;i++)b('screen',151.021,.51,-9.98+3.94*i,.31,8.37,3.33,dark);
  }
+  if(d){b('skin',1,20.863,96.731,25.26,3.699,3.889,white);b('screen',1,4.836,98.567,13.117,15.18,.468,blue);for(let j=-2;j<=2;j++)b('skin',1+j*3.238,4.661,98.789,.319,15.678,.383,white);for(let j=0;j<7;j++)b('skin',1,4.901+2.481*j,98.835,13.62,.319,.246,white)}
 }
 
 export const skyline = (out)=>build(out,0);

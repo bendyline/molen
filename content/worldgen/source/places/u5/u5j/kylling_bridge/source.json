@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kylling_bridge",
+  "kind": "static-structure",
+  "title": "Kylling Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kylling_bridge",
+        "output": "assets/places/u5/u5j/kylling_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad5f958dbf7568d6a23d464d109e55df15adedd4352083d576f5ad6960e2da35"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kylling_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

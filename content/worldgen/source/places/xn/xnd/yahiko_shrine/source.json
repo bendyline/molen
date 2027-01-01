@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yahiko_shrine",
+  "kind": "static-structure",
+  "title": "Yahiko Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yahiko_shrine",
+        "output": "assets/places/xn/xnd/yahiko_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:933023c107d22042e4429b4827df560f35eee3c6277a3723fa9451f18e8496aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yahiko_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

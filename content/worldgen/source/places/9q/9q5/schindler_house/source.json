@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.schindler_house",
+  "kind": "static-structure",
+  "title": "Schindler House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.schindler_house",
+        "output": "assets/places/9q/9q5/schindler_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c3225d1dec6ef94c6dbadc480524fb8ce8742314674b767f9958b728dba2242"
+      }
+    ],
+    "generators": [
+      {
+        "id": "schindler_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

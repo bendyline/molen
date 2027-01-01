@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.biltmore_estate",
+  "kind": "static-structure",
+  "title": "Biltmore Estate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.biltmore_estate",
+        "output": "assets/places/dn/dnm/biltmore_estate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:663aa1ebffcf4b78f226d4acd9cf86abc2bf482a7f7dab48c983129ea3ace4fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "biltmore_estate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

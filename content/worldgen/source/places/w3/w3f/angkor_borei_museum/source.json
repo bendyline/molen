@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.angkor_borei_museum",
+  "kind": "static-structure",
+  "title": "Angkor Borei Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.angkor_borei_museum",
+        "output": "assets/places/w3/w3f/angkor_borei_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a7704a91bab2a74f24b051cbaebe75c36010bfd25cd0c6460263913bc81163cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "angkor_borei_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_jose_central_fire_station",
+  "kind": "static-structure",
+  "title": "San Jose Central Fire Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_jose_central_fire_station",
+        "output": "assets/places/9q/9q9/san_jose_central_fire_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e2f0f825877f05b7f9647dc9d8b8f3681c806c09dad392c48ed90d6b66887b81"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_jose_central_fire_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

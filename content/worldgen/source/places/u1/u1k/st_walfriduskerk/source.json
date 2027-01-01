@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_walfriduskerk",
+  "kind": "static-structure",
+  "title": "St. Walfriduskerk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_walfriduskerk",
+        "output": "assets/places/u1/u1k/st_walfriduskerk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5abfb9ff6a4b89829d1c5e663600e96b4e8a35ae33135f29ae4fa5924a08476"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_walfriduskerk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.harriet_beecher_stowe_house_cincinnati_ohio",
+  "kind": "static-structure",
+  "title": "Harriet Beecher Stowe House (Cincinnati, Ohio)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.harriet_beecher_stowe_house_cincinnati_ohio",
+        "output": "assets/places/dn/dng/harriet_beecher_stowe_house_cincinnati_ohio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:adc98cfdaad1d59d63421c456331f430ab2fb91f21776a90485bd0d10f45a4fa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "harriet_beecher_stowe_house_cincinnati_ohio",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

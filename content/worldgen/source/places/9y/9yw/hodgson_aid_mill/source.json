@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hodgson_aid_mill",
+  "kind": "static-structure",
+  "title": "Hodgson-Aid Mill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hodgson_aid_mill",
+        "output": "assets/places/9y/9yw/hodgson_aid_mill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81b2e357c0a64c4dcda41cd4bb69b16f9afa8518dfc539a6f61210acaa3799d9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hodgson_aid_mill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

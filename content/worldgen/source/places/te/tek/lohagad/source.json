@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lohagad",
+  "kind": "static-structure",
+  "title": "Lohagad",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lohagad",
+        "output": "assets/places/te/tek/lohagad/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40ebcf31dd7306c5108f6eec8a1d462586c7cd07a3924821c74808b02335a21a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lohagad",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

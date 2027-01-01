@@ -1,0 +1,202 @@
+{
+  "id": "high_junk_peak",
+  "title": "High Junk Peak",
+  "assetId": "molen.worldgen.structure.high_junk_peak",
+  "quallaRank": 1534,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.286,
+    "latitude": 22.2958
+  },
+  "visualBrief": "High Junk Peak. A pointed 344 m peak on the coastal spine above Clear Water Bay.",
+  "referencePages": [
+    "https://qualla.com/a/high-junk-peak-wp",
+    "https://www.openstreetmap.org/#map=15/22.2958/114.286",
+    "https://qualla.com/high-junk-peak/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13392/7150.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13393/7150.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13392/7151.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13393/7151.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.270419,22.2813839,114.301581,22.3102161"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.42,
+    "module": "content/worldgen/source/places/we/wec/high_junk_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.62
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Height at the mapped summit adjusted to the story. Terrain voids along the coast clipped to the mapped shore. Vegetation and bare rock are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1180,
+      -5,
+      -970
+    ],
+    "max": [
+      1180,
+      343.0809631347656,
+      970
+    ]
+  },
+  "size": [
+    2360,
+    348.0809631347656,
+    1940
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:b9dbe91546733e367debbb1206db4a2fd1e62c9a65756b9842b4ccbb3a20e19b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2519.5933771142377,
+        1157.9147521972654,
+        1008.6848933150865
+      ],
+      "lookAt": [
+        0,
+        166.71475219726562,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1973.2361445886036,
+        756.7147521972656,
+        2161.054390266266
+      ],
+      "lookAt": [
+        0,
+        166.71475219726562,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        678.5540935023902,
+        3517.9147521972654,
+        89.2619862603868
+      ],
+      "lookAt": [
+        0,
+        166.71475219726562,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -5,
+    "scale": 17,
+    "focus": {
+      "center": [
+        0,
+        166.71475219726562,
+        0
+      ]
+    },
+    "cameraYaw": 0.74
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

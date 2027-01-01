@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.talhenbont_hall",
+  "kind": "static-structure",
+  "title": "Talhenbont Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.talhenbont_hall",
+        "output": "assets/places/gc/gck/talhenbont_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:671bb14212fee94bd83d8c8c64182f427711c57ca6d53eb22913e46ebea2c3bb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "talhenbont_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

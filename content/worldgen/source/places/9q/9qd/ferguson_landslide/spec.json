@@ -1,0 +1,168 @@
+{
+  "id": "ferguson_landslide",
+  "title": "The Mountain That Won't Stop Moving",
+  "assetId": "molen.worldgen.structure.ferguson_landslide",
+  "quallaRank": 5458,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -119.901,
+    "latitude": 37.6567
+  },
+  "visualBrief": "The Mountain That Won't Stop Moving. A wedge of exposed earth meets a sharp river bend. A broad pale scree fan spills down a wooded bank above the road.",
+  "referencePages": [
+    "https://qualla.com/a/ferguson-landslide-wp",
+    "https://qualla.com/ferguson-landslide/",
+    "https://commons.wikimedia.org/wiki/File:Ferguson-slide.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-119.9090563,37.6503220,-119.8929437,37.6630780",
+    "https://www.openstreetmap.org/#map=15/37.656700/-119.901000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2734/6339.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2735/6339.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qd/ferguson_landslide/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1420 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -710,
+      -34.47999954223633,
+      -710
+    ],
+    "max": [
+      710,
+      560.0999755859375,
+      710
+    ]
+  },
+  "size": [
+    1420,
+    594.5799751281738,
+    1420
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:1f516c8ce942d73530b40c87b2f0ad9e9f313a365242f243d8890d588169a907"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        839.5840743695338,
+        1228.4099880218505,
+        1400.6382766671247
+      ],
+      "lookAt": [
+        0,
+        262.8099880218506,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        158.2581494278579,
+        617.8099880218506,
+        1753.6735722875194
+      ],
+      "lookAt": [
+        0,
+        262.8099880218506,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        292.5234775815709,
+        2279.20998802185,
+        289.8435009855908
+      ],
+      "lookAt": [
+        0,
+        262.8099880218506,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -34.47999954223633,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        262.8099880218506,
+        0
+      ]
+    },
+    "cameraYaw": 0.09000000000000002
+  }
+}

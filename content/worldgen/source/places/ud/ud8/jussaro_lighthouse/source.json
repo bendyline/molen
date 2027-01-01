@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jussaro_lighthouse",
+  "kind": "static-structure",
+  "title": "Jussarö Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jussaro_lighthouse",
+        "output": "assets/places/ud/ud8/jussaro_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a8bf25a770942f7e3a7b777fae7404e5c8a0100bc43f05eb23d21298709613c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jussaro_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

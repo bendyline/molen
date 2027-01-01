@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.el_capitan_dam",
+  "kind": "static-structure",
+  "title": "El Capitan Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.el_capitan_dam",
+        "output": "assets/places/9m/9mu/el_capitan_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:feb6d8e3f3701f8df24f91731f137a732d171d836faf19fbc7efdeaac7b841a9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "el_capitan_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

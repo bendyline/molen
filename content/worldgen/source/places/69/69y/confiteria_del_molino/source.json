@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.confiteria_del_molino",
+  "kind": "static-structure",
+  "title": "Confitería del Molino",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.confiteria_del_molino",
+        "output": "assets/places/69/69y/confiteria_del_molino/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:081b7223a4a551ac06b2f8b7e026a701f8f6dfab5de103785ccb3a73329615a9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "confiteria_del_molino",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

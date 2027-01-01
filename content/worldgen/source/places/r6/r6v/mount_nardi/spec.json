@@ -1,0 +1,170 @@
+{
+  "id": "mount_nardi",
+  "title": "Mount Nardi",
+  "assetId": "molen.worldgen.structure.mount_nardi",
+  "quallaRank": 5026,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 153.2871,
+    "latitude": -28.5452
+  },
+  "visualBrief": "Mount Nardi. A nearly straight pale track through the canopy reaches the summit opening. A small central summit with communications equipment rises above the forested skyline.",
+  "referencePages": [
+    "https://qualla.com/a/mount-nardi-wp",
+    "https://qualla.com/mount-nardi/",
+    "https://commons.wikimedia.org/wiki/File:Sunrise_over_the_summit_of_Mount_Nardi_from_the_south.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=153.2688973,-28.5611900,153.3053027,-28.5292100",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7583/4773.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7583/4774.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7584/4773.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7584/4774.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15168/9548.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.01,
+    "module": "content/worldgen/source/places/r6/r6v/mount_nardi/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3560 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1780,
+      -550.1699829101562,
+      -1780
+    ],
+    "max": [
+      1780,
+      17.48329734802246,
+      1780
+    ]
+  },
+  "size": [
+    3560,
+    567.6532802581787,
+    3560
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:1894ce93adab825f725ec6a3f96d256f6e34c304774c40dc216ddc85bd22f4eb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2139.881515242119,
+        2154.4566572189333,
+        3490.235393311616
+      ],
+      "lookAt": [
+        0,
+        -266.3433427810669,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        440.70463444575836,
+        623.6566572189331,
+        4392.346387203317
+      ],
+      "lookAt": [
+        0,
+        -266.3433427810669,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        740.5984282446673,
+        4788.856657218933,
+        719.2800067300135
+      ],
+      "lookAt": [
+        0,
+        -266.3433427810669,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -550.1699829101562,
+    "scale": 25,
+    "focus": {
+      "center": [
+        0,
+        -266.3433427810669,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

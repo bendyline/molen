@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pearl_s_buck_birthplace",
+  "kind": "static-structure",
+  "title": "Pearl S. Buck Birthplace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pearl_s_buck_birthplace",
+        "output": "assets/places/dn/dny/pearl_s_buck_birthplace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:983f44b8a6890562dad5099dc48b7a65dee125994395dbe1b55d4f8ef95cb7f5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pearl_s_buck_birthplace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

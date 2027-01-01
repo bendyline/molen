@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.polish_institute_and_sikorski_museum",
+  "kind": "static-structure",
+  "title": "Polish Institute and Sikorski Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.polish_institute_and_sikorski_museum",
+        "output": "assets/places/gc/gcp/polish_institute_and_sikorski_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ceb2bf6734927290c3a10b7b5357b63dc0ea8cd5ddb319b9eb456bd19b880b9e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "polish_institute_and_sikorski_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

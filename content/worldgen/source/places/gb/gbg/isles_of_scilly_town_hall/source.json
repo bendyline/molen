@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isles_of_scilly_town_hall",
+  "kind": "static-structure",
+  "title": "Isles of Scilly Town Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isles_of_scilly_town_hall",
+        "output": "assets/places/gb/gbg/isles_of_scilly_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe5806719cf6b51358a40fa148a553cbe31fe3a92bdd32a9d7d78b6a2debbfae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isles_of_scilly_town_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

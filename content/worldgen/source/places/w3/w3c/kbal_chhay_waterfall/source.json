@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kbal_chhay_waterfall",
+  "kind": "static-structure",
+  "title": "Kbal Chhay Waterfall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kbal_chhay_waterfall",
+        "output": "assets/places/w3/w3c/kbal_chhay_waterfall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8ed25bb6a3bb8cc69486627703689c7340033396ed83218aa68b4f8519ae9d9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kbal_chhay_waterfall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

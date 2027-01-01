@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.momus_museum_alex_mylona",
+  "kind": "static-structure",
+  "title": "MOMus-Museum Alex Mylona",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.momus_museum_alex_mylona",
+        "output": "assets/places/sw/swb/momus_museum_alex_mylona/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:258a52908646421f6f8afa16a8e95ef0fe24106c5d95ab2f7973f9f50fa3fdfe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "momus_museum_alex_mylona",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

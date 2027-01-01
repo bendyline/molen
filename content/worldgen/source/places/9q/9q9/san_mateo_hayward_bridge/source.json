@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_mateo_hayward_bridge",
+  "kind": "static-structure",
+  "title": "San Mateo-Hayward Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_mateo_hayward_bridge",
+        "output": "assets/places/9q/9q9/san_mateo_hayward_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7931eae2ea408440a22aad47a0f659fe9ed195b4a9c6eb3ebb72ce3d5376aa25"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_mateo_hayward_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

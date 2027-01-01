@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_taranco",
+  "kind": "static-structure",
+  "title": "Palacio Taranco",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_taranco",
+        "output": "assets/places/6c/6cb/palacio_taranco/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d7f02440236cc5ed80e6e149f7198d5030f635aef2c167b102baddd929a95105"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palacio_taranco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

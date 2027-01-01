@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.knights_of_columbus_vatican_film_library",
+  "kind": "static-structure",
+  "title": "Knights of Columbus Vatican Film Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.knights_of_columbus_vatican_film_library",
+        "output": "assets/places/9y/9yz/knights_of_columbus_vatican_film_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0c005868e9e20340401d1361638872a61ec60f373b8cb2d195fc8c3316a0a45"
+      }
+    ],
+    "generators": [
+      {
+        "id": "knights_of_columbus_vatican_film_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

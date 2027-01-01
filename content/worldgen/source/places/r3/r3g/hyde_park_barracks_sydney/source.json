@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hyde_park_barracks_sydney",
+  "kind": "static-structure",
+  "title": "Hyde Park Barracks, Sydney",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hyde_park_barracks_sydney",
+        "output": "assets/places/r3/r3g/hyde_park_barracks_sydney/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:249de5cd16134b6854a0e03a6300dbf13c4d4ef2410c62d0779ff36ddd35e808"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hyde_park_barracks_sydney",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

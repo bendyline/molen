@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peninnis_lighthouse",
+  "kind": "static-structure",
+  "title": "Peninnis Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peninnis_lighthouse",
+        "output": "assets/places/gb/gbg/peninnis_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69f7bf305147496437589b1e6f16a8571f21e0107472819dcb8b162250f80072"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peninnis_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

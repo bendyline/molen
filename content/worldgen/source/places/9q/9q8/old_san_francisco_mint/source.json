@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_san_francisco_mint",
+  "kind": "static-structure",
+  "title": "Old San Francisco Mint",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_san_francisco_mint",
+        "output": "assets/places/9q/9q8/old_san_francisco_mint/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ebc35d779925cdd3bac89d3faa03718903b6dd6ca1142d271c227f499b6ed7b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_san_francisco_mint",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

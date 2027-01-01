@@ -1,0 +1,171 @@
+{
+  "id": "cape_blomidon",
+  "title": "Cape Blomidon",
+  "assetId": "molen.worldgen.structure.cape_blomidon",
+  "quallaRank": 3957,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -64.3319,
+    "latitude": 45.2953
+  },
+  "visualBrief": "Cape Blomidon. A narrow rusty beach borders an otherwise densely vegetated plateau. A level wooded bluff turns sharply at the sea.",
+  "referencePages": [
+    "https://qualla.com/a/cape-blomidon-wp",
+    "https://qualla.com/cape-blomidon/",
+    "https://commons.wikimedia.org/wiki/File:Blomidon1.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-64.3447339,45.2862719,-64.3190661,45.3043281",
+    "https://www.openstreetmap.org/#map=15/45.295300/-64.331900",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5263/5874.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5263/5875.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5264/5874.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5264/5875.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.15,
+    "module": "content/worldgen/source/places/f8/f84/cape_blomidon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2010 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 38 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1005,
+      -50.130001068115234,
+      -1005
+    ],
+    "max": [
+      1005,
+      154.3874053955078,
+      1005
+    ]
+  },
+  "size": [
+    2010,
+    204.51740646362305,
+    2010
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:9b909b3f3042b3a5874f3fdffb83873e54d8a34aa01d25468586c4ea549461ca"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2016.4496974404358,
+        1418.9287021636965,
+        1130.0278172206092
+      ],
+      "lookAt": [
+        0,
+        52.12870216369629,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1427.8148575544396,
+        554.6287021636963,
+        2042.890719678073
+      ],
+      "lookAt": [
+        0,
+        52.12870216369629,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        563.1892082950626,
+        2906.328702163696,
+        150.30078396329307
+      ],
+      "lookAt": [
+        0,
+        52.12870216369629,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -50.130001068115234,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        52.12870216369629,
+        0
+      ]
+    },
+    "cameraYaw": 0.6100000000000001
+  }
+}

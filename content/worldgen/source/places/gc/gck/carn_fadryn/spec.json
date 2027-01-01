@@ -1,0 +1,173 @@
+{
+  "id": "carn_fadryn",
+  "title": "Carn Fadryn",
+  "assetId": "molen.worldgen.structure.carn_fadryn",
+  "quallaRank": 4241,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.56077,
+    "latitude": 52.8857
+  },
+  "visualBrief": "Carn Fadryn. Pale summit outcrop is surrounded by darker vegetation and small fields. A shallow central notch divides a broad bare crown over open fields.",
+  "referencePages": [
+    "https://qualla.com/a/carn-fadryn-wp",
+    "https://qualla.com/carn-fadryn/",
+    "https://commons.wikimedia.org/wiki/File:Garn_Fadryn.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.5779649,52.8753245,-4.5435751,52.8960755",
+    "https://www.openstreetmap.org/#map=14/52.885700/-4.560770",
+    "https://www.openstreetmap.org/node/1527138452",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3991/2672.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3991/2673.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3992/2672.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3992/2673.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7984/5345.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gck/carn_fadryn/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2310 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1155,
+      -254.77000427246094,
+      -1155
+    ],
+    "max": [
+      1155,
+      62.61631774902344,
+      1155
+    ]
+  },
+  "size": [
+    2310,
+    317.3863220214844,
+    2310
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:1d5903c14bd8e313b658ed22b50550a08f175ab2b0882fddf13480356cb23164"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        631.457027103683,
+        1474.7231567382814,
+        2580.359330194417
+      ],
+      "lookAt": [
+        0,
+        -96.07684326171875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -597.1125371191677,
+        481.42315673828125,
+        2801.4717521358502
+      ],
+      "lookAt": [
+        0,
+        -96.07684326171875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        315.27228248585874,
+        3184.123156738281,
+        591.0747819829203
+      ],
+      "lookAt": [
+        0,
+        -96.07684326171875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -254.77000427246094,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        -96.07684326171875,
+        0
+      ]
+    },
+    "cameraYaw": -0.21000000000000002
+  }
+}

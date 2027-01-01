@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paramount_theatre_oakland_california",
+  "kind": "static-structure",
+  "title": "Paramount Theatre (Oakland, California)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paramount_theatre_oakland_california",
+        "output": "assets/places/9q/9q9/paramount_theatre_oakland_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0a456935747fba0c1f09f4c1836d211fdb580285a19ceb2a85573729ae3ff33"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paramount_theatre_oakland_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

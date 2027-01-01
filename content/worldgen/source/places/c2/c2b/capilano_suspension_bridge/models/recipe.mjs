@@ -15,7 +15,7 @@ for(const q of [[A,B,C,D],[F,E,H,G],[D,C,G,H],[E,F,B,A],...(ends?[[E,A,D,H],[B,F
 }
 
 export function build(out,d){
- const n=[12,28,48,120][d],wood=rgb('a07a52'),beam=rgb('614a38'),wire=rgb('637270'),dark=rgb('354944'),stone=rgb('8d8c7f');
+ const n=[12,28,48,120][d],wood=rgb('a07a52'),beam=rgb('614a38'),wire=rgb('95a7a3'),dark=rgb('465e60'),stone=rgb('8d8c7f');
  const strip=(...a)=>section(out,a[0],deckAt,...a.slice(1));
  for(const sign of [-1,1]){
   const x=59.8*sign;
@@ -44,6 +44,7 @@ export function build(out,d){
     const t=a+(b-a)*j/(d===3?7:3);
     strip('steel',t-.011,t+.011,.06,1.24,z-.011,z+.011,dark);
    }
+   if(d===3)strip('steel',a-.073,a+.073,1.19,1.386,z-.094,z+.094,wire);
    if(d===3)for(const y of [.23,.63,1.04])strip('steel',a,b,y,y+.017,z-.008,z+.008,wire,endCap);
   }
   if(d>0)strip('steel',a-.06,a+.06,-.33,-.18,-.99,.99,dark);

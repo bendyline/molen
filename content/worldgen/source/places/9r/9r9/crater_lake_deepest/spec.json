@@ -1,0 +1,171 @@
+{
+  "id": "crater_lake_deepest",
+  "title": "Crater Lake",
+  "assetId": "molen.worldgen.structure.crater_lake_deepest",
+  "quallaRank": 5421,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.109,
+    "latitude": 42.9446
+  },
+  "visualBrief": "Crater Lake. A dark enclosed lake surrounds an island in the western basin beneath a sharply defined broken rim. The lodge view reveals a precipitous caldera wall behind a tree-covered rim.",
+  "referencePages": [
+    "https://qualla.com/a/crater-lake-deepest-wk",
+    "https://qualla.com/crater-lake-deepest/",
+    "https://commons.wikimedia.org/wiki/File:0707_Crater_Lake_Lodge.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.1942894,42.8821671,-122.0237106,43.0070329",
+    "https://www.openstreetmap.org/#map=12/42.944600/-122.109000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/328/752.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/328/753.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/329/752.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/329/753.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2634/6023.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.71,
+    "module": "content/worldgen/source/places/9r/9r9/crater_lake_deepest/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.99
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 13900 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6950,
+      -268.32000732421875,
+      -6950
+    ],
+    "max": [
+      6950,
+      653.9420166015625,
+      6950
+    ]
+  },
+  "size": [
+    13900,
+    922.2620239257812,
+    13900
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:90b776139145ee8ea990e271532d179ae2fc0f1dd571fb4210ff7134849528f4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -6663.679776830933,
+        9644.811004638672,
+        14529.817508553037
+      ],
+      "lookAt": [
+        0,
+        192.81100463867188,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -13284.455316702635,
+        3667.811004638672,
+        10981.937121406729
+      ],
+      "lookAt": [
+        0,
+        192.81100463867188,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -721.6682104794971,
+        19930.811004638672,
+        3965.8739256289177
+      ],
+      "lookAt": [
+        0,
+        192.81100463867188,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -268.32000732421875,
+    "scale": 96,
+    "focus": {
+      "center": [
+        0,
+        192.81100463867188,
+        0
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

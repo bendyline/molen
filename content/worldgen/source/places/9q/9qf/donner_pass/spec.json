@@ -1,0 +1,171 @@
+{
+  "id": "donner_pass",
+  "title": "Donner Pass",
+  "assetId": "molen.worldgen.structure.donner_pass",
+  "quallaRank": 3581,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -120.32694444444444,
+    "latitude": 39.31444444444444
+  },
+  "visualBrief": "Donner Pass. Dark wooded gullies separate light outcrops around the pass. Pale slabs and broken pine woodland occupy the high saddle above distant blue water.",
+  "referencePages": [
+    "https://qualla.com/a/donner-pass-wp",
+    "https://qualla.com/donner-pass/",
+    "https://commons.wikimedia.org/wiki/File:Donner_Lake_as_seen_from_Donner_Pass.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-120.3484827,39.2977807,-120.3054062,39.3311082",
+    "https://www.openstreetmap.org/#map=14/39.314444/-120.326944",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1357/3121.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1357/3122.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1358/3121.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1358/3122.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2715/6243.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.39,
+    "module": "content/worldgen/source/places/9q/9qf/donner_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.02
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.38
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3710 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1855,
+      -299.69000244140625,
+      -1855
+    ],
+    "max": [
+      1855,
+      357.0634765625,
+      1855
+    ]
+  },
+  "size": [
+    3710,
+    656.7534790039062,
+    3710
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:a0e7ba3b07e6e60ca81b9f453ce023d0299b316c151560541413a7287246c283"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1502.9780162681711,
+        2551.486737060547,
+        3993.0037982219083
+      ],
+      "lookAt": [
+        0,
+        28.686737060546875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -413.47727773053015,
+        956.1867370605469,
+        4581.780952948378
+      ],
+      "lookAt": [
+        0,
+        28.686737060546875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        616.3481003221078,
+        5296.886737060547,
+        881.8593023999513
+      ],
+      "lookAt": [
+        0,
+        28.686737060546875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -299.69000244140625,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        28.686737060546875,
+        0
+      ]
+    },
+    "cameraYaw": -0.09000000000000002
+  }
+}

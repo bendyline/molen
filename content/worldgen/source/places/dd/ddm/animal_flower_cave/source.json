@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.animal_flower_cave",
+  "kind": "static-structure",
+  "title": "Animal Flower Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.animal_flower_cave",
+        "output": "assets/places/dd/ddm/animal_flower_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:996ba5e57cc1d7d2ca3614b68c1675ca85ab408db31aace0e3b6e8c0442c34d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "animal_flower_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

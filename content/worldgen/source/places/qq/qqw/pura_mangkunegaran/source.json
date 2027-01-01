@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pura_mangkunegaran",
+  "kind": "static-structure",
+  "title": "The Palace Built Without a Single Nail",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pura_mangkunegaran",
+        "output": "assets/places/qq/qqw/pura_mangkunegaran/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0a4c3d01a97557c336971112301f5771920f08d0c5c9e170f3c141681ff5508"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pura_mangkunegaran",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

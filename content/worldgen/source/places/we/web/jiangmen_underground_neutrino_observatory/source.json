@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jiangmen_underground_neutrino_observatory",
+  "kind": "static-structure",
+  "title": "Jiangmen Underground Neutrino Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jiangmen_underground_neutrino_observatory",
+        "output": "assets/places/we/web/jiangmen_underground_neutrino_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5cbe93e1bd677b401af7967baa934b27632dd44d1ebdb49ecb82aea9f5eaa32d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jiangmen_underground_neutrino_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

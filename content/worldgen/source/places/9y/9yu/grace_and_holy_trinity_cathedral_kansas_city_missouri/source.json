@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grace_and_holy_trinity_cathedral_kansas_city_missouri",
+  "kind": "static-structure",
+  "title": "Grace and Holy Trinity Cathedral (Kansas City, Missouri)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grace_and_holy_trinity_cathedral_kansas_city_missouri",
+        "output": "assets/places/9y/9yu/grace_and_holy_trinity_cathedral_kansas_city_missouri/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad745adace16df54e29461762ddc5fa16c0d5be0e5283df7d19f71ba969e8510"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grace_and_holy_trinity_cathedral_kansas_city_missouri",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

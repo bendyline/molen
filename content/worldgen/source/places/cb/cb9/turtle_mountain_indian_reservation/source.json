@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.turtle_mountain_indian_reservation",
+  "kind": "static-structure",
+  "title": "Turtle Mountain Indian Reservation",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.turtle_mountain_indian_reservation",
+        "output": "assets/places/cb/cb9/turtle_mountain_indian_reservation/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:738ab6fcdd1c5dd5503a9bc4fe38d337335f677740e90a094901bf4f5990a822"
+      }
+    ],
+    "generators": [
+      {
+        "id": "turtle_mountain_indian_reservation",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

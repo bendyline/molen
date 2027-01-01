@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_fraser",
+  "kind": "static-structure",
+  "title": "Castle Fraser",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_fraser",
+        "output": "assets/places/gf/gfn/castle_fraser/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ddd9e17d57e779283a8d06a31383f2e64f1370c8aa303052dc4b0bdb635978ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_fraser",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

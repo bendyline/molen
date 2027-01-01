@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.american_banjo_museum",
+  "kind": "static-structure",
+  "title": "American Banjo Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.american_banjo_museum",
+        "output": "assets/places/9y/9y6/american_banjo_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:895a1446397fbb1d62f36d08bb13895149b4acf4dfe3d4408dd5b4538b4578ae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "american_banjo_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leila_s_hair_museum",
+  "kind": "static-structure",
+  "title": "Leila's Hair Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leila_s_hair_museum",
+        "output": "assets/places/9y/9yu/leila_s_hair_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e5d428539bb5c9f50aaf53cc2a4e1178544b74b26ac3e4028179345b39e4696c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leila_s_hair_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grutas_de_garcia",
+  "kind": "static-structure",
+  "title": "Grutas de García",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grutas_de_garcia",
+        "output": "assets/places/9u/9u8/grutas_de_garcia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f99e4c2910f9387896c75b2ba01881a22029e8b092fb2cfb586541c543145632"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grutas_de_garcia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

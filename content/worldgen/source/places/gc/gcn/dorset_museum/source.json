@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dorset_museum",
+  "kind": "static-structure",
+  "title": "Dorset Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dorset_museum",
+        "output": "assets/places/gc/gcn/dorset_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52667a3b988e6f62070fd40787b1b8e1a0431ad7034346879b8c062b1319f655"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dorset_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

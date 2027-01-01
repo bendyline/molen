@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_holy_cross_mwnt",
+  "kind": "static-structure",
+  "title": "Church of the Holy Cross, Mwnt",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_holy_cross_mwnt",
+        "output": "assets/places/gc/gck/church_of_the_holy_cross_mwnt/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:22b5bded24fc6ea29f7a86f5e4a2dc691c91de7b87fd13d4be59725a33860da6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_holy_cross_mwnt",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

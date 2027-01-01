@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.poeke_castle",
+  "kind": "static-structure",
+  "title": "Poeke Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.poeke_castle",
+        "output": "assets/places/u1/u14/poeke_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0f00f1b1f7f32d0951eafb016751ec9d39df5b68ddfd25456db33b2efc8ecd2d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "poeke_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

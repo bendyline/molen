@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.creek_national_capitol",
+  "kind": "static-structure",
+  "title": "Creek National Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.creek_national_capitol",
+        "output": "assets/places/9y/9y7/creek_national_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9a1d103dd305e4a14b948ee8e9f6520c1e44118a92934968a45f64578855230"
+      }
+    ],
+    "generators": [
+      {
+        "id": "creek_national_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

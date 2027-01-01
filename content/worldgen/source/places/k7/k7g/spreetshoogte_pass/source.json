@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spreetshoogte_pass",
+  "kind": "static-structure",
+  "title": "Spreetshoogte Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spreetshoogte_pass",
+        "output": "assets/places/k7/k7g/spreetshoogte_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a1acd00e768a340198f69431a654f36401a357ed729cf024f51890f409211dd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spreetshoogte_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

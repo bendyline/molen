@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pura_maospahit",
+  "kind": "static-structure",
+  "title": "The Temple That Faces Inward",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pura_maospahit",
+        "output": "assets/places/qw/qw3/pura_maospahit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97bbbb77334c78137a20531910540ae3ede3c1e11c56fa1665b485b6b50912ec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pura_maospahit",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

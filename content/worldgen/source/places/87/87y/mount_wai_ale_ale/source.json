@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_wai_ale_ale",
+  "kind": "static-structure",
+  "title": "Mount Waialeale",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_wai_ale_ale",
+        "output": "assets/places/87/87y/mount_wai_ale_ale/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:27ba8f419da039b6cc896551027a9906e0b4279a5354644658df3c811551be45"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_wai_ale_ale",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

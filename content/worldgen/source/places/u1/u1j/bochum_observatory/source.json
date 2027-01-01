@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bochum_observatory",
+  "kind": "static-structure",
+  "title": "Bochum Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bochum_observatory",
+        "output": "assets/places/u1/u1j/bochum_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f6bd117a4573cd134a2ad769eddc3bee0c123a628c51c964dd5a86143af98516"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bochum_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tradruk_temple",
+  "kind": "static-structure",
+  "title": "Tradruk Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tradruk_temple",
+        "output": "assets/places/wj/wj1/tradruk_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d96c60622a2c850d1a09006e27192e9f64ad190d4a9ffc398e7b357376025e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tradruk_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

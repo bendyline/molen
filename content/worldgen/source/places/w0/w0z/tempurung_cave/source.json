@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tempurung_cave",
+  "kind": "static-structure",
+  "title": "Tempurung Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tempurung_cave",
+        "output": "assets/places/w0/w0z/tempurung_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aac9b6555a08c473f798ed01b7a61a014cb4f6a8e8b183cf1bef140eb2b5d68b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tempurung_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

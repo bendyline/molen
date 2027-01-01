@@ -1,5 +1,4 @@
 import { readFile } from 'node:fs/promises';
-import type { Pack } from '@bendyline/molen-pack';
 import type {
   TerrainPyramidHeightSource,
   TerrainPyramidTileLayerContext,
@@ -10,8 +9,8 @@ import {
   type TerrainPyramidDescriptor,
   wgs84ToWorld,
 } from '@bendyline/molen-terrain/kernel';
+import { readSiteGradeIndex, readSiteGradeRegion } from '@bendyline/molen-worldgen-earth/kernel';
 import { expect, it } from 'vitest';
-import { loadEarthContent } from '../src/client/content';
 import { composeEarthGroundGrading } from '../src/client/ground-grading';
 import {
   createEarthSiteGrading,
@@ -114,22 +113,21 @@ it('places new mesh vertices outside the grade on the original coarse triangles'
 });
 
 it('grades the mapped embankment consistently across tile joins and keeps the surrounding terrain', async () => {
-  const path = 'terrain/site-grades.json';
-  const pack = {
-    manifest: { id: 'molen.earth', version: '1.0.0', provides: { 'site-grades': [path] } },
-    readJson: async (name: string) =>
-      JSON.parse(
-        await readFile(new URL(`../../../content/earth/${name}`, import.meta.url), 'utf8'),
-      ),
-  } as unknown as Pack;
-  const { siteGrades } = await loadEarthContent([pack], { stylePack: false });
+  const read = async (name: string): Promise<unknown> =>
+    JSON.parse(await readFile(new URL(`../../../content/earth/${name}`, import.meta.url), 'utf8'));
+  const index = readSiteGradeIndex(await read('terrain/compiled/site-grades/index.json'));
   const descriptor = {
     coordinateSpace: { kind: 'geospatial' },
     features: { profile: 'protomaps-basemap@1' },
   } as TerrainPackageDescriptor;
-  const grade = createEarthSiteGrading(siteGrades, descriptor);
-  if (!grade) throw new Error('Expected the embankment grade');
   const anchor = [30.316953067, 59.94262064] as const;
+  // Only the embankment's own grades: other landmarks nearby grade the ground around it.
+  const region = Object.entries(index.regions).find(([cell]) => 'udt'.startsWith(cell));
+  const siteGrades = readSiteGradeRegion(await read(region?.[1].path ?? '')).filter(
+    (site) => site.anchor[0] === anchor[0] && site.anchor[1] === anchor[1],
+  );
+  const grade = createEarthSiteGrading(siteGrades, descriptor);
+  if (!grade || siteGrades.length !== 2) throw new Error('Expected the embankment grades');
   const scale = Math.cos((anchor[1] * Math.PI) / 180);
   const [x, z] = wgs84ToWorld(scale, ...anchor);
   const source: TerrainPyramidHeightSource = { load: async () => undefined };

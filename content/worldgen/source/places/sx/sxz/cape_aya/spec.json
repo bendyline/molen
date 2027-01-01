@@ -1,0 +1,172 @@
+{
+  "id": "cape_aya",
+  "title": "Cape Aya",
+  "assetId": "molen.worldgen.structure.cape_aya",
+  "quallaRank": 2792,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 33.653333333333,
+    "latitude": 44.426666666667
+  },
+  "visualBrief": "Cape Aya. The wooded plateau breaks sharply toward the southwest into the Black Sea. Sheer grey-brown promontories and detached spurs rise behind a dark green foreground.",
+  "referencePages": [
+    "https://qualla.com/a/cape-aya-wp",
+    "https://qualla.com/cape-aya/",
+    "https://commons.wikimedia.org/wiki/File:Fiolent_Sevastopol_2009_G7.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=33.6284901,44.4089249,33.6781766,44.4444084",
+    "https://www.openstreetmap.org/#map=14/44.426667/33.653333",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4861/2964.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4861/2965.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4862/2964.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4862/2965.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9723/5930.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.84,
+    "module": "content/worldgen/source/places/sx/sxz/cape_aya/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.69
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3950 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 13 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1975,
+      -205.66000366210938,
+      -1975
+    ],
+    "max": [
+      1975,
+      470.0304870605469,
+      1975
+    ]
+  },
+  "size": [
+    3950,
+    675.6904907226562,
+    3950
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:7fd5a32d352a55c308a486e211757201b9e36ce3f7410e0f60689e89649511c4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1768.9328199370448,
+        2818.1852416992188,
+        4183.919565258105
+      ],
+      "lookAt": [
+        0,
+        132.18524169921875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3679.7714243771534,
+        1119.6852416992188,
+        3232.5974485446422
+      ],
+      "lookAt": [
+        0,
+        132.18524169921875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -171.1813807485079,
+        5741.185241699219,
+        1132.6372697757365
+      ],
+      "lookAt": [
+        0,
+        132.18524169921875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -205.66000366210938,
+    "scale": 28,
+    "focus": {
+      "center": [
+        0,
+        132.18524169921875,
+        0
+      ]
+    },
+    "cameraYaw": -0.8500000000000001
+  }
+}

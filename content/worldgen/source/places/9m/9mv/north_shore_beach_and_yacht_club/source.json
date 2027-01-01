@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.north_shore_beach_and_yacht_club",
+  "kind": "static-structure",
+  "title": "North Shore Beach and Yacht Club",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.north_shore_beach_and_yacht_club",
+        "output": "assets/places/9m/9mv/north_shore_beach_and_yacht_club/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa35914d2699665f8ae4b12e0f76ce1df47fca07fc747989729c5d85afb3171d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "north_shore_beach_and_yacht_club",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

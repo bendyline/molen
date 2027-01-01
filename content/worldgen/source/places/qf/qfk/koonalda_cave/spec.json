@@ -1,0 +1,214 @@
+{
+  "id": "koonalda_cave",
+  "title": "Koonalda Cave",
+  "assetId": "molen.worldgen.structure.koonalda_cave",
+  "quallaRank": 3613,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 129.838258,
+    "latitude": -31.404347
+  },
+  "visualBrief": "The revised Koonalda entrance appears as a discrete dark notch immediately east of a pale track on the flat Nullarbor. An open surface pit, with no modelled deep chamber.",
+  "referencePages": [
+    "https://qualla.com/a/koonalda-cave-wp",
+    "https://qualla.com/koonalda-cave/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=129.8334165,-31.4084793,129.8430995,-31.4002147",
+    "https://www.openstreetmap.org/node/1967797431",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14101/9698.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 2.27,
+    "module": "content/worldgen/source/places/qf/qfk/koonalda_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 1.05
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.28
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Rim irregularities, depth of visible daylight, orientation and unsurveyed dimensions estimated from the available view. Shadow closes the model below the opening. No underground geometry is inferred."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -21.70850944519043,
+      -15,
+      -35.9610710144043
+    ],
+    "max": [
+      24.426246643066406,
+      1.0548076629638672,
+      37.59566116333008
+    ]
+  },
+  "size": [
+    46.134756088256836,
+    16.054807662963867,
+    73.55673217773438
+  ],
+  "mesh": {
+    "triangles": 59400,
+    "vertices": 178200,
+    "materials": 1,
+    "bytes": 7129520,
+    "sha256": "sha256:464d9d1edd51a4a87776ce5e05abb16dce636408cd35d7f1af478d0030bdebcf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -42.13201935816822,
+        83.50218441009521,
+        73.37108000029889
+      ],
+      "lookAt": [
+        1.3588685989379883,
+        -6.972596168518066,
+        0.8172950744628906
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -74.89535176298003,
+        11.416586875915527,
+        50.86348814752631
+      ],
+      "lookAt": [
+        1.3588685989379883,
+        -6.972596168518066,
+        0.8172950744628906
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -4.740907659984456,
+        97.47796352386474,
+        21.258028626954985
+      ],
+      "lookAt": [
+        1.3588685989379883,
+        -6.972596168518066,
+        0.8172950744628906
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -15,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.3588685989379883,
+        -6.972596168518066,
+        0.8172950744628906
+      ]
+    },
+    "cameraYaw": -0.99
+  }
+}

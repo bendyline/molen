@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holy_forty_martyrs_church_veliko_tarnovo",
+  "kind": "static-structure",
+  "title": "Holy Forty Martyrs Church, Veliko Tarnovo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holy_forty_martyrs_church_veliko_tarnovo",
+        "output": "assets/places/sx/sxd/holy_forty_martyrs_church_veliko_tarnovo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa2d2175b00397f798ffa959d7ad9fffc11c3c61d6030e7342ac4460c364175e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holy_forty_martyrs_church_veliko_tarnovo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

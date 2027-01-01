@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_mary_church_of_tabriz",
+  "kind": "static-structure",
+  "title": "Saint Mary Church of Tabriz",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_mary_church_of_tabriz",
+        "output": "assets/places/tn/tnb/saint_mary_church_of_tabriz/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b3465a98e563e77dd394b78d266b29db090fe6155e5abdcdba2cbb15001f31fd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_mary_church_of_tabriz",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

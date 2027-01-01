@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auchinleck_house",
+  "kind": "static-structure",
+  "title": "Auchinleck House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auchinleck_house",
+        "output": "assets/places/gc/gcu/auchinleck_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2db67b9140d44196ed6f2da5ccef0c12b85512b2d7410262fce2a74e5924ff66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auchinleck_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

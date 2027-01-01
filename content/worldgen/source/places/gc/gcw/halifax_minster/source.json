@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.halifax_minster",
+  "kind": "static-structure",
+  "title": "Halifax Minster",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.halifax_minster",
+        "output": "assets/places/gc/gcw/halifax_minster/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81a45f289b51a4b445d7213bec5841d95699d48ea002aa888562689016b3b18c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "halifax_minster",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

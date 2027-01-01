@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pike_s_peak_gold_rush",
+  "kind": "static-structure",
+  "title": "Pike's Peak Gold Rush",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pike_s_peak_gold_rush",
+        "output": "assets/places/9x/9xj/pike_s_peak_gold_rush/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3cb33c308370e8794d8db350b882ce5a6cbb83cc6e97f7aa25f27d4fe5f561a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pike_s_peak_gold_rush",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

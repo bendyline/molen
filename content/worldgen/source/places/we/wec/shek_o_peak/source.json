@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shek_o_peak",
+  "kind": "static-structure",
+  "title": "Shek O Peak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shek_o_peak",
+        "output": "assets/places/we/wec/shek_o_peak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aaf84afff27cc9ed63e053629d96a85e71a99955bbf1d39006cc9b15edd17282"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shek_o_peak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

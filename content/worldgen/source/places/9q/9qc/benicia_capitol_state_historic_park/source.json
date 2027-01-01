@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.benicia_capitol_state_historic_park",
+  "kind": "static-structure",
+  "title": "The Capitol That California Left Behind",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.benicia_capitol_state_historic_park",
+        "output": "assets/places/9q/9qc/benicia_capitol_state_historic_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:62efb45a4bb5483a0759decb5dac05631e0a64c09c6c58500e634c1f5690deb2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "benicia_capitol_state_historic_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

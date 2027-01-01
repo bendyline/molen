@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boxwood_hall",
+  "kind": "static-structure",
+  "title": "Boxwood Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boxwood_hall",
+        "output": "assets/places/dr/dr5/boxwood_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:153cd18fd659afdcedc02b559b53a56d14c09ee72d4b70ab065cfc2b9e3b0c1c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boxwood_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

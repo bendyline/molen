@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.effigy_mounds",
+  "kind": "static-structure",
+  "title": "Effigy Mounds National Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.effigy_mounds",
+        "output": "assets/places/9z/9zx/effigy_mounds/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a0339fdaf08de0c24f8f0d195889cc4aacfdc2fdab1f01aae20dacaef4c4679"
+      }
+    ],
+    "generators": [
+      {
+        "id": "effigy_mounds",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

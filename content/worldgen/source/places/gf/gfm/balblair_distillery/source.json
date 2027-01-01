@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.balblair_distillery",
+  "kind": "static-structure",
+  "title": "Balblair Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.balblair_distillery",
+        "output": "assets/places/gf/gfm/balblair_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2a8fa98d565ef29d75fc840dbd4dddc9ab3e7a25f24992cb4907189c753fa887"
+      }
+    ],
+    "generators": [
+      {
+        "id": "balblair_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

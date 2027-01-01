@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vinh_trang_temple",
+  "kind": "static-structure",
+  "title": "Vĩnh Tràng Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vinh_trang_temple",
+        "output": "assets/places/w3/w3g/vinh_trang_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6da168070af2fb0fe7324354a97e71c6b8ba63f30ba8c7f5c8ea07cd5a863f92"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vinh_trang_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

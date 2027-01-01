@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.unazuki_onsen",
+  "kind": "static-structure",
+  "title": "Unazuki Onsen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.unazuki_onsen",
+        "output": "assets/places/xn/xn9/unazuki_onsen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02ff0951908abe04fb56d924d3bdce713f48b65d072756f1218291e7dbe87894"
+      }
+    ],
+    "generators": [
+      {
+        "id": "unazuki_onsen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

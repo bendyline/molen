@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paul_w_bryant_museum",
+  "kind": "static-structure",
+  "title": "Paul W. Bryant Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paul_w_bryant_museum",
+        "output": "assets/places/dj/djc/paul_w_bryant_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5e326ecdc59c6a4117028ee9c20a6eddc29111cdf407dc63356dfd63cdfccc5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paul_w_bryant_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.protestant_church_of_jistrum",
+  "kind": "static-structure",
+  "title": "Protestant church of Jistrum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.protestant_church_of_jistrum",
+        "output": "assets/places/u1/u1k/protestant_church_of_jistrum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e1d24616a7380fbaad71fc7906af37fa1a7a5be97d2a6a82a41936197eb7560c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "protestant_church_of_jistrum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holt_street_baptist_church",
+  "kind": "static-structure",
+  "title": "Holt Street Baptist Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holt_street_baptist_church",
+        "output": "assets/places/dj/djf/holt_street_baptist_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c11cfbd364c07b530c258e6f3ff63fc376a900793ce8f91210e33137d32fc82"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holt_street_baptist_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

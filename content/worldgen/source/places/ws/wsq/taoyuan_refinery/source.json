@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taoyuan_refinery",
+  "kind": "static-structure",
+  "title": "Taoyuan Refinery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taoyuan_refinery",
+        "output": "assets/places/ws/wsq/taoyuan_refinery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bd6f69ae26c57f1d83cee138f6929a11b961ad27e96d1d1ca656ed80ceef2ec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "taoyuan_refinery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shwezigon_pagoda",
+  "kind": "static-structure",
+  "title": "Shwezigon Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shwezigon_pagoda",
+        "output": "assets/places/w5/w5g/shwezigon_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c7b0cc1c938a526dbc89b1636a2d6f41771e8b13ef4d1457d57dbe25aab599e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shwezigon_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

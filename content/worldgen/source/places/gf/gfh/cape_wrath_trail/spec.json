@@ -1,0 +1,170 @@
+{
+  "id": "cape_wrath_trail",
+  "title": "Cape Wrath Trail",
+  "assetId": "molen.worldgen.structure.cape_wrath_trail",
+  "quallaRank": 4878,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.3034,
+    "latitude": 57.6045
+  },
+  "visualBrief": "Cape Wrath Trail. Several long glens converge around a narrow green valley with scattered settlement. A low open route corridor meets converging hill slopes at the Kinlochewe section of the trail.",
+  "referencePages": [
+    "https://qualla.com/a/cape-wrath-trail-wp",
+    "https://qualla.com/cape-wrath-trail/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-5.3603243,57.5740022,-5.2464757,57.6349978",
+    "https://www.openstreetmap.org/#map=13/57.604500/-5.303400",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1987/1241.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1987/1242.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1988/1241.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1988/1242.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7950/4968.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gf/gfh/cape_wrath_trail/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 6790 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3395,
+      -40.40999984741211,
+      -3395
+    ],
+    "max": [
+      3395,
+      602.7994384765625,
+      3395
+    ]
+  },
+  "size": [
+    6790,
+    643.2094383239746,
+    6790
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:47e2c5b5f585a7de51180642f9d1555cd3a6a274aecad73d447d3b6ef0c0ee34"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2456.292988570955,
+        4898.394719314576,
+        7412.104762096739
+      ],
+      "lookAt": [
+        0,
+        281.1947193145752,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5861.180255146893,
+        1978.6947193145752,
+        6044.520673856299
+      ],
+      "lookAt": [
+        0,
+        281.1947193145752,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -137.72446069233575,
+        9922.994719314574,
+        1964.2776745987328
+      ],
+      "lookAt": [
+        0,
+        281.1947193145752,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -40.40999984741211,
+    "scale": 47,
+    "focus": {
+      "center": [
+        0,
+        281.1947193145752,
+        0
+      ]
+    },
+    "cameraYaw": -0.77
+  }
+}

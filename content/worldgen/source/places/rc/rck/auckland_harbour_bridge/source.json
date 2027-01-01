@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auckland_harbour_bridge",
+  "kind": "static-structure",
+  "title": "Auckland Harbour Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auckland_harbour_bridge",
+        "output": "assets/places/rc/rck/auckland_harbour_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c9fefa9db30a3fb30d29f6a6a5708f1dca5f9aced0fedd02a3436323a6170ec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auckland_harbour_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

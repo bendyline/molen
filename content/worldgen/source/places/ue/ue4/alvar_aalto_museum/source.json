@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alvar_aalto_museum",
+  "kind": "static-structure",
+  "title": "Alvar Aalto Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alvar_aalto_museum",
+        "output": "assets/places/ue/ue4/alvar_aalto_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:deb37c6f40707fe84ad02bd49757f495cc0dd90323370ad1a802349195259367"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alvar_aalto_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

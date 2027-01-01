@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.belknap_crater",
+  "kind": "static-structure",
+  "title": "Belknap Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.belknap_crater",
+        "output": "assets/places/9r/9rc/belknap_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8fe0b538f6bb35ae6d9b629cc8c200d74a673e56d7a4b85f395eec805302024e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "belknap_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

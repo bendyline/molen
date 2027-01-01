@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barren_island_andaman_islands",
+  "kind": "static-structure",
+  "title": "Barren Island (Andaman Islands)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barren_island_andaman_islands",
+        "output": "assets/places/w4/w44/barren_island_andaman_islands/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d4b6bb319656e263a526523452175538c8600891f4de985620d82c45da3408a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "barren_island_andaman_islands",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

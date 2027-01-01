@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.david_hasselhoff_museum",
+  "kind": "static-structure",
+  "title": "David Hasselhoff Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.david_hasselhoff_museum",
+        "output": "assets/places/u3/u33/david_hasselhoff_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fea864b46f049a956983efa5552d6e8fdb4e28f5b560ac36ba18c9fde397762b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "david_hasselhoff_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

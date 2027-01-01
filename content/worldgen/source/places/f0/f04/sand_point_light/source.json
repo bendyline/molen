@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sand_point_light",
+  "kind": "static-structure",
+  "title": "Sand Point Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sand_point_light",
+        "output": "assets/places/f0/f04/sand_point_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bda83749fa735b156996b51b4624f2b439295f58884708929c61719853feb282"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sand_point_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

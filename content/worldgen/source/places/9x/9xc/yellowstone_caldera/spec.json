@@ -1,0 +1,197 @@
+{
+  "id": "yellowstone_caldera",
+  "title": "Yellowstone Caldera",
+  "assetId": "molen.worldgen.structure.yellowstone_caldera",
+  "quallaRank": 238,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -110.7,
+    "latitude": 44.4
+  },
+  "visualBrief": "The broad Yellowstone caldera floor, dissected plateau and high lake basin.",
+  "referencePages": [
+    "https://qualla.com/a/yellowstone-caldera-wp",
+    "https://qualla.com/yellowstone-caldera/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/48/92.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/49/92.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3153/5932.png",
+    "https://commons.wikimedia.org/wiki/File:Walking_Through_Geysers_at_Yellowstone.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.44,
+    "module": "content/worldgen/source/places/9x/9xc/yellowstone_caldera/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.18
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -40550,
+      -760,
+      -34300
+    ],
+    "max": [
+      40550,
+      692.8902587890625,
+      34300
+    ]
+  },
+  "size": [
+    81100,
+    1452.8902587890625,
+    68600
+  ],
+  "mesh": {
+    "triangles": 50892,
+    "vertices": 152676,
+    "materials": 2,
+    "bytes": 6108988,
+    "sha256": "sha256:d5ae71de20f78145b2ae04c7ef34f58474db2f896921c85f9523b3a87420bb79"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        48748.42440621793,
+        45382.44512939454,
+        79510.69954987979
+      ],
+      "lookAt": [
+        0,
+        -33.55487060546875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        10039.647711671629,
+        20241.44512939453,
+        100061.59887701938
+      ],
+      "lookAt": [
+        0,
+        -33.55487060546875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        16871.497901865874,
+        115128.44512939453,
+        16385.84509713598
+      ],
+      "lookAt": [
+        0,
+        -33.55487060546875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -760,
+    "scale": 386,
+    "focus": {
+      "center": [
+        0,
+        -33.55487060546875,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

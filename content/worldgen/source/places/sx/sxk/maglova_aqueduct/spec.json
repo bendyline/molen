@@ -1,0 +1,301 @@
+{
+  "id": "maglova_aqueduct",
+  "title": "Mağlova Aqueduct",
+  "assetId": "molen.worldgen.structure.maglova_aqueduct",
+  "quallaRank": 2024,
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.89337731019596,
+    "latitude": 41.13594601851191
+  },
+  "visualBrief": "Mağlova's two tiers of eight stone arches, deep tapered buttresses and upper channel.",
+  "referencePages": [
+    "https://qualla.com/a/maglova-aqueduct-wp",
+    "https://en.wikipedia.org/?curid=77512408",
+    "https://www.openstreetmap.org/way/1033475879",
+    "https://www.openstreetmap.org/way/1033475883",
+    "https://www.openstreetmap.org/way/963345859",
+    "https://www.openstreetmap.org/way/963345861",
+    "https://islamansiklopedisi.org.tr/moglova-kemeri",
+    "https://www.openstreetmap.org/way/588476266"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.28,
+        "metallic": 0.21
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.21
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sx/sxk/maglova_aqueduct/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Retain the full water channel and its two tiers of eight arches. Separate the pedestrian crossing from the roof in both the model and the transport controls.",
+    "Use an estimated 43 m crown elevation above sea level and put the walk 13.35 m below. Retain the original arch dimensions. The tunnel steps on way 963345859 meet transverse paths at both ends. Portal clearances, tread counts, elevations and stone details are estimated.",
+    "Allow two short treads on either side of each landing. Height differences to the four adjacent paths come from the installed Molen road mesh. These are simulated contacts and the actual side step dimensions are unknown."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -136.00399780273438,
+      -35.33168029785156,
+      -13.407296180725098
+    ],
+    "max": [
+      136.00399780273438,
+      1.1035000085830688,
+      13.407296180725098
+    ]
+  },
+  "size": [
+    272.00799560546875,
+    36.43518030643463,
+    26.814592361450195
+  ],
+  "mesh": {
+    "triangles": 63291,
+    "vertices": 132267,
+    "materials": 3,
+    "bytes": 5523576,
+    "sha256": "sha256:b955896b82bd21505a932ba9e7b13ed24b2331193eff1962ee04f6b2c8deb22d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        163.5013712905062,
+        135.17923466920854,
+        266.67750941740377
+      ],
+      "lookAt": [
+        0,
+        -17.145242869853973,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        33.67280457012122,
+        50.856756031513214,
+        335.6048698842967
+      ],
+      "lookAt": [
+        0,
+        -17.145242869853973,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        56.58671180207655,
+        369.10611088991163,
+        54.95784070497726
+      ],
+      "lookAt": [
+        0,
+        -17.145242869853973,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -35.393985748291016,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        -17.145242869853973,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

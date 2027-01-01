@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.melville_castle",
+  "kind": "static-structure",
+  "title": "Melville Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.melville_castle",
+        "output": "assets/places/gc/gcv/melville_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:58ac958dcf3762866485f7a94859a2316aa59337ba21074d2059d82ba182e7c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "melville_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

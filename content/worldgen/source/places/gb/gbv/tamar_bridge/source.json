@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tamar_bridge",
+  "kind": "static-structure",
+  "title": "Tamar Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tamar_bridge",
+        "output": "assets/places/gb/gbv/tamar_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4eb83fa1721ba5d463062586d0e5a1589971db8fdeac3d58e60b0e5f5d40a2f3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tamar_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

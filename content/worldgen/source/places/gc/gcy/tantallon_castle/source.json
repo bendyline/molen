@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tantallon_castle",
+  "kind": "static-structure",
+  "title": "Tantallon Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tantallon_castle",
+        "output": "assets/places/gc/gcy/tantallon_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ef166c3239cc84160cbcaba69de667073463dbbca62bec820343a9b7064c35b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tantallon_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

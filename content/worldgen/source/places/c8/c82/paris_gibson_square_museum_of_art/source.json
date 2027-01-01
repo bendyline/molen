@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paris_gibson_square_museum_of_art",
+  "kind": "static-structure",
+  "title": "Paris Gibson Square Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paris_gibson_square_museum_of_art",
+        "output": "assets/places/c8/c82/paris_gibson_square_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2b18964e6e68a8fdbb1f97472f13a22ac88c13cb1b89e78aadfe73ea29d5cbc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paris_gibson_square_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

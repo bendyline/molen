@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.norris_dam",
+  "kind": "static-structure",
+  "title": "Norris Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.norris_dam",
+        "output": "assets/places/dn/dnk/norris_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94436ba634b87e559f4ddffc3fbbe2b567c31178d3ec1c5a83ef3c82bbd8191b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "norris_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

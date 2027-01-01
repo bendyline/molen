@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sudbury_neutrino_observatory",
+  "kind": "static-structure",
+  "title": "Sudbury Neutrino Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sudbury_neutrino_observatory",
+        "output": "assets/places/f0/f0q/sudbury_neutrino_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd4db3117163b64b05f56177ef3acee3b8f85d9df68d0ffab80444148c8ecc8e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sudbury_neutrino_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_international_propaganda",
+  "kind": "static-structure",
+  "title": "Museum of International Propaganda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_international_propaganda",
+        "output": "assets/places/9q/9qb/museum_of_international_propaganda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54672f806da38f546bb5329f90a67281874df86b68335d5fe652f797fdb43386"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_international_propaganda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tallulah_gorge",
+  "kind": "static-structure",
+  "title": "Tallulah Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tallulah_gorge",
+        "output": "assets/places/dn/dnh/tallulah_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2622e41999fab0b46ebca0f222d305e5ac5db8a66e91e7d67c10206302e43bb7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tallulah_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

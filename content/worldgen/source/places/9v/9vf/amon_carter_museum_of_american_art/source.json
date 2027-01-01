@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.amon_carter_museum_of_american_art",
+  "kind": "static-structure",
+  "title": "Amon Carter Museum of American Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.amon_carter_museum_of_american_art",
+        "output": "assets/places/9v/9vf/amon_carter_museum_of_american_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1511ea4322549bd93bfa869498488726e6d5a9ca6d787d86f243104efb54eb1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "amon_carter_museum_of_american_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

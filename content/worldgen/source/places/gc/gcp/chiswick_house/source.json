@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chiswick_house",
+  "kind": "static-structure",
+  "title": "Chiswick House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chiswick_house",
+        "output": "assets/places/gc/gcp/chiswick_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0301b344d769ab6b7ef6f1670db7946a5db4fc15893216f88f19348a64c537a5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chiswick_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

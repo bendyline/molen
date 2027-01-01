@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.babak_fort",
+  "kind": "static-structure",
+  "title": "Babak Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.babak_fort",
+        "output": "assets/places/tn/tnc/babak_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:44ce8b81ca663600e02e9bc02ae9720fe00262e36bd7419c5c778f6d9023616d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "babak_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

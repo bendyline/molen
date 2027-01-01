@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.deal_castle",
+  "kind": "static-structure",
+  "title": "Deal Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.deal_castle",
+        "output": "assets/places/u1/u10/deal_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:49e751a270e85f567be8489acfb0e5f0f3e5b5c24a9ca02c879c69ccd2819c03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "deal_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

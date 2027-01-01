@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aberglaslyn_pass",
+  "kind": "static-structure",
+  "title": "Aberglaslyn Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aberglaslyn_pass",
+        "output": "assets/places/gc/gcm/aberglaslyn_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:79e7a49f7f6f60ccdc1fcae5ef146ea91c1d556ab66818c4111f2d122cec916b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aberglaslyn_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.harbour_town_light",
+  "kind": "static-structure",
+  "title": "Harbour Town Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.harbour_town_light",
+        "output": "assets/places/dj/djw/harbour_town_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d689416e05fad2db5f6aa20290a8d4effb22f1822fb0c41c58ae2c10bb93df51"
+      }
+    ],
+    "generators": [
+      {
+        "id": "harbour_town_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

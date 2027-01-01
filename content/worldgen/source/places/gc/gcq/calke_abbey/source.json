@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.calke_abbey",
+  "kind": "static-structure",
+  "title": "Calke Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.calke_abbey",
+        "output": "assets/places/gc/gcq/calke_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9302d99342a191872b944860ba06229f0351b66962cf0db00713d0aeee158b33"
+      }
+    ],
+    "generators": [
+      {
+        "id": "calke_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

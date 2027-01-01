@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lead_mine_pass",
+  "kind": "static-structure",
+  "title": "Lead Mine Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lead_mine_pass",
+        "output": "assets/places/we/wec/lead_mine_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bf355104c35c2cafb84ef7e97a5a51bbfb910bdaf8e52e48b5074e21df51b66f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lead_mine_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

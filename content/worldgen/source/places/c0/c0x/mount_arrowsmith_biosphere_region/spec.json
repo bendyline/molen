@@ -1,0 +1,175 @@
+{
+  "id": "mount_arrowsmith_biosphere_region",
+  "title": "Mount Arrowsmith Biosphere Region",
+  "assetId": "molen.worldgen.structure.mount_arrowsmith_biosphere_region",
+  "quallaRank": 5643,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -124.25,
+    "latitude": 49.18333333333333
+  },
+  "visualBrief": "Mount Arrowsmith Biosphere Region. A diagonal transport line and clearings cut through dark wooded foothills. The reserve map gives the wider forest and settlement context.",
+  "referencePages": [
+    "https://qualla.com/a/mount-arrowsmith-biosphere-region-wp",
+    "https://qualla.com/mount-arrowsmith-biosphere-region/",
+    "https://commons.wikimedia.org/wiki/File:MABR_map.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-124.3093709,49.1445261,-124.1906291,49.2221406",
+    "https://www.openstreetmap.org/#map=13/49.183333/-124.250000",
+    "https://www.openstreetmap.org/node/1651043507",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/633/1402.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/633/1403.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/633/1404.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/634/1402.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/634/1403.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/634/1404.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2537/5613.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.48,
+    "module": "content/worldgen/source/places/c0/c0x/mount_arrowsmith_biosphere_region/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.58
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 8640 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4320,
+      -190.19000244140625,
+      -4320
+    ],
+    "max": [
+      4320,
+      531.2936401367188,
+      4320
+    ]
+  },
+  "size": [
+    8640,
+    721.483642578125,
+    8640
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:dc2b618ba65e7de2423bb44e079dbe5ffb13197260d3d78913ca16aa62208ebf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2650.243554940226,
+        6045.751818847657,
+        9576.027626291487
+      ],
+      "lookAt": [
+        0,
+        170.55181884765625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -7064.383621633575,
+        2330.5518188476562,
+        8054.545859723893
+      ],
+      "lookAt": [
+        0,
+        170.55181884765625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -50.10865926681541,
+        12439.351818847656,
+        2505.0988967037774
+      ],
+      "lookAt": [
+        0,
+        170.55181884765625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -190.19000244140625,
+    "scale": 60,
+    "focus": {
+      "center": [
+        0,
+        170.55181884765625,
+        0
+      ]
+    },
+    "cameraYaw": -0.72
+  }
+}

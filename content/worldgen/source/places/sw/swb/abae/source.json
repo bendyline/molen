@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abae",
+  "kind": "static-structure",
+  "title": "Abae",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abae",
+        "output": "assets/places/sw/swb/abae/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c16b1b2db4b68a2a63b978e9215e1c3cb94c3a7451a5d7374ea23562f6ae72c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abae",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

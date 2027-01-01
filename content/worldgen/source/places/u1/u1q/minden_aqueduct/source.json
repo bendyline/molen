@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.minden_aqueduct",
+  "kind": "static-structure",
+  "title": "Minden Aqueduct",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.minden_aqueduct",
+        "output": "assets/places/u1/u1q/minden_aqueduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b328d8dd257fe682bd55fbd6093d3882d72c1de9e449d99c3f996222b6929669"
+      }
+    ],
+    "generators": [
+      {
+        "id": "minden_aqueduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

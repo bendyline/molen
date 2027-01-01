@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sambisari",
+  "kind": "static-structure",
+  "title": "Sambisari",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sambisari",
+        "output": "assets/places/qq/qqw/sambisari/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c414360566432c21c5007981c512e9f4fbc67423623f429956fdac6dd08d6f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sambisari",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

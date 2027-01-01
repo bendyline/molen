@@ -29,8 +29,8 @@ function outcrop(out,x,z,rx,rz,y,h,n,seed,colors,lean=0){
 }
 
 export function build(out,d){
- const rock=['82675d','987c6b','b49a82','ae8872','775f54','967965','c69f81'].map(c=>rgb(c));
- const grass=['808442','929354','6f7d40','8a874a'].map(c=>rgb(c));
+ const rock=['765740','987c6b','b89265','ae8872','5d453b','967965','c69f81'].map(c=>rgb(c));
+ const grass=['808442','7f8441','495635','8a874a'].map(c=>rgb(c));
  const cream=rgb('e9dfc8'),sand=rgb('b8a185');
  const rim=[[36,-91],[34,-59],[14,-49],[3,-40],[-4,-38],[-5,-24],[-15,-21],[-21,-9],[-26,2],[-21,16],[-8,31],[-10,41],[-7,46],[-8,53],[-3,59],[0,82],[9,90],[9,94]];
  const base=[[-139,-91],[-141,-71],[-151,-50],[-146,-16],[-132,4],[-139,84],[-136,94]];
@@ -40,11 +40,11 @@ export function build(out,d){
   const [x,y]=points[i-1],[u,v]=points[i];
   return x+(u-x)*(z-y)/(v-y);
  }
- const N=[15,32,66,114][d],M=[5,10,19,32][d];
+ const N=[18,40,91,171][d],M=[6,13,26,52][d];
  const pt=(i,j)=>{
   const z=-91+185*i/N,r=line(rim,z),b=line(base,z),t=j/M;
   const top=140-Math.max(0,Math.abs(z)-15)*.18;
-  const amp=Math.sin(Math.PI*t),noise=amp*(Math.sin(i*1.47+j*1.1)*2.4+Math.sin(i*3.12-j*.35)*2);
+  const amp=Math.sin(Math.PI*t),noise=amp*(Math.sin(z*.96+t*11)*2.4+Math.sin(z*1.82-t*7)*2);
   return [b+(r-b)*t**.69+amp*(8*Math.sin(z*.24+1)+7*Math.cos(3*t))+noise,-5+(top+5)*t+noise*.45,z];
  };
  for(let i=0;i<N;i++){
@@ -61,10 +61,10 @@ export function build(out,d){
   quad4(out,'cover',a,b,v,u,grass[i%4]);
   quad4(out,'rock',u,v,[44,-5,v[2]],[44,-5,u[2]],rock[0]);
  }
- for(let j=0;j<[8,24,66,161][d];j++){
+ for(let j=0;j<[12,32,87,246][d];j++){
   const z=-74+(j*.618034%1)*152,t=.09+.73*(.5+.5*Math.sin(3.5*j)),r=line(rim,z),b=line(base,z),x=b+(r-b)*t**.69;
   const w=(d>1?6:10)+3*Math.cos(j);
-  outcrop(out,x,z,w*1.4,w,-4,10+139*t,[6,9,11,16][d],j,rock,.21);
+  outcrop(out,x,z,w*1.4,w,-4,10+139*t,[6,10,13,20][d],j,rock,.21);
  }
  const box=(slot,x,y,z,w,h,b,c)=>abox(out,slot,[x-w/2,y,z-b/2],[x+w/2,y+h,z+b/2],c);
  box('stone',0,139.85,0,3.05,.53,3.05,rock[1]);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mikhail_bulgakov_museum",
+  "kind": "static-structure",
+  "title": "Mikhail Bulgakov Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mikhail_bulgakov_museum",
+        "output": "assets/places/u8/u8v/mikhail_bulgakov_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e1fa487a57f4115d1491600f9f80f634e18380b0eb4edc34dec0ac1ea7ce2fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mikhail_bulgakov_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

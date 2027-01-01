@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mykolayiv_shipyard",
+  "kind": "static-structure",
+  "title": "Mykolayiv Shipyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mykolayiv_shipyard",
+        "output": "assets/places/u8/u8q/mykolayiv_shipyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2e390ce6828395ce46f08e3149786956813b01706476626a96ccd82e93c941f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mykolayiv_shipyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

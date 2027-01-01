@@ -88,7 +88,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d){
-  const stone=rgb('a9a79d'),pale=rgb('d4cbb4'),glass=rgb('34444e'),copper=rgb('668f87'),slate=rgb('495a63');
+  const stone=rgb('d2cbbf'),pale=rgb('d4cbb4'),glass=rgb('34444e'),copper=rgb('5c766d'),slate=rgb('5d605b');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const lancet=(F,u,y,w,h,n=1,head='pointed')=>opening(out,F,u,y,w,h,{
@@ -135,6 +135,16 @@ export function build(out,d){
   }
   const front=facade([30.91,0],[0,-1]),west=facade([-31.89,0],[0,1]);
   lancet(front,0,2.97,5.81,9.32,3);
+    if(d)for(let j=-1;j<=1;j++){
+      const F=facade([30.91,0],[0,-1]);
+      band('trim',F,j*1.491,.129,2.906,11.58-1.88*Math.abs(j),pale,.469);
+      if(d>=2)for(let k of [-1,1])lancet(F,j*1.51+.314*k,10.441-1.717*Math.abs(j),.386,1.047,0,'round');
+    }
+    if(d)for(let s of [-1,1]){
+      const F=facade([33.08,s*7.38],[0,-1]);
+      for(let k of [-1,1])band('trim',F,k*2.811,.238,.082,17.53,pale,.341);
+      band('trim',F,0,3.689,5.351,5.769,pale,.452);
+    }
   if(d){
     lancet(west,0,5.5,3.81,5.76,2,'round');
     for(let j=-2;j<=2;j++)band('trim',front,j*1.13,.076,3.19,8.02,pale,.41);

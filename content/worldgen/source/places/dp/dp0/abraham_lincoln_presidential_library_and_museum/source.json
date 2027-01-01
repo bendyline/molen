@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abraham_lincoln_presidential_library_and_museum",
+  "kind": "static-structure",
+  "title": "Abraham Lincoln Presidential Library and Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abraham_lincoln_presidential_library_and_museum",
+        "output": "assets/places/dp/dp0/abraham_lincoln_presidential_library_and_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe83e9a901ae79893a9000724310427507848876b1a2914042c25c319086ac97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abraham_lincoln_presidential_library_and_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

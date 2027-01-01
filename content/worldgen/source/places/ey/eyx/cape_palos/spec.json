@@ -1,0 +1,174 @@
+{
+  "id": "cape_palos",
+  "title": "Cape Palos",
+  "assetId": "molen.worldgen.structure.cape_palos",
+  "quallaRank": 2740,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.6894444444444444,
+    "latitude": 37.63611111111111
+  },
+  "visualBrief": "Cape Palos. The tip of the peninsula points northeast and has a small notch in its eastern side. A very low rocky point with a pale town behind it protrudes into open water.",
+  "referencePages": [
+    "https://qualla.com/a/cape-palos-wp",
+    "https://qualla.com/cape-palos/",
+    "https://commons.wikimedia.org/wiki/File:Cabo_de_Palos_Panorama.jpg",
+    "https://commons.wikimedia.org/wiki/File:Faro_Cabo_de_Palos.jpg",
+    "https://es.wikipedia.org/wiki/Faro_de_Cabo_de_Palos",
+    "https://www.openstreetmap.org/node/307806837",
+    "https://www.openstreetmap.org/way/153456892",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-0.6945491,37.6320687,-0.6843398,37.6401535",
+    "https://www.openstreetmap.org/#map=15/37.636111/-0.689444",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16320/12681.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16321/12681.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8160/6340.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.69,
+    "module": "content/worldgen/source/places/ey/eyx/cape_palos/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.57
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 900 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 576 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -450,
+      -3.0199999809265137,
+      -450
+    ],
+    "max": [
+      450,
+      81.5199966430664,
+      450
+    ]
+  },
+  "size": [
+    900,
+    84.53999662399292,
+    900
+  ],
+  "mesh": {
+    "triangles": 54052,
+    "vertices": 160240,
+    "materials": 1,
+    "bytes": 6418756,
+    "sha256": "sha256:8f9b3249bf227cf3da75d981b329ec9708f49cedb1b9746d74bbfbd5a28786dd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        877.3465645382447,
+        651.24999833107,
+        -549.0792344397478
+      ],
+      "lookAt": [
+        0,
+        39.249998331069946,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1109.3522136530528,
+        264.24999833106995,
+        -121.62921549969617
+      ],
+      "lookAt": [
+        0,
+        39.249998331069946,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        180.1095707083604,
+        1317.24999833107,
+        -188.89558634137038
+      ],
+      "lookAt": [
+        0,
+        39.249998331069946,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3.0199999809265137,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        39.249998331069946,
+        0
+      ]
+    },
+    "cameraYaw": 1.68
+  }
+}

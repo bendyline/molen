@@ -1,0 +1,172 @@
+{
+  "id": "grandfather_mountain",
+  "title": "Grandfather Mountain",
+  "assetId": "molen.worldgen.structure.grandfather_mountain",
+  "quallaRank": 3205,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.81138888888889,
+    "latitude": 36.111111111111114
+  },
+  "visualBrief": "Grandfather Mountain. A winding pale approach interrupts continuous forest. A grey rocky overlook rises above blue-green wooded shoulders.",
+  "referencePages": [
+    "https://qualla.com/a/grandfather-mountain-wp",
+    "https://qualla.com/grandfather-mountain/",
+    "https://commons.wikimedia.org/wiki/File:Grandfather_Mountain_View.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-81.8357405,36.0914380,-81.7870372,36.1307842",
+    "https://www.openstreetmap.org/#map=14/36.111111/-81.811389",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2233/3213.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2233/3214.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2234/3213.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2234/3214.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4468/6427.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.73,
+    "module": "content/worldgen/source/places/dn/dnm/grandfather_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.75
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4380 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2190,
+      -717.1599731445312,
+      -2190
+    ],
+    "max": [
+      2190,
+      12.158525466918945,
+      2190
+    ]
+  },
+  "size": [
+    4380,
+    729.3184986114502,
+    4380
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:7882e272e300da943cd83d97e2a86c60a225bfa4534a52aa4a273375600c3e42"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3433.414434237534,
+        2625.899276161194,
+        3685.5168325174354
+      ],
+      "lookAt": [
+        0,
+        -352.50072383880615,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1605.0293464190672,
+        742.4992761611938,
+        5188.623539738991
+      ],
+      "lookAt": [
+        0,
+        -352.50072383880615,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1068.83644490299,
+        5867.099276161193,
+        686.2919889137111
+      ],
+      "lookAt": [
+        0,
+        -352.50072383880615,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -717.1599731445312,
+    "scale": 31,
+    "focus": {
+      "center": [
+        0,
+        -352.50072383880615,
+        0
+      ]
+    },
+    "cameraYaw": 0.3
+  }
+}

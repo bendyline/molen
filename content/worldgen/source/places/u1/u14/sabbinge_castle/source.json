@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sabbinge_castle",
+  "kind": "static-structure",
+  "title": "Sabbinge Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sabbinge_castle",
+        "output": "assets/places/u1/u14/sabbinge_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:954d5a93a1fcd606e7dc2cfbee14bd1be0ab4efc9a1cade871d3643741695d54"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sabbinge_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

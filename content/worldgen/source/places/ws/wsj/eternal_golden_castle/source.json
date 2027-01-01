@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eternal_golden_castle",
+  "kind": "static-structure",
+  "title": "Eternal Golden Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eternal_golden_castle",
+        "output": "assets/places/ws/wsj/eternal_golden_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f67ce3efe14647858f8e33c12627c14acb9a3b8b525d8c5b2b2a0e0f6cd279e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eternal_golden_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mystic_caverns_and_crystal_dome",
+  "kind": "static-structure",
+  "title": "Mystic Caverns and Crystal Dome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mystic_caverns_and_crystal_dome",
+        "output": "assets/places/9y/9ym/mystic_caverns_and_crystal_dome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:959740af7652c449c09165a02936e0df7578a664b1fa968773c8fa3800ea1ef7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mystic_caverns_and_crystal_dome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

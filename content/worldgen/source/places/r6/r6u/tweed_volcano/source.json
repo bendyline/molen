@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tweed_volcano",
+  "kind": "static-structure",
+  "title": "Tweed Volcano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tweed_volcano",
+        "output": "assets/places/r6/r6u/tweed_volcano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4e2dabf9f20765c39e7759bfdc5482ea3ac9dd7a2a35dd5f253ec5b37cc35b5e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tweed_volcano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

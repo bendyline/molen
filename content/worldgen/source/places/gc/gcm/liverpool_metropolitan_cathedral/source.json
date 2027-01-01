@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.liverpool_metropolitan_cathedral",
+  "kind": "static-structure",
+  "title": "Liverpool Metropolitan Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.liverpool_metropolitan_cathedral",
+        "output": "assets/places/gc/gcm/liverpool_metropolitan_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:79632da13c263e31e4a0fe29bd896635ede4a752fc1a3bf53889e0c9a20729c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "liverpool_metropolitan_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

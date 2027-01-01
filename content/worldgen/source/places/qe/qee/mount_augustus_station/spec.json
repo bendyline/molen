@@ -1,0 +1,171 @@
+{
+  "id": "mount_augustus_station",
+  "title": "Mount Augustus Station",
+  "assetId": "molen.worldgen.structure.mount_augustus_station",
+  "quallaRank": 2213,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.909,
+    "latitude": -24.308
+  },
+  "visualBrief": "Mount Augustus Station. Tourist park and station buildings in a broad dry plain beneath the outer rise of Burringurrah.",
+  "referencePages": [
+    "https://qualla.com/a/mount-augustus-station-wp",
+    "https://www.openstreetmap.org/#map=15/-24.308/116.909",
+    "https://qualla.com/mount-augustus-station/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3377/2332.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3378/2332.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3377/2333.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3378/2333.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13512/9333.png",
+    "https://commons.wikimedia.org/wiki/File:Mount_Augustus_WA.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.48,
+    "module": "content/worldgen/source/places/qe/qee/mount_augustus_station/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative building profiles on the local terrain. Roofs, facade details, heights, grading and vegetation are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4160,
+      -28,
+      -3835
+    ],
+    "max": [
+      4160,
+      333.27972412109375,
+      3835
+    ]
+  },
+  "size": [
+    8320,
+    361.27972412109375,
+    7670
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:6216d27a07ea8d64621048e3d067f4df04be5e8814cab32c99e548fb1ccaac97"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1807.0019071351574,
+        2565.4398620605466,
+        9395.81652160204
+      ],
+      "lookAt": [
+        0,
+        152.63986206054688,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2652.248637760986,
+        2232.639862060547,
+        9970.052126418146
+      ],
+      "lookAt": [
+        0,
+        152.63986206054688,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1027.7067413112438,
+        11967.039862060547,
+        2182.9848130171276
+      ],
+      "lookAt": [
+        0,
+        152.63986206054688,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -28,
+    "scale": 58,
+    "focus": {
+      "center": [
+        0,
+        152.63986206054688,
+        0
+      ]
+    },
+    "cameraYaw": -0.26
+  }
+}

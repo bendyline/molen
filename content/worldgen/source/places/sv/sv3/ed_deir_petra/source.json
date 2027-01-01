@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ed_deir_petra",
+  "kind": "static-structure",
+  "title": "Ed-Deir, Petra",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ed_deir_petra",
+        "output": "assets/places/sv/sv3/ed_deir_petra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5722185921799b443ca364e7101a86d4f893cb7cfd05cb7b1746e26814773d52"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ed_deir_petra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

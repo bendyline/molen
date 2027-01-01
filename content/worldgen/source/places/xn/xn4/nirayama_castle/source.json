@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nirayama_castle",
+  "kind": "static-structure",
+  "title": "Nirayama Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nirayama_castle",
+        "output": "assets/places/xn/xn4/nirayama_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:527f164d764aeaafa9dac8f7692803dbd29e4a6804510a38f20d77b395a2e0b1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nirayama_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kyle_of_tongue_bridge",
+  "kind": "static-structure",
+  "title": "Kyle of Tongue Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kyle_of_tongue_bridge",
+        "output": "assets/places/gf/gfk/kyle_of_tongue_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70d7b03178895731f98ce998d46966b12cdf15424109a469e8e1c881bc836dcb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kyle_of_tongue_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

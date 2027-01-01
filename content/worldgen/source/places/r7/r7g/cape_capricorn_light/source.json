@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_capricorn_light",
+  "kind": "static-structure",
+  "title": "Cape Capricorn Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_capricorn_light",
+        "output": "assets/places/r7/r7g/cape_capricorn_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:473e67a766acc9a949d69a0fb615b762b0581acfd3924f3e243a69ac54c3e215"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_capricorn_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

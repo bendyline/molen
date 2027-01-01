@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.west_end_gasworks",
+  "kind": "static-structure",
+  "title": "West End Gasworks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.west_end_gasworks",
+        "output": "assets/places/r7/r7h/west_end_gasworks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9adb29452558eb23a637b51af0730704841d999478f4047f7a18e1087b570df9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "west_end_gasworks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

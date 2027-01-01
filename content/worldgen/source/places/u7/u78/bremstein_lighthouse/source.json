@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bremstein_lighthouse",
+  "kind": "static-structure",
+  "title": "Bremstein Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bremstein_lighthouse",
+        "output": "assets/places/u7/u78/bremstein_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:221350cd91c9fa8ec94b9fcffbda1820f73123f176176cff76ec672385680969"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bremstein_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "big_muddy_badlands",
+  "title": "Big Muddy Badlands",
+  "assetId": "molen.worldgen.structure.big_muddy_badlands",
+  "quallaRank": 615,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -105.2191,
+    "latitude": 49.2176
+  },
+  "visualBrief": "An eroded section of the Big Muddy Valley incised into southern Saskatchewan prairie.",
+  "referencePages": [
+    "https://qualla.com/a/big-muddy-badlands-wp",
+    "https://qualla.com/big-muddy-badlands/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/425/701.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3403/5611.png",
+    "https://commons.wikimedia.org/wiki/File:Castle_Butte_Panorama.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c8/c8t/big_muddy_badlands/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4765,
+      -94,
+      -4350
+    ],
+    "max": [
+      4765,
+      162.58135986328125,
+      4350
+    ]
+  },
+  "size": [
+    9530,
+    256.58135986328125,
+    8700
+  ],
+  "mesh": {
+    "triangles": 53594,
+    "vertices": 160782,
+    "materials": 1,
+    "bytes": 6432760,
+    "sha256": "sha256:0382e56b1ac7617d290e8b70cfda17be4a88458b86a7a0741f61772f880b2700"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5728.39068546556,
+        5371.090679931641,
+        9343.242499511152
+      ],
+      "lookAt": [
+        0,
+        34.290679931640625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1179.751451198898,
+        2416.7906799316406,
+        11758.163221923485
+      ],
+      "lookAt": [
+        0,
+        34.290679931640625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1982.557028419011,
+        13566.89067993164,
+        1925.4883326227607
+      ],
+      "lookAt": [
+        0,
+        34.290679931640625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -94,
+    "scale": 45,
+    "focus": {
+      "center": [
+        0,
+        34.290679931640625,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

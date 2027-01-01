@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ed_galloway_s_totem_pole_park",
+  "kind": "static-structure",
+  "title": "Ed Galloway's Totem Pole Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ed_galloway_s_totem_pole_park",
+        "output": "assets/places/9y/9yk/ed_galloway_s_totem_pole_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d9bcb8fac9f26925049a46aa137dd223d999705dccdd9f389023421090573dc5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ed_galloway_s_totem_pole_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.goodrich_castle",
+  "kind": "static-structure",
+  "title": "Goodrich Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.goodrich_castle",
+        "output": "assets/places/gc/gcn/goodrich_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c36cfc131cebd22a1785b6293b70a5e347e798e5c866103d1c9f2e669e54f16"
+      }
+    ],
+    "generators": [
+      {
+        "id": "goodrich_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

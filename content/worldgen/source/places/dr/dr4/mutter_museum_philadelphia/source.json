@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mutter_museum_philadelphia",
+  "kind": "static-structure",
+  "title": "The Mütter Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mutter_museum_philadelphia",
+        "output": "assets/places/dr/dr4/mutter_museum_philadelphia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2949840abe01c1b6d00fcba0220ef51116b28ba68a2321681ab9d53303cf3212"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mutter_museum_philadelphia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

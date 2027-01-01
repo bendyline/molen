@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cave_of_the_winds_colorado",
+  "kind": "static-structure",
+  "title": "Cave of the Winds",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cave_of_the_winds_colorado",
+        "output": "assets/places/9w/9wv/cave_of_the_winds_colorado/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c143b3160204dc94712f99b7e6d2be3d1311f26b5f3a414b760fc88a369340f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cave_of_the_winds_colorado",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

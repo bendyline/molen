@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spinnenkop_wedderveer",
+  "kind": "static-structure",
+  "title": "Spinnenkop Wedderveer",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spinnenkop_wedderveer",
+        "output": "assets/places/u1/u1m/spinnenkop_wedderveer/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d7a8bb0f7ae66575d3b0e103071ab88e4889a1fd4048ee2806e3d8939efa88e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spinnenkop_wedderveer",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

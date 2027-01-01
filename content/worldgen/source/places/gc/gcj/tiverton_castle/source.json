@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tiverton_castle",
+  "kind": "static-structure",
+  "title": "Tiverton Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tiverton_castle",
+        "output": "assets/places/gc/gcj/tiverton_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69b15f11d8a1ec32a96583a75a18c3a3e2cc55f5a81706d64347e2fa793c2599"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tiverton_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

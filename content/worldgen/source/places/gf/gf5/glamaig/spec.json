@@ -1,0 +1,171 @@
+{
+  "id": "glamaig",
+  "title": "Glamaig",
+  "assetId": "molen.worldgen.structure.glamaig",
+  "quallaRank": 3099,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.1278694444444,
+    "latitude": 57.293611111111
+  },
+  "visualBrief": "Glamaig. Light radial chutes cross the east face above darker spurs. A conical green ridge has pale scree below the crown.",
+  "referencePages": [
+    "https://qualla.com/a/glamaig-wp",
+    "https://qualla.com/glamaig/",
+    "https://commons.wikimedia.org/wiki/File:Glamaig,_Red_Hills,_Cuillin_Hills,_Isle_of_Skye,_The_Inner_Hebrides,_Scotland.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-6.1602054,57.2761389,-6.0955335,57.3110833",
+    "https://www.openstreetmap.org/#map=13/57.293611/-6.127869",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1977/1248.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1977/1249.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1978/1248.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1978/1249.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7913/4994.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.04,
+    "module": "content/worldgen/source/places/gf/gf5/glamaig/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.41
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3890 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1945,
+      -709.8900146484375,
+      -1945
+    ],
+    "max": [
+      1945,
+      43.42695617675781,
+      1945
+    ]
+  },
+  "size": [
+    3890,
+    753.3169708251953,
+    3890
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:c89d16b2f4dfdc24814c8632e7e5c9f906988224df2fd000728bca4d4f1f6172"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3331.1609971896387,
+        2311.9684707641604,
+        2985.894951401092
+      ],
+      "lookAt": [
+        0,
+        -333.23152923583984,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1833.8768391880812,
+        639.2684707641602,
+        4461.391341127735
+      ],
+      "lookAt": [
+        0,
+        -333.23152923583984,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1000.2038221904664,
+        5190.568470764159,
+        521.729742372027
+      ],
+      "lookAt": [
+        0,
+        -333.23152923583984,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -709.8900146484375,
+    "scale": 27,
+    "focus": {
+      "center": [
+        0,
+        -333.23152923583984,
+        0
+      ]
+    },
+    "cameraYaw": 0.38999999999999996
+  }
+}

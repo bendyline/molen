@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.samukawa_shrine",
+  "kind": "static-structure",
+  "title": "Samukawa Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.samukawa_shrine",
+        "output": "assets/places/xn/xn7/samukawa_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:596d4858670e7666ac2fa70a79072a463a1ad4ca5574095ff6fd5d51ffdb583f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "samukawa_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

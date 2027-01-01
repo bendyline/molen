@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trolleybuses_in_valparaiso",
+  "kind": "static-structure",
+  "title": "Trolleybuses in Valparaíso",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trolleybuses_in_valparaiso",
+        "output": "assets/places/66/66j/trolleybuses_in_valparaiso/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:576ce6057cacdba091b90ed9216ab9061c5e51982646e274cc313147606296b0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trolleybuses_in_valparaiso",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

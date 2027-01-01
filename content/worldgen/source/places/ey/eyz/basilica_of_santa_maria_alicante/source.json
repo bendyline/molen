@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_santa_maria_alicante",
+  "kind": "static-structure",
+  "title": "Basilica of Santa Maria, Alicante",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_santa_maria_alicante",
+        "output": "assets/places/ey/eyz/basilica_of_santa_maria_alicante/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96b4b81a2497ba0ca16cc3712bce94906e4a46834da08952a901c9d5f626074a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_santa_maria_alicante",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.blades_house",
+  "kind": "static-structure",
+  "title": "Blades House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.blades_house",
+        "output": "assets/places/dq/dq1/blades_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:314b0d24fade6fc8b37792ad4076d3c5aaa313f0f87e5fe9b02eecd03ee0761a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blades_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

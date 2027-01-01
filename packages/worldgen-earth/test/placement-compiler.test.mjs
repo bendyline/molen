@@ -5,6 +5,7 @@ import { createStructureStream } from '../dist/client.mjs';
 import { createStructureIndex } from '../dist/kernel.mjs';
 import {
   checkPlacementSources,
+  checkSymbolicLandmarks,
   compilePlacementCatalog,
   placementSourceIssues,
   readNightSheets,
@@ -49,6 +50,24 @@ describe('placement source checks', () => {
     source: 'https://example.com/hall',
     note: 'Source notes stay in the record.',
   };
+
+  it('keeps archived exhibits out of every placement mode and terrain grades', () => {
+    const record = {
+      format: 'molen/symbolic-landmark@1',
+      representation: 'symbolic',
+      label: 'Symbolic representation of the experience',
+      reason: 'Open chamber',
+      formerPlacement: hall,
+    };
+    const check = (entries, gradeIds) =>
+      checkSymbolicLandmarks([[hall.id + '.json', record]], entries, gradeIds, {
+        [hall.asset]: {},
+      });
+    expect(() => check([], [])).not.toThrow();
+    expect(() => check([{ ...hall, id: 'other', status: 'draft' }], [])).toThrow(/conflicts/);
+    expect(() => check([{ ...hall, asset: 'other' }], [])).toThrow(/conflicts/);
+    expect(() => check([], [hall.id])).toThrow(/conflicts/);
+  });
 
   it('accepts source evidence the compiler drops', () => {
     expect(placementSourceIssues(hall)).toEqual([]);

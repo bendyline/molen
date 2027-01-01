@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.charles_m_schulz_museum_and_research_center",
+  "kind": "static-structure",
+  "title": "Good Grief, It's a Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.charles_m_schulz_museum_and_research_center",
+        "output": "assets/places/9q/9qb/charles_m_schulz_museum_and_research_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8b5946fd4fef5d3812350dab87017c221a02ab12e52ee357d6d5b98b328cb81e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "charles_m_schulz_museum_and_research_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

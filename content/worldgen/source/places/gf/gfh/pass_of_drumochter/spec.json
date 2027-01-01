@@ -1,0 +1,171 @@
+{
+  "id": "pass_of_drumochter",
+  "title": "Pass of Drumochter",
+  "assetId": "molen.worldgen.structure.pass_of_drumochter",
+  "quallaRank": 4114,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.2485611111111,
+    "latitude": 56.859638888889
+  },
+  "visualBrief": "Pass of Drumochter. A straight transport corridor crosses the muted brown upland. Open moor and a gently ascending trough separate snow-flecked shoulders.",
+  "referencePages": [
+    "https://qualla.com/a/pass-of-drumochter-wp",
+    "https://qualla.com/pass-of-drumochter/",
+    "https://commons.wikimedia.org/wiki/File:Drumochter_March2007.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.2873402,56.8384386,-4.2097820,56.8808391",
+    "https://www.openstreetmap.org/#map=13/56.859639/-4.248561",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1999/1257.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1999/1258.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2000/1257.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2000/1258.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7998/5031.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.33,
+    "module": "content/worldgen/source/places/gf/gfh/pass_of_drumochter/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4720 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2360,
+      -47.720001220703125,
+      -2360
+    ],
+    "max": [
+      2360,
+      475.3666687011719,
+      2360
+    ]
+  },
+  "size": [
+    4720,
+    523.086669921875,
+    4720
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:15bb99ae9f15bdcc70315fdda7dd0c808ca9cd2f6c13b845c4c82f62a5be8653"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3064.8793455882515,
+        3423.4233337402347,
+        4479.921717729733
+      ],
+      "lookAt": [
+        0,
+        213.82333374023438,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5076.854654756662,
+        1393.8233337402344,
+        2912.1838291006993
+      ],
+      "lookAt": [
+        0,
+        213.82333374023438,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -469.35851884502176,
+        6916.223333740234,
+        1285.8133693454922
+      ],
+      "lookAt": [
+        0,
+        213.82333374023438,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -47.720001220703125,
+    "scale": 33,
+    "focus": {
+      "center": [
+        0,
+        213.82333374023438,
+        0
+      ]
+    },
+    "cameraYaw": -1.05
+  }
+}

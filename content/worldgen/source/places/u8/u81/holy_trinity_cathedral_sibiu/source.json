@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holy_trinity_cathedral_sibiu",
+  "kind": "static-structure",
+  "title": "Holy Trinity Cathedral, Sibiu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holy_trinity_cathedral_sibiu",
+        "output": "assets/places/u8/u81/holy_trinity_cathedral_sibiu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:994be5e13de9a1769d53ac9e12aed9d8f220dcc61c5e2ced38fba020a7c66feb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holy_trinity_cathedral_sibiu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

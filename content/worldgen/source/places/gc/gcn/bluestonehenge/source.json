@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bluestonehenge",
+  "kind": "static-structure",
+  "title": "Bluestonehenge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bluestonehenge",
+        "output": "assets/places/gc/gcn/bluestonehenge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95665501559cff9f024e9e2e9c24195957706bcb1563cf0b346f5f8a45ea7367"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bluestonehenge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

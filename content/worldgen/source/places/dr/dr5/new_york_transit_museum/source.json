@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_york_transit_museum",
+  "kind": "static-structure",
+  "title": "New York Transit Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_york_transit_museum",
+        "output": "assets/places/dr/dr5/new_york_transit_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2e5c6efb5ae1eb4e6e0bd853117f3855b01f08081ecb86165313bc370eef7b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_york_transit_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

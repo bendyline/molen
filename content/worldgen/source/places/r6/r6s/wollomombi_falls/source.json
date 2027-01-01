@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wollomombi_falls",
+  "kind": "static-structure",
+  "title": "Wollomombi Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wollomombi_falls",
+        "output": "assets/places/r6/r6s/wollomombi_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c05afafde9e2a6f565f5d1b24646e283869a34b29b567d5b7b1ccb707e6d5d39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wollomombi_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

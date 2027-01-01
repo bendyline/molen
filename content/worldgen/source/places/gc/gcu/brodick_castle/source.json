@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brodick_castle",
+  "kind": "static-structure",
+  "title": "Brodick Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brodick_castle",
+        "output": "assets/places/gc/gcu/brodick_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c14f299a6858502fc816720ee9d75494882ac6085ad7445de1a90e6dd5313ddb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brodick_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arch_of_cabanes",
+  "kind": "static-structure",
+  "title": "Arch of Cabanes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arch_of_cabanes",
+        "output": "assets/places/sp/sp0/arch_of_cabanes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3c193dea571b260bd0bb3928e2f23a96f2b1707c7c3eead6d2ab38d2d9a97446"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arch_of_cabanes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

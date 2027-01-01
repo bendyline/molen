@@ -1,0 +1,174 @@
+{
+  "id": "norra_storfjallet",
+  "title": "Norra Storfjället",
+  "assetId": "molen.worldgen.structure.norra_storfjallet",
+  "quallaRank": 3240,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.283333333333,
+    "latitude": 65.916666666667
+  },
+  "visualBrief": "Norra Storfjället. A pale high spine bounds several long dark lakes. Lightly vegetated shoulders bear late snow patches and bare crags.",
+  "referencePages": [
+    "https://qualla.com/a/norra-storfjallet-wp",
+    "https://qualla.com/norra-storfjallet/",
+    "https://commons.wikimedia.org/wiki/File:Norra_Sytertoppen.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=15.1655583,65.8686068,15.4011084,65.9647265",
+    "https://www.openstreetmap.org/#map=12/65.916667/15.283333",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1110/519.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1110/520.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1110/521.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1111/519.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1111/520.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1111/521.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8887/4163.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.26,
+    "module": "content/worldgen/source/places/u7/u7d/norra_storfjallet/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.85
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 10700 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Snow coverage is an approximate seasonal transition near 1450 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5350,
+      -373.9599914550781,
+      -5350
+    ],
+    "max": [
+      5350,
+      677.7752075195312,
+      5350
+    ]
+  },
+  "size": [
+    10700,
+    1051.7351989746094,
+    10700
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:f5e6e0fc5ff5131021836f019131bc8223472662c29f077bbf3c803356356abc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -4103.558668792721,
+        7427.9076080322275,
+        11600.5961593263
+      ],
+      "lookAt": [
+        0,
+        151.90760803222656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -9424.96721843682,
+        2826.9076080322266,
+        9338.619648073867
+      ],
+      "lookAt": [
+        0,
+        151.90760803222656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -278.89313816142834,
+        15345.907608032227,
+        3090.4413305362177
+      ],
+      "lookAt": [
+        0,
+        151.90760803222656,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -373.9599914550781,
+    "scale": 74,
+    "focus": {
+      "center": [
+        0,
+        151.90760803222656,
+        0
+      ]
+    },
+    "cameraYaw": -0.79
+  }
+}

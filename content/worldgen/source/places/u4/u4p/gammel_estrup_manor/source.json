@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gammel_estrup_manor",
+  "kind": "static-structure",
+  "title": "Gammel Estrup Manor",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gammel_estrup_manor",
+        "output": "assets/places/u4/u4p/gammel_estrup_manor/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d1ce75e62df190c405db0bcb55591664aaaa41629a41955bbe9392e11566942"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gammel_estrup_manor",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

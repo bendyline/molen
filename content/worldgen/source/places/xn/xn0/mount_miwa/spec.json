@@ -1,0 +1,173 @@
+{
+  "id": "mount_miwa",
+  "title": "Mount Miwa",
+  "assetId": "molen.worldgen.structure.mount_miwa",
+  "quallaRank": 5648,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.86666666666667,
+    "latitude": 34.535
+  },
+  "visualBrief": "Mount Miwa. The upper canopy is almost continuous beneath broken cloud. A heavily wooded rounded cone rises directly above open fields.",
+  "referencePages": [
+    "https://qualla.com/a/mount-miwa-wp",
+    "https://qualla.com/mount-miwa/",
+    "https://commons.wikimedia.org/wiki/File:Mount_Miwa.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=135.8491645,34.5205820,135.8841689,34.5494180",
+    "https://www.openstreetmap.org/#map=14/34.535000/135.866667",
+    "https://www.openstreetmap.org/node/1428801193",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7187/3257.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7187/3258.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7188/3257.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7188/3258.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14375/6515.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.46,
+    "module": "content/worldgen/source/places/xn/xn0/mount_miwa/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3210 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1605,
+      -406.8900146484375,
+      -1605
+    ],
+    "max": [
+      1605,
+      93.04500579833984,
+      1605
+    ]
+  },
+  "size": [
+    3210,
+    499.93502044677734,
+    3210
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:70d634aa67641392d8bd2bdc2fd7c40bcc3e1c4bce7cee75c657d7c53e46bc1b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1897.9330131874672,
+        2025.8774955749514,
+        3166.2315972545566
+      ],
+      "lookAt": [
+        0,
+        -156.92250442504883,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        357.75257722776325,
+        645.5774955749512,
+        3964.2902584809417
+      ],
+      "lookAt": [
+        0,
+        -156.92250442504883,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        661.267861293551,
+        4401.277495574951,
+        655.2096043406665
+      ],
+      "lookAt": [
+        0,
+        -156.92250442504883,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -406.8900146484375,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        -156.92250442504883,
+        0
+      ]
+    },
+    "cameraYaw": 0.09000000000000002
+  }
+}

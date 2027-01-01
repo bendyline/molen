@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fan_museum",
+  "kind": "static-structure",
+  "title": "Fan Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fan_museum",
+        "output": "assets/places/gc/gcp/fan_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:66df1e01e91c2668f426fe1902d4a9a450b6370dbc3071006d1db2dfc9664292"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fan_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

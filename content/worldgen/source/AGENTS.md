@@ -1,7 +1,8 @@
 # AGENTS.md — structure models, placements and reviews
 
 This covers `content/worldgen/source/**`, the Earth placement records in
-`content/earth/source/placements/**` and the shared terrain files in `content/earth/terrain/`. The
+`content/earth/source/placements/**`, the ground, cover and water corrections beside them
+([GROUND.md](../../earth/source/GROUND.md)) and the terrain files in `content/earth/terrain/`. The
 root [AGENTS.md](../../../AGENTS.md) still applies; read it first. The general workflow is in
 [AUTHORING.md](AUTHORING.md), [ASSET-PACKS.md](../../ASSET-PACKS.md) and the
 [medium-fi style guide](../../../docs-src/guide/medium-fi.md).

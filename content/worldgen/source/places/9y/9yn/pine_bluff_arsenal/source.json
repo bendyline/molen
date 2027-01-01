@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pine_bluff_arsenal",
+  "kind": "static-structure",
+  "title": "Pine Bluff Arsenal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pine_bluff_arsenal",
+        "output": "assets/places/9y/9yn/pine_bluff_arsenal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4a8d43985fb52632795ae1c55a9f2dec18ee8cbdb923dc5c4a30944443983e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pine_bluff_arsenal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

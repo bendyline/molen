@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.takaoka_castle",
+  "kind": "static-structure",
+  "title": "Takaoka Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.takaoka_castle",
+        "output": "assets/places/xn/xn9/takaoka_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c6df2a0ea4ea0d431ec5445b25166072ae749b26d4113e65ba374adfa3f4494"
+      }
+    ],
+    "generators": [
+      {
+        "id": "takaoka_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.singer_laren",
+  "kind": "static-structure",
+  "title": "Singer Laren",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.singer_laren",
+        "output": "assets/places/u1/u17/singer_laren/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fe8a019d5debf8341a0d3ed6476cba0096fc9561936e597fed809f97f4f0235"
+      }
+    ],
+    "generators": [
+      {
+        "id": "singer_laren",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

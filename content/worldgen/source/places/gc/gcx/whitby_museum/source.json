@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.whitby_museum",
+  "kind": "static-structure",
+  "title": "Whitby Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.whitby_museum",
+        "output": "assets/places/gc/gcx/whitby_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:399621075bfd336d8b14868e3010d73bde2623d54953c9d2272c64f759a4b32e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "whitby_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

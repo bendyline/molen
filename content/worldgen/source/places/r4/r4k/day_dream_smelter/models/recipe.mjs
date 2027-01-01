@@ -76,12 +76,12 @@ const block=(out,slot,x,y,z,w,h,b,c)=>abox(out,slot,[x-w/2,y,z-b/2],[x+w/2,y+h,z
 const turn=(out,slot,x,z,rows,n,c)=>lathe(out,slot,[x,z],rows.map(([y,r,s=r])=>[y,r,s]),n,c,{capBottom:true});
 
 export function build(out,d){
- const stone=rgb('907660'),mortar=rgb('aa9079'),dark=rgb('48382e'),brick=rgb('a65439'),scree=rgb('875a43');
+ const stone=rgb('9b806a'),mortar=rgb('aa9079'),dark=rgb('48382e'),brick=rgb('ab7561'),scree=rgb('6f6258');
  const n=[13,20,36,64][d],p=(i,r,y)=>[r*Math.cos(i*2*Math.PI/n),y,r*Math.sin(i*2*Math.PI/n)];
  turn(out,'ground',0,.24,[[-1.12,4.2,4.94],[.13,3.71,4.65],[.86,1.79,1.96]],n,scree);
  // Sweep the full wall cross-section including the throat. Rim heights vary independently.
  const ring=i=>{
-  const a=i*2*Math.PI/n,h=13.76+.23*Math.sin(a*4)+.09*Math.cos(9*a);
+  const a=i*2*Math.PI/n,h=13.76+.33*Math.sin(a*4)+.16*Math.cos(9*a);
   return [[1.84,-.8],[1.66,1.13],[1.41,6.87],[1.33,6.96],[.96,h],[.55,h-.039],[.73,7],[1.1,-.8]].map(([r,y])=>p(i,r,y));
  };
  for(let i=0;i<n;i++){
@@ -95,7 +95,7 @@ export function build(out,d){
  for(const s of [-1,1]){
   const count=[4,9,16,24][d];
   for(let i=0;i<count;i++){
-   const t=(i+.5)/count,h=2.2-t*1.57+.14*Math.cos(i*3+s),x=s*(1.03+.11*t),z=1.08+t*10.2;
+   const t=(i+.5)/count,h=2.06-t*1.29+.392*Math.cos(i*3+s),x=s*(1.03+.11*t),z=1.08+t*10.2;
    block(out,'stone',x,-1.05,z,.71,h+1.05,10.2/count+.008,i%2?stone:mortar);
    if(d>1)block(out,'stone',x,h-.09,z,.74,.188,10.1/count,.5*Math.sin(i)>.1?mortar:stone);
   }
@@ -115,6 +115,14 @@ export function build(out,d){
   const a=i*2.4,r=2.29+(i*17%23)/8,z=r*Math.cos(a),x=r*Math.sin(a),w=.22+.18*Math.sin(i*.68);
   turn(out,'stone',x,z,[[-.21,w,w*1.26],[.29+w*.9,w*1.03,w],[.4+w,.41*w,.67*w]],d>1?7:5,i%2?stone:mortar);
  }
+  function exteriorDetails(){
+    if(d)for(let j=0;j<(d===1?17:52);j++){
+      let a=j*2.4,r=2.17+.891*Math.sin(j*7),w=.74+.246*Math.sin(j)
+      turn(out,'stone',r*Math.cos(a),r*Math.sin(a),[[-.58,w,w*.89],[.44,w*1.023,w],[1.439+.453*Math.sin(j*4),w*.517,w*.623]],7,j%2?mortar:stone)
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.international_vinegar_museum",
+  "kind": "static-structure",
+  "title": "International Vinegar Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.international_vinegar_museum",
+        "output": "assets/places/cb/cb4/international_vinegar_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2104139211693086e7342377002af870d41955bc2de509c2d0a70bb9bc4ebe32"
+      }
+    ],
+    "generators": [
+      {
+        "id": "international_vinegar_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

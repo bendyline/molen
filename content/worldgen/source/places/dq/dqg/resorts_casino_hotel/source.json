@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.resorts_casino_hotel",
+  "kind": "static-structure",
+  "title": "Resorts Casino Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.resorts_casino_hotel",
+        "output": "assets/places/dq/dqg/resorts_casino_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1fa6e8f6502a6e79d2893376acc30033259545a1dd0e5a7298ebf191aed8b0ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "resorts_casino_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.godesburg",
+  "kind": "static-structure",
+  "title": "Godesburg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.godesburg",
+        "output": "assets/places/u1/u1j/godesburg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a395349b56e1f6389ca07a5a38d803bc90ea073ba6308c172e3713c6db5f1a34"
+      }
+    ],
+    "generators": [
+      {
+        "id": "godesburg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

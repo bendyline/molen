@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.highland_village_museum_an_clachan_gaidhealach",
+  "kind": "static-structure",
+  "title": "Highland Village Museum/An Clachan Gàidhealach",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.highland_village_museum_an_clachan_gaidhealach",
+        "output": "assets/places/f8/f8h/highland_village_museum_an_clachan_gaidhealach/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ef2e77c3dccae4e67884d93fc33f46d6d97114d17d93fc22daac6c31ae85dd9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "highland_village_museum_an_clachan_gaidhealach",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "mount_yoshino",
+  "title": "Mount Yoshino",
+  "assetId": "molen.worldgen.structure.mount_yoshino",
+  "quallaRank": 5654,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.87055555555557,
+    "latitude": 34.35666666666667
+  },
+  "visualBrief": "Mount Yoshino. Dark wooded flanks remain visible through heavy cloud cover. A wooded mountain shoulder supports dense seasonal blossom.",
+  "referencePages": [
+    "https://qualla.com/a/mount-yoshino-wp",
+    "https://qualla.com/mount-yoshino/",
+    "https://commons.wikimedia.org/wiki/File:Yoshino-yama_2014_banner.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=135.8520569,34.3413953,135.8890542,34.3719380",
+    "https://www.openstreetmap.org/#map=14/34.356667/135.870556",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7187/3262.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7187/3263.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7188/3262.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7188/3263.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14375/6525.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.39,
+    "module": "content/worldgen/source/places/xn/xn0/mount_yoshino/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.47
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3400 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1700,
+      -284.7200012207031,
+      -1700
+    ],
+    "max": [
+      1700,
+      338.1414489746094,
+      1700
+    ]
+  },
+  "size": [
+    3400,
+    622.8614501953125,
+    3400
+  ],
+  "mesh": {
+    "triangles": 63258,
+    "vertices": 189774,
+    "materials": 1,
+    "bytes": 7592456,
+    "sha256": "sha256:03c8b998377005857fd6b38c7cbec0921b58ac8b30ad721dace3318bc1d87f2d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1450.299035404762,
+        2338.710723876953,
+        3631.0787251041547
+      ],
+      "lookAt": [
+        0,
+        26.710723876953125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3111.118660599603,
+        876.7107238769531,
+        2845.2762044604615
+      ],
+      "lookAt": [
+        0,
+        26.710723876953125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -127.81926462301914,
+        4854.710723876953,
+        977.6800272027809
+      ],
+      "lookAt": [
+        0,
+        26.710723876953125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -284.7200012207031,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        26.710723876953125,
+        0
+      ]
+    },
+    "cameraYaw": -0.8300000000000001
+  }
+}

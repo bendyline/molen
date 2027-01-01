@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.east_dereham_windmill",
+  "kind": "static-structure",
+  "title": "East Dereham Windmill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.east_dereham_windmill",
+        "output": "assets/places/u1/u12/east_dereham_windmill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a43dbf7e4bc7671d2bf117739968e814824564bc2ee8f1af1822ecc01148b6a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "east_dereham_windmill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

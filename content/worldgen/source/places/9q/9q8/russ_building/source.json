@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.russ_building",
+  "kind": "static-structure",
+  "title": "Russ Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.russ_building",
+        "output": "assets/places/9q/9q8/russ_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fea7ab124bd82806f907828b36c5adce5613033a9c5ecc4e23465f612222184c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "russ_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

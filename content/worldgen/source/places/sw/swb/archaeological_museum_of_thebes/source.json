@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_thebes",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Thebes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_thebes",
+        "output": "assets/places/sw/swb/archaeological_museum_of_thebes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b06dd8836c2e81cf0443c969ecd87e79fc2fce202469a0fe49cb0a7f59bdb38c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_thebes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

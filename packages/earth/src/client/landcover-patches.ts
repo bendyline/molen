@@ -30,6 +30,12 @@ type LandcoverPatch = {
   cover: string;
   outline: TerrainSemanticRing;
   overlapClasses?: readonly string[];
+  /**
+   * The patch is bare rock, and its cliffs keep this color: `broken` into blocks and ledges, or
+   * `smooth` like a granite dome. Otherwise ground too steep to hold soil shows the app's
+   * ordinary grey broken rock.
+   */
+  rock?: 'broken' | 'smooth';
   /** `crisp` ends the cover on its outline: a parterre or a court, not a meadow. */
   edge?: 'crisp';
   vegetation?: { kind: 'wood' | 'authored' } | { kind: 'orchard'; crop: string; rowAngle: number };
@@ -74,6 +80,32 @@ function validClippedPolygons(
     const inner = holes?.filter((ring) => !isDegenerateRing(ring));
     return [{ outer, ...(inner?.length ? { holes: inner } : {}) }];
   });
+}
+
+/** The ground detail of bare rock, and the appearance steep ground takes its color from. */
+const ROCK_DETAIL: Readonly<Record<'broken' | 'smooth', readonly [number, number]>> = {
+  broken: [-0.8, 0],
+  smooth: [-0.12, 0],
+};
+const STEEP_APPEARANCE = 'bare_rock';
+
+/**
+ * How far a patch is kept past a tile's edge, in meters plus a share of the tile: more than the
+ * width land cover softens its boundaries over, so a patch does not fade out along the tile edge
+ * that crosses it.
+ */
+const EDGE_METERS = 12;
+const EDGE_SHARE = 1 / 32;
+
+/** Whether any of a clipped area lies in the tile, not only in the margin kept around it. */
+function reachesTile(polygon: TerrainSemanticPolygon): boolean {
+  const [left, top, right, bottom] = polygonBounds(polygon);
+  return left < 1 - 1e-9 && top < 1 - 1e-9 && right > 1e-9 && bottom > 1e-9;
+}
+
+/** Whether a patch covers this feature: cover it names, and any cover only read from imagery. */
+function replaces(feature: TerrainLandcoverFeature, named: ReadonlySet<string>): boolean {
+  return feature.evidence === 'classified' || named.has(feature.subclass ?? feature.class);
 }
 
 function readNativePalettes(value: unknown, ids: Set<string>): readonly NativeLandcoverPalette[] {
@@ -173,6 +205,7 @@ export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches
               (typeof id === 'number' && Number.isSafeInteger(id) && id >= 0) ||
               (typeof id === 'string' && id.length > 0 && id.trim() === id),
           ))) ||
+      (patch.rock !== undefined && patch.rock !== 'broken' && patch.rock !== 'smooth') ||
       (vegetation !== undefined &&
         vegetation?.kind !== 'wood' &&
         vegetation?.kind !== 'authored' &&
@@ -206,6 +239,7 @@ export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches
         ? {}
         : { validFrom: patch.validFrom, validUntil: patch.validUntil }),
       ...(patch.overlapClasses === undefined ? {} : { overlapClasses: patch.overlapClasses }),
+      ...(patch.rock === undefined ? {} : { rock: patch.rock }),
       ...(patch.edge === undefined ? {} : { edge: patch.edge }),
       ...(vegetation === undefined ? {} : { vegetation }),
       ...(treeIds === undefined ? {} : { suppressTreeIds: treeIds }),
@@ -259,7 +293,9 @@ export function earthLandcoverPalettes(
 
 /**
  * Fill missing or explicitly named cover within the reviewed outline. Keep other mapped cover
- * and water visible through cutouts in the patch.
+ * and water visible through cutouts in the patch. Imagery-classified cover (`evidence:
+ * 'classified'`) is a guess on a coarse grid that lies under everything mapped, so a reviewed
+ * patch replaces it: otherwise one "grassland" cell hides the red of a mapped sandstone dome.
  */
 export function withEarthLandcoverPatches(
   renderer: TerrainSemanticTileRenderer,
@@ -275,12 +311,13 @@ export function withEarthLandcoverPatches(
         isStructureViewingDateInRange(viewingDate, validFrom, validUntil),
     )
     .filter(({ vegetation }) => layer === 'landcover' || vegetation !== undefined)
-    .map(({ id, cover, outline, overlapClasses, edge, vegetation, suppressTreeIds }) => {
+    .map(({ id, cover, outline, overlapClasses, rock, edge, vegetation, suppressTreeIds }) => {
       const ring = outline.map(([lon, lat]) => wgs84ToWorld(metersPerUnit, lon, lat));
       return {
         id: `earth-cover:${id}`,
         cover,
         overlap: new Set(overlapClasses),
+        rock,
         edge,
         vegetation,
         treeIds: layer === 'landcover' && suppressTreeIds?.length ? new Set(suppressTreeIds) : null,
@@ -311,6 +348,7 @@ export function withEarthLandcoverPatches(
       id,
       cover,
       overlap,
+      rock,
       edge,
       vegetation,
       treeIds,
@@ -333,14 +371,15 @@ export function withEarthLandcoverPatches(
       }
       // Too small to show on a tile this coarse (see SMALLEST_SHARE_OF_TILE).
       if (Math.max(right - left, bottom - top) < size * SMALLEST_SHARE_OF_TILE) continue;
-      let polygons: TerrainSemanticPolygon[] = clipTerrainPolygonToTile({
-        outer: ring.map(([px, pz]) => [(px - x) / size, (pz - z) / size]),
-      });
+      let polygons: TerrainSemanticPolygon[] = clipTerrainPolygonToTile(
+        { outer: ring.map(([px, pz]) => [(px - x) / size, (pz - z) / size]) },
+        EDGE_METERS / size + EDGE_SHARE,
+      );
       if (!polygons.length) continue;
       for (const feature of tile.landcover) {
         if (feature.class === 'park' && (!feature.subclass || feature.subclass === 'park'))
           continue;
-        if (overlap.has(feature.subclass ?? feature.class)) continue;
+        if (replaces(feature, overlap)) continue;
         for (const cover of feature.polygons)
           polygons = polygons.flatMap((polygon) => subtractTerrainPolygon(polygon, cover));
       }
@@ -349,14 +388,26 @@ export function withEarthLandcoverPatches(
           polygons = polygons.flatMap((polygon) => subtractTerrainPolygon(polygon, water));
       }
       // Native vector outlines can share a boundary with the patch to within rounding error.
-      polygons = validClippedPolygons(polygons);
+      polygons = validClippedPolygons(polygons).filter(reachesTile);
       if (!polygons.length) continue;
       const color = catalog?.colors[cover];
       extra.push({
         id,
         class: vegetation?.kind === 'authored' ? 'barren' : (vegetation?.kind ?? 'barren'),
         subclass: cover,
+        evidence: 'reviewed',
         polygons,
+        ...(rock === undefined || color === undefined
+          ? {}
+          : {
+              landcoverPaletteAreas: [
+                {
+                  bounds: [left, top, right, bottom] as const,
+                  colors: { [cover]: color, [STEEP_APPEARANCE]: color },
+                  detail: { [cover]: ROCK_DETAIL[rock], [STEEP_APPEARANCE]: ROCK_DETAIL[rock] },
+                },
+              ],
+            }),
         ...(edge === undefined ? {} : { edge }),
         ...(vegetation?.kind === 'orchard'
           ? {
@@ -373,7 +424,7 @@ export function withEarthLandcoverPatches(
       });
       if (vegetation) {
         landcover = landcover.flatMap((feature) => {
-          if (!overlap.has(feature.subclass ?? feature.class)) return [feature];
+          if (!replaces(feature, overlap)) return [feature];
           const remaining = validClippedPolygons(
             polygons.reduce(
               (parts, crop) => parts.flatMap((part) => subtractTerrainPolygon(part, crop)),

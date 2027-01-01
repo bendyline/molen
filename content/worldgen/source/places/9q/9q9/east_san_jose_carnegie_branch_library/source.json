@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.east_san_jose_carnegie_branch_library",
+  "kind": "static-structure",
+  "title": "East San Jose Carnegie Branch Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.east_san_jose_carnegie_branch_library",
+        "output": "assets/places/9q/9q9/east_san_jose_carnegie_branch_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d930193858d679602a9d1487717bc6b53d15f50413cf063ad590a7a5165ef065"
+      }
+    ],
+    "generators": [
+      {
+        "id": "east_san_jose_carnegie_branch_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.coldharbour_mill_working_wool_museum",
+  "kind": "static-structure",
+  "title": "Coldharbour Mill Working Wool Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.coldharbour_mill_working_wool_museum",
+        "output": "assets/places/gc/gcj/coldharbour_mill_working_wool_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9c741411095be42284b32e02734ffe9c0ea6de85d67d78af667cdbebc891d41"
+      }
+    ],
+    "generators": [
+      {
+        "id": "coldharbour_mill_working_wool_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

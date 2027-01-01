@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hellfire_caves",
+  "kind": "static-structure",
+  "title": "Hellfire Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hellfire_caves",
+        "output": "assets/places/gc/gcp/hellfire_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:978bf4e5f9caf155fd17a063b197999b41cba4fee3b8e16a85a52bed50ab7414"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hellfire_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

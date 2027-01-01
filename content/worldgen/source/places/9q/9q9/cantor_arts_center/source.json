@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cantor_arts_center",
+  "kind": "static-structure",
+  "title": "Cantor Arts Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cantor_arts_center",
+        "output": "assets/places/9q/9q9/cantor_arts_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:86c08ac1be1eff78efdf2c1bf55039b3567bc98b2c9dc967e7f57fe7f17ba182"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cantor_arts_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_james_church_accomac_virginia",
+  "kind": "static-structure",
+  "title": "St. James Church (Accomac, Virginia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_james_church_accomac_virginia",
+        "output": "assets/places/dq/dqd/st_james_church_accomac_virginia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0aadb34b4cb72c906331d5746b8ed1a88acfa32abe264e1d6331fa9e184b4172"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_james_church_accomac_virginia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

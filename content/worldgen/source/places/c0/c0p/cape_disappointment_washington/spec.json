@@ -1,0 +1,175 @@
+{
+  "id": "cape_disappointment_washington",
+  "title": "Cape Disappointment",
+  "assetId": "molen.worldgen.structure.cape_disappointment_washington",
+  "quallaRank": 5371,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -124.052052,
+    "latitude": 46.275839
+  },
+  "visualBrief": "Cape Disappointment. Deep sheltered bays border a steep, green, rocky point. The historical chart gives river-mouth context. The present headland is taken from the open shoreline.",
+  "referencePages": [
+    "https://qualla.com/a/cape-disappointment-washington-wp",
+    "https://qualla.com/cape-disappointment-washington/",
+    "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_2839_Columbia_River,_Published_1897.jpg",
+    "https://en.wikipedia.org/wiki/Cape_Disappointment_Light",
+    "https://commons.wikimedia.org/wiki/File:Cape_Disappointment_and_Cape_Disappointment_Light.jpg",
+    "https://www.openstreetmap.org/way/414755757",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-124.0635541,46.2678889,-124.0405499,46.2837891",
+    "https://www.openstreetmap.org/#map=15/46.275839/-124.052052",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2545/5810.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2545/5811.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2546/5810.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2546/5811.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.27,
+    "module": "content/worldgen/source/places/c0/c0p/cape_disappointment_washington/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.88
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1770 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "The offshore article point is replaced by the mapped lighthouse on the cape.",
+    "Negative or anomalous terrain outliers in 2 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -885,
+      -55.959999084472656,
+      -885
+    ],
+    "max": [
+      885,
+      37.36097717285156,
+      885
+    ]
+  },
+  "size": [
+    1770,
+    93.32097625732422,
+    1770
+  ],
+  "mesh": {
+    "triangles": 53652,
+    "vertices": 159384,
+    "materials": 1,
+    "bytes": 6383140,
+    "sha256": "sha256:3b671d3ca969a63bdd2673950ecae7b85b16a41b412c65d23110ca2de025b45f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -829.996402202755,
+        1194.3004890441896,
+        1858.5925380057033
+      ],
+      "lookAt": [
+        0,
+        -9.299510955810547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1677.5491509835786,
+        433.20048904418945,
+        1415.2653058823546
+      ],
+      "lookAt": [
+        0,
+        -9.299510955810547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -86.84129977608904,
+        2504.1004890441895,
+        505.9006608546775
+      ],
+      "lookAt": [
+        0,
+        -9.299510955810547,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -55.959999084472656,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        -9.299510955810547,
+        0
+      ]
+    },
+    "cameraYaw": -0.87
+  }
+}

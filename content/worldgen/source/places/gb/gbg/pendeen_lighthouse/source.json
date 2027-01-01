@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pendeen_lighthouse",
+  "kind": "static-structure",
+  "title": "Pendeen Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pendeen_lighthouse",
+        "output": "assets/places/gb/gbg/pendeen_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f58c16e12675dc20f2197a29b903448d57a2b999b2cd94973c640fe64f7744f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pendeen_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

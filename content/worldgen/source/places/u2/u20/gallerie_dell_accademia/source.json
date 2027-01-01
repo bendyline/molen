@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gallerie_dell_accademia",
+  "kind": "static-structure",
+  "title": "Gallerie dell'Accademia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gallerie_dell_accademia",
+        "output": "assets/places/u2/u20/gallerie_dell_accademia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:759d50b8629f4f17d9714e0f90fa4059564c985cb333791bc241f1583570f137"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gallerie_dell_accademia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

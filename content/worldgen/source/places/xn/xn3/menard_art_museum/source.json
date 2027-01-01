@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.menard_art_museum",
+  "kind": "static-structure",
+  "title": "Menard Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.menard_art_museum",
+        "output": "assets/places/xn/xn3/menard_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ae8e62cc89f3f60d644faf2d1bc35cbcbe049585eb15f7a5ea8569a8dc670c2d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "menard_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

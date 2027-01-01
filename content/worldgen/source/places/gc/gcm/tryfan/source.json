@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tryfan",
+  "kind": "static-structure",
+  "title": "Tryfan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tryfan",
+        "output": "assets/places/gc/gcm/tryfan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dd76b3ce9cca6e487b2d1174ab1e0b9530c0eee834731887b60639bc6356e782"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tryfan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oberes_schloss_siegen",
+  "kind": "static-structure",
+  "title": "Oberes Schloss (Siegen)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oberes_schloss_siegen",
+        "output": "assets/places/u1/u1j/oberes_schloss_siegen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2cf604df7e1cd1b661a01c05a4802834ecad913fb4080273d520b68dfc5d8df4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oberes_schloss_siegen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yanbol_synagogue",
+  "kind": "static-structure",
+  "title": "Yanbol Synagogue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yanbol_synagogue",
+        "output": "assets/places/sx/sxk/yanbol_synagogue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fabce1465195d2fdcd4d2eded1bf6ccbebc65d9b7542607ef1c8a5035518413d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yanbol_synagogue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

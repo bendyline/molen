@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.southwell_minster",
+  "kind": "static-structure",
+  "title": "Southwell Minster",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.southwell_minster",
+        "output": "assets/places/gc/gcr/southwell_minster/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:130e28ca0459488df66cbce45c4cc7925de2d6d65556a58a29ff50643cca6d11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "southwell_minster",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

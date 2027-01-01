@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ngoc_linh",
+  "kind": "static-structure",
+  "title": "Ngọc Linh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ngoc_linh",
+        "output": "assets/places/w6/w6s/ngoc_linh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:49b2623cf79e81be8c23964d9a089074e7eb3a1534fe13053c3ca951bd3d08fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ngoc_linh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

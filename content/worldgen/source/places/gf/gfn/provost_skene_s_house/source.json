@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.provost_skene_s_house",
+  "kind": "static-structure",
+  "title": "Provost Skene's House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.provost_skene_s_house",
+        "output": "assets/places/gf/gfn/provost_skene_s_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c5237c46577f0f68aa87545f5bf19ef07a6fbbb35289d42260617d24e6a9229"
+      }
+    ],
+    "generators": [
+      {
+        "id": "provost_skene_s_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

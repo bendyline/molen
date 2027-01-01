@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thien_uong_cave",
+  "kind": "static-structure",
+  "title": "Thiên Đường Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thien_uong_cave",
+        "output": "assets/places/w7/w75/thien_uong_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b41a88f5f665578b2d557c8509253452ab5e294484e6dc3cc3879ab6c6e02400"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thien_uong_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

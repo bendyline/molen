@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_papandayan",
+  "kind": "static-structure",
+  "title": "Mount Papandayan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_papandayan",
+        "output": "assets/places/qq/qqs/mount_papandayan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6b0f887ffde305bd19dac4f121078e42364898f500922528c458d6f9fcd01114"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_papandayan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

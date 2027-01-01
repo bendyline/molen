@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.round_island_light_isles_of_scilly",
+  "kind": "static-structure",
+  "title": "Round Island Light, Isles of Scilly",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.round_island_light_isles_of_scilly",
+        "output": "assets/places/gb/gbg/round_island_light_isles_of_scilly/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a71e54f9f292e765a3f3a3aefede6d6fff4c72a78cdd90fe263c8423423de19f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "round_island_light_isles_of_scilly",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

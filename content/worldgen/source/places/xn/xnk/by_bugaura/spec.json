@@ -1,0 +1,203 @@
+{
+  "id": "by_bugaura",
+  "title": "Byōbugaura",
+  "assetId": "molen.worldgen.structure.by_bugaura",
+  "quallaRank": 1866,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 140.78805555555556,
+    "latitude": 35.70277777777778
+  },
+  "visualBrief": "Byōbugaura. Pale folded strata exposed in a nearly continuous seaside scarp along the Chiba coast.",
+  "referencePages": [
+    "https://qualla.com/a/by-bugaura-wp",
+    "https://www.openstreetmap.org/#map=15/35.70277777777778/140.78805555555556",
+    "https://qualla.com/by-bugaura/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7299/3224.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7300/3224.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7299/3225.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7300/3225.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14599/6450.png",
+    "https://commons.wikimedia.org/wiki/File:Byobugaura_01.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xnk/by_bugaura/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shore and inland relief sampled on one lattice. Heights along the waterline, shoal colours and erosion between controls are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1735,
+      -7,
+      -1845
+    ],
+    "max": [
+      1735,
+      66.28679656982422,
+      1845
+    ]
+  },
+  "size": [
+    3470,
+    73.28679656982422,
+    3690
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:dde38e326eb03be35738452bc64ca7096932152335467ef6b4841e667f9d2639"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2701.14553275892,
+        1099.743398284912,
+        3272.782464640222
+      ],
+      "lookAt": [
+        0,
+        29.64339828491211,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1087.6321374799968,
+        952.1433982849121,
+        4444.454037732947
+      ],
+      "lookAt": [
+        0,
+        29.64339828491211,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        864.1679232435127,
+        5269.443398284912,
+        631.1321655857782
+      ],
+      "lookAt": [
+        0,
+        29.64339828491211,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        29.64339828491211,
+        0
+      ]
+    },
+    "cameraYaw": 0.23999999999999994
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

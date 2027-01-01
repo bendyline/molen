@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lucy_f_simms_school",
+  "kind": "static-structure",
+  "title": "Lucy F. Simms School",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lucy_f_simms_school",
+        "output": "assets/places/dn/dnz/lucy_f_simms_school/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b4a6f826fa3902aca0d916d5792fe0f27e2ca317b1a4b9287f80634413f2d749"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lucy_f_simms_school",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

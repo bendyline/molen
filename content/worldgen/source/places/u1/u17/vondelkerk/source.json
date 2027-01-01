@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vondelkerk",
+  "kind": "static-structure",
+  "title": "Vondelkerk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vondelkerk",
+        "output": "assets/places/u1/u17/vondelkerk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c8512f41fdf25820ce483a0a3f60d895c7cc32684ef1fbf60d4f44f1a93b23f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vondelkerk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

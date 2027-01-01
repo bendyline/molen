@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.forte_principe_da_beira",
+  "kind": "static-structure",
+  "title": "Forte Príncipe da Beira",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.forte_principe_da_beira",
+        "output": "assets/places/6t/6tf/forte_principe_da_beira/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:789e01c0d4feed1847dc203280fdc8edc8331669c1baed95ac4fb349316f76bc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "forte_principe_da_beira",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

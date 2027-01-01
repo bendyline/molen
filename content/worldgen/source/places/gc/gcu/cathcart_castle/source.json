@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathcart_castle",
+  "kind": "static-structure",
+  "title": "Cathcart Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathcart_castle",
+        "output": "assets/places/gc/gcu/cathcart_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4798f700cea1b3ab1201ac612589453e841ec556c849714dc9a06b78a1111199"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathcart_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.listoghil",
+  "kind": "static-structure",
+  "title": "Listoghil",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.listoghil",
+        "output": "assets/places/gc/gc9/listoghil/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff0343b1b3a7b2ae5de5df6b232eb0f38a0910c5591ded7f6d236c62a9180c5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "listoghil",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

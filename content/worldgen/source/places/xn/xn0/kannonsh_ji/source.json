@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kannonsh_ji",
+  "kind": "static-structure",
+  "title": "Kannonshō-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kannonsh_ji",
+        "output": "assets/places/xn/xn0/kannonsh_ji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:65c77c29c9785e5f9875fdfce43726e0928bfc2901ec75559b9d4dfb60102a4a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kannonsh_ji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

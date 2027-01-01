@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.athclare_castle",
+  "kind": "static-structure",
+  "title": "Athclare Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.athclare_castle",
+        "output": "assets/places/gc/gce/athclare_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:15e985cf2a454846d02fa9d393beccae0879aa3824ed72ff49f870224f7affae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "athclare_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

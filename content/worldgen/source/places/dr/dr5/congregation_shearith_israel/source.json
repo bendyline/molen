@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.congregation_shearith_israel",
+  "kind": "static-structure",
+  "title": "Congregation Shearith Israel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.congregation_shearith_israel",
+        "output": "assets/places/dr/dr5/congregation_shearith_israel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a16a83cf9f121b53f2d9731e7b7079fc0a6ea9cf5de830659fa631a828c2d6a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "congregation_shearith_israel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

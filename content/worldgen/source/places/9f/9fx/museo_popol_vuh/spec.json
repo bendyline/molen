@@ -1,0 +1,167 @@
+{
+  "id": "museo_popol_vuh",
+  "title": "Museo Popol Vuh",
+  "assetId": "molen.worldgen.structure.museo_popol_vuh",
+  "quallaRank": 169,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.50513878,
+    "latitude": 14.60802594
+  },
+  "visualBrief": "The campus museum wing with warm brick screens and a shaded gallery opening to a stepped terrace.",
+  "referencePages": [
+    "https://qualla.com/a/museo-popol-vuh-wp",
+    "https://qualla.com/a/museo-popol-vuh-wp",
+    "https://www.openstreetmap.org/node/2074064510",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4073/7519.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-90.507868,14.6053849,-90.5024095,14.610667"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9f/9fx/museo_popol_vuh/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Models the museum section of the shared building. Rear partition, floor elevations, recessed glazing, colors and the ceramic display are interpretive.",
+    "The 2016 Sentinel mosaic supplies setting only. Vertical scale, finishes, openings and fine details estimated. "
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.93000030517578,
+      -0.5699999928474426,
+      -14.899999618530273
+    ],
+    "max": [
+      19.93000030517578,
+      12.779999732971191,
+      14.9350004196167
+    ]
+  },
+  "size": [
+    39.86000061035156,
+    13.349999725818634,
+    29.835000038146973
+  ],
+  "mesh": {
+    "triangles": 1440,
+    "vertices": 2880,
+    "materials": 1,
+    "bytes": 122484,
+    "sha256": "sha256:cc0b0e7d80d1d1ad8c00b8d12baf1911ba8c84083ff68d3194af91dedb2ca44a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        19.108941005155998,
+        23.244800132513046,
+        41.68358203789723
+      ],
+      "lookAt": [
+        0,
+        6.104999870061874,
+        0.01750040054321289
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -0.9884621145870687,
+        16.070000022649765,
+        49.43401620673273
+      ],
+      "lookAt": [
+        0,
+        6.104999870061874,
+        0.01750040054321289
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        7.268470193136677,
+        62.70620073676109,
+        9.005774623304578
+      ],
+      "lookAt": [
+        0,
+        6.104999870061874,
+        0.01750040054321289
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.5699999928474426,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        6.104999870061874,
+        0.01750040054321289
+      ]
+    },
+    "cameraYaw": -0.020000000000000018
+  }
+}

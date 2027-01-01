@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tugu_yogyakarta",
+  "kind": "static-structure",
+  "title": "The Monument Between Mountain and Sea",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tugu_yogyakarta",
+        "output": "assets/places/qq/qqw/tugu_yogyakarta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4070f8df99e0d51aae9d7033f1edb73755adda63172d61f609091242d3dd23c3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tugu_yogyakarta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

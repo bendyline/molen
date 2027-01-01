@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chinsegut_hill_manor_house",
+  "kind": "static-structure",
+  "title": "Chinsegut Hill Manor House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chinsegut_hill_manor_house",
+        "output": "assets/places/dj/djj/chinsegut_hill_manor_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef51714e213ab08ec4f35fa4203cba8afa729b4139b2a1fbd28341a3ae9eba80"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chinsegut_hill_manor_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

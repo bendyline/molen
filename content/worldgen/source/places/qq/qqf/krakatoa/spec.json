@@ -1,0 +1,202 @@
+{
+  "id": "krakatoa",
+  "title": "Krakatoa",
+  "assetId": "molen.worldgen.structure.krakatoa",
+  "quallaRank": 225,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.423,
+    "latitude": -6.102
+  },
+  "visualBrief": "Krakatoa caldera islands and a low central cone representing the roughly 110 m post-2018 profile.",
+  "referencePages": [
+    "https://qualla.com/a/krakatoa-wp",
+    "https://qualla.com/krakatoa/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1623/1058.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1624/1058.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1623/1059.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1624/1059.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12989/8470.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=105.3173349,-6.2070665,105.5286651,-5.9969335"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.05,
+    "module": "content/worldgen/source/places/qq/qqf/krakatoa/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.42
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7550,
+      -30,
+      -8600
+    ],
+    "max": [
+      7550,
+      722.927734375,
+      8600
+    ]
+  },
+  "size": [
+    15100,
+    752.927734375,
+    17200
+  ],
+  "mesh": {
+    "triangles": 45278,
+    "vertices": 135834,
+    "materials": 2,
+    "bytes": 5435300,
+    "sha256": "sha256:0cb75e05b8c193a6499407d7bc71bec73a7e2bf2177dad8b02a460d88ae09136"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        10338.753388248439,
+        9978.463867187502,
+        16862.93504633702
+      ],
+      "lookAt": [
+        0,
+        346.4638671875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2129.2471102435516,
+        4646.4638671875,
+        21221.44883704973
+      ],
+      "lookAt": [
+        0,
+        346.4638671875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3578.172181406819,
+        24770.4638671875,
+        3475.1730662236605
+      ],
+      "lookAt": [
+        0,
+        346.4638671875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -30,
+    "scale": 82,
+    "focus": {
+      "center": [
+        0,
+        346.4638671875,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

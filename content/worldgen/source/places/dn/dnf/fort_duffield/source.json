@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_duffield",
+  "kind": "static-structure",
+  "title": "Fort Duffield",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_duffield",
+        "output": "assets/places/dn/dnf/fort_duffield/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5047c597a5bb4de6cedf92a4defcafd320167027da3ebdd62f222c21dd9554ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_duffield",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

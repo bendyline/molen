@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lantau_peak",
+  "kind": "static-structure",
+  "title": "Lantau Peak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lantau_peak",
+        "output": "assets/places/we/wec/lantau_peak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:15a986662c84bceee3cbc6be6c21670a64979437e381b4ed6af4600adf86753d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lantau_peak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

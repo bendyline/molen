@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tai_on_building",
+  "kind": "static-structure",
+  "title": "Tai On Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tai_on_building",
+        "output": "assets/places/we/wec/tai_on_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a921ad8cdd1993ce88f5365f2b01a09d98e035ea591f24005aa6b9988f834c79"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tai_on_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

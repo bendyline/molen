@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monument_to_the_heroes_of_cavite_and_santiago_de_cuba",
+  "kind": "static-structure",
+  "title": "Monument to the Heroes of Cavite and Santiago de Cuba",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monument_to_the_heroes_of_cavite_and_santiago_de_cuba",
+        "output": "assets/places/ey/eyx/monument_to_the_heroes_of_cavite_and_santiago_de_cuba/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:79a373c6257add7cccb9e7fd9083baa3da2a3acb679f737701403227e897d26c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monument_to_the_heroes_of_cavite_and_santiago_de_cuba",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

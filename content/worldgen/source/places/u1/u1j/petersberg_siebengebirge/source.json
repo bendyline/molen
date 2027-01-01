@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.petersberg_siebengebirge",
+  "kind": "static-structure",
+  "title": "Petersberg (Siebengebirge)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.petersberg_siebengebirge",
+        "output": "assets/places/u1/u1j/petersberg_siebengebirge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a66ca3c84879da90f63336900c276b9293e167bb6b712fe97db4e439dcf10df5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "petersberg_siebengebirge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

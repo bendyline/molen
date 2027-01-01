@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.allied_arts_building",
+  "kind": "static-structure",
+  "title": "Allied Arts Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.allied_arts_building",
+        "output": "assets/places/dn/dnx/allied_arts_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7722841f30ebc82a5ac577b8f419981d4a96d7d8f07a739abcf194ecd9358636"
+      }
+    ],
+    "generators": [
+      {
+        "id": "allied_arts_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

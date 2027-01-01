@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aikey_brae_stone_circle",
+  "kind": "static-structure",
+  "title": "Aikey Brae Stone Circle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aikey_brae_stone_circle",
+        "output": "assets/places/gf/gfn/aikey_brae_stone_circle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4173707981d8ac7955bea347e8fde643119c361aea28884f226844b7ad02a59a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aikey_brae_stone_circle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

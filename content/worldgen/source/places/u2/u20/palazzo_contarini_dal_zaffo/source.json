@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palazzo_contarini_dal_zaffo",
+  "kind": "static-structure",
+  "title": "Palazzo Contarini Dal Zaffo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palazzo_contarini_dal_zaffo",
+        "output": "assets/places/u2/u20/palazzo_contarini_dal_zaffo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1da8c5c4748793561c21bb7cd7f640a747977cbc459f5986033ddd0b3eb0065f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palazzo_contarini_dal_zaffo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

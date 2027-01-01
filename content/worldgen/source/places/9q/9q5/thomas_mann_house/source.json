@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thomas_mann_house",
+  "kind": "static-structure",
+  "title": "Thomas Mann House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thomas_mann_house",
+        "output": "assets/places/9q/9q5/thomas_mann_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a2511c275bd4dd6319a63270cc90e2060822dbfe611db2c8606a08c7e02438d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thomas_mann_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

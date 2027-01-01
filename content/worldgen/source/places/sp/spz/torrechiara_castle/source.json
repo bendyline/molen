@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torrechiara_castle",
+  "kind": "static-structure",
+  "title": "Torrechiara Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torrechiara_castle",
+        "output": "assets/places/sp/spz/torrechiara_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ebbc262d46404ecdaf745074a924e5b4666cb62f49b828b5eb672c75c9fc84d0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "torrechiara_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

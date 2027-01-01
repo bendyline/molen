@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_jorge_bridge",
+  "kind": "static-structure",
+  "title": "San Jorge Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_jorge_bridge",
+        "output": "assets/places/ey/eyz/san_jorge_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6876de3f68016eefc54741ac3f058707925ccbcfcf02ad4a18ecd3e96b9e665"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_jorge_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_nicholas_church_brasov",
+  "kind": "static-structure",
+  "title": "St. Nicholas Church, Brașov",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_nicholas_church_brasov",
+        "output": "assets/places/u8/u84/st_nicholas_church_brasov/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4711a901fc2f9395077c1b500cb87f5c3358fc7c2d96e8ac81117731ddc82393"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_nicholas_church_brasov",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

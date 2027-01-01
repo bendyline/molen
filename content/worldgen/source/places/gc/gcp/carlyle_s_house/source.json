@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.carlyle_s_house",
+  "kind": "static-structure",
+  "title": "Carlyle's House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.carlyle_s_house",
+        "output": "assets/places/gc/gcp/carlyle_s_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8265d9aa184653ba3f2e787e0efe76682a5096344f289db2ca42f3b9652901b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "carlyle_s_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

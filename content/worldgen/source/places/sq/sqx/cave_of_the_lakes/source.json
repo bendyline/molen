@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cave_of_the_lakes",
+  "kind": "static-structure",
+  "title": "Cave of the Lakes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cave_of_the_lakes",
+        "output": "assets/places/sq/sqx/cave_of_the_lakes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7bba3abeccd7ecc6ffc62fd30bd4097c1277fe0e4f0527a5ef262790489ad1b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cave_of_the_lakes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

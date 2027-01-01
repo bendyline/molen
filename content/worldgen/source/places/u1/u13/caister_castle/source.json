@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.caister_castle",
+  "kind": "static-structure",
+  "title": "Caister Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.caister_castle",
+        "output": "assets/places/u1/u13/caister_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3eaf786f7951784aef81d973e229dcba1ce2745da1c8d9da453ad48b93c4f4ef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "caister_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

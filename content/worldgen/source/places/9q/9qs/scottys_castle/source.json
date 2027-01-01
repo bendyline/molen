@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.scottys_castle",
+  "kind": "static-structure",
+  "title": "Scotty's Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.scottys_castle",
+        "output": "assets/places/9q/9qs/scottys_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5462206545e209c3aadeec8825d2f5ac7afc7ef1bb62f44cc1605b0e805fd60e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "scottys_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

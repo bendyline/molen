@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.connecticut_farms_presbyterian_church",
+  "kind": "static-structure",
+  "title": "Connecticut Farms Presbyterian Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.connecticut_farms_presbyterian_church",
+        "output": "assets/places/dr/dr5/connecticut_farms_presbyterian_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fbd0e9c57baa4df1270326c1f823b47108181316b0a534856c2bc84bcf6a8524"
+      }
+    ],
+    "generators": [
+      {
+        "id": "connecticut_farms_presbyterian_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

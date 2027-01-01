@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.georgia_aquarium",
+  "kind": "static-structure",
+  "title": "Georgia Aquarium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.georgia_aquarium",
+        "output": "assets/places/dn/dn5/georgia_aquarium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca7e9465ea2feb0d6a13cae77516e04abc0289236418d4fcfe0d5bdee9b424c8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "georgia_aquarium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baron_bliss_light",
+  "kind": "static-structure",
+  "title": "Baron Bliss Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baron_bliss_light",
+        "output": "assets/places/d5/d51/baron_bliss_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:85119d8980bd8c78198346bde13ad15ed453bd711d233f943379c82e6119a0bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baron_bliss_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

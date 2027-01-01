@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gongzhu_temple",
+  "kind": "static-structure",
+  "title": "Gongzhu Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gongzhu_temple",
+        "output": "assets/places/ww/wwb/gongzhu_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd14f28da5eb319ce2ed6e3e8bcf7d59dcdfb4c4a3fbff73a2baa5e7373603c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gongzhu_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

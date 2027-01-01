@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_grande_soufriere",
+  "kind": "static-structure",
+  "title": "La Grande Soufrière",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_grande_soufriere",
+        "output": "assets/places/dd/ddu/la_grande_soufriere/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0bd17881067cb38036ad937aa409086509f620b0431103b9d607d41999a99694"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_grande_soufriere",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

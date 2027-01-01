@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hinglaj_mata_temple",
+  "kind": "static-structure",
+  "title": "Hinglaj Mata Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hinglaj_mata_temple",
+        "output": "assets/places/tk/tkw/hinglaj_mata_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e7df88761e2e6dc2cfc15ca037651c73fbe1d23f455b3fc0623f9da35fa7a2a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hinglaj_mata_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

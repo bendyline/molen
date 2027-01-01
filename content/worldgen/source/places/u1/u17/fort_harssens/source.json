@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_harssens",
+  "kind": "static-structure",
+  "title": "Fort Harssens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_harssens",
+        "output": "assets/places/u1/u17/fort_harssens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:456a66f1c8b8a2309ecd42d1b66b9b14e88ea5a652af69cb11885985dc71ce98"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_harssens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_fin_barre_s_cathedral",
+  "kind": "static-structure",
+  "title": "Saint Fin Barre's Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_fin_barre_s_cathedral",
+        "output": "assets/places/gc/gc1/saint_fin_barre_s_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c8afb9bdc2ffa319b308750a653adade88f2d45710b75438bcf94930b089b7e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_fin_barre_s_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

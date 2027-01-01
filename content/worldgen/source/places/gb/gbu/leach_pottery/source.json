@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leach_pottery",
+  "kind": "static-structure",
+  "title": "Leach Pottery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leach_pottery",
+        "output": "assets/places/gb/gbu/leach_pottery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe08d210bf3a52de3575d10bfaac995a667b6e33a8814491c1d14d929988a768"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leach_pottery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

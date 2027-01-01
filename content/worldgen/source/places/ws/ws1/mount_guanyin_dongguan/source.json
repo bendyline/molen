@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_guanyin_dongguan",
+  "kind": "static-structure",
+  "title": "Mount Guanyin (Dongguan)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_guanyin_dongguan",
+        "output": "assets/places/ws/ws1/mount_guanyin_dongguan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2db568ca71f40b0b548e3f133cf1ce8bdf0a92519f36f9ce77476767b90c74f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_guanyin_dongguan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

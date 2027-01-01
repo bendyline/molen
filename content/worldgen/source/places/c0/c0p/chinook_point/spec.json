@@ -1,0 +1,202 @@
+{
+  "id": "chinook_point",
+  "title": "Chinook Point",
+  "assetId": "molen.worldgen.structure.chinook_point",
+  "quallaRank": 2098,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.922,
+    "latitude": 46.2514
+  },
+  "visualBrief": "Chinook Point. A forested rise over the north bank of the Columbia River near its mouth.",
+  "referencePages": [
+    "https://qualla.com/a/chinook-point-wp",
+    "https://www.openstreetmap.org/#map=15/46.2514/-123.922",
+    "https://qualla.com/chinook-point/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2551/5811.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2552/5811.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2551/5812.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2552/5812.png",
+    "https://commons.wikimedia.org/wiki/File:Astoria_and_Saddle_Mountain_from_Chinook_Point.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0p/chinook_point/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.38
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shore and inland relief sampled on one lattice. Heights along the waterline, shoal colours and erosion between controls are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -695,
+      -3,
+      -750
+    ],
+    "max": [
+      695,
+      217.83255004882812,
+      750
+    ]
+  },
+  "size": [
+    1390,
+    220.83255004882812,
+    1500
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:e53293ebcf9a279b87e104ce624d6221b142a11a3599b9fe926e1c9a982de714"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -930.8652840660968,
+        767.4162750244141,
+        1452.2791821549135
+      ],
+      "lookAt": [
+        0,
+        107.41627502441406,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1584.920920825815,
+        482.41627502441406,
+        973.4606693280681
+      ],
+      "lookAt": [
+        0,
+        107.41627502441406,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -136.8364538680112,
+        2237.416275024414,
+        412.9174068658618
+      ],
+      "lookAt": [
+        0,
+        107.41627502441406,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        107.41627502441406,
+        0
+      ]
+    },
+    "cameraYaw": -1.02
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

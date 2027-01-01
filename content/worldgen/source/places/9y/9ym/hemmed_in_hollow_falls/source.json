@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hemmed_in_hollow_falls",
+  "kind": "static-structure",
+  "title": "Hemmed-In-Hollow Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hemmed_in_hollow_falls",
+        "output": "assets/places/9y/9ym/hemmed_in_hollow_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2153cd7decc0b6c733f2d87559757f5e575db4e1f6a6dab2b65094b809d09649"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hemmed_in_hollow_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

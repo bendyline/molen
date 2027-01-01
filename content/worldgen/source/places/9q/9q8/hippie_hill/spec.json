@@ -1,0 +1,168 @@
+{
+  "id": "hippie_hill",
+  "title": "Hippie Hill",
+  "assetId": "molen.worldgen.structure.hippie_hill",
+  "quallaRank": 5538,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.4578,
+    "latitude": 37.7707
+  },
+  "visualBrief": "Hippie Hill. The grassy knoll lies south of a light transverse path and west of denser vegetation. A low open green slope is backed by a tall tree belt.",
+  "referencePages": [
+    "https://qualla.com/a/hippie-hill-wp",
+    "https://qualla.com/hippie-hill/",
+    "https://commons.wikimedia.org/wiki/File:Partial_View_of_Hippie_Hill_in_San_Francisco.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.4595615,37.7693076,-122.4560385,37.7720924",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5237/12665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5237/12666.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2618/6333.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q8/hippie_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 310 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -155,
+      -7.400000095367432,
+      -155
+    ],
+    "max": [
+      155,
+      11.366666793823242,
+      155
+    ]
+  },
+  "size": [
+    310,
+    18.766666889190674,
+    310
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:21e80b87c915131cd98a47e6d539f2974e87705fac2b97e434b83db82220e55f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        125.58576416256956,
+        212.78333334922792,
+        333.6472176411837
+      ],
+      "lookAt": [
+        0,
+        1.9833333492279053,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -34.549314311715456,
+        79.4833333492279,
+        382.8442305698106
+      ],
+      "lookAt": [
+        0,
+        1.9833333492279053,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        51.500784663033265,
+        442.1833333492279,
+        73.6863568043086
+      ],
+      "lookAt": [
+        0,
+        1.9833333492279053,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7.400000095367432,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        1.9833333492279053,
+        0
+      ]
+    },
+    "cameraYaw": -0.09000000000000002
+  }
+}

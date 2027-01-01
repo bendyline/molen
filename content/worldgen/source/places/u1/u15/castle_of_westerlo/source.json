@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_westerlo",
+  "kind": "static-structure",
+  "title": "Castle of Westerlo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_westerlo",
+        "output": "assets/places/u1/u15/castle_of_westerlo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:12f425f66676539045839eb4fdb96f248bb4c8c3626529d3ef84ebe75dddf3bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_westerlo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

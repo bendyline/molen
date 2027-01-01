@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.natural_bridge_caverns",
+  "kind": "static-structure",
+  "title": "Natural Bridge Caverns",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.natural_bridge_caverns",
+        "output": "assets/places/9v/9v6/natural_bridge_caverns/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4edc857ce9faa46700f233c786438979f03a18ec95cbaf3e79c164bf0846d5d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "natural_bridge_caverns",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

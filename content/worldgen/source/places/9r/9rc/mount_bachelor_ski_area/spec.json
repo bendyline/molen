@@ -1,0 +1,172 @@
+{
+  "id": "mount_bachelor_ski_area",
+  "title": "Mount Bachelor Ski Area",
+  "assetId": "molen.worldgen.structure.mount_bachelor_ski_area",
+  "quallaRank": 5644,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -121.677,
+    "latitude": 43.9876388
+  },
+  "visualBrief": "Mount Bachelor Ski Area. Runs fan north from a patchy, exposed central cone. Long white ski runs interrupt dark bands of conifer below the crest.",
+  "referencePages": [
+    "https://qualla.com/a/mount-bachelor-ski-area-wp",
+    "https://qualla.com/mount-bachelor-ski-area/",
+    "https://commons.wikimedia.org/wiki/File:Pine_Marten_Express.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-121.7266921,43.9518859,-121.6273079,44.0233917",
+    "https://www.openstreetmap.org/#map=13/43.987639/-121.677000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/663/1489.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/663/1490.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/664/1489.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/664/1490.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2654/5958.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.23,
+    "module": "content/worldgen/source/places/9r/9rc/mount_bachelor_ski_area/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.05
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 7960 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Snow coverage is an approximate seasonal transition near 2260 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3980,
+      -652.7899780273438,
+      -3980
+    ],
+    "max": [
+      3980,
+      506.76739501953125,
+      3980
+    ]
+  },
+  "size": [
+    7960,
+    1159.557373046875,
+    7960
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:55fcaf67ad31be35b5e8c81cbac54702f7047e9ed7d6ca0ded0826a957bb8c67"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3493.724721247044,
+        5339.788708496094,
+        -8461.063974001572
+      ],
+      "lookAt": [
+        0,
+        -73.01129150390625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        7360.4087262691,
+        1916.9887084960938,
+        -6576.410840440375
+      ],
+      "lookAt": [
+        0,
+        -73.01129150390625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        325.76142660539745,
+        11230.188708496093,
+        -2285.298679152468
+      ],
+      "lookAt": [
+        0,
+        -73.01129150390625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -652.7899780273438,
+    "scale": 55,
+    "focus": {
+      "center": [
+        0,
+        -73.01129150390625,
+        0
+      ]
+    },
+    "cameraYaw": 2.3
+  }
+}

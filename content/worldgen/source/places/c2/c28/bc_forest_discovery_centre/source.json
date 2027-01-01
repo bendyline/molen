@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bc_forest_discovery_centre",
+  "kind": "static-structure",
+  "title": "BC Forest Discovery Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bc_forest_discovery_centre",
+        "output": "assets/places/c2/c28/bc_forest_discovery_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4cb656e652d7cde907c43294cffbb20c349a477fab703b86768ae5610d45f64f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bc_forest_discovery_centre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

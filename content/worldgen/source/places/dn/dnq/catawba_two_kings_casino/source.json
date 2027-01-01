@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.catawba_two_kings_casino",
+  "kind": "static-structure",
+  "title": "Catawba Two Kings Casino",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.catawba_two_kings_casino",
+        "output": "assets/places/dn/dnq/catawba_two_kings_casino/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5aaacf17765d118e7f53ee0d658bfbad584bb8dedaf9767454906529cee9f85c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "catawba_two_kings_casino",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

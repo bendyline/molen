@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.round_oak_steelworks",
+  "kind": "static-structure",
+  "title": "Round Oak Steelworks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.round_oak_steelworks",
+        "output": "assets/places/gc/gcq/round_oak_steelworks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb59540552bedb35ec3586496c6449622ff372fa875a1dcbf93263eb00867fee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "round_oak_steelworks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ithome",
+  "kind": "static-structure",
+  "title": "Mount Ithome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ithome",
+        "output": "assets/places/sq/sqx/ithome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d8eb0ea075b6d44c975fda80aa7e2ac82f8d4ddb455038dfeb0dcfd091a01d09"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ithome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

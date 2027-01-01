@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pk_porthcurno",
+  "kind": "static-structure",
+  "title": "PK Porthcurno",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pk_porthcurno",
+        "output": "assets/places/gb/gbg/pk_porthcurno/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01a2f39ad493b2ba23cc76d622f12381b4d6da4bc882b1f20d88a623da47972c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pk_porthcurno",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

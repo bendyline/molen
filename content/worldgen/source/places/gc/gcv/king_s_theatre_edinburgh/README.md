@@ -1,0 +1,7 @@
+# King's Theatre, Edinburgh
+
+The King's Theatre on Leven Street: a four-storey red sandstone front with a curved central gable, a great half-round window, a bowed oriel above it and a dark canopy.
+
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
+
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcv/king_s_theatre_edinburgh/models/generate.mjs`, then import and rebuild runtime levels with `--ids=king_s_theatre_edinburgh`.

@@ -89,7 +89,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d){
-  const red=rgb('a04e3a'),slate=rgb('404954'),frame=rgb('e4d4b8'),glass=rgb('384350'),gold=rgb('dca956');
+  const red=rgb('995945'),slate=rgb('404954'),frame=rgb('e4d4b8'),glass=rgb('384350'),gold=rgb('dca956');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -144,6 +144,7 @@ export function build(out,d){
   cyl('trim',X,Z,52.64,59.86,3.92,frame,6);
   cyl('roof',X,Z,59.42,72.76,4.47,slate,6,.14);
   cyl('trim',X,Z,72,75,.13,gold,6);
+  if(d>1){for(let y of [53.28,54.016,58.132,59.061])cyl('trim',X,Z,y,y+.269,4.217,frame,6);for(let j=0;j<6;j++)cyl('wall',X+3.89*Math.cos(j*Math.PI/3),Z+3.89*Math.sin(j*Math.PI/3),54.14,58.24,.348,glass,6)}
   for(const s of [-1,1])for(const t of [-1,1]){
     const x=X+s*5.65,z=Z+t*5.75;
     cyl('trim',x,z,27,34,.48,frame,6,1.28);

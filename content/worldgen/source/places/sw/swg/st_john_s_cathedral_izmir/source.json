@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_john_s_cathedral_izmir",
+  "kind": "static-structure",
+  "title": "St. John's Cathedral (İzmir)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_john_s_cathedral_izmir",
+        "output": "assets/places/sw/swg/st_john_s_cathedral_izmir/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:00889d9c749833b913c08fa92a2da1a5660b1d3d488486369329d20fdd5b3320"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_john_s_cathedral_izmir",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.swing_bridge_belize",
+  "kind": "static-structure",
+  "title": "Swing Bridge (Belize)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.swing_bridge_belize",
+        "output": "assets/places/d5/d51/swing_bridge_belize/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d7fc063368c031cb4ac432949e2ade655d3f06ea2bf0b3441f96bafe31d2d845"
+      }
+    ],
+    "generators": [
+      {
+        "id": "swing_bridge_belize",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

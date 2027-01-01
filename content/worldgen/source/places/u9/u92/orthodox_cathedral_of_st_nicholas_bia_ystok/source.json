@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.orthodox_cathedral_of_st_nicholas_bia_ystok",
+  "kind": "static-structure",
+  "title": "Orthodox Cathedral of St. Nicholas, Białystok",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.orthodox_cathedral_of_st_nicholas_bia_ystok",
+        "output": "assets/places/u9/u92/orthodox_cathedral_of_st_nicholas_bia_ystok/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:851dfd73483ff549d4e5b4616f8594cbbafb85926450d9dc8ec8e468d2691fee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "orthodox_cathedral_of_st_nicholas_bia_ystok",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

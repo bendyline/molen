@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_st_jaume",
+  "kind": "static-structure",
+  "title": "Church of St. Jaume",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_st_jaume",
+        "output": "assets/places/sp/sp4/church_of_st_jaume/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d84c64406a11632f17d972a5ddfb81c3bcf39b842728e1d79ada96e654d28cdc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_st_jaume",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

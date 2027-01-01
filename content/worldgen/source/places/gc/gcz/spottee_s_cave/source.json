@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spottee_s_cave",
+  "kind": "static-structure",
+  "title": "Spottee's Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spottee_s_cave",
+        "output": "assets/places/gc/gcz/spottee_s_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d9bbbae27e4047f4d06cff705041f95e41de55185aab4f2becf2d67fcdc0ed39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spottee_s_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

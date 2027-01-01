@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barcaldine_shire_hall",
+  "kind": "static-structure",
+  "title": "Barcaldine Shire Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barcaldine_shire_hall",
+        "output": "assets/places/r5/r5z/barcaldine_shire_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:815ec4358afc4dbb59aa841342c554ce56ae2a856683cd76637e438b7c5e7707"
+      }
+    ],
+    "generators": [
+      {
+        "id": "barcaldine_shire_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

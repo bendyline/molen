@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jabal_al_nour",
+  "kind": "static-structure",
+  "title": "Jabal al-Nour",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jabal_al_nour",
+        "output": "assets/places/sg/sgu/jabal_al_nour/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e62b9a6d5e34b493fdd2826e7c3c4fd82de48d56efb5f9f8303c430e4596b74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jabal_al_nour",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

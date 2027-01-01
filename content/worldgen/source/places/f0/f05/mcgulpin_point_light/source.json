@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mcgulpin_point_light",
+  "kind": "static-structure",
+  "title": "McGulpin Point Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mcgulpin_point_light",
+        "output": "assets/places/f0/f05/mcgulpin_point_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:de37e7bcbc429f0e0b46bab21b40125d299d18cabeb69d3aaa6e81bd0e3563d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mcgulpin_point_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

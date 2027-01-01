@@ -1,0 +1,172 @@
+{
+  "id": "cabo_de_la_vela",
+  "title": "Cabo de la Vela",
+  "assetId": "molen.worldgen.structure.cabo_de_la_vela",
+  "quallaRank": 2701,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -72.1545038,
+    "latitude": 12.2249407
+  },
+  "visualBrief": "Cabo de la Vela. Greenish shallows trace the ragged northern edge, with two sandy embayments on either side of the projecting cape. Pale buff headland with a scrubby interior and sparse cover.",
+  "referencePages": [
+    "https://qualla.com/a/cabo-de-la-vela-wp",
+    "https://qualla.com/cabo-de-la-vela/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-72.1788615,12.2011353,-72.1301461,12.2487461",
+    "https://www.openstreetmap.org/#map=14/12.224941/-72.154504",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2453/3815.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2453/3816.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2454/3815.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2454/3816.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4908/7631.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.13,
+    "module": "content/worldgen/source/places/d6/d6h/cabo_de_la_vela/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.72
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5300 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 4741 lattice samples were interpolated from adjoining elevations.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2650,
+      -38.13999938964844,
+      -2650
+    ],
+    "max": [
+      2650,
+      70.47283935546875,
+      2650
+    ]
+  },
+  "size": [
+    5300,
+    108.61283874511719,
+    5300
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:93ef3c5c0ca23c018dd87090c2462718f0553c6bb2fd44b1d95521c2759028dd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -6044.197019707795,
+        3620.1664199829106,
+        -785.3071927312226
+      ],
+      "lookAt": [
+        0,
+        16.166419982910156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5500.098853127727,
+        1341.1664199829102,
+        -3597.234577536341
+      ],
+      "lookAt": [
+        0,
+        16.166419982910156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1525.7998672247734,
+        7542.16641998291,
+        185.2127565176425
+      ],
+      "lookAt": [
+        0,
+        16.166419982910156,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -38.13999938964844,
+    "scale": 37,
+    "focus": {
+      "center": [
+        0,
+        16.166419982910156,
+        0
+      ]
+    },
+    "cameraYaw": -2.15
+  }
+}

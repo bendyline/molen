@@ -1,0 +1,176 @@
+{
+  "id": "tsing_yi_peak",
+  "title": "Tsing Yi Peak",
+  "assetId": "molen.worldgen.structure.tsing_yi_peak",
+  "quallaRank": 4467,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.10016944444,
+    "latitude": 22.33725
+  },
+  "visualBrief": "Tsing Yi Peak. The mountain is largely wooded with hard-developed strips on two sides. A dark triple crest rises behind container cranes.",
+  "referencePages": [
+    "https://qualla.com/a/tsing-yi-peak-wp",
+    "https://qualla.com/tsing-yi-peak/",
+    "https://commons.wikimedia.org/wiki/File:Kwai_Tsing_Container_Terminals_Tsing_Yi_Peak.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.0929341,22.3305576,114.1074048,22.3439424",
+    "https://www.openstreetmap.org/#map=15/22.337250/114.100169",
+    "https://www.openstreetmap.org/node/2372031792",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26768/14296.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26768/14297.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26769/14296.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26769/14297.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26770/14296.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26770/14297.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13384/7148.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.61,
+    "module": "content/worldgen/source/places/we/wec/tsing_yi_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1490 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 368 lattice samples were interpolated from adjoining elevations.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -745,
+      -290.6700134277344,
+      -745
+    ],
+    "max": [
+      745,
+      47.104801177978516,
+      745
+    ]
+  },
+  "size": [
+    1490,
+    337.7748146057129,
+    1490
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:68a9e557ee4724a48f1732d9e205948f176a0ffc9e576e15a372febb87b0a282"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1527.0838114652695,
+        891.4173938751221,
+        777.2369540627267
+      ],
+      "lookAt": [
+        0,
+        -121.78260612487793,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1118.1424032379068,
+        250.71739387512207,
+        1470.8444261992354
+      ],
+      "lookAt": [
+        0,
+        -121.78260612487793,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        421.6100629168994,
+        1994.0173938751218,
+        94.63278949290323
+      ],
+      "lookAt": [
+        0,
+        -121.78260612487793,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -290.6700134277344,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -121.78260612487793,
+        0
+      ]
+    },
+    "cameraYaw": 0.6500000000000001
+  }
+}

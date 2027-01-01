@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clerigos_church",
+  "kind": "static-structure",
+  "title": "Clérigos Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clerigos_church",
+        "output": "assets/places/ez/ez3/clerigos_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f02568881ea4a95f862bdc1fde5deedd55fc76aece074d3368be7a84136352c8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clerigos_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

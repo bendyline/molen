@@ -1,0 +1,172 @@
+{
+  "id": "kinnoull_hill",
+  "title": "Kinnoull Hill",
+  "assetId": "molen.worldgen.structure.kinnoull_hill",
+  "quallaRank": 4050,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.3977777777778,
+    "latitude": 56.388888888889
+  },
+  "visualBrief": "Kinnoull Hill. The wooded head stands north of a curving river and cultivated plain. Bare white rock and dark trees rise above river meadows.",
+  "referencePages": [
+    "https://qualla.com/a/kinnoull-hill-wp",
+    "https://qualla.com/kinnoull-hill/",
+    "https://commons.wikimedia.org/wiki/File:Kinnoull_Tower_and_the_River_Tay.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-3.4170893,56.3781989,-3.3784663,56.3995788",
+    "https://www.openstreetmap.org/#map=14/56.388889/-3.397778",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4018/2534.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4018/2535.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4019/2534.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4019/2535.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8037/5070.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gf/gfj/kinnoull_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2380 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1190,
+      -194.16000366210938,
+      -1190
+    ],
+    "max": [
+      1190,
+      36.78888702392578,
+      1190
+    ]
+  },
+  "size": [
+    2380,
+    230.94889068603516,
+    2380
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:e47b04bf5c61923a2642b7f351a1feb02877aacd25c43238687206fa1970d33e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        756.3854101199793,
+        1539.7144416809083,
+        2630.40873465658
+      ],
+      "lookAt": [
+        0,
+        -78.6855583190918,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -499.29094856651864,
+        516.3144416809082,
+        2908.6577641034955
+      ],
+      "lookAt": [
+        0,
+        -78.6855583190918,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        348.91911209958533,
+        3300.914441680908,
+        595.5094400692881
+      ],
+      "lookAt": [
+        0,
+        -78.6855583190918,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -194.16000366210938,
+    "scale": 17,
+    "focus": {
+      "center": [
+        0,
+        -78.6855583190918,
+        0
+      ]
+    },
+    "cameraYaw": -0.16999999999999998
+  }
+}

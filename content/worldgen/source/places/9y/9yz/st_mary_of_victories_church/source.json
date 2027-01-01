@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mary_of_victories_church",
+  "kind": "static-structure",
+  "title": "St. Mary of Victories Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mary_of_victories_church",
+        "output": "assets/places/9y/9yz/st_mary_of_victories_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:28f3f580e31df4bf9903189125e7576632666ae0f4f539e7b399c83f03e648f4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mary_of_victories_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

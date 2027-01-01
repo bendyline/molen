@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pillnitz_castle",
+  "kind": "static-structure",
+  "title": "Pillnitz Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pillnitz_castle",
+        "output": "assets/places/u3/u31/pillnitz_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e1baa5f5159f62c1d969dfbc81817290c40922d38fa138f6b0851e807fd8ec5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pillnitz_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

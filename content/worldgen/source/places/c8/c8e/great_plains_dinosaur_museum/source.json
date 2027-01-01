@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_plains_dinosaur_museum",
+  "kind": "static-structure",
+  "title": "Great Plains Dinosaur Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_plains_dinosaur_museum",
+        "output": "assets/places/c8/c8e/great_plains_dinosaur_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13739748c92a09e9d63f0499933915ef404de747f4b128b5afed572d9774a330"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_plains_dinosaur_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

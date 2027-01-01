@@ -1,0 +1,170 @@
+{
+  "id": "mount_si",
+  "title": "Mount Si",
+  "assetId": "molen.worldgen.structure.mount_si",
+  "quallaRank": 548,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -121.7401092,
+    "latitude": 47.5076029
+  },
+  "visualBrief": "Forest and the rocky Haystack summit of Mount Si.",
+  "referencePages": [
+    "https://qualla.com/a/mount-si-wp",
+    "https://qualla.com/mount-si/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/662/1431.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/663/1431.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/662/1432.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/663/1432.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2651/5728.png",
+    "https://commons.wikimedia.org/wiki/File:Mount_Si_Panorama.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.74,
+    "module": "content/worldgen/source/places/c2/c23/mount_si/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.97
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.28
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2835,
+      -1166,
+      -2455
+    ],
+    "max": [
+      2835,
+      158.79405212402344,
+      2455
+    ]
+  },
+  "size": [
+    5670,
+    1324.7940521240234,
+    4910
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:209f625b26af7c550364343cc0011fd646f52bd01b6925b6aafc41469175f4eb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3408.182076242363,
+        2671.597026062012,
+        5558.886146089007
+      ],
+      "lookAt": [
+        0,
+        -503.6029739379883,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        701.9087857605195,
+        913.8970260620117,
+        6995.675285236744
+      ],
+      "lookAt": [
+        0,
+        -503.6029739379883,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1179.5486202660852,
+        7547.797026062011,
+        1145.594842179544
+      ],
+      "lookAt": [
+        0,
+        -503.6029739379883,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1166,
+    "scale": 27,
+    "focus": {
+      "center": [
+        0,
+        -503.6029739379883,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

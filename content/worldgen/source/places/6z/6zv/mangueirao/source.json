@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mangueirao",
+  "kind": "static-structure",
+  "title": "Mangueirão",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mangueirao",
+        "output": "assets/places/6z/6zv/mangueirao/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45657d420b794599f0b2aee642ecfe179c3be03a32437339bff1570d9e07b873"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mangueirao",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

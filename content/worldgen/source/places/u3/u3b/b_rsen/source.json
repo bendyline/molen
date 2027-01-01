@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.b_rsen",
+  "kind": "static-structure",
+  "title": "Børsen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.b_rsen",
+        "output": "assets/places/u3/u3b/b_rsen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1db3f39dedfdd75bc1d805f8041a4910e7e50ec2ee3a83a044adce25b3d53d38"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b_rsen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

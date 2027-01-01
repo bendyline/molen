@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kuwohi",
+  "kind": "static-structure",
+  "title": "Kuwohi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kuwohi",
+        "output": "assets/places/dn/dnk/kuwohi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a4c960256d268d873680e321f9f5db4705a7e1495919c498e4e30e84ee243cda"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kuwohi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

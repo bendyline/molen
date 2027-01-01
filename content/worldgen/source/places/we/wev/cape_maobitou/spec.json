@@ -1,0 +1,171 @@
+{
+  "id": "cape_maobitou",
+  "title": "Cape Maobitou",
+  "assetId": "molen.worldgen.structure.cape_maobitou",
+  "quallaRank": 5372,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.739464,
+    "latitude": 21.919831
+  },
+  "visualBrief": "Cape Maobitou. Green ground ends in a narrow spur of bright exposed rock. Black broken ledges and small stacks sit beside a turquoise surf line.",
+  "referencePages": [
+    "https://qualla.com/a/cape-maobitou-wp",
+    "https://qualla.com/cape-maobitou/",
+    "https://commons.wikimedia.org/wiki/File:Hengchun-Township_Taiwan_Cape-Maobitou-01.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=120.7345740,21.9152945,120.7443540,21.9243675",
+    "https://www.openstreetmap.org/#map=15/21.919831/120.739464",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27373/14337.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27373/14338.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27374/14337.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27374/14338.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13686/7169.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wev/cape_maobitou/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1010 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -505,
+      -2.8299999237060547,
+      -505
+    ],
+    "max": [
+      505,
+      44,
+      505
+    ]
+  },
+  "size": [
+    1010,
+    46.829999923706055,
+    1010
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589316,
+    "sha256": "sha256:eb80b762ec5ee0efdcc09aecb591297840dfcd11b7904164c1acd57143f4b8b9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        849.2258812277894,
+        707.385000038147,
+        792.3999322645631
+      ],
+      "lookAt": [
+        0,
+        20.585000038146973,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        452.88716699291837,
+        273.085000038147,
+        1167.6467676369975
+      ],
+      "lookAt": [
+        0,
+        20.585000038146973,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        256.9320277020542,
+        1454.7850000381468,
+        140.6283866824577
+      ],
+      "lookAt": [
+        0,
+        20.585000038146973,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2.8299999237060547,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        20.585000038146973,
+        0
+      ]
+    },
+    "cameraYaw": 0.36999999999999994
+  }
+}

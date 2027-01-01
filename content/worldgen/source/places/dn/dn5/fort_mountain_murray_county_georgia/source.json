@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_mountain_murray_county_georgia",
+  "kind": "static-structure",
+  "title": "Fort Mountain (Murray County, Georgia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_mountain_murray_county_georgia",
+        "output": "assets/places/dn/dn5/fort_mountain_murray_county_georgia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8255a784e20772f1fd6caf3587bad442bd60e13d35f0a427d0a7421ad61d7c41"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_mountain_murray_county_georgia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

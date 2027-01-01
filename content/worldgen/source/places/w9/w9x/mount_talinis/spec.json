@@ -1,0 +1,171 @@
+{
+  "id": "mount_talinis",
+  "title": "Mount Talinis",
+  "assetId": "molen.worldgen.structure.mount_talinis",
+  "quallaRank": 2881,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 123.16667,
+    "latitude": 9.25
+  },
+  "visualBrief": "Mount Talinis. Visible gaps in cloud show continuous dark canopy across the valleys. Successive densely wooded ridges culminate in a broad uneven summit.",
+  "referencePages": [
+    "https://qualla.com/a/mount-talinis-wp",
+    "https://qualla.com/mount-talinis/",
+    "https://commons.wikimedia.org/wiki/File:Mount_Talinis_-_Negros_Oriental_2.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=123.1298089,9.2136182,123.2035311,9.2863818",
+    "https://www.openstreetmap.org/#map=13/9.250000/123.166670",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3448/1941.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3448/1942.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3449/1941.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3449/1942.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13797/7769.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.32,
+    "module": "content/worldgen/source/places/w9/w9x/mount_talinis/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.18
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.39
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 8100 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4050,
+      -1032.1800537109375,
+      -4050
+    ],
+    "max": [
+      4050,
+      286.2474365234375,
+      4050
+    ]
+  },
+  "size": [
+    8100,
+    1318.427490234375,
+    8100
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:2ef30f9db48a47fb8331973df16651e564d1fcd34844aba78d1fa8830c0062d3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -6000.887756619091,
+        5135.03369140625,
+        7124.50497455501
+      ],
+      "lookAt": [
+        0,
+        -372.96630859375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -9167.801015976673,
+        1652.03369140625,
+        4102.847856240476
+      ],
+      "lookAt": [
+        0,
+        -372.96630859375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1021.7340396272796,
+        11129.03369140625,
+        2115.150243426438
+      ],
+      "lookAt": [
+        0,
+        -372.96630859375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1032.1800537109375,
+    "scale": 56,
+    "focus": {
+      "center": [
+        0,
+        -372.96630859375,
+        0
+      ]
+    },
+    "cameraYaw": -1.15
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wray_castle",
+  "kind": "static-structure",
+  "title": "Wray Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wray_castle",
+        "output": "assets/places/gc/gct/wray_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7825994f3de130342a7fca35f3ce6e6c4d49cec512af2911c2bb9069a575c0fa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wray_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

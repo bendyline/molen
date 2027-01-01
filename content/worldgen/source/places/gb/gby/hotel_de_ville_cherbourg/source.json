@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_de_ville_cherbourg",
+  "kind": "static-structure",
+  "title": "Hotel de Ville, Cherbourg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_de_ville_cherbourg",
+        "output": "assets/places/gb/gby/hotel_de_ville_cherbourg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df226d22105fe4195016b5c4ce9431d799ab5f7f2eaaa15f4bf2e1d49cb81a4a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hotel_de_ville_cherbourg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

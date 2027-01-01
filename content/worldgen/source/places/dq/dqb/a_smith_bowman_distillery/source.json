@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.a_smith_bowman_distillery",
+  "kind": "static-structure",
+  "title": "A. Smith Bowman Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.a_smith_bowman_distillery",
+        "output": "assets/places/dq/dqb/a_smith_bowman_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2dc6f06698a145efff031374b49acbd4212c03f8b77017c8716f8e851120f56f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "a_smith_bowman_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hellevoetsluis_dry_dock",
+  "kind": "static-structure",
+  "title": "Hellevoetsluis Dry Dock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hellevoetsluis_dry_dock",
+        "output": "assets/places/u1/u14/hellevoetsluis_dry_dock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:be56643d430a346fbdad1eb7c99c58854ff077703aa50946a443ae785c608349"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hellevoetsluis_dry_dock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

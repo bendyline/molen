@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.frost_amphitheater",
+  "kind": "static-structure",
+  "title": "Frost Amphitheater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.frost_amphitheater",
+        "output": "assets/places/9q/9q9/frost_amphitheater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a535f60b201738d35f40d74a098d9fd272a8306f3a9f82d3b0aed6a75cb9454"
+      }
+    ],
+    "generators": [
+      {
+        "id": "frost_amphitheater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

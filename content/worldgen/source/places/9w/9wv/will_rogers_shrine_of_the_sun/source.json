@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.will_rogers_shrine_of_the_sun",
+  "kind": "static-structure",
+  "title": "Will Rogers Shrine of the Sun",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.will_rogers_shrine_of_the_sun",
+        "output": "assets/places/9w/9wv/will_rogers_shrine_of_the_sun/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8bdfedbf67a4bdd1b04af2a0942036c0c176f699afde0515ef9f9eda05c087ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "will_rogers_shrine_of_the_sun",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

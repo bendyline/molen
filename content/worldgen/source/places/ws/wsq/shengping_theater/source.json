@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shengping_theater",
+  "kind": "static-structure",
+  "title": "Shengping Theater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shengping_theater",
+        "output": "assets/places/ws/wsq/shengping_theater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2536a2007c765354c323e53ba5565fb5250f5903c058fa9a56be75801bb9837d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shengping_theater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

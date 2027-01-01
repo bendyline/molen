@@ -1,0 +1,343 @@
+// Murchison River Gorge. Authored local relief in metres, +X east, +Z south.
+import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+export const site = {
+  "camera": [0.45,0.7],
+  "id": "murchison_river_gorge",
+  "title": "Murchison River Gorge",
+  "anchor": [
+    114.455,
+    -27.5872
+  ],
+  "heading": 0,
+  "elevation": 48,
+  "groundCutout": {
+    "outline": [
+      [
+        -1252.05,
+        -1158.76
+      ],
+      [
+        1252.05,
+        -1158.76
+      ],
+      [
+        1252.05,
+        1158.76
+      ],
+      [
+        -1252.05,
+        1158.76
+      ]
+    ],
+    "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
+  },
+  "waterCutout": {
+    "outlines": [
+      [
+        [
+          -1252.05,
+          -1158.76
+        ],
+        [
+          1252.05,
+          -1158.76
+        ],
+        [
+          1252.05,
+          1158.76
+        ],
+        [
+          -1252.05,
+          1158.76
+        ]
+      ]
+    ],
+    "basis": "Use the authored water inside the relief where it meets the measured banks."
+  },
+  "description": "A rust-coloured Murchison River gorge incised into the sandstone of Western Australia.",
+  "estimates": [
+    "Channel and local slopes estimated between elevation controls. The watercourse follows the sampled stream segments with extensions into the terrain edge. Channel width enlarged for distant tiers."
+  ],
+  "terrain": "Replace the 2550 × 2360 m core patch with absolute elevations and merge over the outer skirt. Keep the local source elevations on all four boundaries.",
+  "sources": [
+    {"url":"https://www.openstreetmap.org/#map=15/-27.5872/114.455","license":"ODbL 1.0 © OpenStreetMap contributors. Protomaps Qualla archive z15, sequence 123645, 2026-10-21. Element revisions unavailable.","facts":"River course adapted from feature 35184506973634. ","date":"2026-12-27"},
+    {
+      "url": "https://qualla.com/murchison-river-gorge/",
+      "license": "CC BY-SA 4.0",
+      "facts": "Murchison River Gorge location and landscape context. A rust-coloured Murchison River gorge incised into the sandstone of Western Australia.",
+      "date": "2026-12-27"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13400/9498.png",
+      "license": "Mapzen Terrain Tiles, modified. 3DEP, SRTM and GMTED2010 courtesy of the US Geological Survey, public domain. ETOPO1 courtesy of NOAA. European terrain produced using Copernicus data and information funded by the EU, EU-DEM. Canadian terrain under the Open Government Licence – Canada. Australian terrain © Commonwealth of Australia (Geoscience Australia) 2017. ArcticDEM created from DigitalGlobe imagery with NSF awards 1043681, 1559691 and 1542736. (https://github.com/tilezen/joerd/blob/master/docs/attribution.md)",
+      "facts": "Elevation controls. Nearest Terrarium pixels rounded to metres on a 73 by 73 lattice over 2550 by 2360 m centred at the model anchor, north up.",
+      "date": "2026-12-27"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13401/9498.png",
+      "license": "Mapzen Terrain Tiles, modified. 3DEP, SRTM and GMTED2010 courtesy of the US Geological Survey, public domain. ETOPO1 courtesy of NOAA. European terrain produced using Copernicus data and information funded by the EU, EU-DEM. Canadian terrain under the Open Government Licence – Canada. Australian terrain © Commonwealth of Australia (Geoscience Australia) 2017. ArcticDEM created from DigitalGlobe imagery with NSF awards 1043681, 1559691 and 1542736. (https://github.com/tilezen/joerd/blob/master/docs/attribution.md)",
+      "facts": "Elevation controls. Nearest Terrarium pixels rounded to metres on a 73 by 73 lattice over 2550 by 2360 m centred at the model anchor, north up.",
+      "date": "2026-12-27"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13400/9499.png",
+      "license": "Mapzen Terrain Tiles, modified. 3DEP, SRTM and GMTED2010 courtesy of the US Geological Survey, public domain. ETOPO1 courtesy of NOAA. European terrain produced using Copernicus data and information funded by the EU, EU-DEM. Canadian terrain under the Open Government Licence – Canada. Australian terrain © Commonwealth of Australia (Geoscience Australia) 2017. ArcticDEM created from DigitalGlobe imagery with NSF awards 1043681, 1559691 and 1542736. (https://github.com/tilezen/joerd/blob/master/docs/attribution.md)",
+      "facts": "Elevation controls. Nearest Terrarium pixels rounded to metres on a 73 by 73 lattice over 2550 by 2360 m centred at the model anchor, north up.",
+      "date": "2026-12-27"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13401/9499.png",
+      "license": "Mapzen Terrain Tiles, modified. 3DEP, SRTM and GMTED2010 courtesy of the US Geological Survey, public domain. ETOPO1 courtesy of NOAA. European terrain produced using Copernicus data and information funded by the EU, EU-DEM. Canadian terrain under the Open Government Licence – Canada. Australian terrain © Commonwealth of Australia (Geoscience Australia) 2017. ArcticDEM created from DigitalGlobe imagery with NSF awards 1043681, 1559691 and 1542736. (https://github.com/tilezen/joerd/blob/master/docs/attribution.md)",
+      "facts": "Elevation controls. Nearest Terrarium pixels rounded to metres on a 73 by 73 lattice over 2550 by 2360 m centred at the model anchor, north up.",
+      "date": "2026-12-27"
+    }
+  ]
+};
+export const surfaces = {
+  "rock": {
+    "slot": "wall",
+    "graph": "stone_sandstone_raw",
+    "roughness": 0.96,
+    "metallic": 0
+  }
+};
+
+const width = 2550, depth = 2360;
+const samples = [
+  '159 149 142 140 139 137 132 122 119 113 110 109 105 97 91 82 66 55 46 46 50 54 54 61 65 72 79 85 89 92 90 82 72 69 84 96 103 106 109 114 122 128 132 133 134 131 123 121 122 122 127 135 142 152 162 172 185 187 188 190 193 193 195 197 201 201 198 194 191 189 188 187 186',
+  '163 154 148 146 144 139 135 127 121 116 111 111 109 101 89 78 67 55 45 45 49 55 61 66 68 72 80 86 93 98 97 89 79 70 82 97 100 105 106 110 119 127 133 137 142 143 143 142 140 134 133 137 138 147 154 165 179 184 186 190 191 192 194 196 198 199 196 193 190 188 186 185 185',
+  '165 157 154 151 147 141 135 131 123 120 117 117 116 107 93 81 66 53 45 47 51 56 65 73 77 80 82 87 94 102 102 97 87 75 80 97 105 109 111 113 116 120 129 138 144 149 151 153 153 151 150 147 145 148 152 160 172 179 184 186 188 189 191 192 194 195 194 192 189 185 184 184 185',
+  '168 161 158 154 149 141 136 132 126 124 126 125 122 115 102 86 66 51 44 47 51 60 67 76 83 83 81 84 92 102 103 100 93 80 74 85 107 115 117 119 119 121 128 136 143 149 152 155 156 160 159 158 157 156 160 166 172 177 181 183 185 188 189 190 192 192 191 191 187 185 182 182 185',
+  '168 164 160 157 152 143 135 133 131 131 132 131 128 123 112 87 64 52 43 45 48 58 66 78 81 82 83 83 88 97 101 102 98 89 77 78 92 110 118 121 123 126 132 139 144 151 155 156 159 162 164 164 163 167 172 180 181 183 183 184 185 186 185 187 189 189 190 190 187 184 181 181 182',
+  '168 165 163 159 154 143 137 135 136 136 136 134 129 127 112 88 69 58 45 43 45 53 66 75 80 83 86 85 86 92 95 100 100 95 88 80 86 96 111 119 123 128 133 140 147 150 154 158 161 163 166 166 171 173 178 184 184 184 183 183 185 184 183 183 185 187 188 188 184 183 180 180 180',
+  '169 167 165 161 155 144 139 139 138 137 135 132 130 126 115 95 77 61 48 43 43 50 62 74 78 83 89 90 90 90 93 97 101 101 97 88 85 87 100 113 122 129 133 139 145 149 154 158 162 164 166 170 173 175 180 183 181 179 178 179 181 182 178 181 184 185 187 185 183 181 178 178 179',
+  '171 168 164 161 154 146 142 140 137 136 134 130 127 123 114 101 84 66 51 47 43 48 58 73 78 84 90 94 95 94 95 96 101 105 103 97 89 86 97 108 120 125 132 134 141 147 153 157 161 163 166 171 174 176 181 182 179 175 173 174 178 178 176 178 184 185 185 181 180 179 178 179 181',
+  '173 168 165 160 155 150 147 142 138 132 130 125 120 118 115 108 97 75 53 47 43 46 53 66 77 86 93 97 100 101 98 97 102 105 107 104 94 87 89 103 114 116 119 127 133 141 147 153 159 163 165 170 173 176 179 181 175 171 167 167 170 173 174 181 184 185 183 179 178 176 178 180 182',
+  '174 169 168 163 158 154 148 143 138 134 128 124 117 114 111 107 100 85 58 47 43 42 46 59 71 82 94 97 100 103 100 98 100 104 108 107 100 92 88 93 104 103 106 113 119 128 135 145 153 156 159 166 170 172 175 176 171 166 162 162 167 171 178 183 184 182 181 177 174 174 177 179 182',
+  '175 172 169 167 161 155 150 144 140 136 132 127 121 115 109 103 97 86 66 53 46 44 46 56 65 80 92 99 102 102 101 100 101 103 107 111 107 98 87 92 98 96 97 98 102 111 119 128 136 142 149 160 165 165 168 170 167 161 155 158 167 173 177 180 180 180 177 174 171 172 174 176 180',
+  '174 172 172 168 162 157 151 146 140 137 133 126 121 114 104 96 89 82 69 57 49 47 45 50 54 69 87 98 104 104 104 103 101 103 107 111 109 103 96 96 103 107 108 105 101 101 104 111 118 124 137 150 155 161 161 161 160 154 152 158 165 169 174 177 178 177 174 169 170 172 176 177 179',
+  '175 173 173 169 162 156 151 143 138 134 129 123 113 105 94 87 80 74 65 58 51 48 45 43 44 56 74 90 103 107 106 106 106 107 109 111 111 111 108 108 115 119 123 123 119 109 104 104 107 113 123 139 147 151 149 150 149 149 152 159 164 167 172 175 175 172 168 168 171 175 177 179 181',
+  '177 174 172 166 160 155 146 139 134 127 122 116 103 95 87 82 79 76 72 66 58 52 48 43 41 45 63 80 90 101 107 110 109 110 112 114 115 116 116 119 122 124 127 132 131 126 122 117 114 113 113 123 130 133 136 138 142 147 152 159 161 165 169 173 171 168 166 170 174 176 180 182 182',
+  '177 173 168 163 158 149 142 133 126 119 115 107 98 91 85 87 89 89 84 80 70 63 55 47 43 40 50 66 79 94 104 109 109 110 115 117 117 118 118 122 126 126 129 133 136 139 138 136 132 126 119 115 114 118 125 131 140 148 154 157 160 165 169 169 168 166 167 172 175 179 183 182 181',
+  '177 173 168 163 156 148 138 129 121 114 109 104 98 94 91 95 98 97 90 86 75 66 58 50 46 42 42 54 71 89 102 105 107 113 115 117 116 116 115 120 126 127 130 134 139 143 143 141 140 136 131 124 117 115 122 128 136 147 154 158 162 167 169 168 165 165 167 173 175 179 183 182 180',
+  '176 174 168 162 156 146 138 128 118 112 107 107 100 97 99 104 107 105 96 88 74 64 59 52 50 47 44 45 52 75 92 98 106 113 113 111 110 111 110 117 124 127 131 134 138 143 144 145 147 147 147 144 137 133 129 125 127 138 149 158 164 167 168 165 161 160 165 170 173 178 179 177 178',
+  '173 169 166 162 156 147 138 129 123 118 115 112 102 99 106 112 114 108 98 88 76 64 62 60 56 49 47 45 44 55 73 91 102 109 105 101 100 100 107 115 122 128 131 134 136 141 146 148 149 152 154 156 154 150 138 130 127 134 143 152 157 163 166 161 157 157 161 165 168 172 173 174 177',
+  '170 166 165 163 157 148 140 130 128 124 118 110 102 103 112 117 115 108 99 90 78 67 69 73 67 56 51 48 45 43 58 79 94 96 92 90 93 94 103 113 119 126 130 132 133 137 145 147 151 155 157 159 159 155 147 142 145 144 141 141 148 155 160 157 155 159 161 165 167 170 171 173 177',
+  '167 166 162 159 155 148 141 133 128 124 117 110 104 111 118 120 116 109 99 88 76 71 76 80 72 63 55 49 45 45 51 71 85 87 86 87 93 102 107 111 118 124 128 131 133 137 141 149 154 157 159 161 161 160 153 150 154 154 152 147 145 146 152 153 158 164 168 172 172 174 177 179 181',
+  '165 162 159 155 151 146 140 132 126 120 116 112 114 119 123 120 114 106 95 84 75 74 81 82 75 67 59 54 49 46 47 59 75 83 85 91 102 111 115 116 118 122 127 131 134 138 143 150 154 156 158 162 162 162 159 157 160 161 162 160 153 147 145 148 157 166 172 175 176 179 181 184 184',
+  '163 160 156 151 147 142 137 129 123 121 118 120 122 124 124 119 108 101 89 82 77 78 82 80 76 71 68 63 55 49 46 48 60 72 85 99 110 115 116 117 118 121 125 130 135 139 143 149 154 154 158 164 165 166 164 164 166 167 170 168 162 160 153 148 156 163 171 176 177 180 183 184 184',
+  '166 160 156 153 149 143 137 129 127 127 127 126 125 124 120 110 99 93 84 80 80 82 83 81 77 76 73 67 59 51 47 48 49 60 85 102 112 115 117 116 117 120 124 129 135 139 142 147 152 155 160 164 166 168 167 167 169 170 173 172 168 164 158 154 153 161 168 174 175 179 183 183 184',
+  '168 164 160 156 151 147 142 138 136 136 134 130 127 120 110 100 91 83 79 81 85 87 86 83 80 80 77 71 64 53 48 48 46 53 81 103 109 110 112 112 114 117 123 128 132 137 141 147 153 157 161 165 168 169 171 170 171 172 173 171 170 166 163 160 158 158 163 168 171 173 177 181 185',
+  '169 164 162 156 153 148 146 144 141 139 135 129 121 111 104 94 87 84 83 87 90 91 87 86 86 85 81 76 67 58 53 49 45 44 70 90 102 102 106 111 115 119 125 129 132 136 141 146 151 156 160 164 166 169 170 170 170 171 170 170 170 168 168 167 165 164 165 169 172 172 174 178 183',
+  '168 162 158 155 151 149 147 142 139 134 127 121 110 105 98 92 90 91 92 93 94 93 90 90 91 88 83 78 71 62 56 52 48 43 59 81 93 99 109 115 120 126 129 132 135 139 142 144 147 152 156 161 164 167 169 169 169 168 168 167 169 170 172 173 172 170 171 173 176 174 174 178 181',
+  '166 157 151 148 144 141 141 136 129 123 118 111 104 101 99 100 99 99 99 100 100 97 93 94 91 87 83 80 74 65 58 55 50 46 49 71 88 101 113 117 123 127 128 130 133 136 139 144 146 148 149 156 162 164 167 168 169 165 163 162 164 169 173 175 175 176 177 178 180 178 178 181 180',
+  '163 154 145 140 135 134 132 125 117 114 110 105 104 107 110 111 107 105 105 108 106 102 97 94 91 89 87 83 76 67 61 56 51 45 45 60 78 96 112 118 120 123 126 126 130 132 135 139 144 144 146 154 160 163 165 166 165 163 158 157 160 167 173 174 176 177 178 179 182 182 183 183 182',
+  '160 151 144 139 134 129 122 115 112 109 109 106 110 116 119 117 111 111 113 113 109 107 103 97 93 91 89 83 79 73 65 59 55 47 45 52 67 86 103 115 118 120 122 123 124 125 128 135 138 140 146 156 160 162 163 164 161 159 154 155 160 167 172 173 174 176 179 182 184 184 185 184 184',
+  '157 152 147 142 137 127 117 114 118 122 117 114 118 125 127 120 115 118 119 116 112 110 107 102 98 94 89 86 83 78 71 62 55 49 45 46 55 77 96 108 114 114 117 119 121 120 122 129 134 139 148 155 157 160 161 160 155 154 152 153 160 166 170 170 172 174 178 183 185 186 186 186 187',
+  '152 151 147 142 137 126 119 121 129 133 125 120 124 129 130 123 121 123 122 118 115 113 109 105 103 98 91 89 85 81 75 64 56 50 45 44 50 71 90 99 107 107 110 113 116 119 121 127 133 139 148 152 156 159 159 156 152 152 152 156 162 165 167 168 171 174 176 181 183 185 186 186 187',
+  '142 143 142 137 131 125 126 137 144 140 134 129 130 135 133 130 130 131 129 124 119 117 112 107 105 99 95 91 89 84 78 68 58 53 47 46 50 61 82 91 98 102 103 108 111 119 124 130 135 140 145 152 154 156 154 151 147 150 154 159 162 164 164 164 170 172 175 178 181 182 184 186 187',
+  '134 133 133 130 126 128 136 146 147 143 139 135 136 139 137 135 135 135 135 130 125 120 113 108 105 100 96 95 93 86 80 71 60 54 48 46 47 53 79 94 102 107 109 112 116 120 127 132 136 141 145 149 152 152 151 147 145 150 155 160 162 162 161 163 169 174 176 179 183 183 185 187 188',
+  '133 131 129 127 130 139 145 148 150 149 144 143 144 145 144 140 138 139 136 135 129 123 116 111 107 100 99 98 96 88 82 74 65 58 49 45 46 51 71 92 109 116 117 122 124 127 131 134 138 142 144 145 146 147 147 143 145 149 154 156 158 156 158 161 167 173 176 179 183 185 188 189 188',
+  '148 145 141 139 143 150 155 153 153 151 150 148 151 148 148 144 142 140 136 133 128 123 119 114 108 102 103 100 95 88 82 75 70 64 52 49 48 50 60 84 112 121 123 126 128 131 133 136 139 141 139 139 140 142 141 140 144 150 152 152 147 149 156 159 165 170 174 179 180 182 186 186 186',
+  '159 156 152 150 151 155 156 154 154 154 152 152 151 150 146 145 142 140 134 131 124 121 118 111 106 103 105 101 94 87 82 78 75 67 56 51 49 48 56 77 111 122 126 129 130 129 130 133 136 137 136 133 134 136 137 138 146 149 149 144 143 148 158 162 165 168 174 176 179 181 182 183 184',
+  '164 160 156 156 154 155 155 153 154 153 152 152 148 146 144 141 138 136 131 126 119 114 110 108 105 105 104 98 92 85 85 84 78 69 60 55 48 47 56 76 104 120 124 126 126 126 129 131 134 134 133 130 131 133 135 140 145 145 141 139 142 153 162 166 168 173 175 177 180 181 183 183 184',
+  '168 163 160 159 157 154 153 153 153 152 151 150 145 143 139 137 135 133 127 120 111 107 104 102 103 101 99 93 87 85 88 86 80 68 61 53 46 45 54 71 103 117 120 121 119 124 128 131 132 130 128 132 135 137 141 144 139 135 136 141 149 155 164 169 172 175 176 178 180 182 185 185 185',
+  '166 163 161 158 157 155 153 151 151 150 150 148 145 141 138 134 132 128 125 113 106 105 101 99 100 98 95 90 86 87 89 88 80 69 60 51 47 45 52 69 99 113 115 116 117 123 127 129 128 126 126 131 138 139 140 139 133 129 132 143 151 156 167 170 175 177 177 179 180 181 185 185 186',
+  '167 163 161 158 156 155 150 146 147 147 147 146 145 140 137 134 127 123 117 107 103 101 99 96 96 95 91 89 89 91 94 89 81 71 62 54 49 47 50 65 88 99 103 106 113 119 122 123 123 121 125 132 132 130 130 130 128 127 136 148 153 160 170 173 175 177 178 179 180 182 185 187 188',
+  '168 165 161 156 154 152 145 142 140 142 144 144 143 140 136 134 128 121 113 108 104 103 100 98 97 94 93 94 96 99 99 91 80 74 65 57 51 47 49 61 79 86 91 99 106 111 116 118 119 121 127 130 125 119 119 123 128 133 142 152 159 164 172 173 174 175 178 180 182 183 187 189 190',
+  '168 163 160 158 155 153 149 141 137 137 136 137 139 139 137 134 130 125 118 113 111 109 107 103 99 100 102 100 102 103 101 91 81 76 66 57 52 47 48 59 75 85 89 96 102 110 112 116 119 123 125 122 118 111 112 119 132 142 149 158 168 169 172 173 172 175 180 182 184 186 188 190 191',
+  '167 161 158 158 156 153 149 142 137 134 131 130 134 135 134 133 131 128 121 118 115 113 111 108 104 105 108 107 106 104 98 89 82 78 71 60 52 48 48 57 77 93 97 101 108 112 114 116 117 117 113 111 108 107 119 133 143 146 152 162 169 170 174 175 174 178 183 183 184 186 192 193 193',
+  '165 159 157 155 153 149 146 145 139 133 128 126 130 132 129 127 125 124 121 117 115 113 112 110 108 110 112 111 110 100 93 88 85 81 74 66 53 46 48 57 76 97 103 110 113 112 107 107 107 106 104 103 103 111 127 143 149 151 155 165 169 171 176 177 177 180 183 185 186 188 194 196 196',
+  '163 159 154 152 149 145 143 141 138 132 127 126 128 126 124 120 118 119 117 117 113 112 111 111 111 111 110 110 107 96 90 88 87 85 77 67 56 47 48 56 75 96 106 111 113 104 99 96 98 99 100 103 107 119 134 146 153 157 160 166 170 173 175 177 178 181 185 187 189 190 191 198 200',
+  '161 158 152 149 146 143 139 136 136 132 130 131 129 127 124 121 120 119 117 116 112 110 110 109 109 107 103 103 99 92 89 89 92 89 78 68 57 49 49 54 71 92 104 108 107 98 94 92 95 101 106 112 120 131 141 147 155 161 164 167 172 174 174 175 177 182 184 189 190 191 193 198 200',
+  '158 156 155 151 146 143 139 136 136 134 135 135 134 132 127 127 123 121 120 118 114 110 110 108 106 104 102 100 96 92 92 95 96 91 78 68 58 52 49 52 69 89 100 103 101 93 90 89 96 108 113 122 132 141 146 150 157 163 167 171 173 174 174 175 179 183 186 190 190 192 196 198 200',
+  '152 154 154 152 148 144 141 139 139 138 141 141 138 135 134 131 128 125 122 119 114 112 109 108 108 106 105 104 101 101 102 101 98 90 78 67 60 52 47 50 64 83 95 96 93 87 86 88 101 115 124 132 140 147 150 153 160 165 169 171 172 173 176 177 181 184 188 190 191 193 196 200 203',
+  '148 153 155 154 151 148 146 144 143 143 145 146 142 138 136 133 129 124 120 117 113 111 110 109 110 108 108 108 107 106 104 102 94 88 76 66 56 48 46 49 61 75 86 89 84 82 87 96 106 115 122 133 138 142 147 153 159 166 171 171 172 174 177 179 181 184 189 190 191 193 198 201 205',
+  '146 153 156 155 154 151 148 147 146 147 148 147 144 141 136 131 127 123 118 116 112 110 109 107 107 108 108 107 105 105 102 93 88 82 72 63 52 47 46 49 60 70 79 80 76 77 86 96 101 105 111 121 128 133 140 148 155 164 170 170 171 175 178 181 182 185 186 189 192 194 198 202 205',
+  '144 151 154 153 152 150 150 150 149 148 146 144 142 140 134 130 128 123 117 115 111 109 105 102 103 105 104 100 96 89 84 80 77 72 68 60 48 44 44 48 60 68 74 76 75 79 84 92 98 100 105 112 116 121 128 137 150 159 165 168 172 177 179 181 183 185 187 190 193 195 199 204 205',
+  '142 148 152 150 149 149 149 149 149 145 141 138 135 134 131 128 128 122 117 115 113 110 107 104 102 100 94 89 82 73 68 67 66 64 64 56 46 44 43 51 63 71 78 82 85 88 92 99 105 107 109 115 117 114 117 123 136 149 158 165 170 173 177 179 182 184 187 191 193 196 199 202 205',
+  '139 143 145 145 146 146 147 147 145 140 134 130 126 126 127 127 127 122 118 117 117 114 111 108 105 97 88 77 69 67 65 63 68 71 72 66 52 46 48 54 67 76 84 90 95 99 103 108 114 117 120 125 127 125 122 122 129 139 147 154 163 169 175 177 181 183 185 190 193 196 200 201 205',
+  '134 136 138 140 142 143 145 144 144 138 133 125 120 119 122 125 126 124 118 117 117 116 115 110 106 97 84 72 63 66 73 74 77 79 80 73 61 49 48 53 69 79 87 93 97 104 107 111 117 121 125 129 133 135 134 132 135 136 139 147 158 165 172 175 179 183 185 189 192 196 200 202 206',
+  '128 129 129 131 135 140 143 141 143 141 136 126 115 113 114 117 119 119 117 114 115 115 114 109 102 90 78 67 64 76 89 93 91 90 88 81 67 52 49 56 69 80 87 93 100 104 107 110 116 123 125 133 138 142 144 143 145 142 140 146 156 162 168 173 178 183 186 188 192 195 199 202 204',
+  '126 122 121 121 124 127 131 134 137 136 134 127 116 107 104 106 107 108 103 102 108 108 106 106 98 86 75 67 69 88 97 100 99 96 93 84 68 52 48 53 67 78 83 89 98 105 107 110 113 116 121 131 136 140 144 148 149 150 152 155 160 164 169 173 177 182 184 189 192 195 199 201 205',
+  '125 118 115 116 116 116 118 124 123 120 120 118 113 103 96 92 90 88 84 89 92 94 94 95 90 78 73 73 81 94 102 103 103 102 98 85 68 52 46 47 64 75 84 91 97 104 110 112 113 115 118 126 132 138 143 148 151 154 158 163 167 169 174 177 177 181 183 188 193 195 199 201 205',
+  '125 117 117 116 113 114 112 110 108 105 105 104 103 96 87 83 79 80 82 80 81 82 84 82 78 72 71 81 92 100 106 108 109 105 101 87 67 51 45 47 63 75 85 93 98 105 110 115 117 119 120 125 129 136 142 147 154 157 159 165 169 174 176 178 179 181 185 190 192 195 198 201 202',
+  '126 124 125 124 120 116 109 103 104 101 99 97 96 93 90 88 91 93 95 94 91 88 82 78 75 71 73 83 97 107 110 113 111 107 98 83 64 52 46 48 62 73 83 90 96 104 109 113 115 119 119 125 129 137 141 147 153 156 160 165 170 175 178 179 181 183 187 190 193 195 199 202 204',
+  '131 131 130 128 123 116 109 104 109 108 104 101 101 104 105 102 104 105 107 104 100 95 89 89 85 79 77 86 99 110 114 115 113 110 96 80 64 52 47 50 63 74 79 85 91 100 104 107 111 115 117 122 128 135 140 146 153 157 161 166 172 174 178 179 183 186 189 190 193 195 199 202 204',
+  '137 137 135 131 124 118 111 110 115 115 111 109 112 114 114 113 111 107 106 104 101 96 95 95 92 82 80 90 101 110 113 116 115 111 95 81 65 55 50 50 61 71 75 80 86 94 98 102 107 112 116 122 125 130 138 143 152 160 165 170 173 176 180 180 184 187 189 191 192 195 196 199 201',
+  '142 140 137 132 126 121 115 115 119 118 114 114 119 119 118 116 114 109 107 104 99 98 98 97 92 82 82 90 101 111 115 116 116 113 96 82 68 57 51 51 61 72 75 80 86 91 98 102 107 113 120 126 130 132 139 144 154 161 168 171 174 178 179 181 183 187 189 191 193 195 196 198 196',
+  '145 145 140 134 131 125 121 125 127 123 120 122 127 126 124 120 114 112 108 104 100 100 101 100 92 83 81 91 103 114 116 116 114 110 97 85 73 58 53 50 59 71 80 86 90 96 103 106 112 117 124 131 136 140 145 147 154 161 168 171 175 177 180 181 184 185 188 189 193 193 194 194 193',
+  '150 149 145 139 135 130 127 134 132 127 125 131 132 130 129 123 117 114 109 104 103 103 106 100 92 82 84 94 105 117 117 115 112 109 97 89 77 63 53 48 52 65 79 87 94 101 107 110 114 120 126 133 139 146 149 152 158 161 166 170 175 177 180 182 183 185 186 189 191 190 189 189 188',
+  '154 152 150 145 141 137 134 137 135 132 135 140 136 133 131 125 119 113 108 104 107 109 107 100 88 82 90 99 112 117 117 114 111 108 100 95 84 69 56 48 49 61 74 85 93 102 107 109 115 121 127 133 140 146 149 152 160 162 166 171 176 178 179 181 182 184 185 188 188 188 186 184 183',
+  '159 156 154 149 145 141 141 142 139 137 142 146 143 137 134 126 118 113 108 109 112 112 106 96 83 82 94 107 116 117 116 113 109 107 102 99 88 73 59 49 49 55 70 81 91 101 105 110 114 120 125 130 138 143 146 150 158 161 165 171 175 176 178 180 180 181 184 186 183 183 183 179 178',
+  '164 161 159 153 149 144 146 144 143 143 148 149 145 138 132 124 118 115 114 114 116 114 107 93 81 86 100 111 116 117 115 113 111 109 109 103 91 76 59 49 47 50 63 78 87 97 102 106 110 116 120 125 131 139 144 148 156 159 162 169 172 175 177 178 180 181 183 182 179 179 177 175 176',
+  '167 164 160 154 150 149 147 147 145 147 149 149 144 137 130 123 117 116 118 120 121 115 108 90 84 95 107 113 117 118 115 114 113 113 113 106 96 78 59 50 47 50 61 75 84 93 99 102 107 112 117 124 129 135 142 147 152 155 161 165 169 172 174 174 177 179 179 177 175 175 175 175 175',
+  '169 164 161 156 153 153 153 150 149 149 149 148 142 136 128 120 117 120 123 123 123 117 105 89 89 100 111 117 121 120 116 115 115 116 115 108 96 79 65 54 48 48 58 75 84 94 100 104 108 111 116 122 128 133 138 144 149 152 157 161 164 168 170 171 174 176 174 173 171 173 178 178 177',
+  '168 165 163 159 155 157 156 153 151 152 152 149 142 135 127 120 121 126 127 126 124 116 101 89 94 104 116 122 124 121 119 117 117 118 117 111 99 81 68 57 49 48 57 69 86 95 101 104 107 110 114 121 126 130 135 141 147 151 156 158 161 164 168 169 171 172 171 170 170 174 180 182 181',
+  '168 166 164 162 159 160 160 158 157 155 153 150 141 132 124 124 129 133 132 129 122 109 94 88 95 111 121 125 126 125 123 121 120 120 119 115 105 87 70 59 52 49 50 66 83 92 96 100 102 106 109 117 122 128 132 137 143 150 153 155 159 162 166 166 168 167 167 169 173 177 181 184 184',
+  '172 169 168 166 164 163 163 161 158 157 154 151 141 134 131 133 137 137 133 130 120 103 91 91 103 118 126 129 128 128 128 126 124 123 120 117 111 91 75 60 51 47 49 62 76 87 90 92 98 104 109 115 122 128 134 139 145 150 153 155 158 163 165 164 164 162 164 171 175 178 182 182 184',
+  '174 171 171 170 168 167 167 162 160 159 156 153 147 144 142 142 143 140 133 126 115 98 91 99 114 124 131 133 133 132 130 127 126 123 117 115 110 93 76 61 48 46 50 61 75 85 91 94 102 107 112 118 125 131 137 143 147 151 153 156 159 160 161 161 160 163 166 172 174 176 179 181 181',
+].map(row => row.split(' ').map(Number));
+
+const clamp = x => Math.min(1, Math.max(0, x));
+function height(x,z) {
+  const n = samples.length-1;
+  const u = clamp(.5+x/width)*n, v = clamp(.5+z/depth)*n;
+  const i = Math.min(n-1,Math.floor(u)), j = Math.min(n-1,Math.floor(v));
+  const lerp = row => row[i] + (row[i+1]-row[i])*(u-i);
+  return lerp(samples[j])*(1-v+j) + lerp(samples[j+1])*(v-j);
+}
+
+// Blend continuous colours in world space. Two rotated, differently sized
+// value-noise lattices soften the effects of height and local exposure.
+function grain(x,z) {
+  const hash=(a,b)=>{
+    let h=Math.imul(a,0x9e3779b1)^Math.imul(b,0x85ebca77);
+    h=Math.imul(h^(h>>>16),0x7feb352d);
+    h=Math.imul(h^(h>>>15),0x846ca68b);
+    return ((h^(h>>>16))>>>0)/2147483648-1;
+  };
+  const i=Math.floor(x), j=Math.floor(z);
+  const smooth=t=>t*t*(3-2*t);
+  const u=smooth(x-i), v=smooth(z-j);
+  const row=k=>hash(i,k)*(1-u)+hash(i+1,k)*u;
+  return row(j)*(1-v)+row(j+1)*v;
+}
+function cover(x,z,scale) {
+  const u=x/scale,v=z/scale;
+  return .7*grain(.84*u+.54*v+31,.84*v-.54*u-9)
+    +.3*grain(1.65*u-2.07*v-14,2.07*u+1.65*v+23);
+}
+function mix(a,b,t) {
+  const from=typeof a==='string'?rgb(a):a, to=typeof b==='string'?rgb(b):b;
+  return from.map((v,i)=>v+(to[i]-v)*clamp(t));
+}
+
+// The cap and skirt meet the same boundary vertices as the relief.
+function relief(out,d,base,ground,surface) {
+  const n = [18,36,72,144][d];
+  // Interpolate coarse surface classes in local east/south metres.
+  // EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH
+  // (Contains modified Copernicus Sentinel data 2016), CC BY 4.0.
+  const coverMap='.s.......rsrsrrr.rrrrrr...srrsrrs.ssrrssrs..sss...rrsssrr.rrrrrrrrrrrrrsss......rrss..sssrrrrr.ssrr.rrrrrrrrrrrrr.ss..ss.srss.ssssssrrrrd..rrrrrrrrrrrrrssr.ss..rrrssss.ssss..rrrrrrrr.rrrsrrrrrrrrs.rss..ssssss..sssss.rrrrrrr.drrrrrrrrrrrrrrss....dd.sss.ssssssrrrrrrrsrrrrrrrrrrrrrrr.ss.......sssssssssrrrrrrrrrrrrrrrrrrrrrrrrss....s.d.sssssssssrrrrrrrrrrrrrrrrrrrs.rr.s.sssr..d.ssssssssrrrrrrrrrsrrrrrrrrss.....d..rrs.dsssssssssrrrrrrrrrrrrrrrrrrrr...rrd..rr..dsrssssss.srrrrrrr.drsr.rrrrrrrrrrdd.rrr.dd.ssssssssrrrrrrrrr..rrrrrrrrrrrrrrrrrrrss.d.sss....rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.s.d..ss.s..rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.s..d...ssrrrrrrrrrrrrrrrrrrrrrrrrrrrr.sssssss....ss.srrrrrrrrrrrrrrrrrrrrrr..srrrrrrsss....sssrrrrrrrrrrrrrrrrrrrrrrr..srrrsrrssr..dd..srrrrrrrrrrrrrrrrrrrrrsrr..rrrrss.srss...ssrrrrrrrrrrrrrrrrrrrrrrr.r..srssssrr.ss...srssrsrrrrrrrrrrrrrrrrrrrrrrs..sssrr..ss..s..s...r.rrrrrrrrrrrrrrrrrrrrssrssrrssss.s...d.rrrrrrrrrrrrrrrrrrrrrssrrrsssrrsssss..s...rrrrrrrrrrrrrrrrrrrrrssrrsssrrrsss...sr..rr..rrrrrrrrrrrrrrrrrssssssrrrrrss....rrrrrrrrsrrrrrrrr.rrrrrrssssssrsrrrsss..r......srsrrrrrrrrrrrr.rrrrssss....ss.ss.rr..d.srrrrrrrrrrrrrrr.rrrrr.sss..dd...s...s.dd.rrrrrrrrrrrrs.rr.rrrrrr......d.d.s.d...rrrr.rrrrrrrrrrr.r.srrrrrss...s...ddss.dd..rrrrrrrrrrrrrrr.rrrrrrr.s.....dddddss.d.r.rrrrrrrrrrrrrrrrdrrrrrrss..ddddddddss...rsrrr.rrrrrrrrrrrrdrrrrrr.......dddd.sssssssssss.rrrrrrrrrrrrrrrrrr.....ddddd..ssssssssss..rrrrrrrrrrrrrrrrrrrrsrrdd.ddd.sssssssssss.rrrrrrr.rrrrrrrr.rsrrrr.ddddddsssssssssssssrrrrrrrrrrr.rrrrrrrrrrrddddd.ssssssssss..rrrrrsrrrrr.rrrrrrrrrr.rdddd..s.ssssssssrrrr.sssrrrrrddrrrrrr..s..dddd..s.ssssssss.rrr.s..rrrrrddrr.rr.d.dddddd.ddssssssssssrrrrd...drrddddr.....dddddddddddsssssss.ssrr.s..rrrrrrrdrrddrddddddddddddd', size=42;
+  const sampleTone=(x,z,tone)=>{
+    const u=clamp(.5+x/3468)*size-.5,v=clamp(.5+z/3468)*size-.5;
+    const i=Math.floor(u),j=Math.floor(v);
+    const at=(a,b)=>{
+      if(a<0||b<0||a>=size||b>=size)return tone;
+      const c=coverMap[b*size+a];
+      return c==='g'?rgb('375831'):c==='r'?rgb('ad5535'):c==='s'?rgb('c4a371'):c==='d'?rgb('595344'):tone;
+    };
+    return mix(mix(at(i,j),at(i+1,j),u-i),mix(at(i,j+1),at(i+1,j+1),u-i),v-j);
+  };
+  const face = (a,b,c) => {
+    const x=(a[0]+b[0]+c[0])/3, y=(a[1]+b[1]+c[1])/3+site.elevation, z=(a[2]+b[2]+c[2])/3;
+    // Triangle sizes vary at breaklines. Normalize by the projected area of this face.
+    const dx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]);
+    const dz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+    const slope=Math.hypot(dx,dz)/Math.abs((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]));
+    const [slot,color]=surface(x,y,z,slope);
+    const baseColor=typeof color==='string'?rgb(color):color;
+    const tone=mix('a65634','763d2a',clamp((slope-.18)*1.7));
+    const weight=/water|river|lake|foam|sea|surf|building|beacon/i.test(slot)?0:0.235*clamp((.84-Math.max(...baseColor))/.36);
+    tri(out,slot,a,b,c,mix(baseColor,mix(tone,sampleTone(x,z,tone),.66),weight*1.43));
+  };
+  const rows = Array.from({length:n+1},(_,j)=>Array.from({length:n+1},(_,i)=>{
+    const x=width*(i/n-.5), z=depth*(j/n-.5);
+    return [x,ground(x,z,height(x,z))-site.elevation,z];
+  }));
+  // Compare both possible diagonals with a fresh center sample of the source
+  // elevation field. Add a center vertex only where neither diagonal resolves the shape.
+  // Boundary samples are unchanged, so the terrain skirt shares all of its edge vertices.
+  const cells=[], limit=[68,488,2384,10400][d];
+  const tolerance=Math.max(.015,Math.min(width,depth)/n*.009);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const a=rows[j][i],b=rows[j+1][i],c=rows[j+1][i+1],e=rows[j][i+1];
+    const x=(a[0]+c[0])*.5,z=(a[2]+c[2])*.5;
+    const y=ground(x,z,height(x,z))-site.elevation;
+    const ac=Math.abs(y-(a[1]+c[1])*.5), be=Math.abs(y-(b[1]+e[1])*.5);
+    cells.push({a,b,c,e,x,y,z,ac,be,error:Math.min(ac,be)});
+  }
+  cells.sort((a,b)=>b.error-a.error);
+  for(const [j,{a,b,c,e,x,y,z,ac,be,error}] of cells.entries()){
+    if(j<limit && error>tolerance){
+      const m=[x,y,z];face(a,b,m);face(b,c,m);face(c,e,m);face(e,a,m);
+    }else if(ac<be){face(a,b,c);face(c,e,a);}
+    else{face(a,b,e);face(b,c,e);}
+  }
+  const floor=base-site.elevation, center=[width*.0173,floor,depth*.0237], bed=Object.keys(surfaces)[0];
+  const edge=(a,b)=>{
+    const u=[a[0],floor,a[2]],v=[b[0],floor,b[2]],col=rgb(bedColor);
+    tri(out,bed,a,b,v,col);tri(out,bed,a,v,u,col);tri(out,bed,u,v,center,col);
+  };
+  for(let i=0;i<n;i++){
+    edge(rows[0][i],rows[0][i+1]);edge(rows[i][n],rows[i+1][n]);
+    edge(rows[n][i+1],rows[n][i]);edge(rows[i+1][0],rows[i][0]);
+  }
+}
+
+const fade=(x,z)=>clamp(Math.min(.5-Math.abs(x)/width,.5-Math.abs(z)/depth)*14);
+const bell=(x,z,sx,sz)=>Math.exp(-Math.pow(x/sx,2)-Math.pow(z/sz,2));
+
+const bedColor='85391e';
+
+// Exact nearest segment in metres, retaining the fraction along the line.
+function reach(x,z,route){
+  let dist=1e20,along=0;
+  for(let i=1;i<route.length;i++){
+    const [a,b]=route[i-1],[c,e]=route[i];
+    const dx=c-a,dz=e-b,t=clamp(((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz));
+    const u=x-a-dx*t,v=z-b-dz*t,r=u*u+v*v;
+    if(r<dist){dist=r;along=(i-1+t)/(route.length-1);}
+  }
+  return [Math.sqrt(dist),along];
+}
+
+const thread=[[-620,-1260],[-659,-1070],[-646,-975],[-531,-883],[-334,-685],[-156,-494],[-65,-307],[39,-95],[68,98],[36,196],[37,346],[0,500],[73,655],[192,989],[261,1220]];
+function banks(x,z){
+  const [dist,t]=reach(x,z,thread);
+  const width=40*(1+cover(x,z,120)*.21);
+  const level=43+t*(4);
+  return {dist,width,level};
+}
+
+function ground(x,z,h) {
+  const f=fade(x,z);
+  const furrows=cover(x+width*14.066,z,width*.034)+.42*cover(z,x,width*.011);
+  let y=h+f*furrows*5.81;
+  
+  const b=banks(x,z),edge=clamp(1-(b.dist-b.width)/80);
+  const bankHeight=b.level+8*(1-edge);
+  y+=(bankHeight-y)*edge;
+  if(b.dist<=b.width)y=b.level;
+  
+  return y;
+}
+
+export function build(out,d){
+  relief(out,d,-5,ground,(x,y,z,slope)=>{
+    const broad=cover(x,z,width*.101),fine=cover(z,x,width*.026);
+    const band=.49+.42*broad+.35*fine+.21*((y-(40))/166-.5);
+    const index=clamp(.52+.32*broad+.25*fine+.36*cover(x,z,width*.055));
+    const grass=mix('694638','a67f45',band);
+    const cliff=mix('85391e','da6941',index);
+    const bare=clamp((slope-0.24)*3.6+.29*fine+.22*broad);
+    let col=mix(grass,cliff,bare);
+    
+    
+    const q=banks(x,z);
+    const span=Math.max(q.width,width/[32,67,129,223][d]);
+    if(q.dist<span)return ['rock',mix('305555','797451',.57+.37*fine+.2*broad)];
+    if(q.dist<span*1.22)col=mix(col,'b7a582',.46);
+    col=mix(col,'ae6439',clamp((slope-.16)*2.1));
+    return ['rock',col];
+  });
+  
+}
+
+
+export const skyline = (out)=>build(out,0);
+export const district = (out)=>build(out,1);
+export const street = (out)=>build(out,2);
+export const closeup = (out)=>build(out,3);
+export const buildMaster = closeup;

@@ -1,0 +1,171 @@
+{
+  "id": "penang_hill",
+  "title": "Penang Hill",
+  "assetId": "molen.worldgen.structure.penang_hill",
+  "quallaRank": 819,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 100.26583333333333,
+    "latitude": 5.422777777777778
+  },
+  "visualBrief": "Penang Hill crest and upper stretch of its funicular, descending southeast toward the valley.",
+  "referencePages": [
+    "https://qualla.com/a/penang-hill-wp",
+    "https://www.openstreetmap.org/#map=15/5.422777777777778/100.26583333333333",
+    "https://qualla.com/penang-hill/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12754/7944.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12755/7944.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12754/7945.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12755/7945.png",
+    "https://commons.wikimedia.org/wiki/File:Penang_Hil,_George_Town,_Penang_2023.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.46,
+    "module": "content/worldgen/source/places/w0/w0z/penang_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.72
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Excerpt around the story location. Width enlarged at coarse detail. Ground cover, bank texture and small-scale grading are estimated.",
+    "Upper station mass and joining track through the tunnel section are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1240,
+      -715,
+      -1165
+    ],
+    "max": [
+      1240,
+      10.93313980102539,
+      1165
+    ]
+  },
+  "size": [
+    2480,
+    725.9331398010254,
+    2330
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:f854f5907929c111f45c0446b2dd84e4074f8d0896fe2ad66107c01ca7d3b749"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2748.067944809834,
+        763.9665699005127,
+        762.9066592373231
+      ],
+      "lookAt": [
+        0,
+        -352.0334300994873,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2310.337501887428,
+        267.9665699005127,
+        2029.5801702254969
+      ],
+      "lookAt": [
+        0,
+        -352.0334300994873,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        719.0444832049855,
+        3169.5665699005126,
+        14.955640155984073
+      ],
+      "lookAt": [
+        0,
+        -352.0334300994873,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -715,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        -352.0334300994873,
+        0
+      ]
+    },
+    "cameraYaw": 0.8500000000000001
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ji_xiaolan_residence",
+  "kind": "static-structure",
+  "title": "Ji Xiaolan Residence",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ji_xiaolan_residence",
+        "output": "assets/places/wx/wx4/ji_xiaolan_residence/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee38dad1a7f684d2fb87cdb94bcfe8f6a124bb36b3098aa7c1d2cf10f6892b3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ji_xiaolan_residence",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

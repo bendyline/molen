@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.augusteum_oldenburg",
+  "kind": "static-structure",
+  "title": "Augusteum, Oldenburg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.augusteum_oldenburg",
+        "output": "assets/places/u1/u1m/augusteum_oldenburg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0ed8a735753738ac8626d8da38078b9a717f18b38d592f0718b7e9a9068af03e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "augusteum_oldenburg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

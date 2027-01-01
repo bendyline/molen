@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jewel_cave_national_monument",
+  "kind": "static-structure",
+  "title": "Jewel Cave National Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jewel_cave_national_monument",
+        "output": "assets/places/9x/9xy/jewel_cave_national_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b418e656c0e97ce040e6e0681d0c1028eac8dac9b08ee76a65b12f7bd08026d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jewel_cave_national_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png",
+      "shared-capture-report.json"
+    ]
+  }
+}

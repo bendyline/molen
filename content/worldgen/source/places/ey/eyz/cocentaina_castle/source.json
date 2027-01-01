@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cocentaina_castle",
+  "kind": "static-structure",
+  "title": "Cocentaina Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cocentaina_castle",
+        "output": "assets/places/ey/eyz/cocentaina_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:762f979ecfb49ac56fe7e165deb0925a38c4762e8626da0ff5fab1012583a155"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cocentaina_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

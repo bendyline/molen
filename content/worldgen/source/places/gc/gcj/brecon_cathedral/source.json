@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brecon_cathedral",
+  "kind": "static-structure",
+  "title": "Brecon Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brecon_cathedral",
+        "output": "assets/places/gc/gcj/brecon_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad6865b8933e6883a4bb3677e13d0d7afc6ecebe2e9ac2c815a4b43c8e4ba41f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brecon_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

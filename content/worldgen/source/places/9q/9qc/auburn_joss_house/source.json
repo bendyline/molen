@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auburn_joss_house",
+  "kind": "static-structure",
+  "title": "The House of Joss",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auburn_joss_house",
+        "output": "assets/places/9q/9qc/auburn_joss_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6131e5b7012981e8f86d48e5f2c2a5e06a2e0c1d9a8a2762c7b6de37bad27856"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auburn_joss_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

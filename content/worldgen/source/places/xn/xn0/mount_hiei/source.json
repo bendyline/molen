@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_hiei",
+  "kind": "static-structure",
+  "title": "Mount Hiei",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_hiei",
+        "output": "assets/places/xn/xn0/mount_hiei/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eca5b95e8e94d15ef85b297fe23462d2400145efcbb45e1624f6464386db63da"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_hiei",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

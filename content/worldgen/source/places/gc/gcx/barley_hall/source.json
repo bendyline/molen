@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barley_hall",
+  "kind": "static-structure",
+  "title": "Barley Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barley_hall",
+        "output": "assets/places/gc/gcx/barley_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5f6116c47eaee0b5c108c90f378d276b7b3b7444288301e8bc7ef146a364bdb8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "barley_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

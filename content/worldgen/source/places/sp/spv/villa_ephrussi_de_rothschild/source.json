@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_ephrussi_de_rothschild",
+  "kind": "static-structure",
+  "title": "Villa Ephrussi de Rothschild",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_ephrussi_de_rothschild",
+        "output": "assets/places/sp/spv/villa_ephrussi_de_rothschild/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd80ec60f2d6e8eae4fb68327c96241a2728bf06d95b229062dc49354e86a4a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_ephrussi_de_rothschild",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

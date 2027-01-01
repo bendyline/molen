@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tamsui_church",
+  "kind": "static-structure",
+  "title": "Tamsui Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tamsui_church",
+        "output": "assets/places/ws/wsq/tamsui_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a8a578b47368235b633d98f8e6f7d1c48f666d6d21499a8c9d706e3a5ecdee43"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tamsui_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

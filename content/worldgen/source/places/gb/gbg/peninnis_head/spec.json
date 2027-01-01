@@ -1,0 +1,172 @@
+{
+  "id": "peninnis_head",
+  "title": "Peninnis Head",
+  "assetId": "molen.worldgen.structure.peninnis_head",
+  "quallaRank": 4716,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.3038,
+    "latitude": 49.9059
+  },
+  "visualBrief": "Peninnis Head. The broad grassy spur ends in several bare irregular fingers. Low rocky islands and pale skerries mark the wider archipelago.",
+  "referencePages": [
+    "https://qualla.com/a/peninnis-head-wp",
+    "https://qualla.com/peninnis-head/",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Isles_of_Scilly_2009-03-04.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-6.3098674,49.9019923,-6.2977326,49.9098077",
+    "https://www.openstreetmap.org/#map=15/49.905900/-6.303800",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15809/11125.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15809/11126.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15810/11125.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15810/11126.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7905/5563.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.26,
+    "module": "content/worldgen/source/places/gb/gbg/peninnis_head/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.37
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 870 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 381 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -435,
+      -33.34000015258789,
+      -435
+    ],
+    "max": [
+      435,
+      4.485482215881348,
+      435
+    ]
+  },
+  "size": [
+    870,
+    37.82548236846924,
+    870
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:b386801141e8e23ceec1f631d492966f4ef27bae7c14c306a41b05a856487c12"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        407.9643332860999,
+        577.1727410316468,
+        913.5454847824643
+      ],
+      "lookAt": [
+        0,
+        -14.427258968353271,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -32.359145618452345,
+        203.07274103164673,
+        1078.314576408408
+      ],
+      "lookAt": [
+        0,
+        -14.427258968353271,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        156.67476452932397,
+        1220.9727410316466,
+        197.75820630173828
+      ],
+      "lookAt": [
+        0,
+        -14.427258968353271,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -33.34000015258789,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -14.427258968353271,
+        0
+      ]
+    },
+    "cameraYaw": -0.030000000000000027
+  }
+}

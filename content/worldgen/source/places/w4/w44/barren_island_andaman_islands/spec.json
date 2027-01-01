@@ -1,0 +1,202 @@
+{
+  "id": "barren_island_andaman_islands",
+  "title": "Barren Island (Andaman Islands)",
+  "assetId": "molen.worldgen.structure.barren_island_andaman_islands",
+  "quallaRank": 241,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 93.858333333333,
+    "latitude": 12.277777777778
+  },
+  "visualBrief": "Barren Island’s exposed dark cone and incomplete caldera wall in the Andaman Sea.",
+  "referencePages": [
+    "https://qualla.com/a/barren-island-andaman-islands-wp",
+    "https://qualla.com/barren-island-andaman-islands/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6231/3813.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6232/3813.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6231/3814.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6232/3814.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12463/7628.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=93.8250754,12.2452805,93.8915913,12.3102751"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w4/w44/barren_island_andaman_islands/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Sea-level voids inside the island are filled to an estimated 77 m base. Central vent and rock cover interpreted between DEM returns.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2660,
+      -11,
+      -2480
+    ],
+    "max": [
+      2660,
+      339.7872009277344,
+      2480
+    ]
+  },
+  "size": [
+    5320,
+    350.7872009277344,
+    4960
+  ],
+  "mesh": {
+    "triangles": 51930,
+    "vertices": 155790,
+    "materials": 2,
+    "bytes": 6233544,
+    "sha256": "sha256:4d4b6bb319656e263a526523452175538c8600891f4de985620d82c45da3408a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3197.800466597773,
+        3143.5936004638675,
+        5215.7450259600555
+      ],
+      "lookAt": [
+        0,
+        164.3936004638672,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        658.5810829357962,
+        1494.3936004638672,
+        6563.8434775060805
+      ],
+      "lookAt": [
+        0,
+        164.3936004638672,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1106.7369770397836,
+        7718.793600463867,
+        1074.8791111808066
+      ],
+      "lookAt": [
+        0,
+        164.3936004638672,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -11,
+    "scale": 25,
+    "focus": {
+      "center": [
+        0,
+        164.3936004638672,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

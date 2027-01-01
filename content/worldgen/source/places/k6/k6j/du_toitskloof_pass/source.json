@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.du_toitskloof_pass",
+  "kind": "static-structure",
+  "title": "Du Toitskloof Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.du_toitskloof_pass",
+        "output": "assets/places/k6/k6j/du_toitskloof_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:050035f45a5551f85763e851b883d92e005e753fcbea402953d477f58b05400e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "du_toitskloof_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trinity_college_chapel_cambridge",
+  "kind": "static-structure",
+  "title": "Trinity College Chapel, Cambridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trinity_college_chapel_cambridge",
+        "output": "assets/places/u1/u12/trinity_college_chapel_cambridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d447a7d4095ccb582a01196f7eed47d853cb1c122aef69716bddd773aa0ef322"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trinity_college_chapel_cambridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

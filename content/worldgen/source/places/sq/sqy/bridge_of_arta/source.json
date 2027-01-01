@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bridge_of_arta",
+  "kind": "static-structure",
+  "title": "Bridge of Arta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bridge_of_arta",
+        "output": "assets/places/sq/sqy/bridge_of_arta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a136724d3a8e2df54f1752c3b1c76ce10511b126a0601dac0bdd4be822514dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bridge_of_arta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

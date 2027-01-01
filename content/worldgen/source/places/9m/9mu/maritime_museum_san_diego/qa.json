@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:8bca133bc199dc620fd1720a8579fe3849ab9817b4753f8b8233b77ac32f44e5",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:1a25d84c8abb5cb2f9ce5677a50a716788b60aa14a6167fa7e3382c95304cddb",
+    "sourceHash": "sha256:fd5066713db5f1ab5bb5fc1b0916cfbe5c171089cad7323af13784f00647d89f",
+    "runtimeHash": "sha256:1a963849a8385c73a4521373aa305259e7820cd4a9a112789b8fe606bf8b999a",
+    "captureReportHash": "sha256:ca8cd4277e862a13d76e45a897cf910ecb34ec9f5cecc6943d5c0173def2e091",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The ship has the same three mast positions, pale hull stripe and projecting bowsprit in the profiles and four transitions. Crosswise yards are easiest to distinguish from the ends. Slender stays fade at skyline distance. The shared views isolate the ship on water, while the medium lighting tests use synthetic buildings."
+    "notes": "Three masts and the bowsprit follow the long tan deck. The dark hull meets the water plane evenly in profile."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:3783b49b9470ecc894bda4fce9bd96231ae4130b53283b09ecd077ae735a49c6",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:cee68829eefac998d6bd4a57b898479a993994bf22b388bc8de044a555c2b587",
-    "sourceHash": "sha256:c25d43edb5c0fb23a6171b15aa09930d14aff6c39551fbd32746c4492d8bb7ad",
-    "runtimeHash": "sha256:18b3ba695b8433c6824d6fb39126400a92c98cac97992f71a73e414310b4511b",
-    "placementHash": "sha256:f12675d262ef1c090d791619354a091f4ac3914e692b49d7f3bbb34668929ecc",
-    "placementId": "maritime-museum-san-diego",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:1a25d84c8abb5cb2f9ce5677a50a716788b60aa14a6167fa7e3382c95304cddb",
+    "sourceHash": "sha256:fd5066713db5f1ab5bb5fc1b0916cfbe5c171089cad7323af13784f00647d89f",
+    "runtimeHash": "sha256:1a963849a8385c73a4521373aa305259e7820cd4a9a112789b8fe606bf8b999a",
+    "placementId": "maritime-museum-san-diego",
+    "placementHash": "sha256:70436f0e69d9a9ec09737f483bf7feb9cba7d447f023c1dc6236048a629d38a6",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OSM way 170659470 is the north–south museum ship next to the museum marker. Use the tapered south end as bow. The hull penetrates sea level. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the rendered ocean waterline at the site. Geographic overview, plan and oblique views use a flat reference. Three masts and the bowsprit follow the long tan deck. The dark hull meets the water plane evenly in profile. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/170659470"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Use the mapped Star of India as the museum landmark. Bow toward the tapered southern end of the mooring polygon. The ships alongside are excluded. The lower hull extends below sea level.",
     "Fit 64.6 m of deck to the outline. The bow and stern spars bring the silhouette to about 85 m. Rig proportions, ironwork paint, deckhouses, ropes and lifeboats are approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:8bca133bc199dc620fd1720a8579fe3849ab9817b4753f8b8233b77ac32f44e5",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The ship has the same three mast positions, pale hull stripe and projecting bowsprit in the profiles and four transitions. Crosswise yards are easiest to distinguish from the ends. Slender stays fade at skyline distance. The shared views isolate the ship on water, while the medium lighting tests use synthetic buildings."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:cee68829eefac998d6bd4a57b898479a993994bf22b388bc8de044a555c2b587",
+        "sourceHash": "sha256:c25d43edb5c0fb23a6171b15aa09930d14aff6c39551fbd32746c4492d8bb7ad",
+        "runtimeHash": "sha256:18b3ba695b8433c6824d6fb39126400a92c98cac97992f71a73e414310b4511b",
+        "placementHash": "sha256:f12675d262ef1c090d791619354a091f4ac3914e692b49d7f3bbb34668929ecc",
+        "placementId": "maritime-museum-san-diego",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OSM way 170659470 is the north–south museum ship next to the museum marker. Use the tapered south end as bow. The hull penetrates sea level. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

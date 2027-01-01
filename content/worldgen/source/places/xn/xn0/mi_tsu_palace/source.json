@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mi_tsu_palace",
+  "kind": "static-structure",
+  "title": "Ōmi Ōtsu Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mi_tsu_palace",
+        "output": "assets/places/xn/xn0/mi_tsu_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c614d9864b86dea01ffdc8aa6882d370245f582edb7277df003b08ea6b9060db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mi_tsu_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

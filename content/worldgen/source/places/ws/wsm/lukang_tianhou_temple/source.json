@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lukang_tianhou_temple",
+  "kind": "static-structure",
+  "title": "Lukang Tianhou Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lukang_tianhou_temple",
+        "output": "assets/places/ws/wsm/lukang_tianhou_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:daeb7fca93d81fc6b405e5e41e6b9a7685c5536c011dacea44f5702a35e50114"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lukang_tianhou_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

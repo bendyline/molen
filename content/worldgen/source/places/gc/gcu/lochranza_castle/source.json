@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lochranza_castle",
+  "kind": "static-structure",
+  "title": "Lochranza Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lochranza_castle",
+        "output": "assets/places/gc/gcu/lochranza_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a4a8428b90db74aee093112a189b56cab7a4333febd633e0bf00d7eaa263de1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lochranza_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

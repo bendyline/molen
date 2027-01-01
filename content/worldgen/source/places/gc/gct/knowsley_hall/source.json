@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.knowsley_hall",
+  "kind": "static-structure",
+  "title": "Knowsley Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.knowsley_hall",
+        "output": "assets/places/gc/gct/knowsley_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4b943d0c99a27fb80213d9d98db48dee6831d6b685f873226d817a60db1b3cdf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "knowsley_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

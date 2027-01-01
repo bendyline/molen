@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fayuan_temple",
+  "kind": "static-structure",
+  "title": "Fayuan Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fayuan_temple",
+        "output": "assets/places/wx/wx4/fayuan_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c36d4506ea70808d4e225d6799224aa90a5206461a64aab240d7fa6d6900ba2c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fayuan_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.assateague_light",
+  "kind": "static-structure",
+  "title": "Assateague Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.assateague_light",
+        "output": "assets/places/dq/dqd/assateague_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:25817a2f455491ccebbb17ee39e2c48103ac10f3c541cc623c1f7d4c33833ce4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "assateague_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

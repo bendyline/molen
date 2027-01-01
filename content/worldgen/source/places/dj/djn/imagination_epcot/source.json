@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.imagination_epcot",
+  "kind": "static-structure",
+  "title": "Imagination! (Epcot)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.imagination_epcot",
+        "output": "assets/places/dj/djn/imagination_epcot/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb98eb25abfc7dfb0b9a57d4353b490fc61197b48b1dc7329e1ea9c41e0fa632"
+      }
+    ],
+    "generators": [
+      {
+        "id": "imagination_epcot",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

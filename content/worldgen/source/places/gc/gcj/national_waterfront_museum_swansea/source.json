@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_waterfront_museum_swansea",
+  "kind": "static-structure",
+  "title": "National Waterfront Museum, Swansea",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_waterfront_museum_swansea",
+        "output": "assets/places/gc/gcj/national_waterfront_museum_swansea/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6b99388b4d24bf13d0893208546140bb3b37be3909120c88e09bfebc775122e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_waterfront_museum_swansea",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

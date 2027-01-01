@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villila_manor",
+  "kind": "static-structure",
+  "title": "Villilä Manor",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villila_manor",
+        "output": "assets/places/u6/u6z/villila_manor/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8c26809d5baa6d2947c16b20c62dc2cb46928d61210f022fec1a300096bf84a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villila_manor",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

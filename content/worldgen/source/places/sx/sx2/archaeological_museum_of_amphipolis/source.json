@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_amphipolis",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Amphipolis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_amphipolis",
+        "output": "assets/places/sx/sx2/archaeological_museum_of_amphipolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:00f4e5b6c7f4d41b533d42f7fb67ecb3a128ca1edbd0d537c33e9abea66f30ae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_amphipolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.salford_cathedral",
+  "kind": "static-structure",
+  "title": "Salford Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.salford_cathedral",
+        "output": "assets/places/gc/gcw/salford_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a86fcb2412e6b879d63d16eb67d8c7ba6aee4b5e5c6141f291cc63a35bec6a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "salford_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

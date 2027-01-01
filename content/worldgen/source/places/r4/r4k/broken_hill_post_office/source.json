@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.broken_hill_post_office",
+  "kind": "static-structure",
+  "title": "Broken Hill Post Office",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.broken_hill_post_office",
+        "output": "assets/places/r4/r4k/broken_hill_post_office/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:91b0b527e4398fc9b3f0cdcf49ba8b1299f1e7d39403c8d67b977265aab14c0a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "broken_hill_post_office",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

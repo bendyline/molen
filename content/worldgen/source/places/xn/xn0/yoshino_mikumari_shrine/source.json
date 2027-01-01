@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yoshino_mikumari_shrine",
+  "kind": "static-structure",
+  "title": "Yoshino Mikumari Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yoshino_mikumari_shrine",
+        "output": "assets/places/xn/xn0/yoshino_mikumari_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96f32e0ae7f288ac506862d4ecf924763575ec58e8ce96166d743124ab39912f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yoshino_mikumari_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

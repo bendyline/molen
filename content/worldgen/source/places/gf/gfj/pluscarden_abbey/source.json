@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pluscarden_abbey",
+  "kind": "static-structure",
+  "title": "Pluscarden Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pluscarden_abbey",
+        "output": "assets/places/gf/gfj/pluscarden_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8ae0a39a2b481aecc0bd586b08d7ecd94e8350d59ce40d7c3f878f6df015479d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pluscarden_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

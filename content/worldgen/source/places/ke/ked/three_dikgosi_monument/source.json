@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.three_dikgosi_monument",
+  "kind": "static-structure",
+  "title": "Three Dikgosi Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.three_dikgosi_monument",
+        "output": "assets/places/ke/ked/three_dikgosi_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2ca813ca5621d8555a367aafd6e38f6e305f74ca52ff1ea3e9311e1481d199aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "three_dikgosi_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

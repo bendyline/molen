@@ -1,0 +1,173 @@
+{
+  "id": "flagstaff_hill_new_zealand",
+  "title": "Flagstaff Hill (Maiki Hill)",
+  "assetId": "molen.worldgen.structure.flagstaff_hill_new_zealand",
+  "quallaRank": 5466,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 174.119718,
+    "latitude": -35.255003
+  },
+  "visualBrief": "Flagstaff Hill (Maiki Hill). A narrow winding approach ends in open ground within darker woodland. A tall white spar and horizontal yard rise from a small stone plinth at the grassy crest.",
+  "referencePages": [
+    "https://qualla.com/a/flagstaff-hill-new-zealand-wp",
+    "https://qualla.com/flagstaff-hill-new-zealand/",
+    "https://commons.wikimedia.org/wiki/File:Flagstaff_Hill_New_Zealand.jpg",
+    "https://www.openstreetmap.org/node/1804824481",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=174.1145476,-35.2592251,174.1248884,-35.2507809",
+    "https://www.openstreetmap.org/#map=15/-35.255003/174.119718",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/32232/19816.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/32232/19817.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/32233/19816.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/32233/19817.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16116/9908.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rc/rce/flagstaff_hill_new_zealand/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 940 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -470,
+      -78.83000183105469,
+      -470
+    ],
+    "max": [
+      470,
+      27.314725875854492,
+      470
+    ]
+  },
+  "size": [
+    940,
+    106.14472770690918,
+    940
+  ],
+  "mesh": {
+    "triangles": 52580,
+    "vertices": 157540,
+    "materials": 1,
+    "bytes": 6303892,
+    "sha256": "sha256:f68776c48fda4b3312ad5e1bde4ebfc1bfdd271dad3febc007561d3c7907c880"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -555.7810069770153,
+        613.4423620224,
+        927.1830845542938
+      ],
+      "lookAt": [
+        0,
+        -25.757637977600098,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -974.4718806567669,
+        209.2423620223999,
+        639.5529014938984
+      ],
+      "lookAt": [
+        0,
+        -25.757637977600098,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -77.95057656357818,
+        1309.0423620223999,
+        261.21728046476125
+      ],
+      "lookAt": [
+        0,
+        -25.757637977600098,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -78.83000183105469,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        -25.757637977600098,
+        0
+      ]
+    },
+    "cameraYaw": -0.99
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dabaotai_western_han_dynasty_mausoleum",
+  "kind": "static-structure",
+  "title": "Dabaotai Western Han Dynasty Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dabaotai_western_han_dynasty_mausoleum",
+        "output": "assets/places/wx/wx4/dabaotai_western_han_dynasty_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b00883a57e31dff134670ad294588486ba1b28f4884d166be14c582dc019f628"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dabaotai_western_han_dynasty_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

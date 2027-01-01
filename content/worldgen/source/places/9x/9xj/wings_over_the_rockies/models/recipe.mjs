@@ -96,7 +96,7 @@ export function build(out,d){
  const b=(...a)=>block(out,...a);
  b('base',0,-.75,0,140,1.41,82,grey);
  b('stone',0,.61,0,139.72,14.43,81.81,skin);
- const n=[9,20,36,68][d];
+ const n=[10,23,42,77][d];
  const point=(i,x,r=1)=>[x,15+16.5*r*Math.sin(Math.PI*i/n),41.17*Math.cos(Math.PI*i/n)];
  // Close the vaulted roof against the wall block. Split the soffit along the end-cap chord.
  for(const s of [-1,1]){
@@ -125,10 +125,10 @@ export function build(out,d){
    for(let j=-15;j<=15;j++)b('trim',j*4.45,7.44,s*41.11,.32,7.31,.39,skin);
    for(let j=0;j<14;j++)b('glazing',-18+j*6.24,2.37,s*50.89,4.66,3.26,.26,glass);
   }
-  if(d>1)for(let j=-16;j<=16;j++)b('trim',s*70.23,16.18,j*1.66,.23,5.96,.11,skin);
+  if(d>1)for(let j=-20;j<=20;j++)b('trim',s*70.23,16.18,j*1.337,.23,5.96,.11,skin);
  }
- if(d>1)for(let j=-6;j<=6;j++)for(let i=0;i<n;i++){
-  const x=j*10.36;
+ if(d>1)for(let j=-9;j<=9;j++)for(let i=0;i<n;i++){
+  const x=j*7.302;
   quad4(out,'trim',point(i,x-.19,1.013),point(i,x+.19,1.013),point(i+1,x+.19,1.013),point(i+1,x-.19,1.013),steel);
  }
  // Static aircraft exhibit. The centerline points toward the apron.

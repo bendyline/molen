@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.burrard_dry_dock",
+  "kind": "static-structure",
+  "title": "Burrard Dry Dock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.burrard_dry_dock",
+        "output": "assets/places/c2/c2b/burrard_dry_dock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e480dbf4f878973e2de9b43c44bfaf7b88a3dcca14d4af2b81a04a2d72cecac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "burrard_dry_dock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

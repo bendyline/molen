@@ -630,8 +630,13 @@ export {
   sharedEarthWorkers,
 } from './client/shared-workers';
 export {
+  createEarthSiteGradeRegions,
+  type EarthSiteGradeRegionOptions,
+} from './client/site-grade-regions';
+export {
   createEarthSiteGrading,
   createEarthSiteGradingStages,
+  type EarthSiteGradeRegions,
   type EarthSiteGrades,
 } from './client/site-grades';
 export {

@@ -1,0 +1,201 @@
+{
+  "id": "jabal_al_nour",
+  "title": "Jabal al-Nour",
+  "assetId": "molen.worldgen.structure.jabal_al_nour",
+  "quallaRank": 154,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.861388888889,
+    "latitude": 21.458055555556
+  },
+  "visualBrief": "A double crest of granite above Mecca, with a split rock shelter on the southwest shoulder at the mapped Cave of Hira.",
+  "referencePages": [
+    "https://qualla.com/a/jabal-al-nour-wp",
+    "https://qualla.com/jabal-al-nour/",
+    "https://en.wikipedia.org/wiki/Jabal_al-Nour",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/20011/14383.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/20012/14383.png",
+    "https://www.openstreetmap.org/node/1236462393/history/14",
+    "https://www.openstreetmap.org/node/3732559985/history/15",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10006/7191.png",
+    "https://commons.wikimedia.org/wiki/File:Jabl_e_Noor.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "sand": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.95,
+    "module": "content/worldgen/source/places/sg/sgu/jabal_al_nour/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sand": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.91
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sand": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.28
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "sand": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The 642 m summit elevation is treated as altitude. The broad DEM peak is sharpened around the mapped crest. The smaller shoulder and the exact rock faces are interpreted.",
+    "The cave mouth is an approximate exterior cleft between two slabs. Its floor is about 12 by 5 feet as in the story. Individual boulders, tilt and approach are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -570,
+      -224,
+      -500
+    ],
+    "max": [
+      570,
+      115,
+      500
+    ]
+  },
+  "size": [
+    1140,
+    339,
+    1000
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681928,
+    "sha256": "sha256:6e62b9a6d5e34b493fdd2826e7c3c4fd82de48d56efb5f9f8303c430e4596b74"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        685.2429571280942,
+        583.9000000000001,
+        1117.6596484200118
+      ],
+      "lookAt": [
+        0,
+        -54.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        141.12451777195633,
+        230.5,
+        1406.5378880370172
+      ],
+      "lookAt": [
+        0,
+        -54.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        237.15792365138222,
+        1564.3,
+        230.33123811017285
+      ],
+      "lookAt": [
+        0,
+        -54.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -224,
+    "scale": 5,
+    "focus": {
+      "center": [
+        0,
+        -54.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

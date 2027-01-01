@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ypey_mole_ryptsjerk",
+  "kind": "static-structure",
+  "title": "Ypey Mole, Ryptsjerk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ypey_mole_ryptsjerk",
+        "output": "assets/places/u1/u1k/ypey_mole_ryptsjerk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f6443318708367fedba503ea1b9731938cc456b593ed19c65742a72e65b1c8f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ypey_mole_ryptsjerk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

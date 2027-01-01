@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.newbattle_abbey",
+  "kind": "static-structure",
+  "title": "Newbattle Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.newbattle_abbey",
+        "output": "assets/places/gc/gcv/newbattle_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:210d6ac4531cfd4eda07624aac2f20cd264fe69319eecc568a9fee71ea0ad062"
+      }
+    ],
+    "generators": [
+      {
+        "id": "newbattle_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

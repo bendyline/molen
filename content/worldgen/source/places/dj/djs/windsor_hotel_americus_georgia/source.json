@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.windsor_hotel_americus_georgia",
+  "kind": "static-structure",
+  "title": "Windsor Hotel (Americus, Georgia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.windsor_hotel_americus_georgia",
+        "output": "assets/places/dj/djs/windsor_hotel_americus_georgia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f283b3ab00ae810f7eb1d0f1506f989235b0647573286b75da62776ea1f97efa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "windsor_hotel_americus_georgia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

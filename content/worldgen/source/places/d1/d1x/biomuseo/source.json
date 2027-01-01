@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.biomuseo",
+  "kind": "static-structure",
+  "title": "Biomuseo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.biomuseo",
+        "output": "assets/places/d1/d1x/biomuseo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fd09518cfad68f560930c67db27b44046ee81868b8647a55beecc99d797cec5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "biomuseo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

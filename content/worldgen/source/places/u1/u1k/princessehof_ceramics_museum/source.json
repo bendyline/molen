@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.princessehof_ceramics_museum",
+  "kind": "static-structure",
+  "title": "Princessehof Ceramics Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.princessehof_ceramics_museum",
+        "output": "assets/places/u1/u1k/princessehof_ceramics_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a3218b1df485203431299651356c13c54e6e986d75ce789952c7cd2262ce6b5e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "princessehof_ceramics_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

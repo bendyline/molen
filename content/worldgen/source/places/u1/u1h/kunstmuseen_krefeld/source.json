@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kunstmuseen_krefeld",
+  "kind": "static-structure",
+  "title": "Kunstmuseen Krefeld",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kunstmuseen_krefeld",
+        "output": "assets/places/u1/u1h/kunstmuseen_krefeld/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d76437bbb2be3a80feef15527d8f0d3209fbc60b877230f2da9dabff975becbd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kunstmuseen_krefeld",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

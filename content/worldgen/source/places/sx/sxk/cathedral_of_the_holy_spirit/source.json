@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_the_holy_spirit",
+  "kind": "static-structure",
+  "title": "Cathedral of the Holy Spirit",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_the_holy_spirit",
+        "output": "assets/places/sx/sxk/cathedral_of_the_holy_spirit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dfb62e2982e1fb6d0456fde5fc0f4e09fda384b74c3839ba9599a430db9bf77d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_the_holy_spirit",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

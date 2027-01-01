@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_amun_jebel_barkal",
+  "kind": "static-structure",
+  "title": "Temple of Amun, Jebel Barkal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_amun_jebel_barkal",
+        "output": "assets/places/se/seq/temple_of_amun_jebel_barkal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:144fbd3be178ac651b182ad09b9540663646f0efa6563d09e720cf9679ed77ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_amun_jebel_barkal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

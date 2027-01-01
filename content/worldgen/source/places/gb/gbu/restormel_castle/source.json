@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.restormel_castle",
+  "kind": "static-structure",
+  "title": "Restormel Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.restormel_castle",
+        "output": "assets/places/gb/gbu/restormel_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01c88916bfd14c560b933852aa3137244e49474a4d57b9f6e5f989e02d187747"
+      }
+    ],
+    "generators": [
+      {
+        "id": "restormel_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

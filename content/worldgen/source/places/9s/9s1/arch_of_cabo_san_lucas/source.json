@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arch_of_cabo_san_lucas",
+  "kind": "static-structure",
+  "title": "Arch of Cabo San Lucas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arch_of_cabo_san_lucas",
+        "output": "assets/places/9s/9s1/arch_of_cabo_san_lucas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:762540c0e1089392763496e04af704202e82d9c1e1e263b70bc7d7046e70a080"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arch_of_cabo_san_lucas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

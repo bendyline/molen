@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zhiben_hot_spring",
+  "kind": "static-structure",
+  "title": "Zhiben Hot Spring",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zhiben_hot_spring",
+        "output": "assets/places/ws/wsn/zhiben_hot_spring/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:508cbe98636cb42ac64d8c48658afa0c969b88d7099243b26e1f290d44b642e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zhiben_hot_spring",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "id": "neist_point",
+  "title": "Neist Point",
+  "assetId": "molen.worldgen.structure.neist_point",
+  "quallaRank": 4098,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.787,
+    "latitude": 57.421
+  },
+  "visualBrief": "Neist Point. A narrow green finger extends southwest between abrupt cliffs. A grassy blade drops vertically at the raised end and tapers to a low, rocky saddle.",
+  "referencePages": [
+    "https://qualla.com/a/neist-point-wp",
+    "https://qualla.com/neist-point/",
+    "https://commons.wikimedia.org/wiki/File:Neist_Point,_Skye_-_tinklestoe.jpg",
+    "https://commons.wikimedia.org/wiki/File:Neist_Point_Lighthouse_in_2013,_Isle_of_Skye.jpg",
+    "https://en.wikipedia.org/wiki/Neist_Point_Lighthouse",
+    "https://www.openstreetmap.org/way/241645047",
+    "https://www.openstreetmap.org/way/241645046",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-6.7980942,57.4150262,-6.7759058,57.4269738",
+    "https://www.openstreetmap.org/#map=15/57.421000/-6.787000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7882/4983.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7882/4984.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7883/4983.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7883/4984.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.09,
+    "module": "content/worldgen/source/places/gf/gf5/neist_point/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.88
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1330 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 11 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -665,
+      -9.920000076293945,
+      -665
+    ],
+    "max": [
+      665,
+      47.767181396484375,
+      665
+    ]
+  },
+  "size": [
+    1330,
+    57.68718147277832,
+    1330
+  ],
+  "mesh": {
+    "triangles": 54552,
+    "vertices": 161240,
+    "materials": 1,
+    "bytes": 6460756,
+    "sha256": "sha256:9396d27ac8ec1bf1b9e15bae86414bd65cc26e2a65ffd27f495122d6a55caa89"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1474.4119926151693,
+        923.3235906600953,
+        -406.7917477439355
+      ],
+      "lookAt": [
+        0,
+        18.923590660095215,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1240.7435865892664,
+        351.4235906600952,
+        -1086.4695082410751
+      ],
+      "lookAt": [
+        0,
+        18.923590660095215,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -385.6288827572959,
+        1907.5235906600951,
+        -7.406401512182854
+      ],
+      "lookAt": [
+        0,
+        18.923590660095215,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -9.920000076293945,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        18.923590660095215,
+        0
+      ]
+    },
+    "cameraYaw": -2.29
+  }
+}

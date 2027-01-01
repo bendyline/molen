@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yunju_temple",
+  "kind": "static-structure",
+  "title": "Yunju Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yunju_temple",
+        "output": "assets/places/wx/wx4/yunju_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6504c4f6426547917d3388b90ac92ca54b2c2cf03143e3fc4694fa6d866299a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yunju_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

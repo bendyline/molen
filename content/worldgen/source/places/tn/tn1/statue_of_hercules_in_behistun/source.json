@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.statue_of_hercules_in_behistun",
+  "kind": "static-structure",
+  "title": "Statue of Hercules in Behistun",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.statue_of_hercules_in_behistun",
+        "output": "assets/places/tn/tn1/statue_of_hercules_in_behistun/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87f909cbba81ddd87d6e8704ba379d47c193cef00fea9912a2500e7b70afe3ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "statue_of_hercules_in_behistun",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

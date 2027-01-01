@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.flyhistorisk_museum_sola",
+  "kind": "static-structure",
+  "title": "Flyhistorisk Museum, Sola",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.flyhistorisk_museum_sola",
+        "output": "assets/places/u4/u4k/flyhistorisk_museum_sola/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:15fef6d942bcfd48adfc23944acb52e2a1bacf00f1aa8bd48426b13ed34d17e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "flyhistorisk_museum_sola",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

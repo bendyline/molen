@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cross_river_heritage_center",
+  "kind": "static-structure",
+  "title": "Cross River Heritage Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cross_river_heritage_center",
+        "output": "assets/places/cb/cbr/cross_river_heritage_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:106cad4eca93c7635beed71c2c652bdaa4ecdfb892c1431a8821c28c12f187de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cross_river_heritage_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

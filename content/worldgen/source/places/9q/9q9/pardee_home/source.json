@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pardee_home",
+  "kind": "static-structure",
+  "title": "Pardee Home",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pardee_home",
+        "output": "assets/places/9q/9q9/pardee_home/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46f8a4830490f174c5975e874d9b9d3aa81038aacfee3278931db5099f4fb51c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pardee_home",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

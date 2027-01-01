@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.flynn_creek_crater",
+  "kind": "static-structure",
+  "title": "Flynn Creek crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.flynn_creek_crater",
+        "output": "assets/places/dn/dn7/flynn_creek_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f2d35c839c682e15ef4419e442d804224961462b527bab2dfa7851626b017b4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "flynn_creek_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

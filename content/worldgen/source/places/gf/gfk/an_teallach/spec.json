@@ -1,0 +1,171 @@
+{
+  "id": "an_teallach",
+  "title": "An Teallach",
+  "assetId": "molen.worldgen.structure.an_teallach",
+  "quallaRank": 759,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.2516611111111,
+    "latitude": 57.806530555556
+  },
+  "visualBrief": "An Teallach’s jagged sandstone ridge carries paired summits just over 1,050 m.",
+  "referencePages": [
+    "https://qualla.com/a/an-teallach-wp",
+    "https://qualla.com/an-teallach/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1987/1237.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1988/1237.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1987/1238.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1988/1238.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7952/4951.png",
+    "https://commons.wikimedia.org/wiki/File:An_Teallach_panorama.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.21,
+    "module": "content/worldgen/source/places/gf/gfk/an_teallach/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.68
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1062 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2875,
+      -982,
+      -3110
+    ],
+    "max": [
+      2875,
+      48.90425109863281,
+      3110
+    ]
+  },
+  "size": [
+    5750,
+    1030.9042510986328,
+    6220
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:971768a52a20e04076e2204bb47226c9d68aa8622b1c55449795ccd8b241aa89"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -6831.836419997303,
+        2830.0521255493168,
+        2119.297084034805
+      ],
+      "lookAt": [
+        0,
+        -466.5478744506836,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -7627.108987241061,
+        1088.4521255493164,
+        -1146.5131210529735
+      ],
+      "lookAt": [
+        0,
+        -466.5478744506836,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1537.0324499922608,
+        8365.852125549316,
+        944.0475028677255
+      ],
+      "lookAt": [
+        0,
+        -466.5478744506836,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -982,
+    "scale": 43,
+    "focus": {
+      "center": [
+        0,
+        -466.5478744506836,
+        0
+      ]
+    },
+    "cameraYaw": -1.72
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bishopscourt_isle_of_man",
+  "kind": "static-structure",
+  "title": "Bishopscourt, Isle of Man",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bishopscourt_isle_of_man",
+        "output": "assets/places/gc/gcs/bishopscourt_isle_of_man/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c44fbe8ee2bcb99c948a0443679640855766c3462ab603b14e731abd7a564460"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bishopscourt_isle_of_man",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

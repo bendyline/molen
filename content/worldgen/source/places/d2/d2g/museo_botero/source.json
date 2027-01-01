@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museo_botero",
+  "kind": "static-structure",
+  "title": "Museo Botero",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museo_botero",
+        "output": "assets/places/d2/d2g/museo_botero/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f72e5ac35f874ac31c0eab82508b5318a6b6a7da6a38f0e03dd232426595aa58"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museo_botero",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dobele_castle",
+  "kind": "static-structure",
+  "title": "Dobele Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dobele_castle",
+        "output": "assets/places/ud/ud0/dobele_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c50ee65d7fcf8824d2cb2b65ef1b4e552a1ce41b37bc5908db88be505d355b63"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dobele_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

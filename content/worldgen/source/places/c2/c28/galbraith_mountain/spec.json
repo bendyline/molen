@@ -1,0 +1,174 @@
+{
+  "id": "galbraith_mountain",
+  "title": "Galbraith Mountain",
+  "assetId": "molen.worldgen.structure.galbraith_mountain",
+  "quallaRank": 3784,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.361,
+    "latitude": 48.6886
+  },
+  "visualBrief": "Galbraith Mountain. A conspicuous rust-coloured gap on the crest connects to a slender access line. Tall evergreen stands alternate with much lower open logged slopes.",
+  "referencePages": [
+    "https://qualla.com/a/galbraith-mountain-wp",
+    "https://qualla.com/galbraith-mountain/",
+    "https://commons.wikimedia.org/wiki/File:Galbraith_Mountain_Bellingham_view.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.3891680,48.6700049,-122.3328320,48.7071951",
+    "https://www.openstreetmap.org/#map=14/48.688600/-122.361000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1310/2823.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1310/2824.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1311/2823.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1311/2824.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1312/2823.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1312/2824.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2623/5648.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.15,
+    "module": "content/worldgen/source/places/c2/c28/galbraith_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.87
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4140 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2070,
+      -743.6900024414062,
+      -2070
+    ],
+    "max": [
+      2070,
+      0.8921738862991333,
+      2070
+    ]
+  },
+  "size": [
+    4140,
+    744.5821763277054,
+    4140
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:309faa4fb0328ffa38ffe764dc62b93543f7274c5596021f0957b41da1387df6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2488.5138969388686,
+        2443.8010857224467,
+        4058.8692495253063
+      ],
+      "lookAt": [
+        0,
+        -371.39891427755356,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        512.5048276981572,
+        663.6010857224464,
+        5107.953382871273
+      ],
+      "lookAt": [
+        0,
+        -371.39891427755356,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        861.257722733967,
+        5507.401085722446,
+        836.4660752422067
+      ],
+      "lookAt": [
+        0,
+        -371.39891427755356,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -743.6900024414062,
+    "scale": 29,
+    "focus": {
+      "center": [
+        0,
+        -371.39891427755356,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

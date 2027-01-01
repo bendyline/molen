@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_opera_house_macon_georgia",
+  "kind": "static-structure",
+  "title": "Grand Opera House (Macon, Georgia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_opera_house_macon_georgia",
+        "output": "assets/places/dj/dju/grand_opera_house_macon_georgia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce900d4c7f5c853a21e5f93f37e17aa7c7adf9e437db3761699c42a7ad93145c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_opera_house_macon_georgia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mo_museum",
+  "kind": "static-structure",
+  "title": "MO Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mo_museum",
+        "output": "assets/places/u9/u99/mo_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68280a6fae06c4de29a69c8c933ebfac115fdc97fd1c40405d5d908451ee50d0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mo_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png",
+      "capture-report.json"
+    ]
+  }
+}

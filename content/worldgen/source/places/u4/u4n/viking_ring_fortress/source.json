@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.viking_ring_fortress",
+  "kind": "static-structure",
+  "title": "Viking ring fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.viking_ring_fortress",
+        "output": "assets/places/u4/u4n/viking_ring_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2020c70bb7748260b401bde5815e0ff2294c86b92794bf923411885a08a37d08"
+      }
+    ],
+    "generators": [
+      {
+        "id": "viking_ring_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tossal_dels_tres_reis",
+  "kind": "static-structure",
+  "title": "Tossal dels Tres Reis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tossal_dels_tres_reis",
+        "output": "assets/places/sp/sp0/tossal_dels_tres_reis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31d917cbfefbbc5c213aa70c203c9f306c37cdc876e02ee86d8fa7f492752d1d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tossal_dels_tres_reis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

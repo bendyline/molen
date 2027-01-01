@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_making_music",
+  "kind": "static-structure",
+  "title": "Museum of Making Music",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_making_music",
+        "output": "assets/places/9m/9mu/museum_of_making_music/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40219b110f0bb7a5d995d4ddbee380354f76448b5567ada6e80cf5e94a0de72e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_making_music",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

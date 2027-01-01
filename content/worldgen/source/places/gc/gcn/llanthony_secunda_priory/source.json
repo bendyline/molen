@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.llanthony_secunda_priory",
+  "kind": "static-structure",
+  "title": "Llanthony Secunda Priory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.llanthony_secunda_priory",
+        "output": "assets/places/gc/gcn/llanthony_secunda_priory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dfd1c81210f706fceabb3147377d5999e8a1033476c998b2176774b665a237db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "llanthony_secunda_priory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

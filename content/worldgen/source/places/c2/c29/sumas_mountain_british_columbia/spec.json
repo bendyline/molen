@@ -1,0 +1,171 @@
+{
+  "id": "sumas_mountain_british_columbia",
+  "title": "Sumas Mountain",
+  "assetId": "molen.worldgen.structure.sumas_mountain_british_columbia",
+  "quallaRank": 1206,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.134,
+    "latitude": 49.116
+  },
+  "visualBrief": "Wooded Sumas Peak rises abruptly above the settled Fraser lowlands.",
+  "referencePages": [
+    "https://qualla.com/a/sumas-mountain-british-columbia-wp",
+    "https://qualla.com/sumas-mountain-british-columbia/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/657/1404.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/658/1404.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/657/1405.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/658/1405.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2633/5618.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.1831832,49.0838081,-122.0848168,49.1481919"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.15,
+    "module": "content/worldgen/source/places/c2/c29/sumas_mountain_british_columbia/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.44
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 910 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2635,
+      -889,
+      -2630
+    ],
+    "max": [
+      2635,
+      40.99985122680664,
+      2630
+    ]
+  },
+  "size": [
+    5270,
+    929.9998512268066,
+    5260
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:b2a690c09d3897bca4ca164b3d811662985dd0ce4807f08f7a130eca0d2013b6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4347.536588896557,
+        1631.2999256134035,
+        4222.391011998496
+      ],
+      "lookAt": [
+        0,
+        -424.0000743865967,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2240.768592159884,
+        893.4999256134033,
+        6138.612803915052
+      ],
+      "lookAt": [
+        0,
+        -424.0000743865967,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1325.682915675336,
+        7059.399925613403,
+        760.4378324929262
+      ],
+      "lookAt": [
+        0,
+        -424.0000743865967,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -889,
+    "scale": 37,
+    "focus": {
+      "center": [
+        0,
+        -424.0000743865967,
+        0
+      ]
+    },
+    "cameraYaw": 0.35000000000000003
+  }
+}

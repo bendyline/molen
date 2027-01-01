@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castalian_spring",
+  "kind": "static-structure",
+  "title": "Castalian Spring",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castalian_spring",
+        "output": "assets/places/sw/swb/castalian_spring/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:897a5876740d88ab62720353e5907e6a2f01640f95d6ceafe739c4c7752607a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castalian_spring",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

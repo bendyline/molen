@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_archaeology_tainan_branch_of_national_museum_of_prehistory",
+  "kind": "static-structure",
+  "title": "Museum of Archaeology, Tainan Branch of National Museum of Prehistory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_archaeology_tainan_branch_of_national_museum_of_prehistory",
+        "output": "assets/places/ws/wsj/museum_of_archaeology_tainan_branch_of_national_museum_of_prehistory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d3607a6bf8af59843bd33c49a36476e1f387623f3301a639f27e2dbaacdc4c0f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_archaeology_tainan_branch_of_national_museum_of_prehistory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

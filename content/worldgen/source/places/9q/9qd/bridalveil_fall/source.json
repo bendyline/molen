@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bridalveil_fall",
+  "kind": "static-structure",
+  "title": "Bridalveil Fall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bridalveil_fall",
+        "output": "assets/places/9q/9qd/bridalveil_fall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eae0e05eb20d766c3b87fb6d4bc6778ccd3f40d215f93778b87e74cd9006bfe5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bridalveil_fall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

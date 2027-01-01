@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gordale_scar",
+  "kind": "static-structure",
+  "title": "Gordale Scar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gordale_scar",
+        "output": "assets/places/gc/gcw/gordale_scar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f01b16726b92dc77c98756d86cffcf3afebecce29ab8a571fc9af49c83ad2aa9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gordale_scar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

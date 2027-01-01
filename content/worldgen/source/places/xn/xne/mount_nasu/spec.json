@@ -1,0 +1,171 @@
+{
+  "id": "mount_nasu",
+  "title": "Mount Nasu",
+  "assetId": "molen.worldgen.structure.mount_nasu",
+  "quallaRank": 2372,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.95,
+    "latitude": 37.15
+  },
+  "visualBrief": "Nasu volcanic group, with the barren Chausu shoulder against the wooded lowlands.",
+  "referencePages": [
+    "https://qualla.com/a/mount-nasu-wp",
+    "https://qualla.com/mount-nasu/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3639/1591.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3640/1591.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3639/1592.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3640/1592.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14561/6368.png",
+    "https://commons.wikimedia.org/wiki/File:Nasudake01.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.1,
+    "module": "content/worldgen/source/places/xn/xne/mount_nasu/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.39
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1917 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3165,
+      -765,
+      -3450
+    ],
+    "max": [
+      3165,
+      319.9999694824219,
+      3450
+    ]
+  },
+  "size": [
+    6330,
+    1084.9999694824219,
+    6900
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:aee147201b0c509ccef4e11e2d5442826c8e7e260bdf90173b7a4ce438d93962"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5961.410014788223,
+        1778.4999847412107,
+        5236.966262597333
+      ],
+      "lookAt": [
+        0,
+        -222.50001525878906,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3331.8633367928132,
+        1502.499984741211,
+        7880.597864688685
+      ],
+      "lookAt": [
+        0,
+        -222.50001525878906,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1783.3059274829322,
+        9575.499984741211,
+        907.64583897258
+      ],
+      "lookAt": [
+        0,
+        -222.50001525878906,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -765,
+    "scale": 48,
+    "focus": {
+      "center": [
+        0,
+        -222.50001525878906,
+        0
+      ]
+    },
+    "cameraYaw": 0.39999999999999997
+  }
+}

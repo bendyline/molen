@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.panagia_gorgoepikoos_monastery_mandra",
+  "kind": "static-structure",
+  "title": "Panagia Gorgoepikoos Monastery, Mandra",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.panagia_gorgoepikoos_monastery_mandra",
+        "output": "assets/places/sw/swb/panagia_gorgoepikoos_monastery_mandra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6680427e4d26692800aec971d177bbe7a37335370964ed1d31350f7a6d1338aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "panagia_gorgoepikoos_monastery_mandra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

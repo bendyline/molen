@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sun_moon_lake_wen_wu_temple",
+  "kind": "static-structure",
+  "title": "Sun Moon Lake Wen Wu Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sun_moon_lake_wen_wu_temple",
+        "output": "assets/places/ws/wsj/sun_moon_lake_wen_wu_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9937f7b40b1809438dc9636122e07877dea0c63aac5f321da1a5566081aaa72a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sun_moon_lake_wen_wu_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

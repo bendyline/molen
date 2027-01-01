@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_ethnographic_open_air_museum_of_latvia",
+  "kind": "static-structure",
+  "title": "The Ethnographic Open-Air Museum of Latvia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_ethnographic_open_air_museum_of_latvia",
+        "output": "assets/places/ud/ud1/the_ethnographic_open_air_museum_of_latvia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6b1dcd8714b9985cc4814f120fcd63ed8ccb105853c3a898e4ae94e9aafb6225"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_ethnographic_open_air_museum_of_latvia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sol_duc_hot_springs",
+  "kind": "static-structure",
+  "title": "Sol Duc Hot Springs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sol_duc_hot_springs",
+        "output": "assets/places/c0/c0x/sol_duc_hot_springs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce13ac2f538c8d73a1feec03c9b1b5f2b1474c50560f19270d8ebef806da0f5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sol_duc_hot_springs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

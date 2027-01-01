@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lion_gate",
+  "kind": "static-structure",
+  "title": "Lion Gate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lion_gate",
+        "output": "assets/places/sw/sw8/lion_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eb4290396a680ad2e38eb9254055cc15c38433950b5271cc4cf1438305af9f35"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lion_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

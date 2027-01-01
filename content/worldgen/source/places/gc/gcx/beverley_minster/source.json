@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beverley_minster",
+  "kind": "static-structure",
+  "title": "Beverley Minster",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beverley_minster",
+        "output": "assets/places/gc/gcx/beverley_minster/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b944005558d162acdf3ba45e2959122dba124f947c2ae1af4766bf397ce10bd6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beverley_minster",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lismore_seminary",
+  "kind": "static-structure",
+  "title": "Lismore Seminary",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lismore_seminary",
+        "output": "assets/places/gf/gfh/lismore_seminary/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b668dde7e12f257979585dc113c16be7e43e01c6b074c1e2dc5facb2d54d7ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lismore_seminary",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

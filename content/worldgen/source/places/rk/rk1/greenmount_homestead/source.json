@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.greenmount_homestead",
+  "kind": "static-structure",
+  "title": "Greenmount Homestead",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.greenmount_homestead",
+        "output": "assets/places/rk/rk1/greenmount_homestead/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:663624d15239ddc497315d813f49a4ba0459bd58add259eccf76516926908a77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "greenmount_homestead",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

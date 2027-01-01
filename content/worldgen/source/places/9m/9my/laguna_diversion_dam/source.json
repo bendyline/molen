@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.laguna_diversion_dam",
+  "kind": "static-structure",
+  "title": "Laguna Diversion Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.laguna_diversion_dam",
+        "output": "assets/places/9m/9my/laguna_diversion_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:25468830295771beb780ef76f9b12a2685f8b60e2a8e4b488707c12e86992ea4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "laguna_diversion_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

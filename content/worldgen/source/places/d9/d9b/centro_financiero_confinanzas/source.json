@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.centro_financiero_confinanzas",
+  "kind": "static-structure",
+  "title": "Centro Financiero Confinanzas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.centro_financiero_confinanzas",
+        "output": "assets/places/d9/d9b/centro_financiero_confinanzas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a269f7b608074de7c8cbe1914b5598e2f662b7b79575e68d1c6013e9b369771"
+      }
+    ],
+    "generators": [
+      {
+        "id": "centro_financiero_confinanzas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

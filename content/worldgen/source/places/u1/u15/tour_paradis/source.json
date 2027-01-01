@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tour_paradis",
+  "kind": "static-structure",
+  "title": "Tour Paradis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tour_paradis",
+        "output": "assets/places/u1/u15/tour_paradis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a7c8da1bdb932270272bdaf47ac42e888bf0eb6b93e3f96f9fd8fe0710bde4c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tour_paradis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

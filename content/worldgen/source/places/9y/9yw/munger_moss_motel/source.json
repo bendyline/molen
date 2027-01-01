@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.munger_moss_motel",
+  "kind": "static-structure",
+  "title": "Munger-Moss Motel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.munger_moss_motel",
+        "output": "assets/places/9y/9yw/munger_moss_motel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88e3c99f1071fa6722e9f69a20f01e2587a126af7bd68d9d9ee50e00738f4b9f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "munger_moss_motel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

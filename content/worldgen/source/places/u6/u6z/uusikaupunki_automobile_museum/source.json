@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uusikaupunki_automobile_museum",
+  "kind": "static-structure",
+  "title": "Uusikaupunki Automobile Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uusikaupunki_automobile_museum",
+        "output": "assets/places/u6/u6z/uusikaupunki_automobile_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:09ce714d3c6a39bf10928004d8c8917eb2af33dad31eaf7572386accd24fe950"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uusikaupunki_automobile_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

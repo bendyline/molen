@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.canyon_sainte_anne",
+  "kind": "static-structure",
+  "title": "Canyon Sainte-Anne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.canyon_sainte_anne",
+        "output": "assets/places/f2/f2m/canyon_sainte_anne/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a0f859322a9eefd9afc9506e3b8ed93290087f88b1665437d6a5a182828b46a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "canyon_sainte_anne",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

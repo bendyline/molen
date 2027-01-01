@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cardigan_castle",
+  "kind": "static-structure",
+  "title": "Cardigan Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cardigan_castle",
+        "output": "assets/places/gc/gck/cardigan_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0ce529eff4c689660bb4056d621018b534fae608187449cefa71ff3d5d9c0162"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cardigan_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

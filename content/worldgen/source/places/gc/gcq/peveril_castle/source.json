@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peveril_castle",
+  "kind": "static-structure",
+  "title": "Peveril Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peveril_castle",
+        "output": "assets/places/gc/gcq/peveril_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b03512962eb03c65f18fb8a70d55349a21026432e3086273cb6ceb5c142eecae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peveril_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

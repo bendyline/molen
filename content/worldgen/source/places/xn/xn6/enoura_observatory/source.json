@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.enoura_observatory",
+  "kind": "static-structure",
+  "title": "Enoura Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.enoura_observatory",
+        "output": "assets/places/xn/xn6/enoura_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f64583bdc21e259065296826b5c3b9151eb252bdd27ddeb9f36f0c0b752af657"
+      }
+    ],
+    "generators": [
+      {
+        "id": "enoura_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shung_ye_museum_of_formosan_aborigines",
+  "kind": "static-structure",
+  "title": "Shung Ye Museum of Formosan Aborigines",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shung_ye_museum_of_formosan_aborigines",
+        "output": "assets/places/ws/wsq/shung_ye_museum_of_formosan_aborigines/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d70c146ac66ccc109b1260e795d3eafd51810f15ed62b95202ff8f5cd98b9d1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shung_ye_museum_of_formosan_aborigines",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

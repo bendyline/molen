@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isawa_castle",
+  "kind": "static-structure",
+  "title": "Isawa Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isawa_castle",
+        "output": "assets/places/xn/xnu/isawa_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:27ff02d12527027230fe4b6642bc3774ce0f8b4ae3d64ce7a9c217f07fc4fa12"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isawa_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

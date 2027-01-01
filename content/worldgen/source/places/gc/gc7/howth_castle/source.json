@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.howth_castle",
+  "kind": "static-structure",
+  "title": "Howth Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.howth_castle",
+        "output": "assets/places/gc/gc7/howth_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8663012d06a06849bed6a096792a4c38c1bcdd31dd40e211a106fdc85653d813"
+      }
+    ],
+    "generators": [
+      {
+        "id": "howth_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

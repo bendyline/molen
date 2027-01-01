@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.einstein_house_fresno_california",
+  "kind": "static-structure",
+  "title": "The Einstein House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.einstein_house_fresno_california",
+        "output": "assets/places/9q/9qd/einstein_house_fresno_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8ebeff64f9543a9dc459900e47f30f2d4578d6a3444cdb793cbbe90af086a5a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "einstein_house_fresno_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

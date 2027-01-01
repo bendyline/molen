@@ -1,0 +1,171 @@
+{
+  "id": "sabino_canyon",
+  "title": "Sabino Canyon",
+  "assetId": "molen.worldgen.structure.sabino_canyon",
+  "quallaRank": 4741,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -110.80982222222222,
+    "latitude": 32.32236666666667
+  },
+  "visualBrief": "Sabino Canyon. Deep diagonal ravines cut through pale spurs beside the built-up plain. Open cactus scrub leads toward steep buff cliffs and creased brown summits.",
+  "referencePages": [
+    "https://qualla.com/a/sabino-canyon-wp",
+    "https://qualla.com/sabino-canyon/",
+    "https://commons.wikimedia.org/wiki/File:Bear_Canyon_Trail_at_Sabino_Canyon.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-110.8325710,32.3031427,-110.7870734,32.3415906",
+    "https://www.openstreetmap.org/#map=14/32.322367/-110.809822",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1573/3317.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1573/3318.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1574/3317.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1574/3318.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3148/6636.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.05,
+    "module": "content/worldgen/source/places/9t/9t9/sabino_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.64
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4280 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2140,
+      -52.97999954223633,
+      -2140
+    ],
+    "max": [
+      2140,
+      557.18896484375,
+      2140
+    ]
+  },
+  "size": [
+    4280,
+    610.1689643859863,
+    4280
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:50d77baa043bfb9d12e2605b7aa1cefee487e186195a10c70622fc3a207e6a16"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1641.4234675170885,
+        3162.504482650757,
+        4640.23846373052
+      ],
+      "lookAt": [
+        0,
+        252.10448265075684,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -582.615398203054,
+        1322.1044826507568,
+        5275.123803075781
+      ],
+      "lookAt": [
+        0,
+        252.10448265075684,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        690.5553016393474,
+        6329.704482650756,
+        1031.3635708991228
+      ],
+      "lookAt": [
+        0,
+        252.10448265075684,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -52.97999954223633,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        252.10448265075684,
+        0
+      ]
+    },
+    "cameraYaw": -0.10999999999999999
+  }
+}

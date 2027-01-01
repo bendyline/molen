@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tugen_hills",
+  "kind": "static-structure",
+  "title": "Tugen Hills",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tugen_hills",
+        "output": "assets/places/sb/sb1/tugen_hills/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ffd7b9e44c1170f32d22b7a6f8588b8a75684aba22eab0dab68996c4f23e21a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tugen_hills",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

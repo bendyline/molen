@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sylvia_hotel",
+  "kind": "static-structure",
+  "title": "Sylvia Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sylvia_hotel",
+        "output": "assets/places/c2/c2b/sylvia_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fe7b22af839f25a0a31a612261f8d826937eb8b08af3e54079d91dc6c49fe6c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sylvia_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_whanganui_opera_house",
+  "kind": "static-structure",
+  "title": "Royal Whanganui Opera House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_whanganui_opera_house",
+        "output": "assets/places/rb/rbu/royal_whanganui_opera_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6915fdb65212fe3999bb1eb972389316bf1e74107d51de3130b4dcbda6155dba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_whanganui_opera_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

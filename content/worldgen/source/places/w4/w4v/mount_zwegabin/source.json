@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_zwegabin",
+  "kind": "static-structure",
+  "title": "Mount Zwegabin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_zwegabin",
+        "output": "assets/places/w4/w4v/mount_zwegabin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e3848fa8c08a87ed57eda3a7a3c0042599b2cec9a360fc74dcfc063429c2d1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_zwegabin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

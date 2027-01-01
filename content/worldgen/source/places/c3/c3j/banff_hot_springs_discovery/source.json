@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.banff_hot_springs_discovery",
+  "kind": "static-structure",
+  "title": "Banff Hot Springs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.banff_hot_springs_discovery",
+        "output": "assets/places/c3/c3j/banff_hot_springs_discovery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f294c44dd53417df5b2f9aadf872acff53f3d9546bd4cfc549015acd79103ff3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "banff_hot_springs_discovery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

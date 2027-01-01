@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_nasu",
+  "kind": "static-structure",
+  "title": "Mount Nasu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_nasu",
+        "output": "assets/places/xn/xne/mount_nasu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aee147201b0c509ccef4e11e2d5442826c8e7e260bdf90173b7a4ce438d93962"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_nasu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

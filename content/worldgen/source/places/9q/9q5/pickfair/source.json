@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pickfair",
+  "kind": "static-structure",
+  "title": "Pickfair",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pickfair",
+        "output": "assets/places/9q/9q5/pickfair/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dc5a642f8835421be6f6f36a7392fadc8edfb6ae13bf124818753d40a74825e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pickfair",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

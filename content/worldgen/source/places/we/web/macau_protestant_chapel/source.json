@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.macau_protestant_chapel",
+  "kind": "static-structure",
+  "title": "Macau Protestant Chapel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.macau_protestant_chapel",
+        "output": "assets/places/we/web/macau_protestant_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd352fccf58d3218457d556783929e6c65c8f61b5aeee807cbf3f152a710267f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "macau_protestant_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

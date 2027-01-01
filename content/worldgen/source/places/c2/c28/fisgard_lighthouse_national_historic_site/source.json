@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fisgard_lighthouse_national_historic_site",
+  "kind": "static-structure",
+  "title": "Fisgard Lighthouse National Historic Site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fisgard_lighthouse_national_historic_site",
+        "output": "assets/places/c2/c28/fisgard_lighthouse_national_historic_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b6af0518003c0ad72729bd3268adafd3f67776f8637988954b71e46b9b7827d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fisgard_lighthouse_national_historic_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

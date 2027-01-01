@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.point_lookout_light",
+  "kind": "static-structure",
+  "title": "Point Lookout Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.point_lookout_light",
+        "output": "assets/places/dq/dqc/point_lookout_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7081ac95b628d86874b851b49d0f7ffdef9e2536cd46fcde8ae110df470ef607"
+      }
+    ],
+    "generators": [
+      {
+        "id": "point_lookout_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png",
+      "capture-report.json"
+    ]
+  }
+}

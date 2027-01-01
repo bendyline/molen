@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mas_d_azil_cave",
+  "kind": "static-structure",
+  "title": "Mas d'Azil Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mas_d_azil_cave",
+        "output": "assets/places/sp/sp8/mas_d_azil_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:388b86096aab598602f903ff09183d6bca46422897f98943a281bddd97d7bf24"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mas_d_azil_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

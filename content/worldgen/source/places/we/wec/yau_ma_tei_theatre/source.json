@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yau_ma_tei_theatre",
+  "kind": "static-structure",
+  "title": "Yau Ma Tei Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yau_ma_tei_theatre",
+        "output": "assets/places/we/wec/yau_ma_tei_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a28f5b5e98ba105b5a0357a36729da3ec63280c2fa9a38bb2b894f5f29b5c19b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yau_ma_tei_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

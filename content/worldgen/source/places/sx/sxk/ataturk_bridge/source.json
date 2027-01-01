@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ataturk_bridge",
+  "kind": "static-structure",
+  "title": "Atatürk Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ataturk_bridge",
+        "output": "assets/places/sx/sxk/ataturk_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a367838fe392661d0cb8e9a9df81042ddc724759ed80fe4f5dc8ea97bdc39cb6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ataturk_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xiaotang_mountain_han_shrine",
+  "kind": "static-structure",
+  "title": "Xiaotang Mountain Han Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xiaotang_mountain_han_shrine",
+        "output": "assets/places/ww/ww6/xiaotang_mountain_han_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea19d47be187b9a9b56ac6874fbf4aff95aadd9ab56db9d30b70e3d9462c3b72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xiaotang_mountain_han_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

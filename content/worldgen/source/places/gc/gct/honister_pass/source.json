@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.honister_pass",
+  "kind": "static-structure",
+  "title": "Honister Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.honister_pass",
+        "output": "assets/places/gc/gct/honister_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2cfa69176d9fbeaec95081690b61f7ff2c9efed58b981de770736e8e03dd9b3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "honister_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

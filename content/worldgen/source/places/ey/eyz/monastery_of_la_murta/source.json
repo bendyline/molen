@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monastery_of_la_murta",
+  "kind": "static-structure",
+  "title": "Monastery of la Murta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monastery_of_la_murta",
+        "output": "assets/places/ey/eyz/monastery_of_la_murta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b66d0bd214fcfa0dc4eb20d0fe53613503143f9429fb30c7c44939dbbaf556ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monastery_of_la_murta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

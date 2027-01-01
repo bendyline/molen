@@ -1,0 +1,172 @@
+{
+  "id": "turo_de_la_rovira",
+  "title": "Turó de la Rovira",
+  "assetId": "molen.worldgen.structure.turo_de_la_rovira",
+  "quallaRank": 3904,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.16174,
+    "latitude": 41.4194
+  },
+  "visualBrief": "Turó de la Rovira. A narrow curved crest is reached from the built-up eastern end. A pale hard-surfaced lookout tops the ridge above dense urban blocks.",
+  "referencePages": [
+    "https://qualla.com/a/turo-de-la-rovira-wp",
+    "https://qualla.com/turo-de-la-rovira/",
+    "https://commons.wikimedia.org/wiki/File:Vista_Barcelona_des_del_Tur%C3%B3_de_la_Rovira.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=2.1585655,41.4170195,2.1649145,41.4217805",
+    "https://www.openstreetmap.org/#map=15/41.419400/2.161740",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16580/12234.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16580/12235.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16581/12234.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16581/12235.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8290/6117.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.61,
+    "module": "content/worldgen/source/places/sp/sp3/turo_de_la_rovira/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 530 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -265,
+      -103.77999877929688,
+      -265
+    ],
+    "max": [
+      265,
+      13.057693481445312,
+      265
+    ]
+  },
+  "size": [
+    530,
+    116.83769226074219,
+    530
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:be0e4523f723d349dbed024e8da5ffe7a2e16e459d6de17cc9b3827608a01660"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        297.54403197513216,
+        315.03884735107425,
+        531.9377774100853
+      ],
+      "lookAt": [
+        0,
+        -45.36115264892578,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        39.40834505829099,
+        87.13884735107422,
+        656.0173948454162
+      ],
+      "lookAt": [
+        0,
+        -45.36115264892578,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        105.88722611349174,
+        707.2388473510741,
+        111.40729485087712
+      ],
+      "lookAt": [
+        0,
+        -45.36115264892578,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -103.77999877929688,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -45.36115264892578,
+        0
+      ]
+    },
+    "cameraYaw": 0.06
+  }
+}

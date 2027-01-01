@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.norfolk_naval_shipyard",
+  "kind": "static-structure",
+  "title": "Norfolk Naval Shipyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.norfolk_naval_shipyard",
+        "output": "assets/places/dq/dq9/norfolk_naval_shipyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:34b6b07269f76fefc4b558da59a6608048af06566a753ddb9171b7d55c7ae86b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "norfolk_naval_shipyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

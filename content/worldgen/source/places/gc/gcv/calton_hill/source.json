@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.calton_hill",
+  "kind": "static-structure",
+  "title": "Calton Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.calton_hill",
+        "output": "assets/places/gc/gcv/calton_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4fc87a8f50efd5a131ebae3052a9c03230b495652b8c400b7e055d29e08291d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "calton_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rotterdam_ahoy",
+  "kind": "static-structure",
+  "title": "Rotterdam Ahoy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rotterdam_ahoy",
+        "output": "assets/places/u1/u15/rotterdam_ahoy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e9555e3f28cfd99261b8f49d252faf27b0f5783fcef1135ae0e391968303eb00"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rotterdam_ahoy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

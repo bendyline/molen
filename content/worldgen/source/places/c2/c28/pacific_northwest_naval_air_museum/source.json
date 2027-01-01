@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pacific_northwest_naval_air_museum",
+  "kind": "static-structure",
+  "title": "Pacific Northwest Naval Air Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pacific_northwest_naval_air_museum",
+        "output": "assets/places/c2/c28/pacific_northwest_naval_air_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bae87c801901e4f459ebf0d4c9499c0a0486961b083ab7a2759485dad4515af1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pacific_northwest_naval_air_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

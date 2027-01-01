@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pasadena_playhouse",
+  "kind": "static-structure",
+  "title": "Pasadena Playhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pasadena_playhouse",
+        "output": "assets/places/9q/9q5/pasadena_playhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9bf89ff62d54ba38c47684ef94a267ecae1e26ff713a25bb20487cb9256be23a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pasadena_playhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

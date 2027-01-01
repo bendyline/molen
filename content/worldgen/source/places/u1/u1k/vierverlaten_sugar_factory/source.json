@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vierverlaten_sugar_factory",
+  "kind": "static-structure",
+  "title": "Vierverlaten Sugar Factory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vierverlaten_sugar_factory",
+        "output": "assets/places/u1/u1k/vierverlaten_sugar_factory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d9d0fb7a1926f4fbd454b20f4d68923cd6d0d03b7ee62c2cbf47daa989161497"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vierverlaten_sugar_factory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

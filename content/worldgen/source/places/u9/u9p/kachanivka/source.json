@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kachanivka",
+  "kind": "static-structure",
+  "title": "Kachanivka Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kachanivka",
+        "output": "assets/places/u9/u9p/kachanivka/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:874b58032ef4bf72a5864fc9b8013736907564d4c50173bbfdf872ba81538a07"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kachanivka",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

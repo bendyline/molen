@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clitheroe_castle",
+  "kind": "static-structure",
+  "title": "Clitheroe Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clitheroe_castle",
+        "output": "assets/places/gc/gcw/clitheroe_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa2d38e12e5c9268e91e9cef19ee09e0dfbb8f1f516caf137b0f1fe30f7d6a54"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clitheroe_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

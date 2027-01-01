@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.purakaunui_falls",
+  "kind": "static-structure",
+  "title": "Purakaunui Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.purakaunui_falls",
+        "output": "assets/places/pz/pz8/purakaunui_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33e9d8e806009ccaa350c15cd0359bd6c47bd88848673f523805794ecd422150"
+      }
+    ],
+    "generators": [
+      {
+        "id": "purakaunui_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

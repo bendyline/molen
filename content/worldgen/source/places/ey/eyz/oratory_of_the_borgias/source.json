@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oratory_of_the_borgias",
+  "kind": "static-structure",
+  "title": "Oratory of the Borgias",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oratory_of_the_borgias",
+        "output": "assets/places/ey/eyz/oratory_of_the_borgias/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96d581f3d41f2ca06ba7dce403e0cb350a890642de97dba0d44d822ed5130606"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oratory_of_the_borgias",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

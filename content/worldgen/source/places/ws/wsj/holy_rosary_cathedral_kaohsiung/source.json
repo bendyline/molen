@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holy_rosary_cathedral_kaohsiung",
+  "kind": "static-structure",
+  "title": "Holy Rosary Cathedral, Kaohsiung",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holy_rosary_cathedral_kaohsiung",
+        "output": "assets/places/ws/wsj/holy_rosary_cathedral_kaohsiung/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:497692a81eb424a9e0ec17bee29ac4f42a51f6c42df5181b60a1ea8c82754b42"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holy_rosary_cathedral_kaohsiung",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_de_cruquius",
+  "kind": "static-structure",
+  "title": "Museum De Cruquius",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_de_cruquius",
+        "output": "assets/places/u1/u17/museum_de_cruquius/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b61b0250c49740b3db73d3cee0379c9056b8698ede51178f268f4b4d77de9317"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_de_cruquius",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

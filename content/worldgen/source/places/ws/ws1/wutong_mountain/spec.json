@@ -1,0 +1,172 @@
+{
+  "id": "wutong_mountain",
+  "title": "Wutong Mountain",
+  "assetId": "molen.worldgen.structure.wutong_mountain",
+  "quallaRank": 3272,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.21463888889,
+    "latitude": 22.582277777778
+  },
+  "visualBrief": "Wutong Mountain. The dark central ridge is relatively unbroken by development. Steep wooded shoulders fall toward a much lower urban plain.",
+  "referencePages": [
+    "https://qualla.com/a/wutong-mountain-wp",
+    "https://qualla.com/wutong-mountain/",
+    "https://commons.wikimedia.org/wiki/File:Yantian_District_seen_from_Wutong_Mountain.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.1932349,22.5625148,114.2360429,22.6020407",
+    "https://www.openstreetmap.org/#map=14/22.582278/114.214639",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6694/3567.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6694/3568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6695/3567.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6695/3568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13390/7136.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.7,
+    "module": "content/worldgen/source/places/ws/ws1/wutong_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4400 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2200,
+      -948.52001953125,
+      -2200
+    ],
+    "max": [
+      2200,
+      0,
+      2200
+    ]
+  },
+  "size": [
+    4400,
+    948.52001953125,
+    4400
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589316,
+    "sha256": "sha256:9704d243bc6f02560c4c0a1f5ef6647d334007c5585aba2f85bd4d96c45abf37"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3374.360353118711,
+        2517.739990234375,
+        3770.582475865044
+      ],
+      "lookAt": [
+        0,
+        -474.260009765625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5044.650403698159,
+        625.739990234375,
+        2078.3258417457073
+      ],
+      "lookAt": [
+        0,
+        -474.260009765625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -589.230227990932,
+        5773.739990234375,
+        1131.8055214663666
+      ],
+      "lookAt": [
+        0,
+        -474.260009765625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -948.52001953125,
+    "scale": 31,
+    "focus": {
+      "center": [
+        0,
+        -474.260009765625,
+        0
+      ]
+    },
+    "cameraYaw": -1.18
+  }
+}

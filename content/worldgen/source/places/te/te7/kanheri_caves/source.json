@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kanheri_caves",
+  "kind": "static-structure",
+  "title": "Kanheri Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kanheri_caves",
+        "output": "assets/places/te/te7/kanheri_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:23782de0bd924b7d4c6bab8a7be7e13255b179ff1d0b07db5302a538e38102d3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kanheri_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

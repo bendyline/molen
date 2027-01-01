@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.washington_marriott_marquis",
+  "kind": "static-structure",
+  "title": "Washington Marriott Marquis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.washington_marriott_marquis",
+        "output": "assets/places/dq/dqc/washington_marriott_marquis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eb5a669381338b8f6b452109fa1038d9327f49a2b17b261226bc51d090977622"
+      }
+    ],
+    "generators": [
+      {
+        "id": "washington_marriott_marquis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

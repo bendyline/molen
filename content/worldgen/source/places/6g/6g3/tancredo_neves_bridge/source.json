@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tancredo_neves_bridge",
+  "kind": "static-structure",
+  "title": "Tancredo Neves Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tancredo_neves_bridge",
+        "output": "assets/places/6g/6g3/tancredo_neves_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d8ed2ffe4bde4fe3a3c269418b622b281b738f95aa64fa011fe1c2e9c1dd806c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tancredo_neves_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

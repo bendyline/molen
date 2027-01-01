@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.drachenfels_siebengebirge",
+  "kind": "static-structure",
+  "title": "Drachenfels (Siebengebirge)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.drachenfels_siebengebirge",
+        "output": "assets/places/u1/u1j/drachenfels_siebengebirge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0859aa33a10884e58f10b793e2b1c53c71533855e5227788c854a7b2c0954266"
+      }
+    ],
+    "generators": [
+      {
+        "id": "drachenfels_siebengebirge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

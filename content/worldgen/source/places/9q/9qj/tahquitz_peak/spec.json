@@ -1,0 +1,171 @@
+{
+  "id": "tahquitz_peak",
+  "title": "Tahquitz Peak",
+  "assetId": "molen.worldgen.structure.tahquitz_peak",
+  "quallaRank": 1835,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -116.676,
+    "latitude": 33.7559
+  },
+  "visualBrief": "Tahquitz Peak and the granite shoulders above the San Jacinto valleys.",
+  "referencePages": [
+    "https://qualla.com/a/tahquitz-peak-wp",
+    "https://qualla.com/tahquitz-peak/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1440/3278.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1441/3278.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1440/3279.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1441/3279.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2881/6558.png",
+    "https://commons.wikimedia.org/wiki/File:Tahquitz_Rock,_viewed_from_Pine_Cove,_CA.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.5,
+    "module": "content/worldgen/source/places/9q/9qj/tahquitz_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.54
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A weighted local interpolation reduces stepping between quantized elevation controls while retaining the original outer boundaries. Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2696 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2130,
+      -947,
+      -1965
+    ],
+    "max": [
+      2130,
+      41.99978256225586,
+      1965
+    ]
+  },
+  "size": [
+    4260,
+    988.9997825622559,
+    3930
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:bb73a0d1ebe246055939f36f43730cb61568d3b073e8671ef231dffe263cb67d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3042.210350492106,
+        995.899891281128,
+        3839.9423411502803
+      ],
+      "lookAt": [
+        0,
+        -452.50010871887207,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4754.69057575317,
+        612.4998912811279,
+        2301.448954212104
+      ],
+      "lookAt": [
+        0,
+        -452.50010871887207,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -503.747263709793,
+        5596.699891281128,
+        1128.0300768618254
+      ],
+      "lookAt": [
+        0,
+        -452.50010871887207,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -947,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        -452.50010871887207,
+        0
+      ]
+    },
+    "cameraYaw": -1.12
+  }
+}

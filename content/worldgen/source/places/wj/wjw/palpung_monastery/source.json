@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palpung_monastery",
+  "kind": "static-structure",
+  "title": "Palpung Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palpung_monastery",
+        "output": "assets/places/wj/wjw/palpung_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc87de3f36e74d3fc497ecc9aeed8b771fd4821ef9ee84c0d3566230cbb59662"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palpung_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

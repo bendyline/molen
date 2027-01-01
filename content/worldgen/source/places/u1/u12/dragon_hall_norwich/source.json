@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dragon_hall_norwich",
+  "kind": "static-structure",
+  "title": "Dragon Hall, Norwich",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dragon_hall_norwich",
+        "output": "assets/places/u1/u12/dragon_hall_norwich/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54d90282eb76012a86de3d86c028fccc79f3e72fea5407a0870def8dd6812bc8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dragon_hall_norwich",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

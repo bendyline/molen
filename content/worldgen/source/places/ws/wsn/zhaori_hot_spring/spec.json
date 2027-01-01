@@ -1,0 +1,200 @@
+{
+  "id": "zhaori_hot_spring",
+  "title": "Zhaori Hot Spring",
+  "assetId": "molen.worldgen.structure.zhaori_hot_spring",
+  "quallaRank": 1752,
+  "category": "hot spring",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.504617,
+    "latitude": 22.636802
+  },
+  "visualBrief": "Zhaori Hot Spring. Coastal hot pools and low bathing structures stepped towards Green Island’s rocky southeastern shore.",
+  "referencePages": [
+    "https://qualla.com/a/zhaori-hot-spring-wp",
+    "https://www.openstreetmap.org/#map=15/22.636802/121.504617",
+    "https://qualla.com/zhaori-hot-spring/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27443/14267.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13721/7133.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=121.4964414,22.6292562,121.5127926,22.6443478"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/wsn/zhaori_hot_spring/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.37
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Small basins, steps between terraces and bathhouse volumes are approximate. Sea edge and thermal water colour are stylised.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -255,
+      -7,
+      -260
+    ],
+    "max": [
+      255,
+      39.94757843017578,
+      260
+    ]
+  },
+  "size": [
+    510,
+    46.94757843017578,
+    520
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:7935b19a1dbb223396ad6a77838a215613da05b8ee8c823fa68447e90a9ee64f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        555.1646424150016,
+        276.4737892150879,
+        222.25260361179872
+      ],
+      "lookAt": [
+        0,
+        16.47378921508789,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        434.78084541782795,
+        146.4737892150879,
+        476.16452666883833
+      ],
+      "lookAt": [
+        0,
+        16.47378921508789,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        149.51191890730632,
+        754.8737892150879,
+        19.667895277712347
+      ],
+      "lookAt": [
+        0,
+        16.47378921508789,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        16.47378921508789,
+        0
+      ]
+    },
+    "cameraYaw": 0.74
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

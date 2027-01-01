@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.izalco_volcano",
+  "kind": "static-structure",
+  "title": "Izalco (volcano)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.izalco_volcano",
+        "output": "assets/places/d4/d42/izalco_volcano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5d0e859e32e0b466c969a6191b13122c4744b7532dc8dc0e8b877fa4e7604519"
+      }
+    ],
+    "generators": [
+      {
+        "id": "izalco_volcano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_warren_massachusetts",
+  "kind": "static-structure",
+  "title": "Fort Warren (Massachusetts)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_warren_massachusetts",
+        "output": "assets/places/dr/drt/fort_warren_massachusetts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fa8b0a76a37caa82a3e54d41ca8376b3512ffe9df884e876a39acccd26445530"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_warren_massachusetts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

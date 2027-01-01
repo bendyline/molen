@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_assumption_penang",
+  "kind": "static-structure",
+  "title": "Church of the Assumption (Penang)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_assumption_penang",
+        "output": "assets/places/w0/w0z/church_of_the_assumption_penang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7164dcbfa5c179836eafea8ff83401d77648cb996ab5d9f808a465f233d5c9f9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_assumption_penang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

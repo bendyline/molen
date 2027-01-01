@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eleusinion",
+  "kind": "static-structure",
+  "title": "Eleusinion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eleusinion",
+        "output": "assets/places/sw/swb/eleusinion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b453956083309f3eaf5eff7aaf42e08bc86579527a92549612108cde86f70476"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eleusinion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

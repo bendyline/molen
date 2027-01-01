@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.finlayson_church",
+  "kind": "static-structure",
+  "title": "Finlayson Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.finlayson_church",
+        "output": "assets/places/ud/udb/finlayson_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4da0820a476b00e2ed4e72534e892f0a4e3a9f24015e58c83dfb23dc94110b47"
+      }
+    ],
+    "generators": [
+      {
+        "id": "finlayson_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

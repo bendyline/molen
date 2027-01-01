@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tangev_rket_dam",
+  "kind": "static-structure",
+  "title": "Tangeværket Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tangev_rket_dam",
+        "output": "assets/places/u4/u4n/tangev_rket_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:103853e85c53c975d09abfdcd7790d18ce84edbed1c78e84f43ffc8502e37055"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tangev_rket_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

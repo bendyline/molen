@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.willard_library",
+  "kind": "static-structure",
+  "title": "Willard Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.willard_library",
+        "output": "assets/places/dn/dnc/willard_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6aed504680a51b28e12b77f62a4ceab5ef95e9344aa2cd270da406bc9044234d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "willard_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

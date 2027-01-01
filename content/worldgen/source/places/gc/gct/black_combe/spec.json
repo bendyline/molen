@@ -1,0 +1,172 @@
+{
+  "id": "black_combe",
+  "title": "Black Combe",
+  "assetId": "molen.worldgen.structure.black_combe",
+  "quallaRank": 3743,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.3293,
+    "latitude": 54.256930555556
+  },
+  "visualBrief": "Black Combe. A darker upper moor is bordered by a thin strip of lighter enclosed land. A broad rounded grass-covered bulk dominates a low coastal plain.",
+  "referencePages": [
+    "https://qualla.com/a/black-combe-wp",
+    "https://qualla.com/black-combe/",
+    "https://commons.wikimedia.org/wiki/File:Black_Combe_View.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-3.3639008,54.2367185,-3.2946992,54.2771426",
+    "https://www.openstreetmap.org/#map=13/54.256931/-3.329300",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2009/1309.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2009/1310.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2010/1309.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2010/1310.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8040/5240.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gct/black_combe/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4500 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2250,
+      -587.2999877929688,
+      -2250
+    ],
+    "max": [
+      2250,
+      13.166752815246582,
+      2250
+    ]
+  },
+  "size": [
+    4500,
+    600.4667406082153,
+    4500
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:4591bc56a743f1bb4ce43b21faa623103085c35e09bd1fe65c1437e238f97169"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2748.8885742405714,
+        2772.933382511139,
+        4384.545199494428
+      ],
+      "lookAt": [
+        0,
+        -287.0666174888611,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4725.321692968525,
+        837.9333825111389,
+        2967.7828252689033
+      ],
+      "lookAt": [
+        0,
+        -287.0666174888611,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -398.10152055869384,
+        6102.933382511139,
+        1242.795308700856
+      ],
+      "lookAt": [
+        0,
+        -287.0666174888611,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -587.2999877929688,
+    "scale": 32,
+    "focus": {
+      "center": [
+        0,
+        -287.0666174888611,
+        0
+      ]
+    },
+    "cameraYaw": -1.01
+  }
+}

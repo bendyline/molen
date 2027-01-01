@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lyceum_theatre_london",
+  "kind": "static-structure",
+  "title": "Lyceum Theatre, London",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lyceum_theatre_london",
+        "output": "assets/places/gc/gcp/lyceum_theatre_london/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61ce265127e0523f17b117db7e5319729a4da30f949869b7ac33fa5c31ff53b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lyceum_theatre_london",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_anahita_kangavar",
+  "kind": "static-structure",
+  "title": "Temple of Anahita, Kangavar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_anahita_kangavar",
+        "output": "assets/places/tn/tn4/temple_of_anahita_kangavar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a374e82d84762a582804c1b29446fcdd3f392f34a2fc74e7fad5b8d1602d6f22"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_anahita_kangavar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

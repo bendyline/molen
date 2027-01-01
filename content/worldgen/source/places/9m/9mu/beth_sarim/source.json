@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beth_sarim",
+  "kind": "static-structure",
+  "title": "Beth Sarim",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beth_sarim",
+        "output": "assets/places/9m/9mu/beth_sarim/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:597a72e3ac861a43a5de5a72e325a7467dc9e21fa5ae58cc0f0a89a8f31b0c83"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beth_sarim",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

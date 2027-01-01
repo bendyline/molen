@@ -1,0 +1,168 @@
+{
+  "id": "araguainha_crater",
+  "title": "Araguainha Crater",
+  "assetId": "molen.worldgen.structure.araguainha_crater",
+  "quallaRank": 673,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -52.98333333,
+    "latitude": -16.78333333
+  },
+  "visualBrief": "Broad rings and central uplift of the 40 km Araguainha impact structure.",
+  "referencePages": [
+    "https://qualla.com/a/araguainha-crater-wp",
+    "https://qualla.com/araguainha-crater/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/180/279.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/180/280.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5780/8966.png",
+    "https://commons.wikimedia.org/wiki/File:Araguainha_crater_LC08_L1TP_224072_20200518_20200820_02_T1.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.51,
+    "module": "content/worldgen/source/places/6v/6v4/araguainha_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -26050,
+      -134,
+      -24050
+    ],
+    "max": [
+      26050,
+      388.5917663574219,
+      24050
+    ]
+  },
+  "size": [
+    52100,
+    522.5917663574219,
+    48100
+  ],
+  "mesh": {
+    "triangles": 46430,
+    "vertices": 139290,
+    "materials": 1,
+    "bytes": 5573084,
+    "sha256": "sha256:beb83a6bb647f241e7966c3df72fda8057853884c72f288048ed6a57f677d160"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        23882.677886186695,
+        61605.29588317871,
+        54949.29409905689
+      ],
+      "lookAt": [
+        0,
+        127.29588317871094,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2583.470945793316,
+        13152.295883178711,
+        64552.323690725825
+      ],
+      "lookAt": [
+        0,
+        127.29588317871094,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        9263.582516466608,
+        74109.29588317871,
+        11935.99262569369
+      ],
+      "lookAt": [
+        0,
+        127.29588317871094,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -134,
+    "scale": 248,
+    "focus": {
+      "center": [
+        0,
+        127.29588317871094,
+        0
+      ]
+    },
+    "cameraYaw": -0.040000000000000036
+  }
+}

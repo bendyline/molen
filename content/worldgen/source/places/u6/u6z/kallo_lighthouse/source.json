@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kallo_lighthouse",
+  "kind": "static-structure",
+  "title": "Kallo Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kallo_lighthouse",
+        "output": "assets/places/u6/u6z/kallo_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54d178341708ac4b638458cb13ff8f3b6fa0f526c2367b83aceb743ab23f503f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kallo_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

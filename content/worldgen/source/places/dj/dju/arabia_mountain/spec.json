@@ -1,0 +1,168 @@
+{
+  "id": "arabia_mountain",
+  "title": "Arabia Mountain",
+  "assetId": "molen.worldgen.structure.arabia_mountain",
+  "quallaRank": 434,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.1183,
+    "latitude": 33.665
+  },
+  "visualBrief": "Bare pale granite dome of Arabia Mountain emerging through eastern Georgia woodland.",
+  "referencePages": [
+    "https://qualla.com/a/arabia-mountain-wp",
+    "https://qualla.com/arabia-mountain/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8726/13126.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8727/13126.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4363/6563.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-84.1273663,33.6574542,-84.1092337,33.6725458"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dj/dju/arabia_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -460.5,
+      -68,
+      -435
+    ],
+    "max": [
+      460.5,
+      1.7858986854553223,
+      435
+    ]
+  },
+  "size": [
+    921,
+    69.78589868545532,
+    870
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:374533a9e1f197563110a85eb950dd096d1f8d5f79c43c93e9c61cfdd677fa2b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        553.6041785219077,
+        482.65294934272777,
+        902.9513475393253
+      ],
+      "lookAt": [
+        0,
+        -33.10705065727234,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        114.01375514734366,
+        197.14294934272766,
+        1136.3345569141165
+      ],
+      "lookAt": [
+        0,
+        -33.10705065727234,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        191.59863831835352,
+        1274.7129493427276,
+        186.0833949995344
+      ],
+      "lookAt": [
+        0,
+        -33.10705065727234,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -68,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -33.10705065727234,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

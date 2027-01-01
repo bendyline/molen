@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.valle_crucis_episcopal_mission",
+  "kind": "static-structure",
+  "title": "Valle Crucis Episcopal Mission",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.valle_crucis_episcopal_mission",
+        "output": "assets/places/dn/dnm/valle_crucis_episcopal_mission/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5d824da123bf4f68891d43556146cbb75ed1c71e82cb73e6a6eada9b4c815d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "valle_crucis_episcopal_mission",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

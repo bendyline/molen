@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.twohy_building",
+  "kind": "static-structure",
+  "title": "Twohy Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.twohy_building",
+        "output": "assets/places/9q/9q9/twohy_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:944bff6bf76329bd6b8d25d66919c9e20eda1e39d91576d24a5f23b9494d16a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "twohy_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

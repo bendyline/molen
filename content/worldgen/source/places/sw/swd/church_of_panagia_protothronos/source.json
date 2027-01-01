@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_panagia_protothronos",
+  "kind": "static-structure",
+  "title": "Church of Panagia Protothronos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_panagia_protothronos",
+        "output": "assets/places/sw/swd/church_of_panagia_protothronos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7286d3a6217fec0b5251b20018c9b5311e6d86d7e576d183eb76b8e4d9ae3f16"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_panagia_protothronos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

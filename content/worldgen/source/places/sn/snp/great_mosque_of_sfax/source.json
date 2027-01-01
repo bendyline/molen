@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_mosque_of_sfax",
+  "kind": "static-structure",
+  "title": "Great Mosque of Sfax",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_mosque_of_sfax",
+        "output": "assets/places/sn/snp/great_mosque_of_sfax/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b6653e6ee9855b775ac728e3769c9aebdc14712d1ba08a3cc28ab1310d5e93d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_mosque_of_sfax",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

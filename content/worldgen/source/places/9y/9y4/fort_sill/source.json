@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_sill",
+  "kind": "static-structure",
+  "title": "Fort Sill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_sill",
+        "output": "assets/places/9y/9y4/fort_sill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f0e1d7ef61c012ecbeade5ee87b3800a363ab6f01e7381ca23cf0c69e68c978"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_sill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

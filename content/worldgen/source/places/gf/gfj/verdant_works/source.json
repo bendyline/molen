@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.verdant_works",
+  "kind": "static-structure",
+  "title": "Verdant Works",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.verdant_works",
+        "output": "assets/places/gf/gfj/verdant_works/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:188eff81e5b0178d62d2c0a81dde172d4fbf35288e63a007a8591b831a0a0db5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "verdant_works",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

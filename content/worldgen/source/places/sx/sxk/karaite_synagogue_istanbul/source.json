@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.karaite_synagogue_istanbul",
+  "kind": "static-structure",
+  "title": "Karaite Synagogue (Istanbul)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.karaite_synagogue_istanbul",
+        "output": "assets/places/sx/sxk/karaite_synagogue_istanbul/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6fed38b42a15e1fd4523cb389a0ec0ba34afef38db4ecb2b8986276dbaf8d1e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "karaite_synagogue_istanbul",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

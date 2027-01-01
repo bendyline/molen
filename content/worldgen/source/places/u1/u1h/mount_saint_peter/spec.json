@@ -1,0 +1,171 @@
+{
+  "id": "mount_saint_peter",
+  "title": "Mount Saint Peter",
+  "assetId": "molen.worldgen.structure.mount_saint_peter",
+  "quallaRank": 2946,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 5.685,
+    "latitude": 50.814444
+  },
+  "visualBrief": "Mount Saint Peter. A pale excavated flank stands out against dark wood and long strips of farmland beside a straight waterway. Low rounded grassy hummocks lead toward a distant tree belt.",
+  "referencePages": [
+    "https://qualla.com/a/mount-saint-peter-wp",
+    "https://qualla.com/mount-saint-peter/",
+    "https://commons.wikimedia.org/wiki/File:SintPietersbergPanorama002.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=5.6667304,50.8029006,5.7032696,50.8259874",
+    "https://www.openstreetmap.org/#map=14/50.814444/5.685000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4224/2748.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4224/2749.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4225/2748.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4225/2749.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8450/5498.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.99,
+    "module": "content/worldgen/source/places/u1/u1h/mount_saint_peter/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.85
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.33
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2570 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1285,
+      -85.5,
+      -1285
+    ],
+    "max": [
+      1285,
+      59.65779113769531,
+      1285
+    ]
+  },
+  "size": [
+    2570,
+    145.1577911376953,
+    2570
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589324,
+    "sha256": "sha256:5e7153a02e87c78f00eecc2c7ed4200f1fba5fbef6da5ff9c4be38a009a3f4c1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2533.747162546917,
+        1734.6788955688478,
+        1521.547096308703
+      ],
+      "lookAt": [
+        0,
+        -12.921104431152344,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3173.6730753725515,
+        629.5788955688477,
+        288.9523328428621
+      ],
+      "lookAt": [
+        0,
+        -12.921104431152344,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -524.1541511300657,
+        3636.4788955688473,
+        529.8438598805502
+      ],
+      "lookAt": [
+        0,
+        -12.921104431152344,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -85.5,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        -12.921104431152344,
+        0
+      ]
+    },
+    "cameraYaw": -1.48
+  }
+}

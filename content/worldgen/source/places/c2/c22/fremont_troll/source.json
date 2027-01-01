@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fremont_troll",
+  "kind": "static-structure",
+  "title": "Fremont Troll",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fremont_troll",
+        "output": "assets/places/c2/c22/fremont_troll/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01e18dbb035a45ecd1b43683bc8c6246f0831f85d6598c9fc7dc7023541c0a65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fremont_troll",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

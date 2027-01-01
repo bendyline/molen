@@ -1,0 +1,219 @@
+{
+  "id": "glyder_fawr",
+  "title": "Glyder Fawr",
+  "assetId": "molen.worldgen.structure.glyder_fawr",
+  "quallaRank": 3101,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.02911911,
+    "latitude": 53.10148797
+  },
+  "visualBrief": "Dark slates stand on edge like fins above a mass of smaller broken slabs on the crown of Glyder Fawr. Local complementary detail over the existing Glyder Fach terrain.",
+  "referencePages": [
+    "https://qualla.com/a/glyder-fawr-wp",
+    "https://qualla.com/glyder-fawr/",
+    "https://commons.wikimedia.org/wiki/File:Glyder_Fawr_rocks.JPG",
+    "https://www.openstreetmap.org/node/29580545",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4004/2664.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4005/2664.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4004/2665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4005/2665.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.0427046,53.0933402,-4.0156234,53.1095998",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8008/5329.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1.7,
+    "module": "content/worldgen/source/places/gc/gcm/glyder_fawr/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Existing terrain sampled at a 79 by 79 lattice for the join. Small rocks, asymmetry and striation inferred from the photographs. No second terrain cutout."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -105,
+      -77.06842041015625,
+      -120.75
+    ],
+    "max": [
+      105,
+      -0.840932309627533,
+      120.75
+    ]
+  },
+  "size": [
+    210,
+    76.22748810052872,
+    241.5
+  ],
+  "mesh": {
+    "triangles": 60182,
+    "vertices": 180546,
+    "materials": 1,
+    "bytes": 7223324,
+    "sha256": "sha256:b29432035f4b29cde81c61b65d92ddc7c633ee450254478baa866d826adcc90a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -195.31827669743387,
+        79.3803236401081,
+        197.43846234445968
+      ],
+      "lookAt": [
+        0,
+        -38.95467635989189,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -282.2376966264661,
+        21.42032364010811,
+        100.09082976470356
+      ],
+      "lookAt": [
+        0,
+        -38.95467635989189,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -35.40502755128146,
+        303.9753236401081,
+        60.426693183501285
+      ],
+      "lookAt": [
+        0,
+        -38.95467635989189,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -77.06842041015625,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        -38.95467635989189,
+        0
+      ]
+    },
+    "cameraYaw": -1.23
+  }
+}

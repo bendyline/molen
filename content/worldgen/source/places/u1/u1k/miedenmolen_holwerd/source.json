@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.miedenmolen_holwerd",
+  "kind": "static-structure",
+  "title": "Miedenmolen, Holwerd",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.miedenmolen_holwerd",
+        "output": "assets/places/u1/u1k/miedenmolen_holwerd/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e7bb6a1f482bbf4bb9440975e5a8870be6c88925802facdb02e0802319a2c705"
+      }
+    ],
+    "generators": [
+      {
+        "id": "miedenmolen_holwerd",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

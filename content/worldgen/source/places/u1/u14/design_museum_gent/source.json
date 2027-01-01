@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.design_museum_gent",
+  "kind": "static-structure",
+  "title": "Design Museum Gent",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.design_museum_gent",
+        "output": "assets/places/u1/u14/design_museum_gent/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:27dabc7c4ff3898633eb81487ad34bd65c7d8ba12a6cd941cd49146a77f9fc8f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "design_museum_gent",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

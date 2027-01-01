@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.antoniev_monastery",
+  "kind": "static-structure",
+  "title": "Antoniev Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.antoniev_monastery",
+        "output": "assets/places/ud/udq/antoniev_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f22e739f85282efda596693fe80620b23589055ec262fc5113dafe8adceac77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "antoniev_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hattfjelldal_church",
+  "kind": "static-structure",
+  "title": "Hattfjelldal Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hattfjelldal_church",
+        "output": "assets/places/u7/u79/hattfjelldal_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c7c9f79e31ed632fd08d3c12396759e0b6b48bdf89db0ae27f2bfe51e13ef50"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hattfjelldal_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

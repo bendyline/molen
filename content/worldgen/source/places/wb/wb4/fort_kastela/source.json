@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_kastela",
+  "kind": "static-structure",
+  "title": "Fort Kastela",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_kastela",
+        "output": "assets/places/wb/wb4/fort_kastela/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1fd27cbf33177023238730aad6d7b970de90b00f6e96e9ff895a211bca093687"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_kastela",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

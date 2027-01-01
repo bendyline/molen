@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_the_six_banyan_trees",
+  "kind": "static-structure",
+  "title": "Temple of the Six Banyan Trees",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_the_six_banyan_trees",
+        "output": "assets/places/ws/ws0/temple_of_the_six_banyan_trees/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94e1ac19ba071d8e1f56c3ec63585fbe43e9f43a261c9f56082793fc87afed91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_the_six_banyan_trees",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

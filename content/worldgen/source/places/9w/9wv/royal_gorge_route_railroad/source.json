@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_gorge_route_railroad",
+  "kind": "static-structure",
+  "title": "Royal Gorge Route Railroad",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_gorge_route_railroad",
+        "output": "assets/places/9w/9wv/royal_gorge_route_railroad/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ffa5ba4c58a2e02d19b5fc826296e36c0fa055117cc7530caa085008f67c7e34"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_gorge_route_railroad",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

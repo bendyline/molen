@@ -94,7 +94,7 @@ function bay(out,d,x,y,z,w,h,s,c,t){
 }
 
 export function build(out,d){
- const wall=rgb('dfc091'),stone=rgb('aa8864'),roof=rgb('994633'),ivory=rgb('eedebb'),glass=rgb('34434a');
+ const wall=rgb('e5cea5'),stone=rgb('aa8864'),roof=rgb('994633'),ivory=rgb('eedebb'),glass=rgb('34434a');
  const b=(...a)=>block(out,...a);
  b('base',0,-1,0,53.72,2,14.43,stone);
  b('stone',0,.94,0,53.36,12.47,14.08,wall);
@@ -110,7 +110,7 @@ export function build(out,d){
  }
  const at=(slot,p,c)=>lathe(out,slot,[-3.24,-7.18],p.map(([y,r])=>[y,r,r]),8,c,{rotation:Math.PI/8,capBottom:slot==='roof'});
  at('stone',[[-.61,3.4],[16.51,3.4]],wall);
- at('roof',[[16.47,3.83],[18.7,2.09],[20.28,1.9],[21.84,2.1],[25.23,.27]],roof);
+ at('roof',[[16.47,3.83],[18.7,2.09],[20.28,1.9],[21.84,2.1],[25.23,.27]],rgb('4a5048'));
  b('trim',-3.24,25, -7.18,.18,1.81,.18,ivory);
  b('trim',4.2,0,-7.4,3.21,3.65,.85,stone);
  b('glazing',4.2,0,-7.85,2.32,3.04,.16,glass);
@@ -131,6 +131,7 @@ export function build(out,d){
  }
  if(d>1)for(const s of [-1,1])for(let j=0;j<40;j++)b('trim',j*1.32-25.76,12.78,7.15*s,.19,.3,.32,stone);
  if(d===3)for(let j=0;j<16;j++)for(const s of [-1,1])b('roof',0,13.36+j*.5,s*(7.4-j*.448),53.39,.09,.16,rgb('aa5b42'));
+  if(d>1)for(let j=0;j<8;j++){let t=Math.PI*j/4;b('trim',-3.24+1.98*Math.cos(t),18.811,-7.18+1.98*Math.sin(t),.171,2.783,.174,stone)}
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,165 @@
+{
+  "id": "waitomo_glowworm_cave",
+  "title": "Waitomo Glowworm Cave",
+  "assetId": "molen.worldgen.structure.waitomo_glowworm_cave",
+  "quallaRank": 164,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 175.10326822,
+    "latitude": -38.26172526
+  },
+  "visualBrief": "Water-level cutaway through the Waitomo glowworm grotto with a guided boat below a field of blue pinpoints.",
+  "referencePages": [
+    "https://qualla.com/a/waitomo-glowworm-cave-wp",
+    "https://qualla.com/a/waitomo-glowworm-cave-wp",
+    "https://www.openstreetmap.org/node/1123061417",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16161/10079.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.1,
+    "module": "content/worldgen/source/places/rc/rch/waitomo_glowworm_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.01
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Schematic grotto mouth and boat. Cyan patches and their reflection suggest light using diffuse color. Dimensions, positions and extent are illustrative."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.009382247924805,
+      -1.7100000381469727,
+      -26.194316864013672
+    ],
+    "max": [
+      22.04962730407715,
+      13.83641242980957,
+      21.46082878112793
+    ]
+  },
+  "size": [
+    45.05900955200195,
+    15.546412467956543,
+    47.6551456451416
+  ],
+  "mesh": {
+    "triangles": 60780,
+    "vertices": 176676,
+    "materials": 1,
+    "bytes": 7091248,
+    "sha256": "sha256:746134cc5d336d7fea0864acc9acca8ef3ed6ad08403645ba8ffa24750599d50"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6.62451656726948,
+        15.59423532485962,
+        51.974236388880364
+      ],
+      "lookAt": [
+        -0.4798774719238281,
+        6.063206195831299,
+        -2.366744041442871
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -19.06836439587675,
+        17.9769926071167,
+        53.725836562861666
+      ],
+      "lookAt": [
+        -0.4798774719238281,
+        6.063206195831299,
+        -2.366744041442871
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4.646240535941765,
+        73.73351301193237,
+        10.467394013085501
+      ],
+      "lookAt": [
+        -0.4798774719238281,
+        6.063206195831299,
+        -2.366744041442871
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.7100000381469727,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.4798774719238281,
+        6.063206195831299,
+        -2.366744041442871
+      ]
+    },
+    "cameraYaw": -0.32
+  }
+}

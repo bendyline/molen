@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ivangorod_fortress",
+  "kind": "static-structure",
+  "title": "Ivangorod Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ivangorod_fortress",
+        "output": "assets/places/ud/uds/ivangorod_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:025d97651fbbcd0183a25d4ad1d4a937b47a0c0bce9f73faaa74e3cb6d8ce82f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ivangorod_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

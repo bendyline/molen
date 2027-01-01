@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yokohama_museum_of_art",
+  "kind": "static-structure",
+  "title": "Yokohama Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yokohama_museum_of_art",
+        "output": "assets/places/xn/xn7/yokohama_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46b77b4d04f01cc48d78cc2ef38ed729492323d88e8d747ce539c55f1d4a09c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yokohama_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.moir_building",
+  "kind": "static-structure",
+  "title": "Moir Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.moir_building",
+        "output": "assets/places/9q/9q9/moir_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2663ffb4b58e7444b5ddea1a6527f863a4178c17012bb2d2e1e77f3ae321e2d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "moir_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

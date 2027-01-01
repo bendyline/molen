@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import type { Pack } from '@bendyline/molen-pack';
 import { describe, expect, it } from 'vitest';
 import { loadEarthContent } from '../src/client/content';
@@ -45,9 +45,12 @@ describe('Earth level ground', () => {
       'muntplein',
     ])
       expect(await base(id)).toBeCloseTo(amsterdam?.ground as number, 1);
-    const { sites } = (await read('terrain/site-grades.json')) as {
-      sites: { name?: string; elevation: number }[];
-    };
+    const cell = 'source/site-grades/u1/u17';
+    const files = await readdir(new URL(`../../../content/earth/${cell}`, import.meta.url));
+    const sites = (await Promise.all(files.map((file) => read(`${cell}/${file}`)))) as {
+      name?: string;
+      elevation: number;
+    }[];
     const graded = sites.filter(({ name }) => name?.endsWith(', Amsterdam'));
     expect(graded.length).toBeGreaterThan(0);
     for (const { elevation } of graded) expect(elevation).toBe(amsterdam?.ground);

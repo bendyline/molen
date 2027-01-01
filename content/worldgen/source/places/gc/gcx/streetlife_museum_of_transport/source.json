@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.streetlife_museum_of_transport",
+  "kind": "static-structure",
+  "title": "Streetlife Museum of Transport",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.streetlife_museum_of_transport",
+        "output": "assets/places/gc/gcx/streetlife_museum_of_transport/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88fb146aafbd44d108179c4413f2ebb30c457913d90b3f7146b79494ed49c417"
+      }
+    ],
+    "generators": [
+      {
+        "id": "streetlife_museum_of_transport",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

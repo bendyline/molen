@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.neidpath_castle",
+  "kind": "static-structure",
+  "title": "Neidpath Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.neidpath_castle",
+        "output": "assets/places/gc/gcv/neidpath_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f505cd6aae97c833877bfaa6135caef5ee6016b5498aa083652cb592d1e7dc87"
+      }
+    ],
+    "generators": [
+      {
+        "id": "neidpath_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.silk_street",
+  "kind": "static-structure",
+  "title": "Silk Street",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.silk_street",
+        "output": "assets/places/wx/wx4/silk_street/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a7ccdcef8d9a0dc5b6f00e3bb8fe83243cf55d5e1fa7516760b5442aa23ac28"
+      }
+    ],
+    "generators": [
+      {
+        "id": "silk_street",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

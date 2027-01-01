@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cap_de_cavalleria_ecomuseum",
+  "kind": "static-structure",
+  "title": "Cap de Cavalleria Ecomuseum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cap_de_cavalleria_ecomuseum",
+        "output": "assets/places/sp/sp4/cap_de_cavalleria_ecomuseum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fda4690a8f94f9b182b7c95321d286674c000dd706aa8cdadfd3265d542d3c10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cap_de_cavalleria_ecomuseum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

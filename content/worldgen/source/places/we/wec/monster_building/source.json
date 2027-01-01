@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monster_building",
+  "kind": "static-structure",
+  "title": "Monster Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monster_building",
+        "output": "assets/places/we/wec/monster_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0bfba6b6ea134613b27e847f5f7a6c249aa7607198a9c3f6f455816fc586d43"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monster_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

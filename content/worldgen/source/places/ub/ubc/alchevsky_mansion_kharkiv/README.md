@@ -1,0 +1,7 @@
+# Alchevsky Mansion
+
+An ochre Italianate mansion with white pilasters and cornices, a balustraded bay toward the street, a two-tier white porch on the courtyard and a small pink chapel.
+
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
+
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ub/ubc/alchevsky_mansion_kharkiv/models/generate.mjs`, then import and rebuild runtime levels with `--ids=alchevsky_mansion_kharkiv`.

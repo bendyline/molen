@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.reddish_knob",
+  "kind": "static-structure",
+  "title": "Reddish Knob",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.reddish_knob",
+        "output": "assets/places/dn/dnz/reddish_knob/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2fa9f67d161857b79d1491b92341f9ed6aa82c7300ea0a8330b3e7c92bf1eafc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "reddish_knob",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pulgas_water_temple",
+  "kind": "static-structure",
+  "title": "Pulgas Water Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pulgas_water_temple",
+        "output": "assets/places/9q/9q9/pulgas_water_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a5d940a1ea771a43567791544067737376bc57d080dfed62ad95f3c1b583e96"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pulgas_water_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

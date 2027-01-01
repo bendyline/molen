@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aivazovsky_national_art_gallery",
+  "kind": "static-structure",
+  "title": "Aivazovsky National Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aivazovsky_national_art_gallery",
+        "output": "assets/places/ub/ub1/aivazovsky_national_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c55dee3ce5cd31594ae33ef96a789c6303d7ca3473125675d6b58c05c170dc43"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aivazovsky_national_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

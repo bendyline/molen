@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.snoqualmie_falls",
+  "kind": "static-structure",
+  "title": "Snoqualmie Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.snoqualmie_falls",
+        "output": "assets/places/c2/c23/snoqualmie_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:300f6dee882ca2a0a590eee63d5e4ad8c3e86461ff5c48aa6007922b32324c0c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "snoqualmie_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

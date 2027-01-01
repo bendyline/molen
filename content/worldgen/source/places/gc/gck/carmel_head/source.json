@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.carmel_head",
+  "kind": "static-structure",
+  "title": "Carmel Head",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.carmel_head",
+        "output": "assets/places/gc/gck/carmel_head/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:061a2f628c1fa756f8fde505b34c879e942e30402041df93440e2fe3565e8129"
+      }
+    ],
+    "generators": [
+      {
+        "id": "carmel_head",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

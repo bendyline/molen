@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.star_ferry_pier_central",
+  "kind": "static-structure",
+  "title": "Star Ferry Pier, Central",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.star_ferry_pier_central",
+        "output": "assets/places/we/wec/star_ferry_pier_central/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2a55575985bae04486c1bd427f62bb8f50a864484621329c2595f68b81751fa0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "star_ferry_pier_central",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

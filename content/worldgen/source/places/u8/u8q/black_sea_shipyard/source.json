@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.black_sea_shipyard",
+  "kind": "static-structure",
+  "title": "Black Sea Shipyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.black_sea_shipyard",
+        "output": "assets/places/u8/u8q/black_sea_shipyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:772e72afd341f51f519600dd14b9f3daf080bc6a1c17df91a36d9eccb057d7f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "black_sea_shipyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

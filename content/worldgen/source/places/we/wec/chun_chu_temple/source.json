@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chun_chu_temple",
+  "kind": "static-structure",
+  "title": "Chun Chu Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chun_chu_temple",
+        "output": "assets/places/we/wec/chun_chu_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:78f1be65c4b20aa09bb8dc293171e209d6362fdb8017a756fb2547307759ab87"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chun_chu_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

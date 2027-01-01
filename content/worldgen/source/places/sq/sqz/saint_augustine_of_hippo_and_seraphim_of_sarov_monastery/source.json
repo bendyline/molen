@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_augustine_of_hippo_and_seraphim_of_sarov_monastery",
+  "kind": "static-structure",
+  "title": "Saint Augustine of Hippo and Seraphim of Sarov Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_augustine_of_hippo_and_seraphim_of_sarov_monastery",
+        "output": "assets/places/sq/sqz/saint_augustine_of_hippo_and_seraphim_of_sarov_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8672990226173ee4decea8da3c9476ed261ad70f184a7567efdfda2300f9783f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_augustine_of_hippo_and_seraphim_of_sarov_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

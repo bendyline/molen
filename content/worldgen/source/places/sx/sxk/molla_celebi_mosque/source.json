@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.molla_celebi_mosque",
+  "kind": "static-structure",
+  "title": "Molla Çelebi Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.molla_celebi_mosque",
+        "output": "assets/places/sx/sxk/molla_celebi_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f60be6e4eef82e3b394adf35ee303586e3fcab82439b1b0f9b5f015737e6d08"
+      }
+    ],
+    "generators": [
+      {
+        "id": "molla_celebi_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

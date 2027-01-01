@@ -1,0 +1,168 @@
+{
+  "id": "boxhole_crater",
+  "title": "Boxhole Crater",
+  "assetId": "molen.worldgen.structure.boxhole_crater",
+  "quallaRank": 5361,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.19527777778,
+    "latitude": -22.6125
+  },
+  "visualBrief": "Boxhole Crater. A darker rounded centre is enclosed by an ochre ring. A slight increase in scrub and a pale broken rim mark the hollow on otherwise shallow slopes.",
+  "referencePages": [
+    "https://qualla.com/a/boxhole-crater-wp",
+    "https://qualla.com/boxhole-crater/",
+    "https://commons.wikimedia.org/wiki/File:Boxhole_meteorite_crater.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=135.1931612,-22.6144538,135.1973943,-22.6105462",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28689/18497.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28689/18498.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14344/9248.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r5/r5b/boxhole_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 435 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -217.5,
+      -3.819999933242798,
+      -217.5
+    ],
+    "max": [
+      217.5,
+      20.899999618530273,
+      217.5
+    ]
+  },
+  "size": [
+    435,
+    24.71999955177307,
+    435
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589340,
+    "sha256": "sha256:e6f924d796a6c942816e77026676e065227ebd537b1b294e729333ed0eb2f8ef"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        152.6055828808326,
+        304.33999984264375,
+        476.4048683353281
+      ],
+      "lookAt": [
+        0,
+        8.539999842643738,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -75.26955603910118,
+        117.28999984264374,
+        534.1225083570964
+      ],
+      "lookAt": [
+        0,
+        8.539999842643738,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        67.00913886771944,
+        626.2399998426437,
+        106.88123225434244
+      ],
+      "lookAt": [
+        0,
+        8.539999842643738,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3.819999933242798,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        8.539999842643738,
+        0
+      ]
+    },
+    "cameraYaw": -0.14
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ojos_del_salado",
+  "kind": "static-structure",
+  "title": "Ojos del Salado",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ojos_del_salado",
+        "output": "assets/places/67/67p/ojos_del_salado/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9973bd43b29732fc2dadabb59e361da794e13f4b649a9d9cfbcfc9a985a9414"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ojos_del_salado",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

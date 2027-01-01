@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.minton_s_playhouse",
+  "kind": "static-structure",
+  "title": "Minton's Playhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.minton_s_playhouse",
+        "output": "assets/places/dr/dr7/minton_s_playhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bc1f2d85c2b10550c1924d6e51e9f019bfb9ff83f8a8bef621778b60b2b4a727"
+      }
+    ],
+    "generators": [
+      {
+        "id": "minton_s_playhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boyle_abbey",
+  "kind": "static-structure",
+  "title": "Boyle Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boyle_abbey",
+        "output": "assets/places/gc/gcd/boyle_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e73c445778c451faa03f6a9de66f435642b83efee1199ca6b6cfbdf62954a9d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boyle_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

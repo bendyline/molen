@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ribat_of_monastir",
+  "kind": "static-structure",
+  "title": "Ribat of Monastir",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ribat_of_monastir",
+        "output": "assets/places/sn/snr/ribat_of_monastir/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d3885d806c1d7b97215b753efda8df8a20da1f560ce127aec91490cce18165f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ribat_of_monastir",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

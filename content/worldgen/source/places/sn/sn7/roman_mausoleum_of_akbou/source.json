@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.roman_mausoleum_of_akbou",
+  "kind": "static-structure",
+  "title": "Roman mausoleum of Akbou",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.roman_mausoleum_of_akbou",
+        "output": "assets/places/sn/sn7/roman_mausoleum_of_akbou/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02a46c6ef170bbd0f09cdf41965b40cd9e83c957b81ac3b8240bfe1cc4861370"
+      }
+    ],
+    "generators": [
+      {
+        "id": "roman_mausoleum_of_akbou",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

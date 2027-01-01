@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_lake_theatre",
+  "kind": "static-structure",
+  "title": "Grand Lake Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_lake_theatre",
+        "output": "assets/places/9q/9q9/grand_lake_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c223160f0b3a176bf11200fa8ffdfe5eb4e3acc21b2bc04eeb5b49952aed57d0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_lake_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

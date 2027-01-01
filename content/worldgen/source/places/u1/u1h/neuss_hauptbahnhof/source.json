@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.neuss_hauptbahnhof",
+  "kind": "static-structure",
+  "title": "Neuss Hauptbahnhof",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.neuss_hauptbahnhof",
+        "output": "assets/places/u1/u1h/neuss_hauptbahnhof/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54d5d52eb6bc1e19f22c042569026835f12596439b5f9c06f67f88e8c4be9156"
+      }
+    ],
+    "generators": [
+      {
+        "id": "neuss_hauptbahnhof",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

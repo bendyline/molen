@@ -1,0 +1,169 @@
+{
+  "id": "kayford_mountaintop_removal",
+  "title": "Kayford Mountain",
+  "assetId": "molen.worldgen.structure.kayford_mountaintop_removal",
+  "quallaRank": 5583,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.382052,
+    "latitude": 37.969829
+  },
+  "visualBrief": "Kayford Mountain. Mine cuts and branching service tracks converge on the high ridge. Dark wooded shoulders stand above large, pale, irregular excavations.",
+  "referencePages": [
+    "https://qualla.com/a/kayford-mountaintop-removal-wk",
+    "https://qualla.com/kayford-mountaintop-removal/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-81.4147559,37.9440474,-81.3493481,37.9956106",
+    "https://www.openstreetmap.org/#map=13/37.969829/-81.382052",
+    "https://www.openstreetmap.org/node/356517943",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1121/1580.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1122/1580.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4488/6321.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.59,
+    "module": "content/worldgen/source/places/dn/dny/kayford_mountaintop_removal/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5740 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2870,
+      -555.5700073242188,
+      -2870
+    ],
+    "max": [
+      2870,
+      6.557262897491455,
+      2870
+    ]
+  },
+  "size": [
+    5740,
+    562.1272702217102,
+    5740
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:89c561f081720aac944ed3a99663790ba3ccb8bccad1099ac250d3ab4028aab5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2751.76416683522,
+        3628.6936277866366,
+        6000.082913603916
+      ],
+      "lookAt": [
+        0,
+        -274.50637221336365,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5485.811044451304,
+        1160.4936277866364,
+        4534.986983947814
+      ],
+      "lookAt": [
+        0,
+        -274.50637221336365,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -298.0126279246269,
+        7876.293627786636,
+        1637.7062110151069
+      ],
+      "lookAt": [
+        0,
+        -274.50637221336365,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -555.5700073242188,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        -274.50637221336365,
+        0
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

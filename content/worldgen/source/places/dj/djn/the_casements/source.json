@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_casements",
+  "kind": "static-structure",
+  "title": "The Casements",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_casements",
+        "output": "assets/places/dj/djn/the_casements/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dc26e31b5366766581811f482c1f69ad6e6058e3ac847cbf4c5c591f0aabe9aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_casements",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

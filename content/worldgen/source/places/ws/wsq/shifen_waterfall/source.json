@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shifen_waterfall",
+  "kind": "static-structure",
+  "title": "Shifen Waterfall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shifen_waterfall",
+        "output": "assets/places/ws/wsq/shifen_waterfall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ac38a5b03831364c5458d3e9cea2a2e5b1f493f0aae53942381d62c73b4f511"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shifen_waterfall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

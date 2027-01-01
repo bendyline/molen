@@ -1,0 +1,172 @@
+{
+  "id": "lochnagar",
+  "title": "Lochnagar",
+  "assetId": "molen.worldgen.structure.lochnagar",
+  "quallaRank": 773,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.2447805555556,
+    "latitude": 56.959930555556
+  },
+  "visualBrief": "Lochnagar’s 1,155 m crest surrounds a high corrie and the dark waters of Lochan na Gaire.",
+  "referencePages": [
+    "https://qualla.com/a/lochnagar-wp",
+    "https://www.openstreetmap.org/#map=15/56.959930555556/-3.2447805555556",
+    "https://qualla.com/lochnagar/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2010/1255.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2011/1255.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2010/1256.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2011/1256.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8044/5022.png",
+    "https://commons.wikimedia.org/wiki/File:Lochnagar_from_Culardoch_-_geograph.org.uk_-_1774463.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.02,
+    "module": "content/worldgen/source/places/gf/gfj/lochnagar/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.38
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1155 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2115,
+      -620,
+      -1810
+    ],
+    "max": [
+      2115,
+      23.999889373779297,
+      1810
+    ]
+  },
+  "size": [
+    4230,
+    643.9998893737793,
+    3620
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:11919d61f0568b2e4d6ed4dbe4ddb4f9082054cafb6b8798d1e0b8e0f456bece"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3659.7120888694435,
+        1859.2999446868898,
+        -3204.663426412024
+      ],
+      "lookAt": [
+        0,
+        -298.00005531311035,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        5056.283611418821,
+        759.4999446868896,
+        -1395.0337203442239
+      ],
+      "lookAt": [
+        0,
+        -298.00005531311035,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        694.2585078914237,
+        5708.599944686889,
+        -1011.3347686203485
+      ],
+      "lookAt": [
+        0,
+        -298.00005531311035,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -620,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        -298.00005531311035,
+        0
+      ]
+    },
+    "cameraYaw": 1.84
+  }
+}

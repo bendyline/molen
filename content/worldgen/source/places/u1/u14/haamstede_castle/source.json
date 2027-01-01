@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.haamstede_castle",
+  "kind": "static-structure",
+  "title": "Haamstede Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.haamstede_castle",
+        "output": "assets/places/u1/u14/haamstede_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6822269c93d6dc1c484ffb02f6004177536a2c284af09685d2d1dcff96751aa9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "haamstede_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

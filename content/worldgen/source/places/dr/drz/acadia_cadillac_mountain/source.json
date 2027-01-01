@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.acadia_cadillac_mountain",
+  "kind": "static-structure",
+  "title": "Cadillac Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.acadia_cadillac_mountain",
+        "output": "assets/places/dr/drz/acadia_cadillac_mountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a3733fb3d2f8c9de638036a00575c1d7e723f99390a7edd16ad34aeb8bccce3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "acadia_cadillac_mountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

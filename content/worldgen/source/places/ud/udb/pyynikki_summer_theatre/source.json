@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pyynikki_summer_theatre",
+  "kind": "static-structure",
+  "title": "Pyynikki Summer Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pyynikki_summer_theatre",
+        "output": "assets/places/ud/udb/pyynikki_summer_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c8961290ac0d107e07fe396636f41ffb28b58e021a4108d75042526e3a9925b1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pyynikki_summer_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

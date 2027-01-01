@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tun_sakaran_museum",
+  "kind": "static-structure",
+  "title": "Tun Sakaran Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tun_sakaran_museum",
+        "output": "assets/places/w8/w8u/tun_sakaran_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0f9a8f0cf6a9f589136753a0a3d1ce36df986e4fb8c2a519e5f2679706f5982d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tun_sakaran_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

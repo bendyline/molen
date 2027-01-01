@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_pavlos_and_alexandra_kanellopoulou",
+  "kind": "static-structure",
+  "title": "Museum of Pavlos and Alexandra Kanellopoulou",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_pavlos_and_alexandra_kanellopoulou",
+        "output": "assets/places/sw/swb/museum_of_pavlos_and_alexandra_kanellopoulou/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d7bb2e63c77a8149cd7f366a673fbe64d18016d6232e28931176590a65435a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_pavlos_and_alexandra_kanellopoulou",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

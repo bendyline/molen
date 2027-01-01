@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pellissier_building_and_wiltern_theatre",
+  "kind": "static-structure",
+  "title": "Pellissier Building and Wiltern Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pellissier_building_and_wiltern_theatre",
+        "output": "assets/places/9q/9q5/pellissier_building_and_wiltern_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ebfb196d4b2487df290dfdfaaab0eac3c2e999953594dada2cdaada0c830f44"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pellissier_building_and_wiltern_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

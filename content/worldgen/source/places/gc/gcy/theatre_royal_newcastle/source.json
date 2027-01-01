@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.theatre_royal_newcastle",
+  "kind": "static-structure",
+  "title": "Theatre Royal, Newcastle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.theatre_royal_newcastle",
+        "output": "assets/places/gc/gcy/theatre_royal_newcastle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eb7c8a1f918d221f9dfe76fe2c2380d415cac80a819acf2aa866837c10a862b9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "theatre_royal_newcastle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

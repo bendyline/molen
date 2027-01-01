@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.murat_pasha_mosque_aksaray",
+  "kind": "static-structure",
+  "title": "Murat Pasha Mosque, Aksaray",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.murat_pasha_mosque_aksaray",
+        "output": "assets/places/sx/sxk/murat_pasha_mosque_aksaray/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2a225a57b2155e03c5389c18305fecdb2785c23eee500693ccdbf0a5ae01ccb7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "murat_pasha_mosque_aksaray",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

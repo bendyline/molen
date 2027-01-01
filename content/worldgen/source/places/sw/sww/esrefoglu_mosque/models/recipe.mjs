@@ -84,7 +84,7 @@ function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
 
 
 export function build(out,d){
-  const stone=rgb('c5ad89'),frame=rgb('e2cfac'),glass=rgb('335164'),lead=rgb('68727c'),blue=rgb('247584'),wood=rgb('503428');
+  const stone=rgb('a59987'),frame=rgb('e2cfac'),glass=rgb('335164'),lead=rgb('68727c'),blue=rgb('746963'),wood=rgb('503428');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -169,6 +169,18 @@ export function build(out,d){
       cyl('trim',x+1.8*Math.sin(a),z+1.8*Math.cos(a),21.55,22.49,.12,stone,6);
     }
   }
+
+
+if(d){
+      for(let i=0;i<17;i++){
+        const a=(i+.5)*Math.PI/17,y=3.163+1.889*Math.sin(a);
+        band('trim',F,1.948*Math.cos(a),.204,y-.192,y+.296,i%2?frame:lead,1.538,.892);
+      }
+      if(d>1)for(let i=0;i<6;i++)for(let j=-5+i;j<=5-i;j++){
+        const y=5.462+i*.468;
+        band('trim',F,j*.413,.18,y,y+.361,(i+j)%2?stone:frame,1.557+.047*i,1.224);
+      }
+    }
 }
 
 export const skyline = (out)=>build(out,0);

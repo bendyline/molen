@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.london_chartered_bank_of_australia_building_bourke",
+  "kind": "static-structure",
+  "title": "London Chartered Bank of Australia Building, Bourke",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.london_chartered_bank_of_australia_building_bourke",
+        "output": "assets/places/r4/r4x/london_chartered_bank_of_australia_building_bourke/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d168fa449a21e79f263c31c6f05bc12c04076afed973ea19959f561db7e3a4cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "london_chartered_bank_of_australia_building_bourke",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

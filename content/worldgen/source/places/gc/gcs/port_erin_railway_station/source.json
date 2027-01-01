@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.port_erin_railway_station",
+  "kind": "static-structure",
+  "title": "Port Erin railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.port_erin_railway_station",
+        "output": "assets/places/gc/gcs/port_erin_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:687fcd6fa303551e4dc2ef74849957c4cb720d9d4c19b4f37cb811628abe915c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "port_erin_railway_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

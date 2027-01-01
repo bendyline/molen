@@ -76,17 +76,17 @@ export function build(out, level) {
    quad4(out,slot,...A.reverse(),rgb(c));quad4(out,slot,...B,rgb(c))
  }
 
- const cliff='948373',stone='b69e81',light='cfb998'
+ const cliff='948273',stone='bda891',light='d9c8b6'
  rock(0,-4,-7,32,28,9.1,cliff,S(10,19,27,51),.077)
- for(let s of [-1,1])rock(s*23,-2,1,7,23,11,'978574',S(7,10,21,38))
+ for(let s of [-1,1])rock(s*23,-2,1,7,23,11,'938477',S(7,10,21,38))
  box(0,-2,5,47,3.12,16,'998776')
  for(let i=0;i<S(4,8,14,18);i++){
  const t=i/S(4,8,14,18)
  box(0,-.65,16-3*t,14, .75+t*1.01,2,'b7a389')
  }
- const n=S(4,5,7,22)
+ const n=S(4,6,8,24)
  for(let i=-4;i<=4;i++){
- if(!L&&Math.abs(i)>3)continue;const j=Math.abs(i),x=i*5.18,z=j?4.0+.42*j*j:4.35,f=j?.65:.99
+ if(!L&&Math.abs(i)>3)continue;const j=Math.abs(i),x=i*5.18,z=j?4.0+.42*j*j:4.35,f=j?.64:.99
  const part=(u,y,a,h,b,c,o=0)=>rock(x+u*f,1.13+y*f,z+o*f,a*f,h*f,b*f,c,n,.017)
  if(!j){
   rock(0,5.42,1.6,5.72,15.8,1.79,'75624f',S(6,12,24,36))
@@ -98,7 +98,8 @@ export function build(out, level) {
   }
  }else if(L)part(0,0,2.42,1.29,1.87,cliff)
  part(0,j?0:4.3,j?2.36:3.22,j?12:8.42,j?1.7:2.43,stone)
- part(0,11.4,j?1.68:2.2,4.47,1.92,light)
+ if(!j&&L)profile(x,z,[[12.35,1.15,1.15],[12.84,1.72,1.81],[13.74,2.06,1.97],[15.29,2.13,2],[16.12,2.01,1.98],[16.7,1.66,1.52]],light,S(5,12,22,37),.015)
+ else part(0,11.4,j?1.68:2.2,4.47,1.92,light)
  part(0,14.83,j?1.71:2.34,2.48,2,'82705d')
  if(L>1||L&&j===0){
  for(let s of [-1,1]){
@@ -110,6 +111,10 @@ export function build(out, level) {
  }
  part(0,13.13,.28,1.16,.42,light,1.86)
  part(0,12.78,.59,.18,.22,'946b53',1.78)
+ if(L>1&&!j)for(let s of [-1,1])for(let k=0;k<4;k++){
+ const u=.18+k*.37,y=15.08-.072*k*k*.12
+ beam([x+s*u,y,z+1.92],[x+s*(u+.33),y-.038*k,z+1.87-.014*k*k],.072,'a5917f')
+ }
  if(L>1)for(let k=0;k<8;k++){
  const y=11-k*.64,v=j?1.27:2.09
  beam([x-1.4*f,y*f+1,z+v*f],[x+1.2*f,y*f+.12,z+v*f],.083,light)

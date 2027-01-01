@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eden_camp_museum",
+  "kind": "static-structure",
+  "title": "Eden Camp Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eden_camp_museum",
+        "output": "assets/places/gc/gcx/eden_camp_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ae1950c28a97cedc10a9ff739b6cda6dec7195e6743bb3850e0ae464fe9545e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eden_camp_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

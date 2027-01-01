@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.president_abraham_lincoln_hotel",
+  "kind": "static-structure",
+  "title": "President Abraham Lincoln Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.president_abraham_lincoln_hotel",
+        "output": "assets/places/dp/dp0/president_abraham_lincoln_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f50eb7e99f51aa7057b222f0508d74c4db672bb16f85f28f40db085e6a125381"
+      }
+    ],
+    "generators": [
+      {
+        "id": "president_abraham_lincoln_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

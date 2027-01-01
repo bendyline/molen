@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.world_golf_hall_of_fame",
+  "kind": "static-structure",
+  "title": "World Golf Hall of Fame",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.world_golf_hall_of_fame",
+        "output": "assets/places/dj/djq/world_golf_hall_of_fame/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c9e282a6de603e045fc4cccde7ca505d1a998f51cbaf804e3e6f37d56e5b895"
+      }
+    ],
+    "generators": [
+      {
+        "id": "world_golf_hall_of_fame",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

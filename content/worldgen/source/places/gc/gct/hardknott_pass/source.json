@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hardknott_pass",
+  "kind": "static-structure",
+  "title": "Hardknott Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hardknott_pass",
+        "output": "assets/places/gc/gct/hardknott_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9af84a783e2b77404b4c27a966238e325efdf25621f4d3f9ac25e94807a2f47b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hardknott_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_osage",
+  "kind": "static-structure",
+  "title": "Fort Osage",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_osage",
+        "output": "assets/places/9y/9yv/fort_osage/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab5a236c53e9d31063f8db6be4ad939b8e451706053f76fff168cefba3a31cde"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_osage",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

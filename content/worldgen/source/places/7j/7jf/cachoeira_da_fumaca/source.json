@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cachoeira_da_fumaca",
+  "kind": "static-structure",
+  "title": "Cachoeira da Fumaça",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cachoeira_da_fumaca",
+        "output": "assets/places/7j/7jf/cachoeira_da_fumaca/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:03bc70e733d158ceb4e281f458b7eff6760cab6f65e58f549d894757bd88dac4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cachoeira_da_fumaca",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.urmia_lake_bridge",
+  "kind": "static-structure",
+  "title": "Urmia Lake Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.urmia_lake_bridge",
+        "output": "assets/places/tn/tn8/urmia_lake_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2126d81bb9cdec53cc0a33f13854aed92812a3a64ba498985413930c7e841353"
+      }
+    ],
+    "generators": [
+      {
+        "id": "urmia_lake_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

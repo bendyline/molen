@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nippara_cave",
+  "kind": "static-structure",
+  "title": "Nippara Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nippara_cave",
+        "output": "assets/places/xn/xn6/nippara_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:494f8c3d81c3957f9dad7d23cb669a5c3a15333f54ce730b6f00308b3603009f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nippara_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.violieren",
+  "kind": "static-structure",
+  "title": "Violieren",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.violieren",
+        "output": "assets/places/u1/u15/violieren/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d6b2d9210fba9e6d311812e28e97c17f2abd7893b002766e3140edae1cd7f8c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "violieren",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

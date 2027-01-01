@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hakutsuru_fine_art_museum",
+  "kind": "static-structure",
+  "title": "Hakutsuru Fine Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hakutsuru_fine_art_museum",
+        "output": "assets/places/xn/xn0/hakutsuru_fine_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:09ca39d3c18987529b8c215ac91ef239cf26a725d402e2d43667c7a6ecfd17c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hakutsuru_fine_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.captain_george_flavel_house_museum",
+  "kind": "static-structure",
+  "title": "Captain George Flavel House Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.captain_george_flavel_house_museum",
+        "output": "assets/places/c0/c0p/captain_george_flavel_house_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17fd5d62cbc85f1ad2d8bf643002ef0a066c2c72878d5346981ae792da69247f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "captain_george_flavel_house_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

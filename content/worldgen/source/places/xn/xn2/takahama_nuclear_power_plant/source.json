@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.takahama_nuclear_power_plant",
+  "kind": "static-structure",
+  "title": "Takahama Nuclear Power Plant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.takahama_nuclear_power_plant",
+        "output": "assets/places/xn/xn2/takahama_nuclear_power_plant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4958988276cf3be2493b73099eb270ca058e0bbc11400c77c9aefc5eb3f325b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "takahama_nuclear_power_plant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

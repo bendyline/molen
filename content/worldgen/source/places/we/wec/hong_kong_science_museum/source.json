@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hong_kong_science_museum",
+  "kind": "static-structure",
+  "title": "Hong Kong Science Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hong_kong_science_museum",
+        "output": "assets/places/we/wec/hong_kong_science_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:48d07d51ff87ea7c39be47cb87830adf8d8d388ec6b23a97c4fe354e13a1ab01"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hong_kong_science_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

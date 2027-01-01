@@ -1,0 +1,108 @@
+{
+  "format": "molen/scene@3",
+  "name": "Boudha Stupa",
+  "seed": "boudha_stupa",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      64,
+      46,
+      109
+    ],
+    "lookAt": [
+      2,
+      13,
+      0
+    ],
+    "fov": 36
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.boudha_stupa",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.85
+          },
+          "sun": {
+            "direction": [
+              -0.6,
+              0.83,
+              0.46
+            ],
+            "color": "#ffffff",
+            "intensity": 3.25,
+            "castShadow": true
+          },
+          "background": "#91bad5",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "plaza",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.17,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            440,
+            0.3,
+            440
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#a29d97",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    }
+  ]
+}

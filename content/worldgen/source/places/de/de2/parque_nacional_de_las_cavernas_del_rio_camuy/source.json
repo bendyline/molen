@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.parque_nacional_de_las_cavernas_del_rio_camuy",
+  "kind": "static-structure",
+  "title": "Parque Nacional de las Cavernas del Río Camuy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.parque_nacional_de_las_cavernas_del_rio_camuy",
+        "output": "assets/places/de/de2/parque_nacional_de_las_cavernas_del_rio_camuy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:82ec50261a8b02d18244586851fe9abb6a122eabfe8f459e7ed85aaa7479cafb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "parque_nacional_de_las_cavernas_del_rio_camuy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

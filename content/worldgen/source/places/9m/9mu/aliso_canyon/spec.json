@@ -1,0 +1,170 @@
+{
+  "id": "aliso_canyon",
+  "title": "Aliso Canyon",
+  "assetId": "molen.worldgen.structure.aliso_canyon",
+  "quallaRank": 1126,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -117.50972222222222,
+    "latitude": 33.569722222222225
+  },
+  "visualBrief": "An incised drainage excerpt in the inland foothills near Aliso Canyon.",
+  "referencePages": [
+    "https://qualla.com/a/aliso-canyon-wp",
+    "https://www.openstreetmap.org/#map=15/33.569722222222225/-117.50972222222222",
+    "https://qualla.com/aliso-canyon/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2843/6567.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2844/6567.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2843/6568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2844/6568.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-117.5240915,33.5577495,-117.4953529,33.5816949"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.82,
+    "module": "content/worldgen/source/places/9m/9mu/aliso_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel and local slopes estimated between elevation controls. The watercourse follows the sampled stream segments with extensions into the terrain edge. Channel width enlarged for distant tiers.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -980,
+      -108,
+      -935
+    ],
+    "max": [
+      980,
+      241,
+      935
+    ]
+  },
+  "size": [
+    1960,
+    349,
+    1870
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:a881f28fd6ef30e272ee84fc53863506b06bbbc7ed20e13b53a45b23945cd888"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        980.4123138867129,
+        1438.5,
+        2029.6077687029335
+      ],
+      "lookAt": [
+        0,
+        66.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        0,
+        556.5,
+        2430.4
+      ],
+      "lookAt": [
+        0,
+        66.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        366.17333342590354,
+        2849.7,
+        434.7362992525032
+      ],
+      "lookAt": [
+        0,
+        66.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -108,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        66.5,
+        0
+      ]
+    },
+    "cameraYaw": 0
+  }
+}

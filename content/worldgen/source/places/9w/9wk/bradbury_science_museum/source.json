@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bradbury_science_museum",
+  "kind": "static-structure",
+  "title": "Bradbury Science Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bradbury_science_museum",
+        "output": "assets/places/9w/9wk/bradbury_science_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7d3b8a486bf4b1c3dc50d495b1c4dab2e691803466a49664833a53b376d34c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bradbury_science_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

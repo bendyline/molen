@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.american_falls_dam",
+  "kind": "static-structure",
+  "title": "American Falls Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.american_falls_dam",
+        "output": "assets/places/9r/9rx/american_falls_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:79fa21b8eb68f0683e540cb7cb24439020de95d30cf00d6b8805f88424f233c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "american_falls_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

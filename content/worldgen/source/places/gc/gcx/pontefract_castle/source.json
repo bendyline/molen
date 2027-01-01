@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pontefract_castle",
+  "kind": "static-structure",
+  "title": "Pontefract Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pontefract_castle",
+        "output": "assets/places/gc/gcx/pontefract_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9335de79c096076bf8c5efff577073990ff82b9df68f59973b8d7b3b65087716"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pontefract_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

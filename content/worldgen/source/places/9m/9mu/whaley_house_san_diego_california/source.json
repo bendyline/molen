@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.whaley_house_san_diego_california",
+  "kind": "static-structure",
+  "title": "Whaley House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.whaley_house_san_diego_california",
+        "output": "assets/places/9m/9mu/whaley_house_san_diego_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2481d3e318adcc9be5c07cbd7fd74b4586c2547480b6440775c769f7cbb45c22"
+      }
+    ],
+    "generators": [
+      {
+        "id": "whaley_house_san_diego_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

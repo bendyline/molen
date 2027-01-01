@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.douglas_head_amphitheatre",
+  "kind": "static-structure",
+  "title": "Douglas Head Amphitheatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.douglas_head_amphitheatre",
+        "output": "assets/places/gc/gcs/douglas_head_amphitheatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e49ca98585e54610247b72c1569c65db64ec979fb35bbd03cafbd5d4c09bb2e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "douglas_head_amphitheatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

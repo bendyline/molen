@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casa_del_arte",
+  "kind": "static-structure",
+  "title": "Casa del Arte",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casa_del_arte",
+        "output": "assets/places/63/63k/casa_del_arte/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d4a850120f6b122e55e773ab2a176f7215dde9a41511a909cc45202457d1859d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "casa_del_arte",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

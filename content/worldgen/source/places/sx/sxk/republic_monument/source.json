@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.republic_monument",
+  "kind": "static-structure",
+  "title": "Republic Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.republic_monument",
+        "output": "assets/places/sx/sxk/republic_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3387fcafcf634517923dac1e8d6211e27f7f636b441cd913656a5e30230df5fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "republic_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

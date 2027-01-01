@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_ena",
+  "kind": "static-structure",
+  "title": "Mount Ena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_ena",
+        "output": "assets/places/xn/xn3/mount_ena/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76f36fe93496673411624b44a9485f4057d900dc99bb6588813245df4d470a72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_ena",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

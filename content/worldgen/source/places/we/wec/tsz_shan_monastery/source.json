@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tsz_shan_monastery",
+  "kind": "static-structure",
+  "title": "Tsz Shan Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tsz_shan_monastery",
+        "output": "assets/places/we/wec/tsz_shan_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a3b269588e9e2d21ddf586f0c1ec6d223a76c18b26d4804a4412731d4e68700"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tsz_shan_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

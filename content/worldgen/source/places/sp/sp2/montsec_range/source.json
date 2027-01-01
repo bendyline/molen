@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.montsec_range",
+  "kind": "static-structure",
+  "title": "Montsec Range",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.montsec_range",
+        "output": "assets/places/sp/sp2/montsec_range/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6b91fe491b56d67fc1dfefbea9946b7eb455d1110620b1157467a727fbdce579"
+      }
+    ],
+    "generators": [
+      {
+        "id": "montsec_range",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

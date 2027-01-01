@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.azaka_castle",
+  "kind": "static-structure",
+  "title": "Azaka Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.azaka_castle",
+        "output": "assets/places/xn/xn1/azaka_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cba70810cfd4a8090127004cd3f9ef74c691e396b38aa590ab1817f56cc675bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "azaka_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

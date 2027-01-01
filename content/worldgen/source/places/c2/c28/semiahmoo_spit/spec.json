@@ -1,0 +1,203 @@
+{
+  "id": "semiahmoo_spit",
+  "title": "Semiahmoo Spit",
+  "assetId": "molen.worldgen.structure.semiahmoo_spit",
+  "quallaRank": 1119,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.7815665,
+    "latitude": 48.9845555
+  },
+  "visualBrief": "Narrow shell and sand ridge runs northeast between the Strait of Georgia and Drayton Harbor.",
+  "referencePages": [
+    "https://qualla.com/a/semiahmoo-spit-wp",
+    "https://www.openstreetmap.org/#map=15/48.9845555/-122.7815665",
+    "https://qualla.com/semiahmoo-spit/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1301/2813.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1302/2813.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1301/2814.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1302/2814.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2604/5627.png",
+    "https://commons.wikimedia.org/wiki/File:Spring_015.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.49,
+    "module": "content/worldgen/source/places/c2/c28/semiahmoo_spit/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The shingle strand is connected between elevation samples. Coarse shoreline and vegetation colours stand in for a changing tidal edge.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1825,
+      -7,
+      -1410
+    ],
+    "max": [
+      1825,
+      48.46196365356445,
+      1410
+    ]
+  },
+  "size": [
+    3650,
+    55.46196365356445,
+    2820
+  ],
+  "mesh": {
+    "triangles": 44394,
+    "vertices": 133182,
+    "materials": 2,
+    "bytes": 5329224,
+    "sha256": "sha256:dcb01b40ba64e887fd4b1b0c8d0443e87925c8ec769f48cb6dcb0cbd13439f13"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2606.5886805859595,
+        2247.230981826782,
+        3290.0914425348647
+      ],
+      "lookAt": [
+        0,
+        20.730981826782227,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        987.7072740640148,
+        933.2309818267822,
+        4416.911855670321
+      ],
+      "lookAt": [
+        0,
+        20.730981826782227,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        842.1443148084934,
+        5203.730981826782,
+        641.2606358071054
+      ],
+      "lookAt": [
+        0,
+        20.730981826782227,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -43.800000000000004,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        20.730981826782227,
+        0
+      ]
+    },
+    "cameraYaw": 0.22000000000000003
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

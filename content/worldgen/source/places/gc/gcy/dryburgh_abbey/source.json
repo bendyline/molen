@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dryburgh_abbey",
+  "kind": "static-structure",
+  "title": "Dryburgh Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dryburgh_abbey",
+        "output": "assets/places/gc/gcy/dryburgh_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1b945d2defc3791e012cb773f3c89514f3603af717e9b6e14a5540f5952071fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dryburgh_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.duitse_huis",
+  "kind": "static-structure",
+  "title": "Duitse Huis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.duitse_huis",
+        "output": "assets/places/u1/u17/duitse_huis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b0a462a1eb739d98c0e119e3ba4f355c0026e95088edb902443c873a76b26629"
+      }
+    ],
+    "generators": [
+      {
+        "id": "duitse_huis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sh_my_falls",
+  "kind": "static-structure",
+  "title": "Shomyo Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sh_my_falls",
+        "output": "assets/places/xn/xn9/sh_my_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab0cf17ee89525f2dc62883efd60450fa9f170f875e4758ffc1198dddc511e1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sh_my_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

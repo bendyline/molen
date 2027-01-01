@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.whiteside_mountain",
+  "kind": "static-structure",
+  "title": "Whiteside Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.whiteside_mountain",
+        "output": "assets/places/dn/dnh/whiteside_mountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5eb109346de3b2e8b946bb7e58055549e212a65b7c193cd8183f00953bd85d7b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "whiteside_mountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

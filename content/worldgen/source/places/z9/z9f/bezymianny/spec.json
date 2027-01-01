@@ -1,0 +1,170 @@
+{
+  "id": "bezymianny",
+  "title": "Bezymianny",
+  "assetId": "molen.worldgen.structure.bezymianny",
+  "quallaRank": 240,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 160.6,
+    "latitude": 55.966666666667
+  },
+  "visualBrief": "A broken horseshoe rim, open to the southeast, surrounds the younger dome on Bezymianny.",
+  "referencePages": [
+    "https://qualla.com/a/bezymianny-wp",
+    "https://qualla.com/bezymianny/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3874/1275.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3875/1275.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3874/1276.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3875/1276.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15501/5104.png",
+    "https://commons.wikimedia.org/wiki/File:Bezymianny_Volcano_Natural_Color.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.85,
+    "module": "content/worldgen/source/places/z9/z9f/bezymianny/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.57
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3435,
+      -1217,
+      -3115
+    ],
+    "max": [
+      3435,
+      490.1466369628906,
+      3115
+    ]
+  },
+  "size": [
+    6870,
+    1707.1466369628906,
+    6230
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:5244774a98e8a8c96f47c9f2e8d0f136571d67b28917855b43eb019bd5740a25"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5149.81270795565,
+        4926.473318481446,
+        5991.438001263009
+      ],
+      "lookAt": [
+        0,
+        -363.4266815185547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2190.0178054588905,
+        1354.0733184814453,
+        8232.482945732292
+      ],
+      "lookAt": [
+        0,
+        -363.4266815185547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1632.0753615260787,
+        9391.973318481445,
+        1142.6238682521555
+      ],
+      "lookAt": [
+        0,
+        -363.4266815185547,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1217,
+    "scale": 33,
+    "focus": {
+      "center": [
+        0,
+        -363.4266815185547,
+        0
+      ]
+    },
+    "cameraYaw": 0.25999999999999995
+  }
+}

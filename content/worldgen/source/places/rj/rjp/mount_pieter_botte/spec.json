@@ -1,0 +1,171 @@
+{
+  "id": "mount_pieter_botte",
+  "title": "Mount Pieter Botte",
+  "assetId": "molen.worldgen.structure.mount_pieter_botte",
+  "quallaRank": 3633,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 145.4,
+    "latitude": -16.0667
+  },
+  "visualBrief": "Mount Pieter Botte. The dark rough summit stands above deep forested valleys. Forest dominates a cluster of closely spaced spurs.",
+  "referencePages": [
+    "https://qualla.com/a/mount-pieter-botte-wp",
+    "https://qualla.com/mount-pieter-botte/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=145.3730769,-16.0925715,145.4269231,-16.0408285",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7404/4465.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7404/4466.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7404/4467.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7405/4465.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7405/4466.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7405/4467.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14809/8932.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rj/rjp/mount_pieter_botte/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5760 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2880,
+      -290.5299987792969,
+      -2880
+    ],
+    "max": [
+      2880,
+      354.2012023925781,
+      2880
+    ]
+  },
+  "size": [
+    5760,
+    644.731201171875,
+    5760
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:68281fac93e51b60d2ca133be53fe7b423285162866d071559556c5b34e686e4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2209.0184983407544,
+        3948.635601806641,
+        6244.806904459765
+      ],
+      "lookAt": [
+        0,
+        31.835601806640625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5073.627212915521,
+        1471.8356018066406,
+        5027.144782514531
+      ],
+      "lookAt": [
+        0,
+        31.835601806640625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -150.1331285803577,
+        8211.035601806641,
+        1663.639445223235
+      ],
+      "lookAt": [
+        0,
+        31.835601806640625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -290.5299987792969,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        31.835601806640625,
+        0
+      ]
+    },
+    "cameraYaw": -0.79
+  }
+}

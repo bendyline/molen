@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museo_juan_manuel_fangio",
+  "kind": "static-structure",
+  "title": "Museo Juan Manuel Fangio",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museo_juan_manuel_fangio",
+        "output": "assets/places/69/69q/museo_juan_manuel_fangio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0434d12d7f546cd5664c8e2667bace29c535183b0fd6cb81bc51cc70d0ad21c8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museo_juan_manuel_fangio",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

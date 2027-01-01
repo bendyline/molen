@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.surabaya_dock_of_14_000_tons",
+  "kind": "static-structure",
+  "title": "The Floating Colossus of Surabaya",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.surabaya_dock_of_14_000_tons",
+        "output": "assets/places/qw/qw8/surabaya_dock_of_14_000_tons/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a20705a021e44473daa402fb0fc7ccc6708506560b932db840db0605a93a99ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "surabaya_dock_of_14_000_tons",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zero_obelisk",
+  "kind": "static-structure",
+  "title": "Zero Obelisk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zero_obelisk",
+        "output": "assets/places/r4/r4z/zero_obelisk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0ff708fa93c6a88f5fb09687f194534cc8477da38658200ea82deb17c705b3d3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zero_obelisk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

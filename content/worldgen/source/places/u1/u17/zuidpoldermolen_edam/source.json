@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zuidpoldermolen_edam",
+  "kind": "static-structure",
+  "title": "Zuidpoldermolen, Edam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zuidpoldermolen_edam",
+        "output": "assets/places/u1/u17/zuidpoldermolen_edam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:12f75774a33082000bcfbf2a961813b611032116aa23e8d09f70e9441d9c63b1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zuidpoldermolen_edam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

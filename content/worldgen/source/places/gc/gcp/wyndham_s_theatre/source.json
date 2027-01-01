@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wyndham_s_theatre",
+  "kind": "static-structure",
+  "title": "Wyndham's Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wyndham_s_theatre",
+        "output": "assets/places/gc/gcp/wyndham_s_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87ceae992b672fb3fd5b6e8eab2dd2535bbb86160bca897a1ebda490e04adb62"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wyndham_s_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

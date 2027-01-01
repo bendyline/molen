@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wenfeng_pagoda_in_anyang",
+  "kind": "static-structure",
+  "title": "Wenfeng Pagoda in Anyang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wenfeng_pagoda_in_anyang",
+        "output": "assets/places/ww/ww3/wenfeng_pagoda_in_anyang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2745cc470ed4e2de94e733059e7c5384887950ba8fc12fd07ebea96fad600b77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wenfeng_pagoda_in_anyang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_charlotte_shetland",
+  "kind": "static-structure",
+  "title": "Fort Charlotte, Shetland",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_charlotte_shetland",
+        "output": "assets/places/gf/gfx/fort_charlotte_shetland/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ac0c19f14b05c2986fd516d9b5e9fae13fc40f1697ac1e1aff76867f0d3577dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_charlotte_shetland",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

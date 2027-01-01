@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_oranje_ternate",
+  "kind": "static-structure",
+  "title": "Fort Oranje (Ternate)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_oranje_ternate",
+        "output": "assets/places/wb/wb4/fort_oranje_ternate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88ea7e7331c839c7ce84e1d20e63d7f87a402df687b123f264fb4af3e42ea340"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_oranje_ternate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

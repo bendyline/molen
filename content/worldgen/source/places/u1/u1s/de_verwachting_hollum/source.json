@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.de_verwachting_hollum",
+  "kind": "static-structure",
+  "title": "De Verwachting, Hollum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.de_verwachting_hollum",
+        "output": "assets/places/u1/u1s/de_verwachting_hollum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8c3b80d61fc1a899e9040cbee2ce1a28e214f7ca1e21139e4c0a6dacecbd1b48"
+      }
+    ],
+    "generators": [
+      {
+        "id": "de_verwachting_hollum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

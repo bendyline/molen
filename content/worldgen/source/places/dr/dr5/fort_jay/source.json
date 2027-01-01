@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_jay",
+  "kind": "static-structure",
+  "title": "Fort Jay",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_jay",
+        "output": "assets/places/dr/dr5/fort_jay/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2900e81b32fa4f0f4c78ebb4e0ab7b78e8b4214ed309b8e66e660c0b4c620b55"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_jay",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

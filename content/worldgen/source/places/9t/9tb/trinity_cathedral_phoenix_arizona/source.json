@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trinity_cathedral_phoenix_arizona",
+  "kind": "static-structure",
+  "title": "Trinity Cathedral (Phoenix, Arizona)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trinity_cathedral_phoenix_arizona",
+        "output": "assets/places/9t/9tb/trinity_cathedral_phoenix_arizona/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:32cfc2fd7df0dc6de82767768d247a477ff013f8ee80950b4bfe62eeda1bd15a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trinity_cathedral_phoenix_arizona",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

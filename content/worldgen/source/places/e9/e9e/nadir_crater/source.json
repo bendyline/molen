@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nadir_crater",
+  "kind": "static-structure",
+  "title": "Nadir Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nadir_crater",
+        "output": "assets/places/e9/e9e/nadir_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a63f74ad06112bae33e4fdb8926f92b397cc24c5efedbbb0e6856a6b18d7933d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nadir_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

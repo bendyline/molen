@@ -1,0 +1,168 @@
+{
+  "id": "montsec_range",
+  "title": "Montsec Range",
+  "assetId": "molen.worldgen.structure.montsec_range",
+  "quallaRank": 1399,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 0.76638889,
+    "latitude": 42.04416667
+  },
+  "visualBrief": "An east–west length of the Montsec limestone escarpment in the Pre-Pyrenees.",
+  "referencePages": [
+    "https://qualla.com/a/montsec-range-wp",
+    "https://qualla.com/montsec-range/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1028/759.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1028/760.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8226/6079.png",
+    "https://commons.wikimedia.org/wiki/File:Llimiana._El_Montsec_de_R%C3%BAbies,_des_de_Montad%C3%B3.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.22,
+    "module": "content/worldgen/source/places/sp/sp2/montsec_range/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.04
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5100,
+      -1230,
+      -5060
+    ],
+    "max": [
+      5100,
+      70.32261657714844,
+      5060
+    ]
+  },
+  "size": [
+    10200,
+    1300.3226165771484,
+    10120
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:6b91fe491b56d67fc1dfefbea9946b7eb455d1110620b1157467a727fbdce579"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        469.0748900092187,
+        2174.161308288574,
+        11720.617251133272
+      ],
+      "lookAt": [
+        0,
+        -579.8386917114258,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5041.610780346981,
+        1970.1613082885742,
+        11599.744166984421
+      ],
+      "lookAt": [
+        0,
+        -579.8386917114258,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        845.8466818601036,
+        13904.161308288574,
+        2834.4853837665582
+      ],
+      "lookAt": [
+        0,
+        -579.8386917114258,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1230,
+    "scale": 71,
+    "focus": {
+      "center": [
+        0,
+        -579.8386917114258,
+        0
+      ]
+    },
+    "cameraYaw": -0.41000000000000003
+  }
+}

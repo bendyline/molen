@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.malmesbury_abbey",
+  "kind": "static-structure",
+  "title": "Malmesbury Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.malmesbury_abbey",
+        "output": "assets/places/gc/gcn/malmesbury_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:832a21c3ab334c26672d42ef56f99ff1bd624659f140db7731fa22f76083b47a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "malmesbury_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

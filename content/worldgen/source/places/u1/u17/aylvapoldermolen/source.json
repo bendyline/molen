@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aylvapoldermolen",
+  "kind": "static-structure",
+  "title": "Aylvapoldermolen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aylvapoldermolen",
+        "output": "assets/places/u1/u17/aylvapoldermolen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:867920a9c91c5a3da1c6126a103cc1f7df9e6612071b552478de44a3292bea58"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aylvapoldermolen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cullerlie_stone_circle",
+  "kind": "static-structure",
+  "title": "Cullerlie Stone Circle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cullerlie_stone_circle",
+        "output": "assets/places/gf/gfn/cullerlie_stone_circle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e7732431c8ca8e30996940195096b2ae500c2cc98aee51d00129b4ea2137f7b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cullerlie_stone_circle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.italian_chapel",
+  "kind": "static-structure",
+  "title": "Italian Chapel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.italian_chapel",
+        "output": "assets/places/gf/gfm/italian_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3a0c58329d34b40c6a77f819783e814a0153b139a1afa0fce57f3c324908e97a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "italian_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

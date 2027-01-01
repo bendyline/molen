@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cigar_factory",
+  "kind": "static-structure",
+  "title": "Cigar Factory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cigar_factory",
+        "output": "assets/places/dj/djz/cigar_factory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80c88a7d3f5020ff06cf3c5facf34f8c930fad591b5e241907eb02b6b9ca49b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cigar_factory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

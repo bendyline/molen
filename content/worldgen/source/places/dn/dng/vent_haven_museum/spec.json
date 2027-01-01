@@ -1,0 +1,224 @@
+{
+  "id": "vent_haven_museum",
+  "title": "Vent Haven Museum",
+  "assetId": "molen.worldgen.structure.vent_haven_museum",
+  "quallaRank": 2454,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.55197657,
+    "latitude": 39.05298258
+  },
+  "visualBrief": "Vent Haven Museum — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.",
+  "referencePages": [
+    "https://qualla.com/a/vent-haven-museum-wp",
+    "https://www.openstreetmap.org/way/338159244",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4343/6258.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-84.5553775,39.0503415,-84.5485756,39.0556236"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.22,
+    "module": "content/worldgen/source/places/dn/dng/vent_haven_museum/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.95
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 5 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.955461502075195,
+      -0.6899999976158142,
+      -5.437119483947754
+    ],
+    "max": [
+      7.9887614250183105,
+      7.5,
+      7.314079284667969
+    ]
+  },
+  "size": [
+    15.944222927093506,
+    8.189999997615814,
+    12.751198768615723
+  ],
+  "mesh": {
+    "triangles": 2166,
+    "vertices": 4346,
+    "materials": 3,
+    "bytes": 184864,
+    "sha256": "sha256:dcef32c1d09be87ec52ee132be4cbbde70b1ec3133e16d91129e6359535cb6c0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9.800777741309764,
+        13.45080013394356,
+        16.617589368440136
+      ],
+      "lookAt": [
+        0,
+        4.31999996304512,
+        0.6321148872375488
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2.0184520222276605,
+        8.396250039339066,
+        20.749308478189185
+      ],
+      "lookAt": [
+        0,
+        4.31999996304512,
+        0.6321148872375488
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3.3919824715005626,
+        27.473100396394727,
+        3.9264577887093766
+      ],
+      "lookAt": [
+        0,
+        4.31999996304512,
+        0.6321148872375488
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.31999996304512,
+        0.6321148872375488
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

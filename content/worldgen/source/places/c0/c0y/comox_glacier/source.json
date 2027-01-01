@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.comox_glacier",
+  "kind": "static-structure",
+  "title": "Comox Glacier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.comox_glacier",
+        "output": "assets/places/c0/c0y/comox_glacier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1664a6707601e9e268ba0f78c7481e51af2003907d1ee408a7f3b5bc37c4e4c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "comox_glacier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

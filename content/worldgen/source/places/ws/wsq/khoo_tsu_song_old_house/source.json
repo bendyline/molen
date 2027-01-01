@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.khoo_tsu_song_old_house",
+  "kind": "static-structure",
+  "title": "Khóo Tsú-song Old House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.khoo_tsu_song_old_house",
+        "output": "assets/places/ws/wsq/khoo_tsu_song_old_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b6e5ae4ac7acd7acbe14e92f9853eeda3274b1395b366611155f41d73e913ee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "khoo_tsu_song_old_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

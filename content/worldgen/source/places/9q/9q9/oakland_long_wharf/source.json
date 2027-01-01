@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oakland_long_wharf",
+  "kind": "static-structure",
+  "title": "Oakland Long Wharf",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oakland_long_wharf",
+        "output": "assets/places/9q/9q9/oakland_long_wharf/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e36f8cab3fd1beecd0f8c2b4963dc0ed25b838f444b435996217871d57e0091"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oakland_long_wharf",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

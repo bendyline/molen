@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.merchant_adventurers_hall",
+  "kind": "static-structure",
+  "title": "Merchant Adventurers' Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.merchant_adventurers_hall",
+        "output": "assets/places/gc/gcx/merchant_adventurers_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57ed37ec220c48488de8f978d0d62dde55547233d7d8576a588854829e7ba965"
+      }
+    ],
+    "generators": [
+      {
+        "id": "merchant_adventurers_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hawkesworth_bridge",
+  "kind": "static-structure",
+  "title": "Hawkesworth Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hawkesworth_bridge",
+        "output": "assets/places/d5/d50/hawkesworth_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd0420bb2f0c21fe90375f5d4196c4550575cee422586ca700e70810c20c4b97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hawkesworth_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

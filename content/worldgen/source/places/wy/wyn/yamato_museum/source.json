@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yamato_museum",
+  "kind": "static-structure",
+  "title": "Yamato Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yamato_museum",
+        "output": "assets/places/wy/wyn/yamato_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1b91e5f081d318f23b7004ab5a5e0a233310543915fb7566f355ef958db328ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yamato_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

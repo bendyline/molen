@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bodie_creek_suspension_bridge",
+  "kind": "static-structure",
+  "title": "Bodie Creek Suspension Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bodie_creek_suspension_bridge",
+        "output": "assets/places/4w/4wy/bodie_creek_suspension_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f202452756ca2c93d00005d38d09ca859ab09d486a882d4cbe6093ad33e0a68"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bodie_creek_suspension_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

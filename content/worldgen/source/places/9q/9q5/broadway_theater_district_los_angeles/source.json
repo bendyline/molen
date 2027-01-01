@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.broadway_theater_district_los_angeles",
+  "kind": "static-structure",
+  "title": "Broadway Theater District, Los Angeles",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.broadway_theater_district_los_angeles",
+        "output": "assets/places/9q/9q5/broadway_theater_district_los_angeles/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d05737b9214680cd8c8233a553f888cc9f54b6f721a10ad66c2ee1218299dae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "broadway_theater_district_los_angeles",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

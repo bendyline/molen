@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.whiteford_lighthouse",
+  "kind": "static-structure",
+  "title": "Whiteford Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.whiteford_lighthouse",
+        "output": "assets/places/gc/gch/whiteford_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:861ebd59fb906e7c387602869ef6e17ef51f2c67ec38a649421b67e383072085"
+      }
+    ],
+    "generators": [
+      {
+        "id": "whiteford_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

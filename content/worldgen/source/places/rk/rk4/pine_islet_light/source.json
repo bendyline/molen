@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pine_islet_light",
+  "kind": "static-structure",
+  "title": "Pine Islet Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pine_islet_light",
+        "output": "assets/places/rk/rk4/pine_islet_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f0bfe4f1e7c83d233f6bdb4d8635279cda7d29986558108395beaa85f9facd5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pine_islet_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

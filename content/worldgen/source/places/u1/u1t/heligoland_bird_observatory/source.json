@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.heligoland_bird_observatory",
+  "kind": "static-structure",
+  "title": "Heligoland Bird Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.heligoland_bird_observatory",
+        "output": "assets/places/u1/u1t/heligoland_bird_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c0b9a4fa0f608bdad7f83a0dbc0c76fbc708e3757ad433d0d7985fe3242ff62"
+      }
+    ],
+    "generators": [
+      {
+        "id": "heligoland_bird_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bouchout_castle",
+  "kind": "static-structure",
+  "title": "Bouchout Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bouchout_castle",
+        "output": "assets/places/u1/u15/bouchout_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e86447eaf428b0398ff901c77e62b95c571d2a32585bfa3305cd10bf0ac17d9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bouchout_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

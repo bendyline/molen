@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.swallow_falls",
+  "kind": "static-structure",
+  "title": "Swallow Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.swallow_falls",
+        "output": "assets/places/gc/gcm/swallow_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a6c7d63c4e97d7a61d18d508a8678c686069efde1a85175f9ee5aa8370dfcc6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "swallow_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

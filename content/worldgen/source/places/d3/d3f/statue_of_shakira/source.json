@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.statue_of_shakira",
+  "kind": "static-structure",
+  "title": "Statue of Shakira",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.statue_of_shakira",
+        "output": "assets/places/d3/d3f/statue_of_shakira/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21f4dc0857ec8679e6ec11813e5eac273cb8e021af0922f5442c00a6e17fd5dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "statue_of_shakira",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

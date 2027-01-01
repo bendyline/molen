@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nittai_ji",
+  "kind": "static-structure",
+  "title": "Nittai-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nittai_ji",
+        "output": "assets/places/xn/xn3/nittai_ji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b79aba0723d3a2d651406683e1972953b0342b5fbdfa3b5f787e361de6db8df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nittai_ji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.happy_valley_racecourse",
+  "kind": "static-structure",
+  "title": "Happy Valley Racecourse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.happy_valley_racecourse",
+        "output": "assets/places/we/wec/happy_valley_racecourse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd7c12a063cb5694f6cd46db67a64f46df2b1240b5d6b95857b3720f7da66ec7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "happy_valley_racecourse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.scolpaig_tower",
+  "kind": "static-structure",
+  "title": "Scolpaig Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.scolpaig_tower",
+        "output": "assets/places/gf/gf4/scolpaig_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a070bc8300e47ac3985002ce550d89c40b9c995d35f6d4f3d3d4642d435427c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "scolpaig_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

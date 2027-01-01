@@ -1,0 +1,171 @@
+{
+  "id": "tweed_volcano",
+  "title": "Tweed Volcano",
+  "assetId": "molen.worldgen.structure.tweed_volcano",
+  "quallaRank": 4797,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 153.129694,
+    "latitude": -28.405684
+  },
+  "visualBrief": "Tweed Volcano. Continuous dark woodland along the Pinnacle sector breaks abruptly toward green valley clearings. The long dark forest wall marks the western edge of the eroded volcanic landscape.",
+  "referencePages": [
+    "https://qualla.com/a/tweed-volcano-wp",
+    "https://qualla.com/tweed-volcano/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=153.0671409,-28.4607058,153.1922471,-28.3506622",
+    "https://www.openstreetmap.org/#map=12/-28.405684/153.129694",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1894/1192.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1894/1193.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1895/1192.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1895/1193.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15161/9541.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2.53,
+    "module": "content/worldgen/source/places/r6/r6u/tweed_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.73
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 12250 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Mapped western rim sector at Pinnacle Walk. The surviving central plug has a separate Mount Warning model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6125,
+      -1006.2999877929688,
+      -6125
+    ],
+    "max": [
+      6125,
+      106.48869323730469,
+      6125
+    ]
+  },
+  "size": [
+    12250,
+    1112.7886810302734,
+    12250
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:4e2dabf9f20765c39e7759bfdc5482ea3ac9dd7a2a35dd5f253ec5b37cc35b5e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        13535.763967003046,
+        7880.094352722168,
+        3903.9403273592548
+      ],
+      "lookAt": [
+        0,
+        -449.90564727783203,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        11311.128992357355,
+        2612.594352722168,
+        10138.760324529469
+      ],
+      "lookAt": [
+        0,
+        -449.90564727783203,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3550.815513225964,
+        16945.094352722168,
+        109.38665839046088
+      ],
+      "lookAt": [
+        0,
+        -449.90564727783203,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1006.2999877929688,
+    "scale": 85,
+    "focus": {
+      "center": [
+        0,
+        -449.90564727783203,
+        0
+      ]
+    },
+    "cameraYaw": 0.8400000000000001
+  }
+}

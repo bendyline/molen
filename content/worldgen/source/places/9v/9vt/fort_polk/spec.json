@@ -1,0 +1,265 @@
+{
+  "id": "fort_polk",
+  "title": "Fort Polk",
+  "assetId": "molen.worldgen.structure.fort_polk",
+  "quallaRank": 3312,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -93.080635,
+    "latitude": 31.072638
+  },
+  "visualBrief": "Fort Polk. Public aerial context. Historical barrack group, spacing estimated from camp history.",
+  "referencePages": [
+    "https://qualla.com/a/fort-polk-wp",
+    "https://commons.wikimedia.org/wiki/File:An_aerial_shot_of_a_rotational_aviation_unit_at_one_of_the_field_sights_at_the_Joint_Readiness_Training_Center_-_DPLA_-_609e33bbdce924df065a0dfdbeef257c.jpeg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-93.0845156,31.0693142,-93.0767544,31.0759618",
+    "https://history.army.mil/Army-Museum-Enterprise/Find-an-Army-Museum/Fort-Polk-Museum/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3955/6702.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1.39,
+    "module": "content/worldgen/source/places/9v/9vt/fort_polk/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.67
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted.",
+    "Historical training-camp barracks only. Individual buildings and alignment are conjectural. Historical reconstruction excluded from the current world."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.718000411987305,
+      -0.4399999976158142,
+      -33.60100173950195
+    ],
+    "max": [
+      19.718000411987305,
+      8.032485961914062,
+      33.60100173950195
+    ]
+  },
+  "size": [
+    39.43600082397461,
+    8.472485959529877,
+    67.2020034790039
+  ],
+  "mesh": {
+    "triangles": 63988,
+    "vertices": 127976,
+    "materials": 4,
+    "bytes": 5377912,
+    "sha256": "sha256:a1e86b1b7388d9d141beb05c3b8575ef7443f13f8dc18e67b80195757bdd9601"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        40.39447332358343,
+        41.429364930391316,
+        65.88505928198589
+      ],
+      "lookAt": [
+        0,
+        3.796242982149124,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        8.319166959898032,
+        20.5967438519001,
+        82.91417898703021
+      ],
+      "lookAt": [
+        0,
+        3.796242982149124,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        13.980252289731167,
+        99.22308792233467,
+        13.577825144564134
+      ],
+      "lookAt": [
+        0,
+        3.796242982149124,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4399999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.796242982149124,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "status": "historical-proposal"
+  },
+  "appearance": {
+    "kind": "historical",
+    "currentWorldEligible": false,
+    "representedDate": "1944-10-01",
+    "validFrom": "1944-09-01",
+    "validUntil": "1944-11-30"
+  }
+}

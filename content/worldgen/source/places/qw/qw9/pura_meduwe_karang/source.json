@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pura_meduwe_karang",
+  "kind": "static-structure",
+  "title": "The Temple with a Bicycle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pura_meduwe_karang",
+        "output": "assets/places/qw/qw9/pura_meduwe_karang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4a42c0d679cabba201cf9636b784c473359ea1ddb9c92d414060a281873b03a9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pura_meduwe_karang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

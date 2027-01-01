@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_shrine_of_our_lady_of_the_snows",
+  "kind": "static-structure",
+  "title": "National Shrine of Our Lady of the Snows",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_shrine_of_our_lady_of_the_snows",
+        "output": "assets/places/9y/9yz/national_shrine_of_our_lady_of_the_snows/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9205ce6ec32fc98efed31afdf3dfa5282d271a1fa85370a86b58b1b9ab82aac4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_shrine_of_our_lady_of_the_snows",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

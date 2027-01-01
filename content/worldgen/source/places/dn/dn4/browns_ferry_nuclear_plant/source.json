@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.browns_ferry_nuclear_plant",
+  "kind": "static-structure",
+  "title": "Browns Ferry Nuclear Plant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.browns_ferry_nuclear_plant",
+        "output": "assets/places/dn/dn4/browns_ferry_nuclear_plant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36a07397b4da39b2dbbbb9e1d302cc02f2a98c0669f1aa1a16711d155a57953f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "browns_ferry_nuclear_plant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

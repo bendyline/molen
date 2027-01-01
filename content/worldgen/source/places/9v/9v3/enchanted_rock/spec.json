@@ -1,0 +1,170 @@
+{
+  "id": "enchanted_rock",
+  "title": "Enchanted Rock",
+  "assetId": "molen.worldgen.structure.enchanted_rock",
+  "quallaRank": 762,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -98.8189305,
+    "latitude": 30.5065789
+  },
+  "visualBrief": "Enchanted Rock is a bare pink granite dome rising to 1,825 feet above dark oak woodland.",
+  "referencePages": [
+    "https://qualla.com/a/enchanted-rock-wp",
+    "https://qualla.com/enchanted-rock/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3694/6732.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3695/6732.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3694/6733.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3695/6733.png",
+    "https://commons.wikimedia.org/wiki/File:GeologicalExfoliationOfGraniteRock.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.14,
+    "module": "content/worldgen/source/places/9v/9v3/enchanted_rock/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.33
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 556 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1105,
+      -158,
+      -930
+    ],
+    "max": [
+      1105,
+      6.199999809265137,
+      930
+    ]
+  },
+  "size": [
+    2210,
+    164.19999980926514,
+    1860
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:9c608f8efc8d747c9bf339e8b3498e5b766f1a4734004be485129ad8b4ca81f1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1328.4095923272703,
+        1161.6999999046327,
+        2166.6910728142334
+      ],
+      "lookAt": [
+        0,
+        -75.90000009536743,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        273.58349497896796,
+        476.59999990463257,
+        2726.7094145279016
+      ],
+      "lookAt": [
+        0,
+        -75.90000009536743,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        459.7535186575041,
+        3062.2999999046324,
+        446.51933002059826
+      ],
+      "lookAt": [
+        0,
+        -75.90000009536743,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -158,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        -75.90000009536743,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

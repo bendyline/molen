@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chester_shot_tower",
+  "kind": "static-structure",
+  "title": "Chester Shot Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chester_shot_tower",
+        "output": "assets/places/gc/gcm/chester_shot_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d8df21cdca2c276d23357693a90ca0753acc82a8bad676d005ac8023f3e92572"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chester_shot_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holyhead_railway_station",
+  "kind": "static-structure",
+  "title": "Holyhead railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holyhead_railway_station",
+        "output": "assets/places/gc/gck/holyhead_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a6b298dc0deb90cfb742a5172047a87e7d804acacbaad11149fb890d7a5ec74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holyhead_railway_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "gravity_hill_bedford",
+  "title": "Gravity Hill",
+  "assetId": "molen.worldgen.structure.gravity_hill_bedford",
+  "quallaRank": 5518,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -78.695,
+    "latitude": 40.1113
+  },
+  "visualBrief": "Gravity Hill. Small rectangular farms form clearings along a dark wooded ridge, partly obscured by cloud. A narrow country road crosses the uneven open ground near New Paris.",
+  "referencePages": [
+    "https://qualla.com/a/gravity-hill-bedford-wk",
+    "https://qualla.com/gravity-hill-bedford/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-78.7121489,40.0981846,-78.6778511,40.1244154",
+    "https://www.openstreetmap.org/#map=14/40.111300/-78.695000",
+    "https://www.openstreetmap.org/way/19601414",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2304/3097.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2304/3098.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2305/3097.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2305/3098.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4610/6196.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dr/dr0/gravity_hill_bedford/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2920 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Carriageway and verge widths estimated from the mapped road or trail type. The route is sampled onto the terrain mesh at each resolution."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1460,
+      -62.880001068115234,
+      -1460
+    ],
+    "max": [
+      1460,
+      319.3777770996094,
+      1460
+    ]
+  },
+  "size": [
+    2920,
+    382.2577781677246,
+    2920
+  ],
+  "mesh": {
+    "triangles": 61312,
+    "vertices": 183936,
+    "materials": 1,
+    "bytes": 7358936,
+    "sha256": "sha256:5a39a22cdbb16b7a0d474647a68a237dc6cbf5ff357064bb72490a7a7e1e6744"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1697.580959765876,
+        2113.8488880157474,
+        2897.3061427885673
+      ],
+      "lookAt": [
+        0,
+        128.24888801574707,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3007.064879077327,
+        858.2488880157471,
+        2016.8672373311194
+      ],
+      "lookAt": [
+        0,
+        128.24888801574707,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -234.0179632040915,
+        4274.648888015747,
+        813.8217451615607
+      ],
+      "lookAt": [
+        0,
+        128.24888801574707,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -62.880001068115234,
+    "scale": 21,
+    "focus": {
+      "center": [
+        0,
+        128.24888801574707,
+        0
+      ]
+    },
+    "cameraYaw": -0.98
+  }
+}

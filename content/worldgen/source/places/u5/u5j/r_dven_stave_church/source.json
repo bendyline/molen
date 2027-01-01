@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.r_dven_stave_church",
+  "kind": "static-structure",
+  "title": "Rødven Stave Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.r_dven_stave_church",
+        "output": "assets/places/u5/u5j/r_dven_stave_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4e04f9b27aaa28f0c193810e18ca89f34d2ab1f8bfccb7c879367a6c4d583f36"
+      }
+    ],
+    "generators": [
+      {
+        "id": "r_dven_stave_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

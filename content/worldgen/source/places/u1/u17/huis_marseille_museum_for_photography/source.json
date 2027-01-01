@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.huis_marseille_museum_for_photography",
+  "kind": "static-structure",
+  "title": "Huis Marseille, Museum for Photography",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.huis_marseille_museum_for_photography",
+        "output": "assets/places/u1/u17/huis_marseille_museum_for_photography/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:526fd5d6e6c1f178a6015b11470525f6889de4c6ea104a1a425eb071a063889a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "huis_marseille_museum_for_photography",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

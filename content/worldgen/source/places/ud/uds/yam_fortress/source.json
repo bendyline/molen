@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yam_fortress",
+  "kind": "static-structure",
+  "title": "Yam fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yam_fortress",
+        "output": "assets/places/ud/uds/yam_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9342cb55d1aecf5223bfc4e5c3daaa69ee4e25d91eb4774b97e715342fc2e843"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yam_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "drewry_s_bluff",
+  "title": "Drewry's Bluff",
+  "assetId": "molen.worldgen.structure.drewry_s_bluff",
+  "quallaRank": 4566,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.424721,
+    "latitude": 37.42361
+  },
+  "visualBrief": "Drewry's Bluff. A wide curving channel bounds a narrow strip of developed dark woodland from the northeast. A broad brown river skirts a steep wooded bank.",
+  "referencePages": [
+    "https://qualla.com/a/drewry-s-bluff-wp",
+    "https://qualla.com/drewry-s-bluff/",
+    "https://commons.wikimedia.org/wiki/File:Drewry%27s_Bluff_view_downriver.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-77.4312251,37.4184447,-77.4182169,37.4287753",
+    "https://www.openstreetmap.org/#map=15/37.423610/-77.424721",
+    "https://www.openstreetmap.org/node/356590171",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9336/12705.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9336/12706.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9337/12705.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9337/12706.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4668/6352.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.34,
+    "module": "content/worldgen/source/places/dq/dq8/drewry_s_bluff/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.42
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1150 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 22 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -575,
+      -30.520000457763672,
+      -575
+    ],
+    "max": [
+      575,
+      9.68049144744873,
+      575
+    ]
+  },
+  "size": [
+    1150,
+    40.2004919052124,
+    1150
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:f0c8e81ca264b1cca1b443655968fc9d5758c34020b45e0897f5337dbd2a5fa5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        922.1498088487676,
+        771.5802454948425,
+        -947.9693982614529
+      ],
+      "lookAt": [
+        0,
+        -10.41975450515747,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1339.9344454752734,
+        277.08024549484253,
+        -487.90540254118105
+      ],
+      "lookAt": [
+        0,
+        -10.41975450515747,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        166.17025774434813,
+        1622.5802454948425,
+        -289.1534116021751
+      ],
+      "lookAt": [
+        0,
+        -10.41975450515747,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -30.520000457763672,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        -10.41975450515747,
+        0
+      ]
+    },
+    "cameraYaw": 1.9200000000000002
+  }
+}
