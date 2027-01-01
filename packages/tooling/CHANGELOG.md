@@ -1,3 +1,22 @@
+## @bendyline/molen-tooling [0.0.35](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.34...@bendyline/molen-tooling@0.0.35) (2027-01-01)
+
+### Bug Fixes
+
+* More visual and airport fixes ([234ba32](https://github.com/bendyline/molen/commit/234ba326c817f785ae9d5a742e06df0388d2d0ae))
+* Visual updates ([ba151a5](https://github.com/bendyline/molen/commit/ba151a5509921a81ed9f0c4d683fb725a3b360d5))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.35
+* **@bendyline/molen-client:** upgraded to 0.0.32
+* **@bendyline/molen-figures:** upgraded to 0.0.32
+* **@bendyline/molen-kernel:** upgraded to 0.0.25
+* **@bendyline/molen-physics-rapier:** upgraded to 0.0.25
+* **@bendyline/molen-terrain:** upgraded to 0.0.34
+* **@bendyline/molen-worldgen:** upgraded to 0.0.33
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.34
+
 ## @bendyline/molen-tooling [0.0.34](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.33...@bendyline/molen-tooling@0.0.34) (2026-12-28)
 
 ## @bendyline/molen-tooling [0.0.33](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.32...@bendyline/molen-tooling@0.0.33) (2026-12-28)

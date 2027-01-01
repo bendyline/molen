@@ -1,3 +1,9 @@
+## @bendyline/molen-kernel [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.24...@bendyline/molen-kernel@0.0.25) (2027-01-01)
+
+### Bug Fixes
+
+* Visual updates ([ba151a5](https://github.com/bendyline/molen/commit/ba151a5509921a81ed9f0c4d683fb725a3b360d5))
+
 ## @bendyline/molen-kernel [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.23...@bendyline/molen-kernel@0.0.24) (2026-12-26)
 
 ### Bug Fixes

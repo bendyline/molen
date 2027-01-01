@@ -1,3 +1,17 @@
+## @bendyline/molen-dioramas [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-dioramas@0.0.24...@bendyline/molen-dioramas@0.0.25) (2027-01-01)
+
+### Bug Fixes
+
+* More visual and airport fixes ([234ba32](https://github.com/bendyline/molen/commit/234ba326c817f785ae9d5a742e06df0388d2d0ae))
+* Various graphic updates ([41564bb](https://github.com/bendyline/molen/commit/41564bb071a4cebfe10f8e35a4dca61f27085596))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.32
+* **@bendyline/molen-kernel:** upgraded to 0.0.25
+* **@bendyline/molen-client:** upgraded to 0.0.32
+
 ## @bendyline/molen-dioramas [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-dioramas@0.0.23...@bendyline/molen-dioramas@0.0.24) (2026-12-26)
 
 

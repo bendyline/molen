@@ -1,3 +1,15 @@
+## @bendyline/molen-figures [0.0.32](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.31...@bendyline/molen-figures@0.0.32) (2027-01-01)
+
+### Bug Fixes
+
+* Overhaul Rafale C and improve client systems ([cbd1154](https://github.com/bendyline/molen/commit/cbd1154df86f75c469ea6d9f1914b8e85d925e02))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.25
+* **@bendyline/molen-client:** upgraded to 0.0.32
+
 ## @bendyline/molen-figures [0.0.31](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.30...@bendyline/molen-figures@0.0.31) (2026-12-26)
 
 ### Bug Fixes

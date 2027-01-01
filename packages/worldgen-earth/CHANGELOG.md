@@ -1,3 +1,25 @@
+## @bendyline/molen-worldgen-earth [0.0.34](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen-earth@0.0.33...@bendyline/molen-worldgen-earth@0.0.34) (2027-01-01)
+
+### Bug Fixes
+
+* More molen fixes ([6320f07](https://github.com/bendyline/molen/commit/6320f07e09ed8e193d520e07f14a51e03a72ebcf))
+* More visual and airport fixes ([234ba32](https://github.com/bendyline/molen/commit/234ba326c817f785ae9d5a742e06df0388d2d0ae))
+* Refine marker visibility and building top metadata ([6bf94d7](https://github.com/bendyline/molen/commit/6bf94d7d8aad1612d5d68c19315ce711c558ba4e))
+* Terrain updates ([973a175](https://github.com/bendyline/molen/commit/973a175e0563e44c98de4d93538a69ebe347d31d))
+* Test updates ([ac2da1e](https://github.com/bendyline/molen/commit/ac2da1edc35f861e6656997958c354d767a38b02))
+* Use drawn street width for curb access points ([495edf3](https://github.com/bendyline/molen/commit/495edf38b983dfc7be1570b6af38bd8cad73bad6))
+* Various graphic updates ([41564bb](https://github.com/bendyline/molen/commit/41564bb071a4cebfe10f8e35a4dca61f27085596))
+* Visual updates ([ba151a5](https://github.com/bendyline/molen/commit/ba151a5509921a81ed9f0c4d683fb725a3b360d5))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.35
+* **@bendyline/molen-kernel:** upgraded to 0.0.25
+* **@bendyline/molen-terrain:** upgraded to 0.0.34
+* **@bendyline/molen-worldgen:** upgraded to 0.0.33
+* **@bendyline/molen-client:** upgraded to 0.0.32
+
 ## @bendyline/molen-worldgen-earth [0.0.33](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen-earth@0.0.32...@bendyline/molen-worldgen-earth@0.0.33) (2026-12-28)
 
 ### Bug Fixes

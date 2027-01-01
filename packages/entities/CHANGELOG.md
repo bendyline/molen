@@ -1,3 +1,14 @@
+## @bendyline/molen-entities [0.0.30](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.29...@bendyline/molen-entities@0.0.30) (2027-01-01)
+
+### Bug Fixes
+
+* Overhaul Rafale C and improve client systems ([cbd1154](https://github.com/bendyline/molen/commit/cbd1154df86f75c469ea6d9f1914b8e85d925e02))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.25
+
 ## @bendyline/molen-entities [0.0.29](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.28...@bendyline/molen-entities@0.0.29) (2026-12-26)
 
 ### Bug Fixes

@@ -1,3 +1,10 @@
+## @bendyline/molen-input-react [0.0.31](https://github.com/bendyline/molen/compare/@bendyline/molen-input-react@0.0.30...@bendyline/molen-input-react@0.0.31) (2027-01-01)
+
+
+### Dependencies
+
+* **@bendyline/molen-client:** upgraded to 0.0.32
+
 ## @bendyline/molen-input-react [0.0.30](https://github.com/bendyline/molen/compare/@bendyline/molen-input-react@0.0.29...@bendyline/molen-input-react@0.0.30) (2026-12-26)
 
 

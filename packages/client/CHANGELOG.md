@@ -1,3 +1,11 @@
+## @bendyline/molen-client [0.0.32](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.31...@bendyline/molen-client@0.0.32) (2027-01-01)
+
+### Bug Fixes
+
+* Overhaul Rafale C and improve client systems ([cbd1154](https://github.com/bendyline/molen/commit/cbd1154df86f75c469ea6d9f1914b8e85d925e02))
+* Refine marker visibility and building top metadata ([6bf94d7](https://github.com/bendyline/molen/commit/6bf94d7d8aad1612d5d68c19315ce711c558ba4e))
+* Visual updates ([ba151a5](https://github.com/bendyline/molen/commit/ba151a5509921a81ed9f0c4d683fb725a3b360d5))
+
 ## @bendyline/molen-client [0.0.31](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.30...@bendyline/molen-client@0.0.31) (2026-12-26)
 
 ### Bug Fixes

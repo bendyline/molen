@@ -1,3 +1,21 @@
+## @bendyline/molen-terrain [0.0.34](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.33...@bendyline/molen-terrain@0.0.34) (2027-01-01)
+
+### Bug Fixes
+
+* Country roads fixes ([3d903e1](https://github.com/bendyline/molen/commit/3d903e1ec82701542bd60d62ece7a90a01baeed8))
+* More molen fixes ([6320f07](https://github.com/bendyline/molen/commit/6320f07e09ed8e193d520e07f14a51e03a72ebcf))
+* More visual and airport fixes ([234ba32](https://github.com/bendyline/molen/commit/234ba326c817f785ae9d5a742e06df0388d2d0ae))
+* Overhaul Rafale C and improve client systems ([cbd1154](https://github.com/bendyline/molen/commit/cbd1154df86f75c469ea6d9f1914b8e85d925e02))
+* Terrain updates ([973a175](https://github.com/bendyline/molen/commit/973a175e0563e44c98de4d93538a69ebe347d31d))
+* Various graphic updates ([41564bb](https://github.com/bendyline/molen/commit/41564bb071a4cebfe10f8e35a4dca61f27085596))
+* Visual updates ([ba151a5](https://github.com/bendyline/molen/commit/ba151a5509921a81ed9f0c4d683fb725a3b360d5))
+
+
+### Dependencies
+
+* **@bendyline/molen-client:** upgraded to 0.0.32
+* **@bendyline/molen-kernel:** upgraded to 0.0.25
+
 ## @bendyline/molen-terrain [0.0.33](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.32...@bendyline/molen-terrain@0.0.33) (2026-12-28)
 
 ### Bug Fixes

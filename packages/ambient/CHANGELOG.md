@@ -1,3 +1,19 @@
+## @bendyline/molen-ambient [0.0.35](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.34...@bendyline/molen-ambient@0.0.35) (2027-01-01)
+
+### Bug Fixes
+
+* Overhaul Rafale C and improve client systems ([cbd1154](https://github.com/bendyline/molen/commit/cbd1154df86f75c469ea6d9f1914b8e85d925e02))
+* Various graphic updates ([41564bb](https://github.com/bendyline/molen/commit/41564bb071a4cebfe10f8e35a4dca61f27085596))
+* Visual updates ([ba151a5](https://github.com/bendyline/molen/commit/ba151a5509921a81ed9f0c4d683fb725a3b360d5))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.32
+* **@bendyline/molen-kernel:** upgraded to 0.0.25
+* **@bendyline/molen-terrain:** upgraded to 0.0.34
+* **@bendyline/molen-client:** upgraded to 0.0.32
+
 ## @bendyline/molen-ambient [0.0.34](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.33...@bendyline/molen-ambient@0.0.34) (2026-12-28)
 
 
