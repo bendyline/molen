@@ -1028,9 +1028,14 @@ view.on('buildingchange', ({ building, previous }) => {
 
 A hit (`EarthBuildingHit`) is the mapped footprint or placed landmark: `kind`, `id` (the map
 feature's, stable while its tile streams), `name`, `class` (the map's finer class when it has one),
-`outlines` and `bounds` in `[longitude, latitude]`, `height`, `levels`, `distance` (meters from the
-place asked about; 0 inside the footprint) and:
+`outlines` and `bounds` in `[longitude, latitude]`, `height` and `levels` where the map has them,
+`distance` (meters from the place asked about; 0 inside the footprint) and:
 
+- `top`: how high what is drawn there reaches, in meters above sea level: the roof of the building or
+  of its highest part, whether the map gives a height or worldgen chose one, or the top of a
+  landmark's model, which has no `height`. Less `view.groundHeight(latitude, longitude)` it is the
+  height over the ground at a place, for a marker or a label above a roof. Like `use`, it is there
+  once the building's tile has been generated.
 - `area`: the plan area in square meters, courtyards excluded, every piece of a footprint a tile edge
   cut counted.
 - `tags`: the map tags the footprint kept, such as `building`, `building:use`, `aeroway`, `amenity`

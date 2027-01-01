@@ -10,6 +10,17 @@
 // `occlusionTest`, WebGL2 renderers one ANY_SAMPLES_PASSED query per marker). Results arrive a
 // frame or two after drawing; `screenPosition` reports them as `occluded`, and `pick` ignores a
 // marker the scene hides.
+//
+// A marker the scene hides must not keep room, or a place in the budget, from one in sight: pins
+// behind three blocks once kept away the pin across the square. One hidden for `SIGHT_SETTLE_MS`
+// therefore comes after all the others. Whatever has no room is still watched, so that the layer
+// knows which of the rest are in sight: in turn each is drawn as a probe, no color written, its
+// occlusion query answered as ever.
+//
+// Seen from above, a billboard leans back with the view: a pin before a tall wall would sink into it
+// and show only its tip. A marker therefore draws nearer along its line of sight, by as much as the
+// top of one standing upright at its position is nearer. Its size on screen is constant, so this
+// changes nothing but what it is in front of.
 
 import * as THREE from 'three';
 import { webglQueriesSafe } from '../three/webgl-queries';
@@ -36,6 +47,14 @@ export interface MarkerSpec {
   y?: number;
   /** Meters above the ground when ground-snapped (default 0). */
   elevation?: number;
+  /**
+   * Keeps a raised, ground-snapped marker in the picture as the camera nears: it comes down so as
+   * to stand no more than `angle` degrees above the camera's level (default 12), though never under
+   * `elevation` meters over the ground. So a pin stands clear of the roofs from across town, and is
+   * not overhead from across the street. Under a camera higher than the marker it keeps its full
+   * `elevation`. It follows the camera every update, with no need to `set` the markers again.
+   */
+  approach?: { elevation: number; angle?: number };
   image: MarkerImage;
   /** On-screen height in CSS pixels (default 56). */
   size?: number;
@@ -66,7 +85,8 @@ export interface MarkerLayerOptions {
   hideUntilGrounded?: boolean;
   /**
    * Hide markers whose on-screen footprints overlap a more important one: higher `priority`
-   * first, then markers already shown, then the nearest. A shown marker keeps its place until
+   * first, then markers already shown, then the nearest. Markers the scene hides come after all
+   * of those in sight (where the renderer can tell: see `occluded`). A shown marker keeps its place until
    * the inner part of its footprint is covered, so pins do not flicker as the camera moves; a
    * newcomer needs its whole footprint clear. `padding` adds CSS pixels around each footprint
    * (default 4). Off by default.
@@ -84,7 +104,7 @@ export interface MarkerScreenPosition {
   y: number;
   /** Distance from the camera in meters. */
   distance: number;
-  /** In front of the camera and inside the viewport. */
+  /** In front of the camera and inside the viewport (and, for a marker, drawn: it has room). */
   visible: boolean;
   /**
    * `screenPosition` only: whether the scene (terrain, buildings, vehicles) hid all of the marker
@@ -96,6 +116,8 @@ export interface MarkerScreenPosition {
 
 interface MarkerEntry {
   spec: MarkerSpec;
+  /** Where the marker is, in world coordinates; its sprite draws in front of it (`inFrontOf`). */
+  position: THREE.Vector3;
   sprite: THREE.Sprite;
   material: THREE.SpriteMaterial;
   texture: THREE.Texture;
@@ -115,7 +137,32 @@ interface MarkerEntry {
   query: WebGLQuery | undefined;
   /** WebGL2: a measured draw whose result `update` has not collected yet. */
   queryPending: boolean;
+  /** When `occluded` last changed (performance.now()). */
+  judgedMs: number;
+  /** Hidden long enough to come after every marker in sight, and not back among them yet. */
+  yielded: boolean;
+  /** Drawn without color at the last update, only to learn whether it is in sight. */
+  probing: boolean;
+  /** The update it last probed in; those waiting longest go first. */
+  probedAt: number;
+  /** WebGPU: the update it last drew in, and the one from which "in sight" is believed again. */
+  renderedAt: number | undefined;
+  trustedFrom: number;
 }
+
+/** What this layer can do that earlier releases could not, for a host that runs with either. */
+export const MARKER_FEATURES: Readonly<{
+  approach: boolean;
+  hiddenYields: boolean;
+  upright: boolean;
+}> = Object.freeze({
+  /** `MarkerSpec.approach`. */
+  approach: true,
+  /** Markers the scene hides give way to those in sight. */
+  hiddenYields: true,
+  /** Seen from above, a marker before a wall stands in front of it, not leaning into it. */
+  upright: true,
+});
 
 /**
  * The WebGL2 context behind a three WebGLRenderer, if it can run occlusion queries. Never in
@@ -134,6 +181,22 @@ function webgl2Of(renderer: unknown): WebGL2RenderingContext | undefined {
 
 /** Share of a shown marker's footprint, per side, that others may cover before it yields. */
 const DECLUTTER_KEEP_INSET = 0.2;
+
+/**
+ * How long the scene must hide a marker before it gives up its room, and how long it must be in
+ * sight again before it can take another's, ms. One pixel decides the verdict, so at a roof's edge
+ * it flips from frame to frame, and two pins would take turns as fast.
+ */
+const SIGHT_SETTLE_MS = 300;
+
+/** Probes drawn per update, in turn: a city leaves well over a hundred pins out, each its own draw call. */
+const PROBES_PER_UPDATE = 24;
+
+/** Updates until a WebGPU renderer's answers cover a marker that had not been drawing. */
+const WEBGPU_ANSWER_UPDATES = 3;
+
+/** Default `approach.angle`, degrees. */
+const APPROACH_ANGLE = 12;
 
 /**
  * Occluding markers discard texels fainter than this. An image's empty margin and the faint edge
@@ -171,6 +234,50 @@ export function projectWorldToScreen(
   };
 }
 
+/** Meters over the ground a ground-snapped marker stands for this camera (see `approach`). */
+function standingElevation(
+  spec: MarkerSpec,
+  groundY: number,
+  camera: readonly [number, number, number],
+): number {
+  const full = spec.elevation ?? 0;
+  const { approach } = spec;
+  if (approach === undefined || approach.elevation >= full) return full;
+  const away = Math.hypot(spec.x - camera[0], spec.z - camera[2]);
+  const rise = Math.tan(THREE.MathUtils.degToRad(approach.angle ?? APPROACH_ANGLE));
+  const inPicture = camera[1] + away * rise - groundY;
+  return Math.min(full, Math.max(approach.elevation, inPicture));
+}
+
+/** Steeper than this, level meters for each of view depth, a marker comes no nearer. */
+const STEEPEST = 0.5;
+const ahead = new THREE.Vector3();
+const sight = new THREE.Vector3();
+
+/**
+ * Where to draw a screen-sized billboard so that nothing behind an upright one hides it: on the line
+ * from `camera` to `position`, as near as the top of an image standing upright there. `rise` is how
+ * far over the position the image reaches, for each meter of view depth; `forward` is the camera's.
+ */
+function inFrontOf(
+  position: THREE.Vector3,
+  camera: readonly [number, number, number],
+  forward: THREE.Vector3,
+  rise: number,
+  out: THREE.Vector3,
+): THREE.Vector3 {
+  out.copy(position);
+  const down = -forward.y;
+  sight.set(position.x - camera[0], position.y - camera[1], position.z - camera[2]);
+  const depth = sight.dot(forward);
+  // Level or looking up, the image leans towards the camera already.
+  if (down <= 0 || depth <= 0) return out;
+  const cosine = Math.hypot(forward.x, forward.z);
+  const level = cosine > 0 ? (sight.x * forward.x + sight.z * forward.z) / cosine / depth : 0;
+  const nearer = 1 - 1 / (1 + (rise * down) / Math.max(STEEPEST, level));
+  return out.addScaledVector(sight, -nearer);
+}
+
 function imageAspect(image: MarkerImage): number | undefined {
   if (typeof image === 'string') return undefined;
   const sized = image as { width?: number; height?: number };
@@ -189,6 +296,10 @@ export class MarkerLayer {
   private visible = true;
   private disposed = false;
   private lastUpdateMs: number | undefined;
+  /** Updates so far. */
+  private updates = 0;
+  /** The renderer answers through its own occlusion queries (WebGPU), for what each pass drew. */
+  private ownQueries = false;
   /** WebGL2: the context the occlusion queries live on, once a marker has drawn. */
   private gl: WebGL2RenderingContext | undefined;
   /** WebGL2: the marker whose draw a query is measuring right now (one query runs at a time). */
@@ -256,10 +367,17 @@ export class MarkerLayer {
     const fadeStep = fadeMs > 0 ? elapsedMs / fadeMs : Number.POSITIVE_INFINITY;
     const hideUntilGrounded = this.options.hideUntilGrounded ?? true;
     const groundRefreshMs = this.options.groundRefreshMs ?? 0;
-    this.collectOcclusion();
+    const perspective = this.host.camera instanceof THREE.PerspectiveCamera;
+    if (perspective) this.host.camera.getWorldDirection(ahead);
+    this.updates++;
+    this.collectOcclusion(nowMs);
     const candidates: MarkerEntry[] = [];
     for (const entry of this.entries.values()) {
       const { spec } = entry;
+      const hidden = entry.occluded === true;
+      if (hidden !== entry.yielded && nowMs - entry.judgedMs >= SIGHT_SETTLE_MS)
+        entry.yielded = hidden;
+      entry.probing = false;
       let y = spec.y;
       if (y === undefined) {
         if (entry.groundY === undefined || nowMs - entry.groundReadMs >= groundRefreshMs) {
@@ -274,7 +392,7 @@ export class MarkerLayer {
             ? hideUntilGrounded
               ? undefined
               : (spec.elevation ?? 0)
-            : entry.groundY + (spec.elevation ?? 0);
+            : entry.groundY + standingElevation(spec, entry.groundY, cameraPosition);
       }
       entry.sprite.visible = false;
       if (y === undefined || !this.visible) {
@@ -282,7 +400,13 @@ export class MarkerLayer {
         entry.shown = false;
         continue;
       }
-      entry.sprite.position.set(spec.x, y, spec.z);
+      entry.position.set(spec.x, y, spec.z);
+      entry.sprite.position.copy(entry.position);
+      if (perspective) {
+        const size = spec.size ?? 56;
+        const over = (spec.anchor ?? 'bottom') === 'bottom' ? size : size / 2;
+        inFrontOf(entry.position, cameraPosition, ahead, over * perPixel, entry.sprite.position);
+      }
       entry.distance = Math.hypot(
         spec.x - cameraPosition[0],
         y - cameraPosition[1],
@@ -295,6 +419,7 @@ export class MarkerLayer {
       typeof declutter === 'object' ? (declutter.padding ?? 4) : declutter === true ? 4 : 0;
     candidates.sort(
       (a, b) =>
+        Number(a.yielded) - Number(b.yielded) ||
         (b.spec.priority ?? 0) - (a.spec.priority ?? 0) ||
         (declutter ? Number(b.shown) - Number(a.shown) : 0) ||
         a.distance - b.distance ||
@@ -304,6 +429,7 @@ export class MarkerLayer {
     const fade = this.options.fade;
     const project = declutter ? this.screenProjector() : undefined;
     const taken: Array<[number, number, number, number]> = [];
+    const withoutRoom: MarkerEntry[] = [];
     let drawn = 0;
     for (const entry of candidates) {
       const wasShown = entry.shown;
@@ -315,7 +441,7 @@ export class MarkerLayer {
       const size = entry.spec.size ?? 56;
       let chosen = drawn < budget && opacity > 0;
       if (chosen && project !== undefined) {
-        const screen = project(entry.sprite.position);
+        const screen = project(entry.position);
         if (screen !== undefined) {
           const width = size * entry.aspect;
           const top =
@@ -347,22 +473,72 @@ export class MarkerLayer {
           else taken.push(box);
         }
       }
+      if (entry.yielded) {
+        // Nobody sees it go. In sight again and with room, it is back among the others at once.
+        if (!chosen) entry.presence = 0;
+        else if (entry.occluded !== true) entry.yielded = false;
+      }
       entry.presence = chosen
         ? Math.min(1, entry.presence + fadeStep)
         : Math.max(0, entry.presence - fadeStep);
-      if (entry.presence <= 0) continue;
+      if (entry.presence <= 0) {
+        if (opacity > 0) withoutRoom.push(entry);
+        continue;
+      }
       if (chosen) {
         drawn++;
         entry.shown = true;
       }
-      entry.material.opacity = opacity * entry.presence;
-      entry.sprite.scale.set(size * entry.aspect * perPixel, size * perPixel, 1);
-      entry.sprite.center.set(0.5, (entry.spec.anchor ?? 'bottom') === 'bottom' ? 0 : 0.5);
-      entry.sprite.visible = true;
+      this.draw(entry, opacity * entry.presence, perPixel);
+    }
+    this.probe(withoutRoom, perPixel);
+  }
+
+  private draw(entry: MarkerEntry, opacity: number, perPixel: number): void {
+    const size = entry.spec.size ?? 56;
+    entry.material.opacity = opacity;
+    entry.material.colorWrite = !entry.probing;
+    entry.sprite.scale.set(size * entry.aspect * perPixel, size * perPixel, 1);
+    entry.sprite.center.set(0.5, (entry.spec.anchor ?? 'bottom') === 'bottom' ? 0 : 0.5);
+    entry.sprite.visible = true;
+  }
+
+  /**
+   * Draw markers that have no room so that only the depth test sees them, and learn whether they
+   * are in sight. A few take turns; a WebGPU renderer answers only for what its last pass drew, so
+   * there they all draw.
+   */
+  private probe(withoutRoom: MarkerEntry[], perPixel: number): void {
+    // Not before a marker in color has been measured: in WebKit, and in a layer that does not
+    // occlude, none ever is, and probes would be drawn for nothing.
+    if (withoutRoom.length === 0 || (this.gl === undefined && !this.ownQueries)) return;
+    const [width, height] = this.host.getViewportSize();
+    const project = this.screenProjector();
+    const waiting = withoutRoom.filter((entry) => {
+      if (entry.queryPending) return false;
+      // Off screen it would take a turn and never draw.
+      const at = project(entry.position);
+      const size = entry.spec.size ?? 56;
+      return (
+        at !== undefined &&
+        at[0] > -size * entry.aspect &&
+        at[0] < width + size * entry.aspect &&
+        at[1] > -size &&
+        at[1] < height + size
+      );
+    });
+    if (!this.ownQueries && waiting.length > PROBES_PER_UPDATE) {
+      waiting.sort((a, b) => a.probedAt - b.probedAt);
+      waiting.length = PROBES_PER_UPDATE;
+    }
+    for (const entry of waiting) {
+      entry.probing = true;
+      entry.probedAt = this.updates;
+      this.draw(entry, 1, perPixel);
     }
   }
 
-  /** CSS-pixel projection of rebased sprite positions, set up once per update. */
+  /** CSS-pixel projection of marker positions, set up once per update. */
   private screenProjector(): (position: THREE.Vector3) => [number, number] | undefined {
     const [width, height] = this.host.getViewportSize();
     this.host.worldRoot.updateWorldMatrix(true, false);
@@ -384,7 +560,7 @@ export class MarkerLayer {
       // A marker fading out has yielded its place and no longer takes taps; one the scene hides
       // leaves the tap to what hides it.
       if (!entry.sprite.visible || !entry.shown || entry.occluded === true) continue;
-      const p = entry.sprite.position;
+      const p = entry.position;
       const screen = projectWorldToScreen(this.host, [p.x, p.y, p.z]);
       if (screen.distance <= 0) continue;
       const height = entry.spec.size ?? 56;
@@ -403,17 +579,19 @@ export class MarkerLayer {
 
   /**
    * Where a marker's anchor point appears on screen (for DOM callouts), if it exists. `visible`
-   * means drawn and on screen; `occluded` says whether the scene hides it there.
+   * means drawn and on screen; `occluded` says whether the scene hides it there, and is absent off
+   * screen, where nothing is measured. A marker without room is not `visible`, and its `occluded`
+   * stays current.
    */
   screenPosition(id: string): MarkerScreenPosition | undefined {
     const entry = this.entries.get(id);
     if (entry === undefined) return undefined;
-    const p = entry.sprite.position;
+    const p = entry.position;
     const screen = projectWorldToScreen(this.host, [p.x, p.y, p.z]);
     return {
       ...screen,
-      visible: screen.visible && entry.sprite.visible,
-      ...(entry.occluded !== undefined ? { occluded: entry.occluded } : {}),
+      visible: screen.visible && entry.sprite.visible && !entry.probing,
+      ...(screen.visible && entry.occluded !== undefined ? { occluded: entry.occluded } : {}),
     };
   }
 
@@ -477,6 +655,7 @@ export class MarkerLayer {
     });
     const entry: MarkerEntry = {
       spec: { ...spec },
+      position: new THREE.Vector3(),
       sprite: new THREE.Sprite(material),
       material,
       texture: undefined as unknown as THREE.Texture,
@@ -490,6 +669,12 @@ export class MarkerLayer {
       occluded: undefined,
       query: undefined,
       queryPending: false,
+      judgedMs: Number.NEGATIVE_INFINITY,
+      yielded: false,
+      probing: false,
+      probedAt: 0,
+      renderedAt: undefined,
+      trustedFrom: 0,
     };
     entry.texture = this.acquire(spec.image, entry);
     material.map = entry.texture;
@@ -539,21 +724,36 @@ export class MarkerLayer {
         isOccluded?: (object: THREE.Object3D) => unknown;
       };
       if (gpu.isWebGLRenderer === true || typeof gpu.isOccluded !== 'function') return;
+      this.ownQueries = true;
+      if (entry.renderedAt !== undefined && this.updates - entry.renderedAt > 1)
+        entry.trustedFrom = this.updates + WEBGPU_ANSWER_UPDATES;
+      entry.renderedAt = this.updates;
       // Undefined until the renderer resolves its first queries for this frame's context.
       const occluded = gpu.isOccluded(sprite);
-      if (typeof occluded === 'boolean') entry.occluded = occluded;
+      if (typeof occluded !== 'boolean') return;
+      // It lists what the last finished pass found hidden: one that had not been drawing is on no
+      // list, which is not to be in sight.
+      if (!occluded && entry.occluded === true && this.updates < entry.trustedFrom) return;
+      this.judge(entry, occluded, performance.now());
     };
   }
 
+  private judge(entry: MarkerEntry, occluded: boolean, nowMs: number): void {
+    if (entry.occluded === occluded) return;
+    // The first verdict stands at once: there is none before it to flip from.
+    if (entry.occluded !== undefined) entry.judgedMs = nowMs;
+    entry.occluded = occluded;
+  }
+
   /** WebGL2: read the occlusion queries whose results have arrived. */
-  private collectOcclusion(): void {
+  private collectOcclusion(nowMs: number): void {
     const gl = this.gl;
     if (gl === undefined) return;
     for (const entry of this.entries.values()) {
       const query = entry.query;
       if (!entry.queryPending || query === undefined) continue;
       if (gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE) !== true) continue;
-      entry.occluded = Number(gl.getQueryParameter(query, gl.QUERY_RESULT)) === 0;
+      this.judge(entry, Number(gl.getQueryParameter(query, gl.QUERY_RESULT)) === 0, nowMs);
       entry.queryPending = false;
     }
   }

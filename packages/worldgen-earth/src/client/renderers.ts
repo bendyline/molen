@@ -574,9 +574,14 @@ export interface WorldgenBuildingHit {
   outlines: [number, number][][];
   /** World X/Z `[minX, minZ, maxX, maxZ]`. */
   bounds: [number, number, number, number];
-  /** World units. */
+  /** What the map says, in world units; absent where it says nothing, and for a landmark. */
   height?: number;
   levels?: number;
+  /**
+   * World Y of the highest point worldgen drew there, mapped height or not: the roof of the
+   * building or of its highest part once generated, the top of a landmark's model.
+   */
+  top?: number;
   /** World units from the point to its outline; 0 inside. */
   distance: number;
   /** For a building a host placed: the id of the map override it came with. */
@@ -616,12 +621,13 @@ export interface WorldgenBuildingInterior {
 /**
  * What a tile's generation recorded about one mapped building (its base identity, `f:<id>`): the
  * identities of its pieces with a use or rooms (`f:<id>|poly:1`, `f:<id>|remainder:0`), the use
- * argued for it and the land it stands on.
+ * argued for it, the land it stands on and the world Y its highest piece reaches.
  */
 interface RecordedBuilding {
   identities?: string[];
   use?: string;
   land?: string;
+  top: number;
 }
 
 /**
@@ -979,6 +985,8 @@ export function createWorldgenSemanticRenderers(
     /** Its model in the tile, and the model origin's resolved height (see structureFrames). */
     object?: THREE.Object3D;
     elevation?: number;
+    /** World Y of its model's highest point. */
+    top?: number;
   }
   interface SharedFootprints {
     footprints: readonly StructureFootprint[];
@@ -1859,8 +1867,8 @@ export function createWorldgenSemanticRenderers(
   }
 
   /**
-   * The structures `group` holds a loaded model for, with each model's world X/Z extent and, for
-   * a `replaceFootprint` model, its ground footprint.
+   * The structures `group` holds a loaded model for, with each model's world X/Z extent, its
+   * highest point and, for a `replaceFootprint` model, its ground footprint.
    */
   function placedStructures(
     group: THREE.Object3D,
@@ -1870,19 +1878,22 @@ export function createWorldgenSemanticRenderers(
     return structures.flatMap((entry) => {
       const object = group.getObjectByName(`structure:${entry.id}`);
       if (object === undefined) return [];
-      const extent =
-        (object.userData.structureExtent as THREE.Vector3 | undefined) ??
-        new THREE.Box3().setFromObject(object).getSize(new THREE.Vector3());
+      // About the model's origin, turned and scaled as it stands; else measured where it stands.
+      const own = object.userData.structureBounds as THREE.Box3 | undefined;
+      const bounds = own ?? new THREE.Box3().setFromObject(object);
+      const extent = bounds.getSize(new THREE.Vector3());
       const footprint =
         entry.replaceFootprint && !entry.buildingCutout
           ? structureFootprint(object, group, context.origin)
           : undefined;
       const cutoutMask = structureBuildingCutoutMask(entry, metersPerUnit);
       const elevation = object.userData.structureElevation as number | undefined;
+      const top = own === undefined ? bounds.max.y : (elevation ?? 0) + own.max.y;
       return [
         {
           entry,
           size: [extent.x, extent.z] as const,
+          ...(Number.isFinite(top) ? { top } : {}),
           ...(footprint !== undefined ? { footprint } : {}),
           ...(cutoutMask !== undefined ? { cutoutMask } : {}),
           object,
@@ -2285,10 +2296,7 @@ export function createWorldgenSemanticRenderers(
             new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), entry.heading ?? 0),
             new THREE.Vector3(...(entry.scale ?? [1, 1, 1])),
           );
-          object.userData.structureExtent = prepared.bounds
-            .clone()
-            .applyMatrix4(placement)
-            .getSize(new THREE.Vector3());
+          object.userData.structureBounds = prepared.bounds.clone().applyMatrix4(placement);
         } else if (structureModels) {
           const prepared = await structureModels.acquire(entry.asset);
           held = true;
@@ -2459,8 +2467,8 @@ export function createWorldgenSemanticRenderers(
 
   /**
    * A tile's generated buildings by base identity: their pieces' identities (for their rooms), the
-   * use argued for any of them and the land they stand on. Buildings with none of those are left
-   * out; a piece with neither a use nor rooms adds no identity.
+   * use argued for any of them, the land they stand on and how high they reach. A piece with
+   * neither a use nor rooms adds no identity.
    */
   function recordUses(
     output: WorldgenTileOutput,
@@ -2469,11 +2477,12 @@ export function createWorldgenSemanticRenderers(
     for (const record of output.records) {
       const use = buildingUseOf(record.interiorLabels);
       const roomsOrUse = use !== undefined || record.interior !== undefined;
-      if (!roomsOrUse && record.context === undefined) continue;
       if (!record.identity.startsWith('f:')) continue;
       const base = record.identity.split('|')[0] as string;
       uses ??= new Map();
-      const entry = uses.get(base) ?? {};
+      const top = record.base + record.height;
+      const entry = uses.get(base) ?? { top };
+      entry.top = Math.max(entry.top, top);
       if (roomsOrUse) {
         entry.identities ??= [];
         entry.identities.push(record.identity);
@@ -3451,7 +3460,7 @@ export function createWorldgenSemanticRenderers(
             ...(resident.uses !== undefined ? { uses: resident.uses } : {}),
           });
         }
-        for (const { entry, size, footprint } of resident.placed) {
+        for (const { entry, size, footprint, top } of resident.placed) {
           const [cx, cz] = wgs84ToWorld(metersPerUnit, entry.anchor[0], entry.anchor[1]);
           const bounds: [number, number, number, number] =
             footprint !== undefined
@@ -3477,6 +3486,7 @@ export function createWorldgenSemanticRenderers(
               ],
             ],
             bounds,
+            ...(top !== undefined ? { top } : {}),
             distance,
             anchor: [entry.anchor[0], entry.anchor[1]],
             area: (bounds[2] - bounds[0]) * (bounds[3] - bounds[1]),
@@ -3484,8 +3494,8 @@ export function createWorldgenSemanticRenderers(
           });
         }
       }
-      // What worldgen made of each building: its use, its land, and its rooms when a walker can
-      // go in.
+      // What worldgen made of each building: its use, its land, how high it reaches, and its rooms
+      // when a walker can go in.
       const finished: WorldgenBuildingHit[] = [];
       for (const { level: _level, bases, uses, ...hit } of hits.values()) {
         // Its own records first, then its parts': a parted building's rooms and use are its
@@ -3498,6 +3508,7 @@ export function createWorldgenSemanticRenderers(
         if (use !== undefined) hit.use = use;
         const land = records.find((record) => record.land !== undefined)?.land;
         if (land !== undefined) hit.land = land;
+        if (records.length > 0) hit.top = Math.max(...records.map((record) => record.top));
         const identities = [
           ...(bases?.[0] !== undefined ? [bases[0]] : []),
           ...records.flatMap((record) => record.identities ?? []),
