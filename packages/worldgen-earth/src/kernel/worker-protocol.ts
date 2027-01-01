@@ -66,6 +66,8 @@ export interface WorldgenWorkerGenerate {
   focus?: readonly [number, number];
   /** What the tiles around tell its container yards (see SemanticAdapterOptions.yardsAround). */
   yardsAround?: SemanticAdapterOptions['yardsAround'];
+  /** How the host draws the tile's water (see SemanticAdapterOptions.water). */
+  water?: SemanticAdapterOptions['water'];
 }
 
 export interface WorldgenWorkerCancel {
@@ -183,6 +185,7 @@ export function createWorldgenWorkerHandler(
           ...(request.keep !== undefined ? { keep: request.keep } : {}),
           ...(request.focus !== undefined ? { focus: request.focus } : {}),
           ...(request.yardsAround !== undefined ? { yardsAround: request.yardsAround } : {}),
+          ...(request.water !== undefined ? { water: request.water } : {}),
           ...(request.landmarkGround !== undefined
             ? { landmarkGround: request.landmarkGround }
             : {}),

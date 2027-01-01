@@ -68,6 +68,8 @@ export interface WorldgenGenerateRequest {
    * `containerYardsAround`), so a yard whose quay lies in a neighbouring tile is laid out here too.
    */
   yardsAround?: SemanticAdapterOptions['yardsAround'];
+  /** How the host draws the tile's water, so houses moored on it float at its surface. */
+  water?: SemanticAdapterOptions['water'];
 }
 
 /** Produces tile output somewhere: in a worker, in-thread, or from a cache in front of either. */
@@ -263,6 +265,7 @@ export function createWorldgenWorkerBridge(
         ...(request.keep !== undefined ? { keep: request.keep } : {}),
         ...(request.focus !== undefined ? { focus: request.focus } : {}),
         ...(request.yardsAround !== undefined ? { yardsAround: request.yardsAround } : {}),
+        ...(request.water !== undefined ? { water: request.water } : {}),
         ...(request.landmarkGround !== undefined ? { landmarkGround: request.landmarkGround } : {}),
       };
       return new Promise((resolve, reject) => {

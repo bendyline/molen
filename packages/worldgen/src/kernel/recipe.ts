@@ -655,6 +655,7 @@ export function resolveBuildingRecipe(
     windows?.style ?? windowSpec.style,
     wall.color,
     aspectSeed(finish, 'glass'),
+    windowSpec.glass,
   );
   const parts: BuildingRecipe['parts'] = {
     wall,

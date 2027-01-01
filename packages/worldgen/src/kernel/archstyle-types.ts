@@ -4,6 +4,7 @@
  * archstyle-schema.ts is the validation engine; keep the two in sync.
  */
 
+import type { GlassTintName } from './glass-tint';
 import type { LotPlanChoice } from './lot-plans';
 import type { SelectionWhen } from './rules';
 
@@ -276,6 +277,8 @@ export interface ArchFacade {
     sill: NumberRange;
     probabilityPerBay: number;
     groundFloor: 'same' | 'storefront' | 'none';
+    /** Tints the glass is drawn from; without it any, by window rhythm and wall (glass-tint.ts). */
+    glass?: GlassTintName[];
   };
   bands: {
     base: { height: NumberRange };

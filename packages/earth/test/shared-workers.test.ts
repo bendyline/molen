@@ -199,12 +199,16 @@ describe('shared Earth workers', () => {
     });
     const surface = workers.surface();
     const failures: string[] = [];
-    surface.addEventListener('error', (event) =>
-      failures.push((event as unknown as { message: string }).message),
-    );
+    let gone: unknown;
+    surface.addEventListener('error', (event) => {
+      failures.push((event as unknown as { message: string }).message);
+      gone = (event as unknown as { lost?: boolean }).lost;
+    });
     state.silent = true;
     await until(() => lost.length === 1);
     expect(failures).toHaveLength(1);
+    // Its clients are told it will answer nothing more, though it has answered before.
+    expect(gone).toBe(true);
     expect(failures[0]).toMatch(/stopped answering/);
     expect(workers.open).toBe(0);
     // The lost worker's role has nothing left to release.

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   aerialFlatRoofPalette,
   aerialRoofPalette,
+  northernRoofs,
   towerWalls,
   urbanWalls,
 } from './aerial-palettes.mjs';
@@ -17,6 +18,7 @@ import {
 } from './architecture-lots.mjs';
 import { architectureMixes } from './architecture-mix.mjs';
 import { cityMixes } from './architecture-mix-cities.mjs';
+import { oldTownMixes } from './architecture-old-towns.mjs';
 import {
   LOCAL_TYPES,
   mixTables,
@@ -892,12 +894,14 @@ function roofProps({ chimneys, hvac: plant, tanks, solar }, style) {
   }
   return props;
 }
+const deckColors = (colors) => roofTints(colors, 'membrane_coated');
 const styleKit = {
   base: sources.apartments,
   materialChoices,
   palette,
   material,
-  flatRoofColors: roofTints(['#8f9190', '#7d7f7f', '#a3a29c', '#6f7171'], 'membrane_coated'),
+  deckColors,
+  flatRoofColors: deckColors(northernRoofs),
   props: roofProps,
 };
 for (const entry of architectureStyles) {
@@ -906,7 +910,7 @@ for (const entry of architectureStyles) {
   await write(path, worldStyleDocument(entry, styleKit));
 }
 
-// Where those styles stand, and in what share (architecture-mix.mjs).
+// Where those styles stand, and in what share (architecture-mix.mjs, architecture-old-towns.mjs).
 const familyOfRegion = new Map(
   architectureFamilies.flatMap((family) => family.regions.map((region) => [region, family])),
 );
@@ -928,7 +932,8 @@ catalog.styleStoreys = Object.fromEntries([
   ...architectureStyles.map((entry) => [worldStyleId(entry.id), tallestStoreys(entry)]),
   ...Object.entries(precedentStoreys),
 ]);
-catalog.styleMixes = [...architectureMixes, ...cityMixes].flatMap((mix) => {
+const areaMixes = [...architectureMixes, ...cityMixes];
+catalog.styleMixes = [...areaMixes, ...oldTownMixes(areaMixes)].flatMap((mix) => {
   const byFamily = new Map();
   const under = (region) => {
     const family = familyOfRegion.get(region);

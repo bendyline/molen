@@ -146,6 +146,48 @@ describe('roof tones', () => {
   });
 });
 
+describe('lawns', () => {
+  const palettes = [...catalog.scatters, ...catalog.profiles].flatMap((entry) => {
+    const colors = entry.surface?.colors;
+    // Nobody mows Antarctica.
+    if (entry.id.endsWith('.ice')) return [];
+    return colors?.golf_course && colors.grass ? [{ id: entry.id, colors }] : [];
+  });
+  /** a* of a color: below zero is green. */
+  const green = (hex: string | undefined) => {
+    const { hue, chroma } = read(hex as string);
+    return chroma * Math.cos((hue * Math.PI) / 180);
+  };
+
+  it('waters golf courses and pitches wherever they lie, deserts included', () => {
+    expect(palettes.length).toBeGreaterThan(50);
+    for (const { id, colors } of palettes) {
+      expect(green(colors.golf_course), id).toBeLessThan(-8);
+      expect(green(colors.golf_course), id).toBeLessThanOrEqual(green(colors.grass) + 0.5);
+    }
+  });
+
+  it('keeps parks green, and greener than the grass of the streets where that is dry', () => {
+    for (const { id, colors } of palettes) {
+      if (colors.park === undefined || id.endsWith('.aravalli_thorn')) continue;
+      expect(green(colors.park), id).toBeLessThan(-2);
+      // Where it rains, a park reads as the streets' grass does, or a little browner.
+      const streets = green(colors.grass);
+      expect(green(colors.park), id).toBeLessThanOrEqual(streets > -1 ? streets - 2 : streets + 5);
+    }
+  });
+
+  it('gives the worn ground between houses a warm neutral, lighter than the lawns there', () => {
+    const yards = palettes.filter(({ colors }) => colors.yard !== undefined);
+    expect(yards.length).toBeGreaterThan(20);
+    for (const { id, colors } of yards) {
+      const yard = read(colors.yard as string);
+      expect(yard.chroma, id).toBeLessThan(14);
+      expect(yard.light, id).toBeGreaterThan(read(colors.residential as string).light);
+    }
+  });
+});
+
 describe("a northern town's ground", () => {
   it('stands darker than the streets through it, whatever a host paves the world with', () => {
     const towns = [...catalog.scatters, ...catalog.profiles].filter((entry) =>

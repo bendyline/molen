@@ -200,12 +200,14 @@ const STAND_SHADE_LOW = 0.12;
 const STAND_SHADE_HIGH = 0.7;
 
 /**
- * Leaf-card atlas, texels: a leaf sprig in the left square, a fir spray beside it, a column of
- * blossoms, and an opaque white block at the right, each with clear margins so mip levels do not
- * bleed between them.
+ * Leaf-card atlas, texels: a leaf sprig in the lower left square, a fir spray beside it, a column
+ * of blossoms, and an opaque white block at the right, each with clear margins so mip levels do
+ * not bleed between them. Over the sprig stands a second one of small leaves (`FINE_LEAVES`).
  */
 const ATLAS_WIDTH = 512;
-const ATLAS_HEIGHT = 256;
+const ATLAS_HEIGHT = 512;
+/** Rows of one band of the atlas: each has its own coverage kept through the mip levels. */
+const ATLAS_BAND = 256;
 const SPRAY_FROM = 264;
 const SPRAY_TO = 440;
 /**
@@ -221,20 +223,52 @@ const SOLID_FROM = 480;
 /** Twigs fan out about a golden angle apart. */
 const TWIG_TURN = 2.39996;
 
+/**
+ * The two leaf sprigs: how many leaves, and how long they are as shares of the card (the shortest,
+ * and how much longer the longest is). A leaf of the first is a tenth of its card, right for a
+ * shrub or a small tree; on the 17 m cards of a rainforest giant it was a leaf of 1.7 m, and the
+ * tree looked like a small one seen close. The second has leaves a third of that size on twigs of
+ * their own (`twigs`, `spread` a twig's reach as a share of the card), as many as cover the same
+ * share of the card.
+ */
+interface SprigLeaves {
+  count: number;
+  length: number;
+  more: number;
+  seed: number;
+  twigs?: { count: number; spread: number };
+}
+const COARSE_LEAVES: SprigLeaves = { count: 180, length: 0.075, more: 0.05, seed: 7 };
+const FINE_LEAVES: SprigLeaves = {
+  count: 1250,
+  length: 0.026,
+  more: 0.022,
+  seed: 23,
+  twigs: { count: 21, spread: 0.1 },
+};
+
 /** Atlas coordinates of a leaf card's corners, counterclockwise from its lower left. */
 export const SCATTER_CARD_UVS: readonly (readonly [number, number])[] = [
   [0, 0],
-  [ATLAS_HEIGHT / ATLAS_WIDTH, 0],
-  [ATLAS_HEIGHT / ATLAS_WIDTH, 1],
-  [0, 1],
+  [ATLAS_BAND / ATLAS_WIDTH, 0],
+  [ATLAS_BAND / ATLAS_WIDTH, ATLAS_BAND / ATLAS_HEIGHT],
+  [0, ATLAS_BAND / ATLAS_HEIGHT],
+];
+
+/** The same for a card of small leaves, for a crown whose cards are large (`FINE_LEAVES`). */
+export const SCATTER_FINE_CARD_UVS: readonly (readonly [number, number])[] = [
+  [0, ATLAS_BAND / ATLAS_HEIGHT],
+  [ATLAS_BAND / ATLAS_WIDTH, ATLAS_BAND / ATLAS_HEIGHT],
+  [ATLAS_BAND / ATLAS_WIDTH, (2 * ATLAS_BAND) / ATLAS_HEIGHT],
+  [0, (2 * ATLAS_BAND) / ATLAS_HEIGHT],
 ];
 
 /** Atlas coordinates of a bough card's corners: the spray's root along the lower edge. */
 export const SCATTER_SPRAY_UVS: readonly (readonly [number, number])[] = [
   [SPRAY_FROM / ATLAS_WIDTH, 0],
   [SPRAY_TO / ATLAS_WIDTH, 0],
-  [SPRAY_TO / ATLAS_WIDTH, 1],
-  [SPRAY_FROM / ATLAS_WIDTH, 1],
+  [SPRAY_TO / ATLAS_WIDTH, ATLAS_BAND / ATLAS_HEIGHT],
+  [SPRAY_FROM / ATLAS_WIDTH, ATLAS_BAND / ATLAS_HEIGHT],
 ];
 
 /**
@@ -281,6 +315,12 @@ export const SCATTER_MASS_UV: readonly [number, number] = [0.97, 0.9];
 
 let atlas: THREE.DataTexture | undefined;
 
+/** Where a stroke of the atlas may fall: columns `[from, to)`, and the lowest row of its band. */
+interface AtlasRegion {
+  columns: readonly [number, number];
+  bottom: number;
+}
+
 /**
  * The shared leaf atlas, generated once. Each mip level rescales its alpha so as many texels
  * pass the alpha test as at full size: distant cards keep their leafy mass instead of thinning
@@ -290,7 +330,7 @@ function leafAtlas(): THREE.DataTexture {
   if (atlas !== undefined) return atlas;
   const tone = new Float32Array(ATLAS_WIDTH * ATLAS_HEIGHT).fill(0.8);
   const alpha = new Float32Array(ATLAS_WIDTH * ATLAS_HEIGHT);
-  /** One stroke in texels, kept within the columns `[left, right)` of its region. */
+  /** One stroke in texels, kept within the columns and rows of its region. */
   const paint = (
     from: readonly [number, number],
     direction: number,
@@ -298,15 +338,15 @@ function leafAtlas(): THREE.DataTexture {
     width: number,
     shade: number,
     leaf: boolean,
-    [left, right]: readonly [number, number],
+    { columns: [left, right], bottom }: AtlasRegion,
   ): void => {
     const dx = Math.cos(direction),
       dy = Math.sin(direction);
     const reach = length + width;
     const x0 = Math.max(left, Math.floor(from[0] - reach)),
       x1 = Math.min(right - 1, Math.ceil(from[0] + reach));
-    const y0 = Math.max(0, Math.floor(from[1] - reach)),
-      y1 = Math.min(ATLAS_HEIGHT - 1, Math.ceil(from[1] + reach));
+    const y0 = Math.max(bottom, Math.floor(from[1] - reach)),
+      y1 = Math.min(bottom + ATLAS_BAND - 1, Math.ceil(from[1] + reach));
     for (let y = y0; y <= y1; y++)
       for (let x = x0; x <= x1; x++) {
         const px = x + 0.5 - from[0],
@@ -331,45 +371,72 @@ function leafAtlas(): THREE.DataTexture {
         alpha[i] = cover + (alpha[i] as number) * (1 - cover);
       }
   };
-  const size = ATLAS_HEIGHT;
-  const sprig: [number, number] = [0, size];
-  // Twigs from the sprig's middle, under the leaves, show through the gaps between them.
-  for (let i = 0; i < 6; i++)
-    paint(
-      [size / 2, size / 2],
-      (i * TWIG_TURN) % (Math.PI * 2),
-      0.36 * size,
-      0.012 * size,
-      0.42,
-      false,
-      sprig,
-    );
-  const leaves = Array.from({ length: 180 }, (_, i) => {
-    const length = 0.075 + 0.05 * unit01(7, i * 5);
-    const radius = (0.46 - length) * unit01(7, i * 5 + 1) ** 0.6;
-    const angle = Math.PI * 2 * unit01(7, i * 5 + 2);
-    return {
-      from: [size * (0.5 + Math.cos(angle) * radius), size * (0.5 + Math.sin(angle) * radius)] as [
-        number,
-        number,
-      ],
-      // Leaves point outward from the sprig, give or take; inner leaves sit in its shade.
-      direction: angle + (unit01(7, i * 5 + 3) - 0.5) * 1.6,
-      length: length * size,
-      width: length * size * (0.44 + 0.16 * unit01(7, i * 5 + 4)),
-      shade: (0.66 + 0.34 * unit01(7, i * 5 + 5)) * (0.8 + (0.2 * radius) / 0.38),
-    };
-  });
-  // Brighter leaves draw last, on top, so the sprig has depth.
-  leaves.sort((a, b) => a.shade - b.shade);
-  for (const leaf of leaves)
-    paint(leaf.from, leaf.direction, leaf.length, leaf.width, leaf.shade, true, sprig);
+  const size = ATLAS_BAND;
+  /** A sprig of leaves filling a square of the atlas, its middle at `[size / 2, bottom + size / 2]`. */
+  const sprig = (
+    { count, length: shortest, more, seed, twigs }: SprigLeaves,
+    bottom: number,
+  ): void => {
+    const region: AtlasRegion = { columns: [0, size], bottom };
+    const middle = bottom + size / 2;
+    // Twigs from the sprig's middle, under the leaves, show through the gaps between them.
+    for (let i = 0; i < 6; i++)
+      paint(
+        [size / 2, middle],
+        (i * TWIG_TURN) % (Math.PI * 2),
+        0.36 * size,
+        0.012 * size,
+        0.42,
+        false,
+        region,
+      );
+    const leaves = Array.from({ length: count }, (_, i) => {
+      const length = shortest + more * unit01(seed, i * 5);
+      let radius = (0.46 - length) * unit01(seed, i * 5 + 1) ** 0.6;
+      let angle = Math.PI * 2 * unit01(seed, i * 5 + 2);
+      let at: [number, number] = [Math.cos(angle) * radius, Math.sin(angle) * radius];
+      let tone = 1;
+      if (twigs !== undefined) {
+        // Round its twig's middle, twigs a golden angle apart from the sprig's middle outward.
+        const twig = i % twigs.count;
+        // Some reach less far than others, so the sprig is no disc, and each has a shade of its own.
+        const out =
+          (0.46 - length - twigs.spread) *
+          ((twig + 0.5) / twigs.count) ** 0.5 *
+          (0.72 + 0.34 * unit01(seed, twig + 90001));
+        const turn = twig * TWIG_TURN + 0.5 * unit01(seed, twig + 90101);
+        tone = 0.74 + 0.3 * unit01(seed, twig + 90201);
+        const off = twigs.spread * unit01(seed, i * 5 + 1) ** 0.55;
+        at = [
+          Math.cos(turn) * out + at[0] * (off / radius),
+          Math.sin(turn) * out + at[1] * (off / radius),
+        ];
+        radius = Math.hypot(at[0], at[1]);
+        // Outward along the twig and away from the sprig's middle, half and half.
+        angle = Math.atan2(at[1] / radius + Math.sin(angle), at[0] / radius + Math.cos(angle));
+      }
+      return {
+        from: [size / 2 + at[0] * size, middle + at[1] * size] as [number, number],
+        // Leaves point outward from the sprig, give or take; inner leaves sit in its shade.
+        direction: angle + (unit01(seed, i * 5 + 3) - 0.5) * 1.6,
+        length: length * size,
+        width: length * size * (0.44 + 0.16 * unit01(seed, i * 5 + 4)),
+        shade: tone * (0.66 + 0.34 * unit01(seed, i * 5 + 5)) * (0.8 + (0.2 * radius) / 0.38),
+      };
+    });
+    // Brighter leaves draw last, on top, so the sprig has depth.
+    leaves.sort((a, b) => a.shade - b.shade);
+    for (const leaf of leaves)
+      paint(leaf.from, leaf.direction, leaf.length, leaf.width, leaf.shade, true, region);
+  };
+  sprig(COARSE_LEAVES, 0);
+  sprig(FINE_LEAVES, ATLAS_BAND);
   // The fir spray: a stem from its root (row 0) to its tip, branchlets alternating forward along
   // it, widest a third of the way up, each fringed with needles that lighten toward its tip.
-  const spray: [number, number] = [SPRAY_FROM, SPRAY_TO];
+  const spray: AtlasRegion = { columns: [SPRAY_FROM, SPRAY_TO], bottom: 0 };
   const middle = (SPRAY_FROM + SPRAY_TO) / 2,
     spread = (SPRAY_TO - SPRAY_FROM) / 2 - 4;
-  const stem = ATLAS_HEIGHT - 10;
+  const stem = ATLAS_BAND - 10;
   paint([middle, 4], Math.PI / 2, stem, 3.2, 0.48, false, spray);
   /**
    * A branchlet fringed with needles both ways, lightening toward its tip. Needle pitch, angle and
@@ -429,7 +496,10 @@ function leafAtlas(): THREE.DataTexture {
   }
   // Blossoms: petals from a darker eye, lighter toward their tips; a truss or head is several
   // small florets. Kinds as listed at SCATTER_BLOSSOM_UVS.
-  const column: [number, number] = [BLOSSOM_FROM, BLOSSOM_FROM + BLOSSOM_SIZE];
+  const column: AtlasRegion = {
+    columns: [BLOSSOM_FROM, BLOSSOM_FROM + BLOSSOM_SIZE],
+    bottom: 0,
+  };
   const floret = (
     center: readonly [number, number],
     petals: number,
@@ -486,49 +556,52 @@ function leafAtlas(): THREE.DataTexture {
   // a card is a few texels across, that rim read as pale speckles across every crown.
   const known = new Uint8Array(width * height);
   for (let i = 0; i < width * height; i++) known[i] = (alpha[i] as number) > 0.02 ? 1 : 0;
+  let clear: number[] = [];
+  for (let i = 0; i < width * height; i++) if (!known[i] && i % width < SOLID_FROM) clear.push(i);
   for (let pass = 0; pass < 8; pass++) {
-    const found: [number, number][] = [];
-    for (let y = 0; y < height; y++)
-      for (let x = 0; x < SOLID_FROM; x++) {
-        const i = y * width + x;
-        if (known[i]) continue;
-        let sum = 0,
-          count = 0;
-        for (const [dx, dy] of [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-        ] as const) {
-          const nx = x + dx,
-            ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= SOLID_FROM || ny >= height) continue;
-          const j = ny * width + nx;
-          if (!known[j]) continue;
-          sum += tone[j] as number;
-          count++;
-        }
-        if (count > 0) found.push([i, sum / count]);
+    const found: number[] = [],
+      values: number[] = [],
+      left: number[] = [];
+    for (const i of clear) {
+      const x = i % width;
+      let sum = 0,
+        count = 0;
+      const beside = (inside: boolean, j: number): void => {
+        if (!inside || !known[j]) return;
+        sum += tone[j] as number;
+        count++;
+      };
+      beside(x + 1 < SOLID_FROM, i + 1);
+      beside(x > 0, i - 1);
+      beside(i + width < width * height, i + width);
+      beside(i >= width, i - width);
+      if (count === 0) left.push(i);
+      else {
+        found.push(i);
+        values.push(sum / count);
       }
-    for (const [i, value] of found) {
-      tone[i] = value;
+    }
+    for (const [n, i] of found.entries()) {
+      tone[i] = values[n] as number;
       known[i] = 1;
     }
+    clear = left;
   }
-  for (const [from, to] of [
-    [0, SPRAY_FROM],
-    [SPRAY_FROM, SOLID_FROM],
+  for (const [from, to, bottom] of [
+    [0, SPRAY_FROM, 0],
+    [SPRAY_FROM, SOLID_FROM, 0],
+    [0, SOLID_FROM, ATLAS_BAND],
   ] as const) {
     let sum = 0,
       count = 0;
-    for (let y = 0; y < height; y++)
+    for (let y = bottom; y < bottom + ATLAS_BAND; y++)
       for (let x = from; x < to; x++)
         if (known[y * width + x]) {
           sum += tone[y * width + x] as number;
           count++;
         }
     const mean = count > 0 ? sum / count : 0.8;
-    for (let y = 0; y < height; y++)
+    for (let y = bottom; y < bottom + ATLAS_BAND; y++)
       for (let x = from; x < to; x++) if (!known[y * width + x]) tone[y * width + x] = mean;
   }
   const level0 = new Uint8Array(width * height * 4);
@@ -540,16 +613,35 @@ function leafAtlas(): THREE.DataTexture {
         Math.round(Math.min(1, solid ? 1 : (tone[i] as number)) * 255);
     level0[i * 4 + 3] = solid ? 255 : Math.round((alpha[i] as number) * 255);
   }
-  const coverage = (data: Uint8Array, w: number, h: number, scale: number): number => {
-    let passed = 0;
-    // The leaf and spray regions, left of the solid block.
+  /** How many texels of rows `[from, to)`, left of the solid block, have each alpha. */
+  const alphas = (data: Uint8Array, w: number, [from, to]: readonly [number, number]): number[] => {
+    const counts = new Array<number>(256).fill(0);
     const span = Math.max(1, (w * SOLID_FROM) / ATLAS_WIDTH);
-    for (let y = 0; y < h; y++)
-      for (let x = 0; x < span; x++)
-        if ((data[(y * w + x) * 4 + 3] as number) * scale > 127.5) passed++;
-    return passed / (span * h);
+    for (let y = from; y < to; y++)
+      for (let x = 0; x < span; x++) {
+        const value = data[(y * w + x) * 4 + 3] as number;
+        counts[value] = (counts[value] as number) + 1;
+      }
+    return counts;
   };
-  const target = coverage(level0, width, height, 1);
+  /** The share of them that passes the alpha test once scaled. */
+  const coverage = (counts: readonly number[], scale: number): number => {
+    let passed = 0,
+      total = 0;
+    for (const [value, count] of counts.entries()) {
+      total += count;
+      if (value * scale > 127.5) passed += count;
+    }
+    return passed / total;
+  };
+  /** The atlas's bands in a level `h` rows high (one, once they share its last row). */
+  const bands = (h: number): [number, number][] => {
+    const rows = (h * ATLAS_BAND) / ATLAS_HEIGHT;
+    return rows < 1
+      ? [[0, h]]
+      : Array.from({ length: h / rows }, (_, i): [number, number] => [i * rows, (i + 1) * rows]);
+  };
+  const targets = bands(height).map((rows) => coverage(alphas(level0, width, rows), 1));
   const mipmaps = [{ data: level0, width, height }];
   while (width > 1 || height > 1) {
     const previous = mipmaps[mipmaps.length - 1] as {
@@ -582,16 +674,20 @@ function leafAtlas(): THREE.DataTexture {
         data[o] = data[o + 1] = data[o + 2] = Math.round(a > 0 ? r / a : plain / 4);
         data[o + 3] = Math.round(a / 4);
       }
-    // The alpha scale that keeps the cards' coverage at its full-size share.
-    let low = 1,
-      high = 4;
-    for (let step = 0; step < 16; step++) {
-      const middle = (low + high) / 2;
-      if (coverage(data, w, h, middle) < target) low = middle;
-      else high = middle;
+    // The alpha scale that keeps the cards' coverage at its full-size share, band by band: the
+    // small leaves lose more of theirs than the large ones do.
+    for (const [band, rows] of bands(h).entries()) {
+      const counts = alphas(data, w, rows);
+      let low = 1,
+        high = 4;
+      for (let step = 0; step < 16; step++) {
+        const middle = (low + high) / 2;
+        if (coverage(counts, middle) < (targets[band] as number)) low = middle;
+        else high = middle;
+      }
+      for (let i = rows[0] * w * 4 + 3; i < rows[1] * w * 4; i += 4)
+        data[i] = Math.min(255, Math.round((data[i] as number) * high));
     }
-    for (let i = 3; i < data.length; i += 4)
-      data[i] = Math.min(255, Math.round((data[i] as number) * high));
     mipmaps.push({ data, width: w, height: h });
     width = w;
     height = h;

@@ -69,6 +69,11 @@ export interface EarthReplayFeatures {
   readonly spans: boolean;
   /** `encodeEarthClip` / `decodeEarthClip`: a recorded clip written to bytes and read back. */
   readonly files: boolean;
+  /**
+   * Scenes (a Ferris wheel, a carousel) and cableways recorded and shown again, turning as they
+   * turned, in replays and exports.
+   */
+  readonly scenes: boolean;
 }
 
 export const EARTH_REPLAY_FEATURES: EarthReplayFeatures = {
@@ -84,6 +89,7 @@ export const EARTH_REPLAY_FEATURES: EarthReplayFeatures = {
   maxSeconds: EARTH_RECORDER_MAX_SECONDS,
   spans: true,
   files: true,
+  scenes: true,
 };
 
 /** The view a controller plays its clip in: an `EarthView` mounted with `playback`. */

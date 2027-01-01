@@ -67,7 +67,7 @@ import { joinTerrainLines, terrainLinePath } from './line-path';
 import { pointInPolygon } from './polygon';
 import type { TerrainSemanticPoint, TerrainSemanticTile } from './semantic-types';
 import { waterwayWidth } from './semantic-widths';
-import { createStreetFrontage, frontageThreshold } from './street-frontage';
+import { createStreetFrontage, frontageThreshold, terrainWalkReach } from './street-frontage';
 import {
   groupTransportationFeatures,
   isTransportLink,
@@ -248,6 +248,8 @@ interface Segment {
   half: number;
   kind: TransportKind;
   path: number;
+  /** A way's subclass: which footways are sidewalks. */
+  subclass?: string;
 }
 
 /** A 32-bit integer hash of up to four numbers, as 0..1. */
@@ -382,7 +384,16 @@ export function planStreetTrees(
           Math.min(a[1], b[1]),
           Math.max(a[0], b[0]),
           Math.max(a[1], b[1]),
-          { ax: a[0], az: a[1], bx: b[0], bz: b[1], half: width / 2, kind, path: id },
+          {
+            ax: a[0],
+            az: a[1],
+            bx: b[0],
+            bz: b[1],
+            half: width / 2,
+            kind,
+            path: id,
+            subclass: feature.subclass,
+          },
         );
       }
       if (planted || parkOnly)
@@ -399,7 +410,8 @@ export function planStreetTrees(
   if (streets.length === 0) return [];
   /**
    * The nearest footway running beside a street (within 30° of it) across from a point on its
-   * centerline, along the normal (nx, nz) and at most `reach` out: its distance and half width.
+   * centerline, along the normal (nx, nz) and at most `reach` out: its distance, half width and
+   * subclass.
    */
   const parallelWalk = (
     cx: number,
@@ -409,8 +421,11 @@ export function planStreetTrees(
     nx: number,
     nz: number,
     reach: number,
-  ): { distance: number; half: number } | undefined => {
-    const found = { distance: Number.POSITIVE_INFINITY, half: 0 };
+  ): { distance: number; half: number; subclass?: string } | undefined => {
+    const found: { distance: number; half: number; subclass?: string } = {
+      distance: Number.POSITIVE_INFINITY,
+      half: 0,
+    };
     segments.near(cx + (nx * reach) / 2, cz + (nz * reach) / 2, reach / 2 + 2, (s) => {
       if (s.kind !== 'path') return false;
       const sx = s.bx - s.ax,
@@ -427,6 +442,7 @@ export function planStreetTrees(
       if (t > 0 && t <= reach && r >= 0 && r <= 1 && t < found.distance) {
         found.distance = t;
         found.half = s.half;
+        found.subclass = s.subclass;
       }
       return false;
     });
@@ -655,7 +671,7 @@ export function planStreetTrees(
           let strip = false;
           if (walk !== undefined && row) {
             const inner = walk.distance - walk.half;
-            const replaced = walk.distance < street.width / 2 + CURB + sidewalk + 1.3 + walk.half;
+            const replaced = inner - street.width / 2 < terrainWalkReach(walk.subclass, sidewalk);
             const from = street.width / 2 + CURB + (replaced ? 0.15 : sidewalk + 0.3);
             const to = inner - (replaced ? 0.15 : 0.3);
             if (to - from < 0.8) continue;

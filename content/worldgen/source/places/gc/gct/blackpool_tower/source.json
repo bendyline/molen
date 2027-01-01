@@ -6,7 +6,9 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
     ],
     "models": [
       {
@@ -14,7 +16,17 @@
         "assetId": "molen.worldgen.structure.blackpool_tower",
         "output": "assets/places/gc/gct/blackpool_tower/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:edd8de612cd43dc3183afe237b68ae55da6d7dd95397f31f54724ee3266edc58"
+        "sha256": "sha256:ba9f03d52296b527195c3ea82a8886dc8863fba77f98241431a6c475676cb61f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blackpool_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
       }
     ],
     "scripts": [],
@@ -22,27 +34,10 @@
     "sounds": [],
     "documents": [
       "README.md",
-      "map-frame.json",
-      "reference-images.json",
-      "terrain-grid.json",
-      "terrain-review.terrain.json",
-      "terrain-review.height.png",
       "preview.png",
-      "plan-controls.json",
-      "imagery-evidence.json",
-      "reference-rights/commons-native-releases.json",
-      "reference-rights/commons-beckwith-cc0.json",
-      "native-map/tower-buildings-and-parts.json",
-      "terrain-acquisition-envelope.json",
-      "references/tower-and-intrinsic-base-2016.jpg",
-      "terrain-sources/terrarium-15-16105-10549.png",
-      "terrain-sources/terrarium-15-16106-10549.png",
       "import-report.json",
-      "capture-report.json",
-      "shared-capture-report.json",
-      "qa.json",
-      "medium-fi-report.json",
-      "placement-report.json"
+      "placement-report.json",
+      "capture-report.json"
     ]
   }
 }

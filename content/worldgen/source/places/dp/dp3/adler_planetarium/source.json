@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.adler_planetarium",
+  "kind": "static-structure",
+  "title": "Adler Planetarium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.adler_planetarium",
+        "output": "assets/places/dp/dp3/adler_planetarium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:af77da832c1a633e994ab855032d6f9ba0a629a41e8c374c3e0b481c0cf379bd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "adler_planetarium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json"
+    ]
+  }
+}

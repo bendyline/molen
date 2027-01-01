@@ -390,7 +390,7 @@ describe('applying a use', () => {
     expect(built.labels).toEqual(['building']);
     expect(built.interiorLabels?.[0]).toBe('apartments');
   });
-  it('gives a terminal the station’s exterior and concourse, under its own use', () => {
+  it('gives a terminal the airport’s exterior and a station’s concourse, under its own use', () => {
     const tile: TerrainSemanticTile = {
       ...createEmptyTerrainSemanticTile(),
       buildings: [building('a', 40)],
@@ -407,7 +407,7 @@ describe('applying a use', () => {
       levelBelowMax: 0,
     };
     const batch = semanticTileToBatch(tile, geom, { pack }, FLAT_GROUND);
-    expect(batch.buildings[0]?.style).toBe('molen.worldgen.catalog.railway_station');
+    expect(batch.buildings[0]?.style).toBe('molen.worldgen.airport.terminal');
     expect(batch.buildings[0]?.interiorLabels?.[0]).toBe('terminal');
     const record = generateWorldgenBatch({ ...batch, ground: FLAT_GROUND, interiors: true })
       .records[0];

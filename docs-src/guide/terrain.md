@@ -584,7 +584,9 @@ ancestor's natural cover (forest, wood, scrub, grassland, barren, glacier) clipp
 land use (`createClassifiedCoverTileEnricher`, on by default for `protomaps-basemap@1` land cover;
 `classifiedCover: false` turns it off, `{ level, classes }` sets another sidecar's level or the
 classes). Mapped outlines and retrieved agriculture cells win wherever they lie: the painter's
-`orderLandcover` puts classified cover beneath every mapped class, scatter places by list order,
+`orderLandcover` puts classified cover beneath every mapped class (a land-cover grid's above the
+basemap's, its classes in the grid's own order and not by size, since each lies on the one before it),
+scatter places by list order,
 and wildlife reads it only where nothing mapped names the ground. Classified farmland and urban
 areas stay at the coarse levels (fields would be ruled across villages from a kilometre-scale
 raster), and human-feature tiles never get the cover: building infill keeps clear of non-open land,
@@ -592,7 +594,9 @@ and a kilometre-scale polygon over a village would stop its houses being invente
 woodland (`TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES`: forest, wood) also paves over with building
 coverage, as unmapped ground does (`urbanGround`): the zoom-7 cover over a city in a wooded region
 says forest (all of Seattle, downtown included), and drawn as forest it left a green margin
-between every sidewalk and building line. Classified scrub and grassland keep their class, since
+between every sidewalk and building line. Plants follow: where buildings stand close enough to be a
+town, scatter plants the unmapped ground as residential land, over the zoom-7 cover and under a
+land-cover grid's finer woods (`isTerrainCoverGridFeature`; [town trees](regional-world.md#town-trees)). Classified scrub and grassland keep their class, since
 scatter's shrub crowns and the turf mask read a polygon's class alone.
 
 The zoom-7 classification is generalized too, and its polygons stop short of the coast: on Oʻahu
@@ -646,8 +650,12 @@ triangles and the water level; on a beach (sand or beach land cover on the dry s
 a sloped face of sand that runs into the water rather than a wall. The host says what covers them
 (`bankColor`), told whether the face is a `bank`, a `beach` or a `cliff` (4 m or more over the sea,
 12 m inland): the Earth view answers with the region's painted grassland, its `beach` and its
-`bare_rock`, each darker at the water, and a grown bank is lit much as the level ground over it. A
-built-up bank (30% or more by the package's `builtUp` evidence) is not asked for: it stays earth
+`bare_rock`, each darker at the water, and a grown bank is lit much as the level ground over it. An
+inland shore under trees (35% or more of the ground by the tile's `canopy`, else a wood mapped there)
+is `woods` however tall: the Earth view paints it as the forest's floor, and it leans out over the
+water (0.7 of its rise, 5 m at most and a seventh of the water's width) instead of standing as a wall.
+Elevation measured from above has the trees in it, so an Amazon river ran between cliffs 12 m high. The bare strip of silt along a wide river's shore stops where such
+a wood stands. A built-up bank (30% or more by the package's `builtUp` evidence) is not asked for: it stays earth
 and stone, as a quay is. Where the ground is lower (the sea is drawn 1.5 m above its datum, so a
 beach a metre above it is lower), the surface is laid on a grid near the shore and drops to meet the
 ground, up to 6 m, with a short bank closing the rest.
@@ -710,6 +718,15 @@ mouth drawn over the sea) is no shore. Ground wholly under a water body's lowest
 uncut only when it is more than 2 m down, deeper than anyone stands. Streams drawn as ribbons are
 tagged `waterway`, not `water`: waded on the ground beneath them, and never sailed.
 
+Water mapped as a line (streams, ditches, narrow canals) is draped on the rendered ground like a
+road, `WATERWAY_SURFACE_LIFT` (0.24 m) above it: over the land cover (0.18 m), so it lies in the
+grass, and under every street and path (0.32 m and up), so one that crosses it with no bridge mapped
+carries over it as over a culvert. `waterwayOffset` sets another lift; `waterOffset` lifts only
+water mapped as an area, over its own level. With distance the ribbon is drawn a little higher
+(`WATERWAY_DISTANCE_LIFT`, 0.2 mm a metre, about a quarter of a pixel): a GPU cannot tell the
+ribbon's few centimetres over the land cover apart from far away, and streams on a distant hillside
+broke into dashes.
+
 For the standard path, `createTerrainPackageSemanticLayers` opens every optional sidecar and returns
 classification, hydrology, and human-feature layers ready for
 `createTerrainPackagePyramidStream`. Classification and built features are detail-bounded by
@@ -745,7 +762,24 @@ the whole body:
   is not, the water stands no higher than the lowest tenth of the dry ground around it, read four
   elevation cells out.
 - Water at or below `seaLevel` is the sea's, unless its shores lie below sea level too: a basin
-  such as the Dead Sea keeps its own level.
+  such as the Dead Sea keeps its own level, and a polder's water stands within a metre of its land.
+  Low land makes no basin of water that opens onto the sea, as Venice's lagoon does.
+- A pond a few elevation cells across is read from the ground in it and on its banks.
+- A reef that overlaps or borders the tile's mapped sea is the sea's, whatever the ground under it
+  reads: drawn at the sea's datum, its ground leveled with the sea's, and where that ground is a
+  fill, the land beside it capped by the reef's own `bank` as a lake's shore is. Staged like lakes,
+  barrier reefs stood in the open sea in pieces at 3 to 20 m. A reef away from the sea (rocks just
+  under a lake's surface) is staged like the lake. A reef the sea is mapped over is drawn as part of
+  the sea, a faint outline just under the waves.
+
+Rivers, canals and ditches are staged as well, with a surface that falls along their course
+(`flow` in the stage) instead of one level. It is read from the ground along the river, stands at
+most a metre over its banks, and comes level with the lake, the sea or the river it runs into. Water held
+back by a dam, more than 2 m above the river's own surface, does not draw the river up to it. A
+river that runs into the sea stands no lower than the sea.
+
+`inlandSeas` names seas the map has as the ocean but which have no way to it, each with its bounds
+and level. The Earth view passes the Caspian's (`earthInlandSeas`), which stands at -29 m.
 
 The returned `waterStages.transformHeightfield` goes on the stream before road grading: in tiles
 from the feature tiles' finest level on, it brings the ground under staged water down to its
@@ -754,7 +788,23 @@ whose inside is not level the ground within six elevation cells of the shore sta
 than its `bank` (the lower quartile of its shore), then no higher than a slope that steepens to
 the vertical over six more cells, so it meets the hills behind without a step. Road grading and
 tunnels read that same ground (`waterStages.correctReferenceGround`, composed for you), or the
-shore road would climb the fill again. `terrainWaterStageOf(polygon)` returns the level staged for
+shore road would climb the fill again.
+
+It also raises ground, where the elevation lies under the water at the very shore and the water
+would stand on a wall. Under harbors and estuaries the data is often their soundings, so the bed is
+made to shelve down from the shore. And a reservoir filled since the elevation was surveyed lies
+over its dry valley, its mapped shore a little low on the valley's side: within about five of the
+finest elevation cells, the gap between water a host holds at a height of its own and the hillside
+at that height is closed. The valley below a dam is left alone, and so is the ground at its foot
+where the next water down is held at a height of its own as well. Ground is shaped to a held height
+wherever there is one, not to the level the water would have been staged at. Road grading does not
+cut below ground raised this way.
+
+Two waters that share an edge and stand less than 2 m apart run on into each other: a river into
+the next reach of it, held at a height of its own, or into a lake. A low riffle closes the step
+between them. Further apart, the ground between them is a dam's or a lock's, and both have a bank.
+
+`terrainWaterStageOf(polygon)` returns the level staged for
 a polygon of a staged tile, and `terrainWaterSurfaceHeight` draws it. `exclude` leaves water a host
 stages itself as it is, as the Earth view does for the `water-features` document's entries.
 
@@ -794,6 +844,15 @@ and point in exactly the one descendant that holds its center, so nothing is cut
 ancestors, since one ancestor serves up to four children at a time. Layers created by
 `createTerrainPackageSemanticLayers` then reach the package's `maxLevel`; pass `overzoom: false`
 to stop them at the sidecar's levels.
+
+A sidecar can also lack a tile at a level it carries elsewhere. An archive cut to an area keeps
+every tile that touches the area, so its coarse tiles reach kilometers past the edge while their
+finer descendants there do not exist. Such a tile is overzoomed from the nearest coarser one the
+sidecar has, as missing elevation is resampled, so the water, land cover and roads the coarser tile
+showed stay when it refines. It carries the coarser tile's detail: past a regional extract's edge
+there are lakes and main roads, but few or no houses. With `createOverzoomTerrainSemanticSource`
+directly, pass the source's coarsest level as `minLevel` to get this; without it a missing tile
+stays missing. A tile missing at every level down to that one is empty ground.
 
 Basemaps also generalize buildings below their last zoom: Protomaps keeps almost no footprints
 below zoom 15, so a zoom-13 or zoom-14 feature tile shows streets and trees but no houses. A
@@ -910,8 +969,14 @@ is built there, so a release need only hold tiles with something built; outside 
 when a download fails, a tile carries no evidence and readers behave as they do without a grid.
 Pick a level and a power-of-two resolution whose cells nest in the terrain tiles (level 11 with
 128 cells makes each cell a zoom-18 tile): a cell cut by a tile edge is compared with only part of
-its footprints. The grid is an observation, not a rendering recipe; worldgen's building infill is
-its reader (see [worldgen](worldgen.md)). Name the dataset's license in `attribution`. A release
+its footprints. A tile's `builtUp` also says how built up the country round it is: `surroundings`
+(`size`, and `(size + 1)²` `values`) is a lattice over the tile, corner to corner, of the mean
+share over the 2.5 km square centered on each point, which tiles sharing an edge agree on. It is
+computed from one document (`terrainBuiltUpSurroundings`), so a point near the document's own edge
+averages only the part of its square inside it, and tiles on either side of that edge can differ a little.
+The grid is an observation, not a rendering recipe; worldgen's building infill (see
+[worldgen](worldgen.md)) and the widths of country roads (see
+[Street widths](surface-rendering.md#street-widths)) are its readers. Name the dataset's license in `attribution`. A release
 of separate areas (a few cities, for development) lists them as `areas`, an array of boxes in
 place of `bounds`: a tile is covered when it overlaps any of them.
 
@@ -979,13 +1044,16 @@ palette still tell a field from a hedge.
 
 The painter moves open ground toward it by class (`terrainGroundToneShare`): grass and fields 85% of
 the way, scrub and bare ground 60%, gardens and parks 40%, a golf course 20%, and paving not at all.
+A cultivated field goes half way from its crop's color (`TERRAIN_FIELD_TONE_SHARE`): a crop has one
+color for the world, and the tone is what the fields of that country look like together.
 Turf tufts follow, or a dry hill would grow green ones. Reflectance is darker and duller than a
 palette's colors, which leave the shade between plants to the renderer, and the World's own sun
 yellows what it lights, so `TERRAIN_GROUND_TONE` lifts a tone and takes that yellow off first. Tiles coarser than the grid's level keep the palette.
 
 A document may also carry `water`, the color its lakes, rivers and sea were seen to have, on its own
-coarser cells. `createTerrainWaterTone(source).at(longitude, latitude)` averages those within 5 km of
-a point and returns the water material's color, and the Earth view gives it to the visible water
+coarser cells. `createTerrainWaterTone(source).at(longitude, latitude, height)` averages those within
+5 km of a point, or within six times the camera's height over the low ground around where that is
+more (15 km at most), and returns the water material's color, and the Earth view gives it to the visible water
 before the habitat's; a named water's own (`waters` in a regional catalog) still comes first, and so
 does the region's where less than about 1.5 km² of water was seen near the camera: one pond says
 nothing of the river beside it. Build both from pictures of the months plants are in leaf, with the
@@ -1028,6 +1096,24 @@ palette's `urban_ground` color. Nobody paves under a closed canopy, so where the
 evidence sees the ground more than half under crowns (all of it by 85%, `TERRAIN_SHADED_GROUND`) it
 stays unpaved, and grey unmapped ground takes the palette's `park` color (`urbanGround.shaded`): a
 temple's wood in a Japanese city is not a plaza.
+
+Between its paving and its lawns a town has worn ground: drives, patios, trodden paths, thin grass. On
+residential and unmapped land that ground takes the palette's `yard` color where it has one, a share
+rising with the building coverage to 45% (`TERRAIN_YARD_GROUND`; the table there compares 1,401
+zoom-15 tiles in towns of every region with ESA WorldCover). A mapped works, shopping center, school
+or base is not one slab either: a palette gives those classes the color of their yards, and
+`TERRAIN_WORKING_GROUND` says how much of the open ground is yard, from a quarter of a quarry with
+nothing built on it to all of a built-up works. The rest is the town's ground (`residential`).
+`urbanGround.yards` and `urbanGround.working` name other palette labels for the two, or `false` to
+leave the ground as mapped.
+
+A palette may also color a class its appearance does not show (`landcoverColorLabel`): a golf course
+is grass to walk and drive on, and `golf_course` in a palette keeps it watered in a dry country.
+
+A park lies under the woods mapped on its ground, whatever their sizes (`woodsOverParks`, which
+`orderLandcover` applies and planting reads too): a park says who keeps the land and a wood what
+grows there. A national park's outline is often its forest's as well, and the smaller of two mapped
+areas lies on top, so by a hair Vietnam's Cúc Phương was lawn with a few garden trees.
 
 Steep ground (`steepGround`, on in Earth views) shows rock: past 34 degrees every other land cover
 gives way to the palette's `bare_rock`, and by 48 it is all rock (`TERRAIN_STEEP_GROUND`; 8 degrees

@@ -19,7 +19,10 @@ const ref = 'palette:#ffffff',
   copper = rgb('7e8580'),
   dark = rgb('3c4944'),
   glass = rgb('485d61'),
-  roof = rgb('979083');
+  // Roofs from the USDA NAIP aerial of September 2023: white membrane on the guest rooms, the lobby
+  // and the dining block, tan on the kitchens and the restaurant; only the pitched roofs are copper. The membrane's own texture darkens them by about a third.
+  roof = rgb('ffffff'),
+  roofTan = rgb('dccdb2');
 function facing(o, a, x = 0, z = 0) {
   const co = Math.cos(a),
     si = Math.sin(a),
@@ -287,9 +290,18 @@ function balcony(o, x, y, z, w, d) {
     }
   }
 }
-function roomBlock(o, x, z, w, depth, h, d, { levels = 2, windows = true, pattern = false } = {}) {
+function roomBlock(
+  o,
+  x,
+  z,
+  w,
+  depth,
+  h,
+  d,
+  { levels = 2, windows = true, pattern = false, top = roof } = {},
+) {
   B(o, 'wall', x, -1, z, w, h + 1, depth, concrete);
-  if (d > 0) B(o, 'membrane', x, h + 0.015, z, w - 0.18, 0.07, depth - 0.18, roof);
+  if (d > 0) B(o, 'membrane', x, h + 0.015, z, w - 0.18, 0.07, depth - 0.18, top);
   else
     quad(
       o,
@@ -301,7 +313,7 @@ function roomBlock(o, x, z, w, depth, h, d, { levels = 2, windows = true, patter
         [x - w / 2, h + 0.015, z + depth / 2],
       ],
       [0, 1, 0],
-      roof,
+      top,
     );
   for (const [a, ww, dep] of [
     [0, w, depth],
@@ -330,6 +342,8 @@ function roomBlock(o, x, z, w, depth, h, d, { levels = 2, windows = true, patter
     }
   }
 }
+/** The north-east wing's middle, and the turn that lays its long side along it. */
+const WING = { x: 53.8, z: -26.5, angle: 1.021 };
 export function hotel(o, frame, d = 3) {
   frame ??= JSON.parse(fs.readFileSync(new URL('map-frame.json', base)));
   const outline = frame.geometry.outline;
@@ -355,11 +369,11 @@ export function hotel(o, frame, d = 3) {
     [-77.5, 27.9],
   ];
   prism(o, [west], -0.8, 6.8, concrete);
-  prism(o, [west], 6.81, 6.89, roof, 'membrane');
+  prism(o, [west], 6.81, 6.89, roofTan, 'membrane');
   roomBlock(o, -38, 12.3, 35, 25, 7.6, d, { levels: 2, pattern: true });
   // Main guest-room core: low broad base, taller rear room strip and recessed front veranda.
   roomBlock(o, 12, 7, 64, 24, 7.2, d, { levels: 2 });
-  roomBlock(o, 12, -0.1, 64, 9.8, 13.55, d, { levels: 4 });
+  roomBlock(o, 4, -2.9, 68, 14, 13.55, d, { levels: 4 });
   roomBlock(o, 12, 8, 64, 7.4, 10.65, d, { levels: 3 });
   roomBlock(o, -13.4, 12.6, 13.2, 13.2, 12, d, { levels: 3, pattern: true });
   roomBlock(o, 39, 13, 10, 12, 12.1, d, { levels: 3, pattern: true });
@@ -411,12 +425,28 @@ export function hotel(o, frame, d = 3) {
   hip(o, -14, 11.5, 14.5, 14.8, 12.05, 1.4, d);
   hip(o, 39, 11.5, 11.8, 14.8, 12.15, 1.3, d);
   // South McArthur restaurant and its projecting terrace/canopy.
-  roomBlock(o, 33, 30, 44, 25.5, 4.4, d, { levels: 1 });
+  roomBlock(o, 33, 30, 44, 25.5, 4.4, d, { levels: 1, top: roofTan });
   for (const sg of [-1, 1]) {
     const t = facing(o, (sg * Math.PI) / 2, 33, 30);
     if (d > 0) for (let i = 0; i < 7; i++) window(t, -10.5 + i * 3.5, 0.65, 22.03, 2.9, 2.9, d);
   }
-  B(o, 'copper', 33, 4.5, 30, 45.8, 0.13, 27.2, copper);
+  B(o, 'wall', 33, 4.4, 30, 45.8, 0.23, 27.2, light);
+  B(o, 'membrane', 33, 4.64, 30, 45.2, 0.05, 26.6, roofTan);
+  // The screened cooling plant in the middle of that roof.
+  B(o, 'wall', 30.6, 4.6, 28, 12.6, 1.5, 11.4, light);
+  if (d > 0) B(o, 'membrane', 30.6, 6.12, 28, 12, 0.05, 10.8, roof);
+  // The lobby's flat white roof, round the Aztec Room and up to the main block.
+  const lobby = [
+    [-45, 32.4],
+    [-37.1, 14.2],
+    [-28.6, 11],
+    [-20.1, 17.6],
+    [-12.9, 19.3],
+    [-19.3, 41.4],
+    [-39.9, 42.7],
+  ];
+  prism(o, [lobby], -0.8, 4.6, concrete);
+  prism(o, [lobby], 4.61, 4.69, roof, 'membrane');
   // Polygonal Aztec Room: preserved octagonal plan and low copper pyramidal cap.
   const az = Array.from({ length: 8 }, (_, i) => {
     const a = Math.PI / 8 + (i * Math.PI) / 4;
@@ -453,15 +483,17 @@ export function hotel(o, frame, d = 3) {
   }
   B(o, 'copper', -32.5, 8.8, 34, 0.4, 1.3, 0.4, copper);
   // South entrance porte-cochere stays open beneath the roof, including on the rising DEM.
-  B(o, 'copper', -19.5, 4.75, 42, 8, 0.22, 34, copper);
+  B(o, 'copper', -19.5, 4.75, 50, 8, 0.22, 18, copper);
   for (const xx of [-23, -16])
-    for (const z of [29, 42, 56]) B(o, 'wall', xx, 0.1, z, 0.6, 4.65, 0.6, concrete);
-  if (d > 0) for (const z of [29, 42, 56]) B(o, 'wall', -19.5, 4.4, z, 8, 0.35, 0.65, concrete);
-  // Current north court low glazed projection with broad metal hipped roof.
-  roomBlock(o, 15.5, -10.5, 33, 13, 4.8, d, { levels: 1 });
-  hip(o, 15.5, -10.5, 35.2, 15, 4.9, 3.3, d);
+    for (const z of [44, 56]) B(o, 'wall', xx, 0.1, z, 0.6, 4.65, 0.6, concrete);
+  if (d > 0) for (const z of [44, 56]) B(o, 'wall', -19.5, 4.4, z, 8, 0.35, 0.65, concrete);
+  // The low glazed wing under a broad metal hipped roof runs off the north-east corner, away from the
+  // front (USDA NAIP aerial, September 2023).
+  const wing = facing(o, WING.angle, WING.x, WING.z);
+  roomBlock(wing, 0, 0, 33, 13, 4.8, d, { levels: 1 });
+  hip(wing, 0, 0, 35.2, 15, 4.9, 3.3, d);
   if (d > 0) {
-    const t = facing(o, Math.PI, 15.5, -17);
+    const t = facing(wing, Math.PI, 0, -6.5);
     for (let i = 0; i < 8; i++) window(t, -14 + i * 4, 0.8, 0.04, 3.3, 3.3, d);
   }
   // Slim historic garden arcade extending from the west wing; later guest wings excluded.
@@ -481,7 +513,7 @@ export function hotel(o, frame, d = 3) {
     B(o, 'wall', -11, 13.55, -1, 4, 2.4, 3, concrete);
     B(o, 'metal', -11, 14, -2.55, 2.5, 1.5, 0.08, dark);
     B(o, 'wall', 23, 13.55, -1, 3, 2, 3, concrete);
-    for (const x of [-2, 13, 29]) B(o, 'wall', x, 5.2, -12, 1.1, 2.2, 1.1, concrete);
+    for (const x of [-10, 2, 12]) B(wing, 'wall', x, 5.2, -1.5, 1.1, 3.2, 1.1, concrete);
   }
   if (d > 0) {
     // South dining-room glazing is on the visible wall, beyond the low wing envelope.
@@ -514,8 +546,8 @@ export function hotel(o, frame, d = 3) {
       panel(o, x, 6.15, 19.07, w, 0.68, d, true);
     const westFace = facing(o, -Math.PI / 2, -77.7, -4);
     panel(westFace, 0, 5.3, 0.06, 78, 0.65, d, true);
-    const north = facing(o, Math.PI, 12, -5.03);
-    panel(north, 0, 12.6, 0.04, 64, 0.65, d, true);
+    const north = facing(o, Math.PI, 4, -9.93);
+    panel(north, 0, 12.6, 0.04, 68, 0.65, d);
   }
 }
 export const biltmoreSkyline = layered(function biltmoreSkyline(o) {
@@ -571,6 +603,7 @@ export const biltmoreModel = {
   limitations: [
     'Original medium-fi main-block exterior. Current relief construction uses exact native Daderot public-domain originals already cleared in Qualla, with explicit creator releases and original hashes bound. Earlier attribution-licensed views are excluded as current controls; inherited main-block massing, factual plan/map controls and hidden facade approximations retained. Not a surveyed reconstruction.',
     'Current restored main building only. Later East/Garden/Paradise/Valley/Ocatilla wings, separate conference halls, cottages, villas, pools and broader grounds are excluded. Connected boundary clipping is an explicit scope decision.',
+    'Roof materials, the lobby roof, the length of the guest-room block and the place of the north-east wing follow the USDA NAIP aerial of September 2023 (public domain); heights there are estimates.',
     'Upper-room setbacks, heights, service-side roofs and exact window positions are photo-derived approximations. Original plans guide massing but do not claim that every 1929 interior survives.',
     'Geometric textile-block relief uses the published18by13.5inch module.72modules in one lower south-tower band now have three stepped angular ribs with real tops/sides joined to the underlying wall. The rest retains simplified original relief. Profiles, depth and exact mold/current condition remain estimates; no exact mold replica, photographic pixels, readable signage or interiors are embedded.',
     'Veranda rafters are trimmed where they meet existing solid tower walls, removing isolated copper ends through the facade. These intersections remain an approximate exterior construction detail, not structural engineering.',

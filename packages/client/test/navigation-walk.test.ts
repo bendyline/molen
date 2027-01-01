@@ -183,6 +183,48 @@ describe('walk physics', () => {
     expect(walker.feet.y).toBeLessThan(0.01);
   });
 
+  it('steps up a curb or the edge of a draped pavement, smoothly, and not onto a bench', () => {
+    for (const [height, solid, up] of [
+      [0.15, true, true],
+      [0.25, false, true],
+      [0.33, true, true],
+      [0.45, true, false],
+    ] as const) {
+      const { root, walker, collision } = scene();
+      // A sheet is open under its edge, as surfaces draped over terrain are.
+      const thick = solid ? height : 0.001;
+      root.add(box(6, thick, 20, 4, height - thick / 2, 0));
+      collision.invalidate();
+      collision.update(root, 0, 0);
+      advance(walker, collision, 0.5);
+      let rise = 0;
+      let before = walker.feet.y;
+      let airborne = 0;
+      for (let i = 0; i < 180; i++) {
+        walker.update(1 / 60, { ...STILL, forward: 1 }, collision, flat);
+        rise = Math.max(rise, walker.feet.y - before);
+        before = walker.feet.y;
+        if (!walker.grounded) airborne++;
+      }
+      expect(walker.feet.y, `${height} m`).toBeCloseTo(up ? height : 0, 1);
+      if (up) expect(walker.feet.x, `${height} m`).toBeGreaterThan(2.5);
+      else expect(walker.feet.x).toBeLessThan(1);
+      expect(rise).toBeLessThan(0.09);
+      expect(airborne).toBeLessThan(3);
+    }
+  });
+
+  it('takes no step where there is no room over it', () => {
+    const { root, walker, collision } = scene();
+    root.add(box(6, 0.2, 20, 4, 0.1, 0));
+    root.add(box(6, 1, 20, 4, 2.2, 0));
+    collision.invalidate();
+    collision.update(root, 0, 0);
+    advance(walker, collision, 2, { forward: 1 });
+    expect(walker.feet.y).toBeLessThan(0.05);
+    expect(walker.feet.x).toBeLessThan(1);
+  });
+
   it('does not climb an almost vertical slope by holding forward', () => {
     const { root, walker, collision } = scene();
     const ramp = new THREE.Mesh(new THREE.PlaneGeometry(30, 30));

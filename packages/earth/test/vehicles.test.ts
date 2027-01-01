@@ -1791,3 +1791,82 @@ describe('driving for the feel of it', () => {
     vehicles.dispose();
   });
 });
+
+describe('a standing car on its springs', () => {
+  const idle = { throttle: 0, steering: 0, brake: true };
+  /** Pavement 15 cm above the bare terrain, in 10 m slabs as roads are streamed. */
+  function pavedGround() {
+    vi.useFakeTimers({ toFake: ['performance'] });
+    const root = new THREE.Group();
+    for (let x = -1; x < 12; x++)
+      for (let z = -2; z < 20; z++) {
+        const slab = new THREE.Mesh(new THREE.PlaneGeometry(10, 10).rotateX(-Math.PI / 2));
+        slab.position.set(x * 10, 0.15, z * 10);
+        root.add(slab);
+      }
+    const vehicles = new EarthVehicles({
+      root,
+      sampleHeight: () => 0,
+      loadModel: async () => new THREE.Group(),
+      types: ENTITY_TYPES,
+    });
+    return {
+      vehicles,
+      run(frames: number, input: Parameters<EarthVehicles['update']>[1] = idle): void {
+        for (let i = 0; i < frames; i++) {
+          vi.advanceTimersByTime(17);
+          vehicles.update(1 / 60, input);
+        }
+      },
+      dispose(): void {
+        vehicles.dispose();
+        vi.useRealTimers();
+      },
+    };
+  }
+
+  it('stands at its ride height where it is put down below the pavement', () => {
+    const { vehicles, run, dispose } = pavedGround();
+    try {
+      // A settling pass has just run, so the car's first tick comes before its first pass.
+      run(1);
+      const id = vehicles.spawn(SEDAN, [0, 0, 0], 0) as string;
+      run(30);
+      const state = vehicles.world.get(id, VehicleState);
+      expect(vehicles.world.get(id, Transform)?.pos[1]).toBeCloseTo(0.15, 5);
+      expect(state?.bodyHeave ?? 0).toBeCloseTo(0, 5);
+      for (const travel of state?.wheelTravel ?? []) expect(travel).toBeCloseTo(0, 5);
+    } finally {
+      dispose();
+    }
+  });
+
+  it('rocks back level after its driver brakes hard and gets out, then sleeps', () => {
+    const { vehicles, run, dispose } = pavedGround();
+    try {
+      const id = vehicles.spawn(SEDAN, [0, 0, 0], 0) as string;
+      // Another car far off, whose ground the settling pass also reads.
+      vehicles.spawn(SEDAN, [100, 0, 0], 0);
+      expect(vehicles.board(id)).toBe(true);
+      run(200, { throttle: 1, steering: 0, brake: false });
+      let feet: [number, number, number] | undefined;
+      for (let i = 0; i < 600 && feet === undefined; i++) {
+        run(1);
+        feet = vehicles.exit();
+      }
+      expect(feet).toBeDefined();
+      // Out while its nose is still down.
+      expect(vehicles.world.get(id, VehicleState)?.bodyPitch).toBeGreaterThan(0.01);
+      run(150);
+      const state = vehicles.world.get(id, VehicleState);
+      expect(Math.abs(state?.bodyPitch ?? 1)).toBeLessThan(0.001);
+      expect(Math.abs(state?.bodyHeave ?? 1)).toBeLessThan(0.001);
+      expect(vehicles.world.get(id, Transform)?.pos[1]).toBeCloseTo(0.15, 2);
+      // At rest it costs nothing: not another step.
+      run(30);
+      expect(vehicles.world.get(id, VehicleState)).toBe(state);
+    } finally {
+      dispose();
+    }
+  });
+});

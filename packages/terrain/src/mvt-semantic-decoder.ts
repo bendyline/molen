@@ -65,6 +65,7 @@ export interface TerrainMvtSemanticPropertyNames {
   transportationOneway: readonly string[];
   transportationLink: readonly string[];
   transportationService: readonly string[];
+  transportationAccess: readonly string[];
   transportationLayer: readonly string[];
   transportationWidth: readonly string[];
   bridge: readonly string[];
@@ -135,6 +136,7 @@ const DEFAULT_PROPERTIES: TerrainMvtSemanticPropertyNames = {
   transportationOneway: ['oneway', 'is_oneway'],
   transportationLink: ['is_link', 'link'],
   transportationService: ['service'],
+  transportationAccess: ['access'],
   transportationLayer: ['layer'],
   transportationWidth: ['width'],
   bridge: ['is_bridge', 'bridge'],
@@ -535,6 +537,8 @@ function decodeTransportation(
     }
     const service = optionalStringProperty(feature.properties, properties.transportationService);
     if (service !== undefined) decoded.service = service;
+    const access = optionalStringProperty(feature.properties, properties.transportationAccess);
+    if (access !== undefined) decoded.access = access;
     if (flagProperty(feature.properties, properties.transportationLink)) decoded.link = true;
     if (lanes !== undefined && Number.isSafeInteger(lanes) && lanes > 0) decoded.lanes = lanes;
     if (layer !== undefined) decoded.layer = layer;

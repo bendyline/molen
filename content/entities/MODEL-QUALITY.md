@@ -6,6 +6,36 @@ people, animals and the animated diorama structures. It complements the
 this page records what a whole-fleet review found, the rules that came out of it, and the
 tools that make the next review fast.
 
+## The Rafale C overhaul of 2026-12-31
+
+The owner saw the Rafale parked and said the proportions looked off and the intakes were really bad.
+An earlier review had passed it from the side view alone. The faults were in the other views: short
+faceted intake boxes on a plain body, no canopy frames, a flat wing without tip rails, and gear
+doors hanging clear of the legs.
+
+- **Body:** `aircraft/rafale-c-shape.mjs` holds lengthwise lines measured on the drawing and the
+  photographs. Body, intake trunks and wing root are one skin drawn through them (`stripSkin` in
+  `ruled-skin.mjs`), so the intake grows out of the body and runs back into the wing.
+- **Intakes:** a rounded lip, a splitter plate, the slot behind it and a dark duct.
+- **Canopy:** three panes with two frames. The middle one opens to starboard, 63°.
+- **Cockpit:** walls and sills follow the new skin. The HUD glass leans back under the windscreen,
+  which the old one passed through, and covers 28 × 22° from the eye.
+- **Liveries:** marks on the French aircraft sit where rays from a solved photograph meet the model.
+
+Triangles went from 27,722 to 63,971 in the source; the imported model is 1.8 MB.
+
+What the checks caught that looking had not:
+
+- The daylight scan found a 1 m slot through the rear body beside each elevon. It is closed. The 11
+  sites left are real openings, such as the corners at the wingtip rails, and are recorded as intended.
+- With the HUD glass first set low enough to clear the windscreen, the live heading tape, horizon and
+  flight-path marker ran together. Check a changed HUD with live symbols, not the empty glass.
+- The cabin-lining pass covered part of the mirror, because it skips only materials named as glass.
+
+Sources, licences and estimates are in the bundle's
+[reference review](source/aircraft/rafale-c/reference-review.json). The afterburner flame starts with a
+hard straight edge inside the nozzle. The client draws it that way on the Typhoon and Gripen too.
+
 ## The P-51D cockpit pass of 2026-12-24
 
 The owner saw a metal rail arching over the Mustang's panel, attached to nothing, and asked for a

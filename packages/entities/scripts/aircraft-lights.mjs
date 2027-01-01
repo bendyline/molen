@@ -1235,19 +1235,21 @@ const TYPES = {
       });
     },
   }),
-  // Dassault Rafale C: two rectangular lamps, one each side of the upper nose strut (Wikimedia
-  // Commons, Rafale B01 head-on and Normandie-Niemen, lit).
+  // Dassault Rafale C: two rectangular lamps, one each side of the nose strut just below the bay
+  // (Wikimedia Commons, Rafale B01 head-on and Normandie-Niemen, lit).
   'molen.entities.aircraft.rafale_c': ({ place, legs }) => ({
     replace: ['landing', 'taxi'],
     add: (add) => {
-      const at = place.front(legs.x, 1.25, noseGear(legs));
-      add({
-        id: 'landing',
-        kind: 'landing',
-        position: at && nudge(at, 0.06, 0, 0),
-        withGear: true,
-      });
-      add({ id: 'taxi', kind: 'taxi', position: at && nudge(at, -0.06, 0, 0), withGear: true });
+      for (const [side, kind] of [
+        [1, 'landing'],
+        [-1, 'taxi'],
+      ])
+        add({
+          id: kind,
+          kind,
+          position: place.front(legs.x + side * 0.118, 1.1, noseGear(legs)),
+          withGear: true,
+        });
     },
   }),
   // Eurofighter Typhoon: nothing on the nose gear; a two-lens lamp high on the front of each main

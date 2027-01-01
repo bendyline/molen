@@ -1,0 +1,414 @@
+{
+  "format": "molen/archstyle@1",
+  "id": "molen.worldgen.airport.terminal_regional",
+  "title": "Regional airport terminal",
+  "doc": "The single building of a regional airport: one or two storeys, glass along the curb and the apron, brick or panel ends, a flat or gently pitched roof with a broad eave.",
+  "version": 1,
+  "applicability": {
+    "classes": [
+      "terminal"
+    ]
+  },
+  "massing": {
+    "floorHeight": {
+      "min": 4.4,
+      "max": 4.9
+    },
+    "heightFallback": [
+      {
+        "levels": {
+          "min": 1,
+          "max": 2
+        }
+      }
+    ],
+    "groundFit": "platform-average",
+    "foundation": {
+      "height": {
+        "min": 0.15,
+        "max": 0.25
+      },
+      "exposeOnSlope": true
+    },
+    "wings": {
+      "split": "none",
+      "maxWingSpan": 90,
+      "minWingArea": 200,
+      "secondaryHeightScale": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "setbacks": [],
+    "respectMinHeight": true,
+    "groundFloorHeight": {
+      "min": 4.6,
+      "max": 5.2
+    }
+  },
+  "roof": {
+    "perWing": false,
+    "ridge": "long-axis",
+    "overhang": {
+      "min": 1.2,
+      "max": 2
+    },
+    "complexFootprint": "flat",
+    "choices": [
+      {
+        "type": "flat",
+        "weight": 3,
+        "parapet": {
+          "height": {
+            "min": 0.6,
+            "max": 0.9
+          },
+          "thickness": 0.4,
+          "of": "trim"
+        }
+      },
+      {
+        "type": "hip",
+        "weight": 1,
+        "pitchDeg": {
+          "min": 9,
+          "max": 13
+        }
+      },
+      {
+        "type": "gable",
+        "weight": 1,
+        "pitchDeg": {
+          "min": 8,
+          "max": 12
+        }
+      }
+    ],
+    "fallback": "flat"
+  },
+  "facade": {
+    "bays": {
+      "width": {
+        "min": 3.4,
+        "max": 4
+      },
+      "cornerMargin": 0.9
+    },
+    "windows": {
+      "style": "ribbon",
+      "width": {
+        "min": 3,
+        "max": 3.4
+      },
+      "height": {
+        "min": 3,
+        "max": 3.3
+      },
+      "sill": {
+        "min": 0.5,
+        "max": 0.65
+      },
+      "probabilityPerBay": 1,
+      "groundFloor": "storefront",
+      "glass": [
+        "blue-grey",
+        "green-grey",
+        "silver"
+      ]
+    },
+    "bands": {
+      "base": {
+        "height": {
+          "min": 0.3,
+          "max": 0.3
+        }
+      },
+      "floorLines": false
+    },
+    "details": {
+      "entrance": {
+        "width": 3.4,
+        "height": 2.8,
+        "style": "double"
+      },
+      "ornament": {
+        "heads": {
+          "principal": [
+            "none"
+          ],
+          "upper": [
+            "none"
+          ]
+        },
+        "cornice": {
+          "form": "plain",
+          "height": 0.8,
+          "depth": 1.2
+        }
+      }
+    }
+  },
+  "materials": {
+    "wall": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.concrete_panel",
+          "weight": 3
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.metal_painted",
+          "weight": 2
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.brick",
+          "weight": 2,
+          "palette": "brick",
+          "uvScale": [
+            2,
+            2
+          ]
+        }
+      ],
+      "palette": "wall",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        3,
+        2.6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "roof": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+          "weight": 1
+        }
+      ],
+      "palette": "roof",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        4,
+        4
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "trim": {
+      "choices": [
+        {
+          "ref": "palette:#ffffff",
+          "weight": 1
+        }
+      ],
+      "palette": "trim",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvOffset": "none",
+      "uvMirror": false
+    },
+    "foundation": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.concrete_plain",
+          "weight": 1
+        }
+      ],
+      "palette": "foundation",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        2
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "window": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.window_grid",
+          "weight": 1
+        }
+      ],
+      "tint": "none",
+      "uv": "cell",
+      "uvOffset": "none",
+      "uvMirror": false
+    }
+  },
+  "palettes": {
+    "wall": {
+      "entries": [
+        {
+          "color": "#eceeee",
+          "weight": 5
+        },
+        {
+          "color": "#dfe3e5",
+          "weight": 4
+        },
+        {
+          "color": "#d3d8db",
+          "weight": 3
+        },
+        {
+          "color": "#e6e2d8",
+          "weight": 2
+        },
+        {
+          "color": "#c4cbd0",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.012,
+        "lightness": 0.025
+      }
+    },
+    "roof": {
+      "entries": [
+        {
+          "color": "#dadedf",
+          "weight": 3
+        },
+        {
+          "color": "#b9c1c5",
+          "weight": 3
+        },
+        {
+          "color": "#8fa0a8",
+          "weight": 2
+        },
+        {
+          "color": "#6f8a88",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.012,
+        "lightness": 0.025
+      }
+    },
+    "trim": {
+      "entries": [
+        {
+          "color": "#f2f4f4",
+          "weight": 4
+        },
+        {
+          "color": "#cfd5d8",
+          "weight": 3
+        },
+        {
+          "color": "#8d969c",
+          "weight": 2
+        },
+        {
+          "color": "#5d666d",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.012,
+        "lightness": 0.025
+      }
+    },
+    "foundation": {
+      "entries": [
+        {
+          "color": "#b9b7b0",
+          "weight": 1
+        },
+        {
+          "color": "#a9a8a3",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.012,
+        "lightness": 0.025
+      }
+    },
+    "brick": {
+      "entries": [
+        {
+          "color": "#b08a70",
+          "weight": 1
+        },
+        {
+          "color": "#a87c66",
+          "weight": 1
+        },
+        {
+          "color": "#c0a58a",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.012,
+        "lightness": 0.025
+      }
+    }
+  },
+  "props": [
+    {
+      "id": "hvac",
+      "model": "molen.worldgen.prop.rooftop.hvac",
+      "anchor": "roof-flat",
+      "probability": 0.8,
+      "count": {
+        "min": 1,
+        "max": 8
+      },
+      "perAreaM2": 420,
+      "roof": [
+        "flat"
+      ],
+      "spacing": 9,
+      "margin": 5,
+      "scale": {
+        "min": 1.2,
+        "max": 2.1
+      },
+      "yaw": "align-wall",
+      "lodTier": 0
+    }
+  ],
+  "lod": {
+    "tiers": [
+      {
+        "minTier": 0,
+        "keep": [
+          "roof-shape",
+          "roof-features",
+          "facade-texture",
+          "facade-bands",
+          "props"
+        ]
+      },
+      {
+        "minTier": 1,
+        "keep": [
+          "roof-shape",
+          "facade-texture",
+          "facade-bands"
+        ]
+      },
+      {
+        "minTier": 2,
+        "keep": [
+          "roof-shape",
+          "facade-texture"
+        ]
+      }
+    ]
+  }
+}

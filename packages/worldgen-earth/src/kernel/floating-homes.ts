@@ -18,6 +18,7 @@ import {
   type TerrainSemanticPoint,
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
+  type TerrainWaterFeature,
 } from '@bendyline/molen-terrain/kernel';
 import type { HeightSampler } from '@bendyline/molen-worldgen/kernel';
 import type { BuildingPiece } from './building-parts';
@@ -56,9 +57,22 @@ const STILL_WATER = /pool|fountain|basin_reflect/;
 export interface FloatingHomeWater {
   offset?: number;
   seaLevel?: number;
+  /** The tile's water a host stages (`floatingWaterSurfaces`): at these heights, not a reading. */
+  surfaces?: readonly FloatingWaterSurface[];
 }
 
-const EARTH_WATER_OFFSET = 0.65;
+/** The height one polygon of a tile's water is drawn at. */
+export interface FloatingWaterSurface {
+  /** Its places in the tile's `water` and in that feature's `polygons`. */
+  feature: number;
+  polygon: number;
+  /** One height, or a river's: `SURFACE_POINTS` a side over the tile, west to east from the north. */
+  heights: readonly number[];
+}
+const SURFACE_POINTS = 5;
+
+/** The Earth view's water offset above its surface samples. */
+export const EARTH_WATER_OFFSET = 0.65;
 const SEA_BAND = 2;
 const SEA_MARGIN = 1.5;
 
@@ -70,7 +84,8 @@ export interface FloatingHome {
 /**
  * The height the terrain draws a water polygon at, as `terrainWaterSurfaceHeight` works it out
  * (a lower quartile of the ground inside it, or the sea's one level), so a float rides on the
- * surface a viewer sees rather than on the bed or a bank. `ground` is in tile-local meters.
+ * surface a viewer sees rather than on the bed or a bank. `ground` is in tile-local meters. For
+ * water the terrain has no staged level for (`FloatingHomeWater.surfaces`).
  */
 export function floatingWaterLevel(
   polygon: TerrainSemanticPolygon,
@@ -101,10 +116,72 @@ export function floatingWaterLevel(
   return low < sea + SEA_BAND ? sea + SEA_MARGIN + offset : low + offset;
 }
 
+/**
+ * The drawn heights of the water in a tile that houses may float on, for `FloatingHomeWater`: a
+ * worker has the tile, and not the levels its water was staged at. `surface` answers for a polygon
+ * at a point of the tile, or undefined for one that is not staged; `falls`, whether it slopes.
+ */
+export function floatingWaterSurfaces(
+  tile: TerrainSemanticTile,
+  size: number,
+  surface: (
+    polygon: TerrainSemanticPolygon,
+    feature: TerrainWaterFeature,
+    at: TerrainSemanticPoint,
+  ) => number | undefined,
+  falls: (polygon: TerrainSemanticPolygon) => boolean,
+): FloatingWaterSurface[] {
+  const found: FloatingWaterSurface[] = [];
+  if (tile.buildingsGeneralized === true) return found;
+  for (const [f, feature] of tile.water.entries()) {
+    if (STILL_WATER.test(feature.class ?? '')) continue;
+    for (const [p, polygon] of (feature.polygons ?? []).entries()) {
+      if (polygonArea(polygon) * size * size < MIN_WATER_AREA) continue;
+      const bounds = polygonBounds(polygon);
+      const built = tile.buildings.some((building) =>
+        building.polygons.some(({ outer }) => {
+          const corner = outer[0];
+          return corner !== undefined && within(bounds, corner) && pointInPolygon(corner, polygon);
+        }),
+      );
+      if (!built) continue;
+      const heights: number[] = [];
+      const points = falls(polygon) ? SURFACE_POINTS : 1;
+      for (let r = 0; r < points; r++)
+        for (let c = 0; c < points; c++) {
+          const at: TerrainSemanticPoint =
+            points === 1 ? [0.5, 0.5] : [c / (points - 1), r / (points - 1)];
+          const height = surface(polygon, feature, at);
+          if (height !== undefined) heights.push(height);
+        }
+      if (heights.length === points * points) found.push({ feature: f, polygon: p, heights });
+    }
+  }
+  return found;
+}
+
+/** A staged surface at a point of the tile. */
+function surfaceAt({ heights }: FloatingWaterSurface, [u, v]: TerrainSemanticPoint): number {
+  if (heights.length === 1) return heights[0] as number;
+  const last = SURFACE_POINTS - 1;
+  const x = Math.max(0, Math.min(last, u * last)),
+    z = Math.max(0, Math.min(last, v * last));
+  const c = Math.min(last - 1, Math.floor(x)),
+    r = Math.min(last - 1, Math.floor(z));
+  const at = (row: number, column: number): number =>
+    heights[row * SURFACE_POINTS + column] as number;
+  const [fx, fz] = [x - c, z - r];
+  return (
+    (at(r, c) * (1 - fx) + at(r, c + 1) * fx) * (1 - fz) +
+    (at(r + 1, c) * (1 - fx) + at(r + 1, c + 1) * fx) * fz
+  );
+}
+
 interface Water {
   polygon: TerrainSemanticPolygon;
   bounds: [number, number, number, number];
   level?: number;
+  staged?: FloatingWaterSurface;
 }
 
 const within = (bounds: readonly number[], p: TerrainSemanticPoint): boolean =>
@@ -134,11 +211,17 @@ export function associateFloatingHomes(
   if (ground === undefined || tile.buildingsGeneralized === true || pieces.length === 0)
     return homes;
   const waters: Water[] = [];
-  for (const feature of tile.water) {
+  for (const [f, feature] of tile.water.entries()) {
     if (STILL_WATER.test(feature.class ?? '')) continue;
-    for (const polygon of feature.polygons ?? [])
-      if (polygonArea(polygon) * size * size >= MIN_WATER_AREA)
-        waters.push({ polygon, bounds: polygonBounds(polygon) });
+    for (const [p, polygon] of (feature.polygons ?? []).entries()) {
+      if (polygonArea(polygon) * size * size < MIN_WATER_AREA) continue;
+      const staged = water?.surfaces?.find((other) => other.feature === f && other.polygon === p);
+      waters.push({
+        polygon,
+        bounds: polygonBounds(polygon),
+        ...(staged === undefined ? {} : { staged }),
+      });
+    }
   }
   if (waters.length === 0) return homes;
   const piers: { polygon: TerrainSemanticPolygon; bounds: number[] }[] = [];
@@ -182,8 +265,15 @@ export function associateFloatingHomes(
       )
         break;
     if (neighbours < MIN_NEIGHBOURS) continue;
-    entry.water.level ??= floatingWaterLevel(entry.water.polygon, ground, size, water);
-    homes.set(entry.piece, { waterline: entry.water.level });
+    const { staged } = entry.water;
+    if (staged === undefined)
+      entry.water.level ??= floatingWaterLevel(entry.water.polygon, ground, size, water);
+    homes.set(entry.piece, {
+      waterline:
+        staged === undefined
+          ? (entry.water.level as number)
+          : surfaceAt(staged, [entry.x / size, entry.z / size]),
+    });
   }
   return homes;
 }

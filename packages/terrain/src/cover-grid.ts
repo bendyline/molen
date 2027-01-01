@@ -67,6 +67,18 @@ const ORDER = [5, 8, 3, 4, 2, 6, 1, 7];
  */
 export type TerrainCoverSource = TerrainBuiltUpSource;
 
+/** What the ids of a grid's features start with. */
+const COVER_ID = 'cover:';
+
+/**
+ * Whether a tile's classified feature comes from a land-cover grid, tens of meters fine, and not
+ * from a basemap's kilometer-scale classification. A wood the grid sees between houses is there; a
+ * forest the basemap draws over them is the country round the town.
+ */
+export const isTerrainCoverGridFeature = (
+  feature: Pick<TerrainLandcoverFeature, 'id' | 'evidence'>,
+): boolean => feature.evidence === 'classified' && String(feature.id).startsWith(COVER_ID);
+
 export interface TerrainCoverGrid {
   format: 'molen/cover-grid@1';
   level: number;
@@ -473,7 +485,7 @@ export function terrainCoverFeatures(
     );
     if (polygons.length === 0) continue;
     const kind = TERRAIN_COVER_CLASSES[own] as string;
-    features.push({ id: `cover:${kind}`, class: kind, evidence: 'classified', polygons });
+    features.push({ id: `${COVER_ID}${kind}`, class: kind, evidence: 'classified', polygons });
   }
   return features;
 }

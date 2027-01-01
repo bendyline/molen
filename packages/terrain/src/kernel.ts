@@ -11,6 +11,7 @@ export {
   type TerrainAirfieldPavingOptions,
   terrainAirfieldPaving,
   terrainRunwayStripHalfWidth,
+  terrainTaxiwayReach,
 } from './airfield-ground';
 export {
   createTerrainArchiveSetRouter,
@@ -44,6 +45,8 @@ export {
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   TERRAIN_URBAN_GROUND_COVERAGE,
   TERRAIN_URBAN_GROUND_RAMPS,
+  TERRAIN_WORKING_GROUND,
+  TERRAIN_YARD_GROUND,
   type TerrainBuildingCoverage,
   type TerrainUrbanGroundRamp,
   terrainBuildingCoverage,
@@ -51,6 +54,7 @@ export {
   terrainUrbanGroundCoverage,
   terrainUrbanGroundPaved,
   terrainUrbanGroundRamp,
+  terrainWorkingGround,
 } from './building-coverage';
 export {
   implausibleTerrainBuildingMeasures,
@@ -72,6 +76,7 @@ export {
   type TerrainShareGrid,
   terrainBuiltUpCoverage,
   terrainBuiltUpCovers,
+  terrainBuiltUpSurroundings,
   withTerrainBuiltUp,
 } from './built-up-grid';
 export {
@@ -107,6 +112,7 @@ export {
 } from './cliff-lines';
 export {
   decodeCoverGrid,
+  isTerrainCoverGridFeature,
   TERRAIN_COVER_CLASSES,
   type TerrainCoverGrid,
   type TerrainCoverSource,
@@ -171,6 +177,7 @@ export {
 export {
   decodeGroundToneGrid,
   sampleTerrainGroundTone,
+  TERRAIN_FIELD_TONE_SHARE,
   TERRAIN_GROUND_TONE,
   type TerrainGroundTone,
   type TerrainGroundToneGrid,
@@ -187,7 +194,14 @@ export {
   type TerrainKeptFeatures,
   type TerrainPackedLines,
 } from './kept-features';
-export { landcoverAppearance, orderLandcover } from './landcover-appearance';
+export {
+  landcoverAppearance,
+  landcoverColorLabel,
+  orderLandcover,
+  TERRAIN_RIVERBANK_CLASS,
+  TERRAIN_VERGE_CLASS,
+  woodsOverParks,
+} from './landcover-appearance';
 export {
   joinTerrainLines,
   lineSegmentIndex,
@@ -285,6 +299,7 @@ export {
   terrainCellHeight,
   terrainCellSplitNwSe,
 } from './rendered-ground';
+export { TERRAIN_RIVERSIDES, terrainRiversidePolygons, withTerrainRiversides } from './riversides';
 export {
   beginRoadEarthworks,
   clipRoadLine,
@@ -302,6 +317,14 @@ export {
   roadProfileHeight,
   roadProfiles,
 } from './road-earthworks';
+export {
+  TERRAIN_ROADSIDES,
+  TERRAIN_ROADSIDES_WIDE,
+  type TerrainRoadsideFrame,
+  type TerrainRoadsideWidths,
+  terrainRoadsidePolygons,
+  withTerrainRoadsides,
+} from './roadsides';
 export { registerTerrainSchemas } from './schema';
 export {
   composeTerrainBuildingDetail,
@@ -314,6 +337,7 @@ export {
   createOverzoomTerrainSemanticSource,
   overzoomTerrainSemanticTile,
   type TerrainSemanticOverzoomOptions,
+  type TerrainSemanticOverzoomSourceOptions,
   type TerrainSemanticTileLoader,
 } from './semantic-overzoom';
 export {
@@ -350,8 +374,10 @@ export {
 } from './street-fit';
 export {
   createStreetFrontage,
+  frontageStretches,
   frontageThreshold,
   type TerrainStreetFrontage,
+  terrainWalkReach,
 } from './street-frontage';
 export {
   planStreetTrees,
@@ -364,8 +390,10 @@ export {
 export {
   TERRAIN_STREET_WIDTHS,
   TERRAIN_STREET_WIDTHS_NORTH_AMERICA,
+  type TerrainRoadSettingRow,
   type TerrainStreetWidthRow,
   type TerrainStreetWidths,
+  terrainRoadSettingRows,
   terrainStreetWidthRows,
 } from './street-widths';
 export {
@@ -375,6 +403,15 @@ export {
   terrainTileKey,
   terrainTileOrigin,
 } from './tile';
+export {
+  BRIDLEWAY_WIDTH,
+  FIELD_PATH_WIDTH,
+  type TerrainTrailGround,
+  TRAIL_WIDTH,
+  terrainTrailGround,
+  WOODS_WAY_TONE,
+  withTerrainTrails,
+} from './trails';
 export {
   BRIDGE_SURFACE_LIFT,
   groupTransportationFeatures,
@@ -392,6 +429,7 @@ export {
   transportKind,
   transportSurfaceLift,
   transportWidth,
+  WATERWAY_SURFACE_LIFT,
 } from './transport-features';
 export {
   findTerrainTunnelPortals,

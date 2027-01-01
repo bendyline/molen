@@ -1,8 +1,25 @@
 {
   "format": "molen/scene@3",
-  "name": "Great Mosque of Kairouan asset preview",
+  "name": "Great Mosque of Kairouan",
   "seed": "great_mosque_of_kairouan",
   "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -150,
+      45,
+      95
+    ],
+    "lookAt": [
+      -15,
+      5,
+      0
+    ],
+    "fov": 45
+  },
   "entities": [
     {
       "id": "structure",
@@ -35,47 +52,26 @@
       "components": {
         "environment": {
           "ambient": {
-            "sky": "#c4dcec",
-            "ground": "#7a7258",
-            "intensity": 2
+            "sky": "#dce5ed",
+            "ground": "#888888",
+            "intensity": 1.15
           },
           "sun": {
             "direction": [
-              -8,
-              14,
-              9
+              -0.5,
+              0.85,
+              0.6
             ],
-            "color": "#fff1d8",
-            "intensity": 3.5,
+            "color": "#ffffff",
+            "intensity": 2.2,
             "castShadow": true
           },
-          "background": "#c4dcec",
+          "background": "#b5d2df",
           "toneMapping": "neutral",
           "exposure": 1,
           "shadows": "high"
         }
       }
     }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      -135,
-      100,
-      130
-    ],
-    "lookAt": [
-      0,
-      8,
-      0
-    ],
-    "fov": 46
-  },
-  "physics": {
-    "engine": "none"
-  },
-  "terrain": {
-    "descriptor": "terrain-review.terrain.json",
-    "heightmap": "terrain-review.height.png"
-  }
+  ]
 }

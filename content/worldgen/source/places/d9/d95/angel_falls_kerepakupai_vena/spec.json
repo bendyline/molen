@@ -3,1088 +3,1257 @@
   "planId": "angel_falls_kerepakupai_vena",
   "title": "Angel Falls (Kerepakupai Vená)",
   "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
-  "category": "natural-feature",
-  "mapFeatureId": "node/366604035",
   "wikidataId": "Q80299",
-  "quality": "medium-fi-exterior",
+  "category": "natural-feature",
+  "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
     "longitude": -62.53627667499005,
     "latitude": 5.968335298891682
   },
-  "visualBrief": "Kerepakupai Vená descends from the sandstone edge of Auyán-tepui. A narrow white plume spreads into mist against the streaked rock face and feeds a lower cascade in the forest.",
+  "visualBrief": "The highest uninterrupted waterfall on Earth on the east wall of Auyán-tepui: a stream leaves two notches just below the rim, falls clear of a leaning wall of Roraima sandstone and comes apart into mist about 760 m below. The model draws the sheer rock behind it, warm and clean to the left and gray and black to the right, the round buttress north of the falls, the two lower tiers that frame the amphitheatre with forest on their ledges, the boulder scree at the foot and the creek down to its second fall, and behind the rim the Quebrada Gauya winding over the tableland from its pond.",
   "sourceGeometry": {
-    "module": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/models/angel-falls.mjs",
-    "export": "buildMaster"
+    "module": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/models/building.mjs",
+    "export": "buildCloseup"
   },
   "referencePages": [
-    "https://whc.unesco.org/en/list/701/",
-    "https://www.guinnessworldrecords.com/world-records/highest-waterfall",
-    "https://build.protomaps.com/20261128.pmtiles",
-    "https://www.openstreetmap.org/node/366604035"
+    "https://commons.wikimedia.org/wiki/File:Canaima_17.JPG",
+    "https://commons.wikimedia.org/wiki/File:Canaima_16.JPG",
+    "https://commons.wikimedia.org/wiki/File:El_Salto_Angel.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kerepakupai_Ven%C3%A1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kerepakupai_Vena_(Salto_Angel).JPG",
+    "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+    "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+    "https://en.wikipedia.org/wiki/Angel_Falls",
+    "https://www.openstreetmap.org/node/366604035",
+    "https://www.alpinejournal.org.uk/Contents/Contents_2006_files/AJ%202006%20121-128%20Arran%20Angel%20Falls.pdf",
+    "https://whc.unesco.org/en/list/701/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Total height 979 m; longest uninterrupted drop 807 m; about 400 m of sloping cascades and rapids below it and a further fall of about 30 m",
+      "source": "https://en.wikipedia.org/wiki/Angel_Falls"
+    },
+    {
+      "fact": "The falls face east into Devil’s Canyon; the lip is mapped at 5.9688, -62.5361 (node 366604035), the main viewpoint at 5.9673, -62.5299",
+      "source": "https://www.openstreetmap.org/node/366604035"
+    },
+    {
+      "fact": "The face is about 1,000 m high and leans out by some 60 m in all, so that the water falls clear of the rock",
+      "source": "https://www.alpinejournal.org.uk/Contents/Contents_2006_files/AJ%202006%20121-128%20Arran%20Angel%20Falls.pdf"
+    },
+    {
+      "fact": "Plan of the rim and of the lower cliff line on both sides (OpenStreetMap cliff lines 35185829717340, 35185829717327, 35185837278597, 35185837278598 of the World’s tiles)",
+      "source": "models/site.mjs"
+    },
+    {
+      "fact": "The falls and Auyán-tepui stand in Canaima National Park, World Heritage property 701",
+      "source": "https://whc.unesco.org/en/list/701/"
+    }
   ],
   "geographicProposal": {
-    "id": "angel-falls-kerepakupai-vena",
-    "title": "Angel Falls (Kerepakupai Vená)",
-    "asset": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 620,
     "anchor": [
       -62.53627667499005,
       5.968335298891682
     ],
     "heading": 0,
-    "orientation": "fixed",
-    "datum": "sea-level",
-    "elevation": 650,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model is laid on the site grades angel-falls-wall, -canyon-north and -canyon-south: walls run 16 m into the ground, the creek and scree lie on it.",
     "bounds": [
-      -62.538403453556,
-      5.966754265434149,
-      -62.52897423760109,
-      5.969907349204569
+      -62.5472506,
+      5.9656268,
+      -62.5299,
+      5.9731584
     ],
-    "minLevel": 13,
-    "status": "source-map-preview",
-    "replaceFootprint": false,
-    "mapIdentity": {
-      "wikidata": "Q80299",
-      "names": [
-        "Angel Falls (Kerepakupai Vená)",
-        "Kerepakupai Vená",
-        "Salto Ángel",
-        "Angel Falls"
+    "buildingCutout": {
+      "outline": [
+        [
+          18,
+          62
+        ],
+        [
+          18,
+          -100
+        ],
+        [
+          70,
+          -112
+        ],
+        [
+          120,
+          -108
+        ],
+        [
+          190,
+          -96
+        ],
+        [
+          250,
+          -92
+        ],
+        [
+          320,
+          -78
+        ],
+        [
+          400,
+          -44
+        ],
+        [
+          470,
+          -14
+        ],
+        [
+          560,
+          26
+        ],
+        [
+          640,
+          44
+        ],
+        [
+          692,
+          44
+        ],
+        [
+          706,
+          52
+        ],
+        [
+          690,
+          80
+        ],
+        [
+          620,
+          90
+        ],
+        [
+          550,
+          72
+        ],
+        [
+          470,
+          34
+        ],
+        [
+          400,
+          10
+        ],
+        [
+          330,
+          -2
+        ],
+        [
+          250,
+          14
+        ],
+        [
+          180,
+          30
+        ],
+        [
+          110,
+          52
+        ],
+        [
+          60,
+          62
+        ]
       ],
-      "maxDistance": 95
+      "minimumCoverage": 0.8,
+      "basis": "Nothing is mapped here. The outline is the scree below the falls and the banks of the creek, where no trees stand (Sentinel-2, 14 March and 29 November 2023)."
     },
     "groundCutout": {
       "outline": [
         [
-          -233.468596,
-          -81.669951
+          -55.6,
+          301
         ],
         [
-          -200,
-          -99
+          -22.1,
+          280.4
         ],
         [
-          -145,
-          -107
+          6.5,
+          256.8
         ],
         [
-          -85,
-          -125
+          21,
+          227.4
         ],
         [
-          -35,
-          -146
+          18.5,
+          192.6
         ],
         [
-          -13,
-          -157
+          6.5,
+          155.5
         ],
         [
-          0,
-          -164
+          -4.7,
+          117.1
         ],
         [
-          5,
-          -171
+          -14.6,
+          77.5
         ],
         [
-          14,
-          -169
+          -16.5,
+          36
+        ],
+        [
+          -11.2,
+          -4.9
+        ],
+        [
+          0.7,
+          -44.4
+        ],
+        [
+          17.2,
+          -81
+        ],
+        [
+          31.7,
+          -117.7
+        ],
+        [
+          45.9,
+          -155
+        ],
+        [
+          60.3,
+          -192.5
+        ],
+        [
+          77,
+          -229.6
+        ],
+        [
+          97.6,
+          -264.8
+        ],
+        [
+          119.8,
+          -296.7
+        ],
+        [
+          130.8,
+          -328.6
+        ],
+        [
+          123.8,
+          -362.2
+        ],
+        [
+          104.7,
+          -395
+        ],
+        [
+          82.1,
+          -427.6
+        ],
+        [
+          59.1,
+          -459.8
+        ],
+        [
+          33.2,
+          -487.2
+        ],
+        [
+          2.2,
+          -510.6
+        ],
+        [
+          -30.2,
+          -529.5
+        ],
+        [
+          -64.1,
+          -536
+        ],
+        [
+          -96.4,
+          -525.7
+        ],
+        [
+          -124.5,
+          -502.1
+        ],
+        [
+          -151.2,
+          -472.4
+        ],
+        [
+          -176.1,
+          -449.8
+        ],
+        [
+          -156.2,
+          -426.1
+        ],
+        [
+          -129,
+          -450.8
+        ],
+        [
+          -102.2,
+          -480.6
+        ],
+        [
+          -80.7,
+          -499
+        ],
+        [
+          -62.6,
+          -505.1
+        ],
+        [
+          -41.8,
+          -500.7
+        ],
+        [
+          -15.5,
+          -485.1
+        ],
+        [
+          13.1,
+          -463.6
+        ],
+        [
+          34.7,
+          -440.6
+        ],
+        [
+          56.7,
+          -409.9
+        ],
+        [
+          78.8,
+          -378
+        ],
+        [
+          95.3,
+          -350
+        ],
+        [
+          99.9,
+          -330.5
+        ],
+        [
+          93,
+          -312.2
+        ],
+        [
+          71.9,
+          -282.1
+        ],
+        [
+          49.3,
+          -243.5
+        ],
+        [
+          31.5,
+          -204.2
         ],
         [
           17,
-          -173
+          -166.1
         ],
         [
-          20,
-          -169
+          2.6,
+          -128.5
         ],
         [
-          29,
-          -172
+          -11.2,
+          -93.4
         ],
         [
-          32,
-          -171
+          -28.1,
+          -55.9
         ],
         [
-          44,
-          -172
+          -41.5,
+          -11.3
         ],
         [
-          57,
-          -168
+          -47.5,
+          34.5
         ],
         [
-          74,
-          -160
+          -45.2,
+          82.2
         ],
         [
-          92,
-          -132
+          -34.5,
+          125.8
         ],
         [
-          132,
-          -120
+          -23.1,
+          164.7
         ],
         [
-          190,
-          -100
+          -11.7,
+          200
         ],
         [
-          252,
-          -73
+          -9.5,
+          222.1
         ],
         [
-          310,
-          -43
+          -17,
+          236.6
         ],
         [
-          364,
-          -21
+          -39.5,
+          254.7
         ],
         [
-          411,
-          15
-        ],
-        [
-          441,
-          29
-        ],
-        [
-          476,
-          57
-        ],
-        [
-          484,
-          62
-        ],
-        [
-          493,
-          71
-        ],
-        [
-          503,
-          75
-        ],
-        [
-          520,
-          69
-        ],
-        [
-          533,
-          45
-        ],
-        [
-          543,
-          17
-        ],
-        [
-          551,
-          -10
-        ],
-        [
-          553,
-          -20
-        ],
-        [
-          563,
-          -23
-        ],
-        [
-          587,
-          -20
-        ],
-        [
-          616,
-          -14
-        ],
-        [
-          650,
-          -12
-        ],
-        [
-          685,
-          -3
-        ],
-        [
-          708,
-          -18
-        ],
-        [
-          742,
-          -29
-        ],
-        [
-          772.643447,
-          -35.669951
-        ],
-        [
-          806.497277,
-          -50.536134000000004
-        ],
-        [
-          806.497277,
-          4.4638659999999994
-        ],
-        [
-          772.643447,
-          37.330049
-        ],
-        [
-          742,
-          60
-        ],
-        [
-          708,
-          74
-        ],
-        [
-          685,
-          77
-        ],
-        [
-          616,
-          63
-        ],
-        [
-          587,
-          54
-        ],
-        [
-          553,
-          27
-        ],
-        [
-          551,
-          48
-        ],
-        [
-          533,
-          114
-        ],
-        [
-          520,
-          155
-        ],
-        [
-          503,
-          174
-        ],
-        [
-          493,
-          169
-        ],
-        [
-          476,
-          162
-        ],
-        [
-          441,
-          155
-        ],
-        [
-          411,
-          156
-        ],
-        [
-          364,
-          143
-        ],
-        [
-          252,
-          146
-        ],
-        [
-          190,
-          143
-        ],
-        [
-          132,
-          138
-        ],
-        [
-          74,
-          134
-        ],
-        [
-          57,
-          136
-        ],
-        [
-          44,
-          136
-        ],
-        [
-          32,
-          138
-        ],
-        [
-          29,
-          141
-        ],
-        [
-          20,
-          139
-        ],
-        [
-          17,
-          140
-        ],
-        [
-          5,
-          137
-        ],
-        [
-          3,
-          138
-        ],
-        [
-          2,
-          136
-        ],
-        [
-          0,
-          135
-        ],
-        [
-          -85,
-          115
-        ],
-        [
-          -145,
-          111
-        ],
-        [
-          -200,
-          100
-        ],
-        [
-          -233.468596,
-          81.330049
+          -71.5,
+          274.3
         ]
       ],
-      "preservePaving": true,
-      "minHeight": -14,
-      "basis": "Replace only the smoothed slope around the visible chute and drainage. The surrounding ridge and pathways remain native."
+      "additionalOutlines": [
+        [
+          [
+            319.9,
+            301.6
+          ],
+          [
+            321.7,
+            261.7
+          ],
+          [
+            323.3,
+            222
+          ],
+          [
+            320.4,
+            184.9
+          ],
+          [
+            308.7,
+            148.5
+          ],
+          [
+            292.4,
+            114.8
+          ],
+          [
+            267.8,
+            86.8
+          ],
+          [
+            238.9,
+            66.1
+          ],
+          [
+            204.7,
+            59.3
+          ],
+          [
+            167.5,
+            64.2
+          ],
+          [
+            128.1,
+            72.4
+          ],
+          [
+            87.6,
+            76.8
+          ],
+          [
+            47.2,
+            78.4
+          ],
+          [
+            7.2,
+            77.9
+          ],
+          [
+            6.5,
+            108.9
+          ],
+          [
+            47.5,
+            109.4
+          ],
+          [
+            89.7,
+            107.7
+          ],
+          [
+            133.1,
+            103
+          ],
+          [
+            173.7,
+            94.6
+          ],
+          [
+            204.3,
+            90.3
+          ],
+          [
+            226.4,
+            94.5
+          ],
+          [
+            246.6,
+            109.4
+          ],
+          [
+            266.6,
+            132
+          ],
+          [
+            279.8,
+            159.7
+          ],
+          [
+            290.1,
+            191.3
+          ],
+          [
+            292.3,
+            221.7
+          ],
+          [
+            290.7,
+            260.3
+          ],
+          [
+            288.9,
+            300.2
+          ]
+        ],
+        [
+          [
+            11.5,
+            -106
+          ],
+          [
+            50.4,
+            -108.8
+          ],
+          [
+            85.6,
+            -118.8
+          ],
+          [
+            118.1,
+            -138
+          ],
+          [
+            147.6,
+            -163.1
+          ],
+          [
+            177.1,
+            -190.3
+          ],
+          [
+            208,
+            -216.4
+          ],
+          [
+            236,
+            -240.5
+          ],
+          [
+            251.4,
+            -271.7
+          ],
+          [
+            260.8,
+            -308.3
+          ],
+          [
+            256.3,
+            -340.1
+          ],
+          [
+            237.4,
+            -373.7
+          ],
+          [
+            217.9,
+            -409.1
+          ],
+          [
+            200.2,
+            -445.2
+          ],
+          [
+            182.8,
+            -480.7
+          ],
+          [
+            162.1,
+            -512.1
+          ],
+          [
+            134.9,
+            -539.8
+          ],
+          [
+            106.2,
+            -567.6
+          ],
+          [
+            77.5,
+            -592.8
+          ],
+          [
+            45.1,
+            -608.1
+          ],
+          [
+            6.9,
+            -617.5
+          ],
+          [
+            -32,
+            -626.6
+          ],
+          [
+            -69.9,
+            -635.5
+          ],
+          [
+            -77,
+            -605.3
+          ],
+          [
+            -39.1,
+            -596.5
+          ],
+          [
+            -0.1,
+            -587.4
+          ],
+          [
+            35.9,
+            -578.5
+          ],
+          [
+            59.7,
+            -567.5
+          ],
+          [
+            84.8,
+            -545.1
+          ],
+          [
+            113.4,
+            -517.6
+          ],
+          [
+            138.3,
+            -492.3
+          ],
+          [
+            155.5,
+            -466.1
+          ],
+          [
+            172.3,
+            -431.7
+          ],
+          [
+            190.3,
+            -394.9
+          ],
+          [
+            210.6,
+            -358.2
+          ],
+          [
+            227.7,
+            -328.2
+          ],
+          [
+            230,
+            -312
+          ],
+          [
+            221.9,
+            -281.5
+          ],
+          [
+            212,
+            -260
+          ],
+          [
+            188.7,
+            -240.7
+          ],
+          [
+            156.4,
+            -213.3
+          ],
+          [
+            126.7,
+            -186
+          ],
+          [
+            99.9,
+            -163.1
+          ],
+          [
+            72.9,
+            -147.1
+          ],
+          [
+            46,
+            -139.5
+          ],
+          [
+            9.8,
+            -136.9
+          ]
+        ]
+      ],
+      "basis": "The ground’s own steps behind the three walls the model draws."
     },
     "waterCutout": {
       "outlines": [
         [
           [
-            -233.468596,
-            -6.969951
+            -1012,
+            300
           ],
           [
-            -219.808279,
-            -4.000317
+            -252,
+            300
           ],
           [
-            -189.518011,
-            -4.000317
+            -252,
+            -130
           ],
           [
-            -177.045548,
-            -6.969951
-          ],
-          [
-            -155.664182,
-            -21.224194999999998
-          ],
-          [
-            -144.973499,
-            -32.508805
-          ],
-          [
-            -120.028572,
-            -68.144415
-          ],
-          [
-            -109.931816,
-            -75.86546299999999
-          ],
-          [
-            -97.459353,
-            -80.02295099999999
-          ],
-          [
-            -58.260182,
-            -81.210805
-          ],
-          [
-            -31.533475,
-            -75.86546299999999
-          ],
-          [
-            14.19889,
-            -61.314256
-          ],
-          [
-            29.047061,
-            -59.235512
-          ],
-          [
-            41.519524,
-            -59.829439
-          ],
-          [
-            53.398061,
-            -62.205146
-          ],
-          [
-            88.439744,
-            -77.05331699999999
-          ],
-          [
-            146.644573,
-            -110.313219
-          ],
-          [
-            213.164377,
-            -138.22778000000002
-          ],
-          [
-            221.479353,
-            -141.79134100000002
-          ],
-          [
-            234.545743,
-            -143.57312100000001
-          ],
-          [
-            248.20606,
-            -143.57312100000001
-          ],
-          [
-            251.175694,
-            -143.276158
-          ],
-          [
-            286.811304,
-            -138.821707
-          ],
-          [
-            324.82262,
-            -126.94317
-          ],
-          [
-            349.767547,
-            -116.846414
-          ],
-          [
-            387.778864,
-            -108.53143899999999
-          ],
-          [
-            412.723791,
-            -101.40431699999999
-          ],
-          [
-            488.746425,
-            -71.114049
-          ],
-          [
-            510.721717,
-            -56.859804999999994
-          ],
-          [
-            520.224546,
-            -46.763048999999995
-          ],
-          [
-            554.672302,
-            9.066073
-          ],
-          [
-            564.175131,
-            19.756756
-          ],
-          [
-            574.865814,
-            28.071730999999996
-          ],
-          [
-            599.513778,
-            42.919902
-          ],
+            -1012,
+            -130
+          ]
+        ],
+        [
           [
-            622.676924,
-            53.313621000000005
+            -235.7,
+            15.4
           ],
           [
-            649.106668,
-            63.41037800000001
+            -160.2,
+            7.1
           ],
           [
-            669.003216,
-            65.192158
+            -162.8,
+            -16.5
           ],
           [
-            682.36657,
-            62.519487
-          ],
+            -238.2,
+            -8.2
+          ]
+        ],
+        [
           [
-            715.032545,
-            49.453097
+            -159.3,
+            2.8
           ],
           [
-            731.95946,
-            36.980634
+            -108.6,
+            -56.1
           ],
           [
-            742.056216,
-            26.586913999999997
+            -123.8,
+            -69.2
           ],
           [
-            759.280094,
-            4.611622
-          ],
+            -174.6,
+            -10.3
+          ]
+        ],
+        [
           [
-            772.643447,
-            -6.969951
+            -122.8,
+            -52.3
           ],
           [
-            772.643447,
-            5.630049
+            -48.2,
+            -66.4
           ],
           [
-            759.280094,
-            17.211622
+            -52.6,
+            -89.8
           ],
           [
-            742.056216,
-            39.186913999999994
-          ],
+            -127.3,
+            -75.8
+          ]
+        ],
+        [
           [
-            731.95946,
-            49.580633999999996
+            -59.6,
+            -66.8
           ],
           [
-            715.032545,
-            62.053096999999994
+            15.9,
+            -45.9
           ],
           [
-            682.36657,
-            75.11948699999999
+            20.6,
+            -62.8
           ],
           [
-            669.003216,
-            77.792158
-          ],
+            -54.9,
+            -83.7
+          ]
+        ],
+        [
           [
-            649.106668,
-            76.010378
+            15.4,
+            -35.1
           ],
           [
-            622.676924,
-            65.913621
+            113.6,
+            -61.9
           ],
           [
-            599.513778,
-            55.519901999999995
+            105.9,
+            -90.2
           ],
           [
-            574.865814,
-            40.671730999999994
-          ],
+            7.7,
+            -63.3
+          ]
+        ],
+        [
           [
-            564.175131,
-            32.356756
+            105.5,
+            -68.7
           ],
           [
-            554.672302,
-            21.666073
+            198.9,
+            -114.6
           ],
           [
-            520.224546,
-            -34.163049
+            188.8,
+            -135.1
           ],
           [
-            510.721717,
-            -44.259805
-          ],
+            95.4,
+            -89.2
+          ]
+        ],
+        [
           [
-            488.746425,
-            -58.514049
+            192.6,
+            -105.2
           ],
           [
-            412.723791,
-            -88.804317
+            255.5,
+            -128.1
           ],
           [
-            387.778864,
-            -95.931439
+            246.2,
+            -153.8
           ],
           [
-            349.767547,
-            -104.246414
-          ],
+            183.3,
+            -130.9
+          ]
+        ],
+        [
           [
-            324.82262,
-            -114.34317
+            213.7,
+            -122
           ],
           [
-            286.811304,
-            -126.221707
+            305.9,
+            -116.6
           ],
           [
-            251.175694,
-            -130.676158
+            307.4,
+            -142.7
           ],
           [
-            248.20606,
-            -130.973121
-          ],
+            215.2,
+            -148.1
+          ]
+        ],
+        [
           [
-            234.545743,
-            -130.973121
+            295,
+            -115.8
           ],
           [
-            221.479353,
-            -129.191341
+            394.7,
+            -86.3
           ],
           [
-            213.164377,
-            -125.62778000000002
+            401.2,
+            -108.2
           ],
           [
-            146.644573,
-            -97.71321900000001
-          ],
+            301.4,
+            -137.6
+          ]
+        ],
+        [
           [
-            88.439744,
-            -64.453317
+            387.3,
+            -91.7
           ],
           [
-            53.398061,
-            -49.605146000000005
+            484.8,
+            -55.3
           ],
           [
-            41.519524,
-            -47.229439000000006
+            492.3,
+            -75.4
           ],
           [
-            29.047061,
-            -46.635512000000006
-          ],
+            394.8,
+            -111.8
+          ]
+        ],
+        [
           [
-            14.19889,
-            -48.714256000000006
+            474.5,
+            -62.3
           ],
           [
-            -31.533475,
-            -63.265463
+            542.8,
+            13.4
           ],
           [
-            -58.260182,
-            -68.610805
+            564.4,
+            -6
           ],
           [
-            -97.459353,
-            -67.422951
-          ],
+            496,
+            -81.8
+          ]
+        ],
+        [
           [
-            -109.931816,
-            -63.265463
+            533.6,
+            16
           ],
           [
-            -120.028572,
-            -55.544415
+            616,
+            76.5
           ],
           [
-            -144.973499,
-            -19.908805
+            632.6,
+            53.8
           ],
           [
-            -155.664182,
-            -8.624195
-          ],
+            550.3,
+            -6.7
+          ]
+        ],
+        [
           [
-            -177.045548,
-            5.630049
+            620.6,
+            83.1
           ],
           [
-            -189.518011,
-            8.599682999999999
+            720.2,
+            78.6
           ],
           [
-            -219.808279,
-            8.599682999999999
+            718.6,
+            45.1
           ],
           [
-            -233.468596,
-            5.630049
+            619,
+            49.7
           ]
         ]
       ],
-      "basis": "Clear only the thin archived water ribbon between its upstream and downstream join vertices, keeping the original named drainage outside that reach."
+      "basis": "The mapped Quebrada Gauya over the tableland and from the lip to below the second fall, which the model draws as water: the map’s line would run down the face of the wall."
+    },
+    "replaceRoads": {
+      "length": 2354,
+      "width": 2440,
+      "outline": [
+        [
+          -2204,
+          -928
+        ],
+        [
+          150,
+          -928
+        ],
+        [
+          150,
+          1512
+        ],
+        [
+          -2204,
+          1512
+        ]
+      ],
+      "approachFeatureIds": [
+        35185837278586
+      ],
+      "bridgeFeatureIds": [
+        35185837278586
+      ]
     },
     "source": "https://www.openstreetmap.org/node/366604035",
-    "note": "Place at the observed main brink. The named map node 57 m north-northeast remains the identity reference.",
-    "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:ca3fd23435c78bafc341481ff1bdfb7cfd29374dcb1b4ffd39342749865874f3"
+    "notes": "The anchor is the observed lip of the falls, 57 m from the mapped node. The World’s ground steps down behind the drawn walls (site grades), and the band between the two is opened so that coarser ground cannot show through the rock. The mapped path over the tableland (OpenStreetMap way 1465189754) is left out up to 2.2 km west of the falls: the World lays it as pale gravel, and it stood out as a white line over the dark rock."
   },
   "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/models/building.mjs",
+    "level": "skyline",
     "export": "buildSkyline",
     "surfaces": {
-      "sandstone": {
+      "rock": {
         "slot": "wall",
         "graph": "stone_sandstone_raw",
         "roughness": 0.96
       },
-      "wetRock": {
-        "slot": "foundation",
-        "graph": "stone_basalt_raw",
-        "roughness": 0.89
-      },
-      "talus": {
-        "slot": "trim",
-        "graph": "gravel",
-        "roughness": 0.95
-      },
-      "moss": {
+      "scrub": {
         "slot": "roof",
         "localRef": "palette:#ffffff",
-        "name": "Tepui scrub and rainforest edge",
-        "roughness": 0.96
+        "name": "Scrub and forest on the ledges",
+        "roughness": 0.97
       },
-      "river": {
+      "foam": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "White water",
+        "roughness": 0.9
+      },
+      "veil": {
         "slot": "door",
         "localRef": "palette:#ffffff",
-        "name": "Gauya channel and froth",
-        "roughness": 0.54
-      },
-      "cascade": {
-        "slot": "door",
-        "localRef": "palette:#ffffff",
-        "name": "Aerated falling water",
-        "roughness": 0.82,
-        "alphaMode": "BLEND",
-        "baseColorFactor": [
-          0.93,
-          0.97,
-          0.98,
-          0.62
-        ]
-      },
-      "mist": {
-        "slot": "window",
-        "localRef": "palette:#ffffff",
-        "name": "Light scatter in ragged mist",
+        "name": "Falling water",
         "roughness": 1,
         "alphaMode": "BLEND",
         "baseColorFactor": [
-          0.91,
-          0.95,
-          0.96,
-          0.26
+          1,
+          1,
+          1,
+          0.055
+        ]
+      },
+      "mist": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "name": "Mist",
+        "roughness": 1,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.018
         ]
       }
     },
-    "errorMeters": 11.5,
-    "module": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/models/angel-falls.mjs",
-    "level": "skyline",
+    "errorMeters": 30,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "sandstone": {
+          "rock": {
             "slot": "wall",
             "graph": "stone_sandstone_raw",
             "roughness": 0.96
           },
-          "wetRock": {
-            "slot": "foundation",
-            "graph": "stone_basalt_raw",
-            "roughness": 0.89
-          },
-          "talus": {
-            "slot": "trim",
-            "graph": "gravel",
-            "roughness": 0.95
-          },
-          "moss": {
+          "scrub": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "name": "Tepui scrub and rainforest edge",
-            "roughness": 0.96
+            "name": "Scrub and forest on the ledges",
+            "roughness": 0.97
           },
-          "river": {
+          "foam": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "White water",
+            "roughness": 0.9
+          },
+          "veil": {
             "slot": "door",
             "localRef": "palette:#ffffff",
-            "name": "Gauya channel and froth",
-            "roughness": 0.54
-          },
-          "cascade": {
-            "slot": "door",
-            "localRef": "palette:#ffffff",
-            "name": "Aerated falling water",
-            "roughness": 0.82,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              0.93,
-              0.97,
-              0.98,
-              0.62
-            ]
-          },
-          "mist": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "name": "Light scatter in ragged mist",
+            "name": "Falling water",
             "roughness": 1,
             "alphaMode": "BLEND",
             "baseColorFactor": [
-              0.91,
-              0.95,
-              0.96,
-              0.26
+              1,
+              1,
+              1,
+              0.055
+            ]
+          },
+          "mist": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Mist",
+            "roughness": 1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.018
             ]
           }
         },
-        "errorMeters": 6.2
+        "errorMeters": 14
       },
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "sandstone": {
+          "rock": {
             "slot": "wall",
             "graph": "stone_sandstone_raw",
             "roughness": 0.96
           },
-          "wetRock": {
-            "slot": "foundation",
-            "graph": "stone_basalt_raw",
-            "roughness": 0.89
-          },
-          "talus": {
-            "slot": "trim",
-            "graph": "gravel",
-            "roughness": 0.95
-          },
-          "moss": {
+          "scrub": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "name": "Tepui scrub and rainforest edge",
-            "roughness": 0.96
+            "name": "Scrub and forest on the ledges",
+            "roughness": 0.97
           },
-          "river": {
+          "foam": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "White water",
+            "roughness": 0.9
+          },
+          "veil": {
             "slot": "door",
             "localRef": "palette:#ffffff",
-            "name": "Gauya channel and froth",
-            "roughness": 0.54
-          },
-          "cascade": {
-            "slot": "door",
-            "localRef": "palette:#ffffff",
-            "name": "Aerated falling water",
-            "roughness": 0.82,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              0.93,
-              0.97,
-              0.98,
-              0.62
-            ]
-          },
-          "mist": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "name": "Light scatter in ragged mist",
+            "name": "Falling water",
             "roughness": 1,
             "alphaMode": "BLEND",
             "baseColorFactor": [
-              0.91,
-              0.95,
-              0.96,
-              0.26
-            ]
-          }
-        },
-        "errorMeters": 2.3
-      },
-      "closeup": {
-        "export": "buildCloseup",
-        "surfaces": {
-          "sandstone": {
-            "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96
-          },
-          "wetRock": {
-            "slot": "foundation",
-            "graph": "stone_basalt_raw",
-            "roughness": 0.89
-          },
-          "talus": {
-            "slot": "trim",
-            "graph": "gravel",
-            "roughness": 0.95
-          },
-          "moss": {
-            "slot": "roof",
-            "localRef": "palette:#ffffff",
-            "name": "Tepui scrub and rainforest edge",
-            "roughness": 0.96
-          },
-          "river": {
-            "slot": "door",
-            "localRef": "palette:#ffffff",
-            "name": "Gauya channel and froth",
-            "roughness": 0.54
-          },
-          "cascade": {
-            "slot": "door",
-            "localRef": "palette:#ffffff",
-            "name": "Aerated falling water",
-            "roughness": 0.82,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              0.93,
-              0.97,
-              0.98,
-              0.62
+              1,
+              1,
+              1,
+              0.055
             ]
           },
           "mist": {
-            "slot": "window",
+            "slot": "foundation",
             "localRef": "palette:#ffffff",
-            "name": "Light scatter in ragged mist",
+            "name": "Mist",
             "roughness": 1,
             "alphaMode": "BLEND",
             "baseColorFactor": [
-              0.91,
-              0.95,
-              0.96,
-              0.26
+              1,
+              1,
+              1,
+              0.018
             ]
           }
         },
-        "errorMeters": 0.8
+        "errorMeters": 7
       }
     }
   },
-  "mediumFiContext": {
-    "groundY": 0,
-    "scale": 8.7,
-    "focus": {
-      "center": [
-        92,
-        358,
-        30
-      ]
-    },
-    "terrain": {
-      "descriptor": "terrain-review.terrain.json",
-      "heightmap": "terrain-review.height.png"
-    },
-    "cameraYaw": 0.82
-  },
   "qaCameras": [
     {
-      "name": "tepui-wall-and-main-drop",
+      "name": "from-the-canyon",
       "position": [
-        1148,
+        1150,
+        330,
+        120
+      ],
+      "lookAt": [
+        40,
+        470,
+        -60
+      ],
+      "fov": 45
+    },
+    {
+      "name": "buttress-from-north-east",
+      "position": [
+        900,
+        700,
+        -760
+      ],
+      "lookAt": [
+        60,
+        480,
+        -90
+      ],
+      "fov": 45
+    },
+    {
+      "name": "rim-and-notches",
+      "position": [
+        330,
+        960,
+        -60
+      ],
+      "lookAt": [
+        10,
+        800,
+        -45
+      ],
+      "fov": 45
+    },
+    {
+      "name": "foot-and-creek",
+      "position": [
         640,
-        -407
+        240,
+        130
       ],
       "lookAt": [
-        63,
-        430,
-        11
+        120,
+        170,
+        -40
       ],
-      "fov": 49
-    },
-    {
-      "name": "upper-brink-from-the-ravine",
-      "position": [
-        306,
-        948,
-        -143
-      ],
-      "lookAt": [
-        -19,
-        787,
-        2
-      ],
-      "fov": 50
-    },
-    {
-      "name": "falling-water-and-sandstone",
-      "position": [
-        673,
-        481,
-        276
-      ],
-      "lookAt": [
-        23,
-        484,
-        7
-      ],
-      "fov": 49
-    },
-    {
-      "name": "lower-cascade-and-outlet",
-      "position": [
-        544,
-        153,
-        131
-      ],
-      "lookAt": [
-        488,
-        18,
-        117
-      ],
-      "fov": 53
+      "fov": 45
     }
   ],
   "limitations": [
-    "Brink and lower cascade use georeferenced image interpretation with about twenty metres of horizontal uncertainty. Individual cliff ribs and spray are photographic reconstruction.",
-    "The local mesh preserves the reported 807 m main plunge. The broader 979 m measurement covers a wider descent whose surveyed extent does not match the archived terrain; the drainage here joins directly to the mapped stream grade instead."
+    "The main plunge is drawn 763 m high, from 1,515 m at the lip to 752 m at the pool. The published 807 m does not fit between the surveyed ground of the tableland and of the scree.",
+    "The plan of the walls follows the mapped cliff lines; their heights on the two tiers are read from photographs and shadows, within about 60 m. Joints, beds, ledges, stains and boulders are placed by rule after the photographs, not surveyed.",
+    "The stream on the tableland follows its mapped line, softened between its points; its width and the level of its bed are estimates.",
+    "The falls are drawn at a middling flow; in the dry months they shrink to a single thread, in the rains they are fuller. The water does not move.",
+    "The relief finer than the beds and joints of the mesh is a drawn picture of sandstone, 128 by 96 m and repeated (models/rock-texture.mjs): beds, fractures, cracks and streaks by rule, made for this model and not from any photograph.",
+    "Plants on the ledges are simple crowns."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -233.46859741210938,
-      -8.873785972595215,
-      -173
+      -1214.084716796875,
+      41.839778900146484,
+      -647.26171875
     ],
     "max": [
-      806.4972534179688,
-      853.1725463867188,
-      174
+      700.50732421875,
+      921.330078125,
+      330.3367919921875
     ]
   },
   "size": [
-    1039.9658508300781,
-    862.046332359314,
-    347
+    1914.592041015625,
+    879.4902992248535,
+    977.5985107421875
   ],
   "mesh": {
-    "triangles": 10261,
-    "vertices": 30783,
-    "materials": 6,
-    "bytes": 1234872,
-    "sha256": "sha256:96334d80a3c27f9d7d3e797e97d3b24b30e6767ab4587e8ddf3646c45836691d"
+    "triangles": 63466,
+    "vertices": 92235,
+    "materials": 5,
+    "bytes": 4930956,
+    "sha256": "sha256:5f82e3a7ee269b49a6c2067e4f9a313014069cdf1932935d2befa02fbd264a36"
   },
-  "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.gravel",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
-      "slot": "foundation",
-      "uv": "repeats"
-    }
-  ]
+  "sharedSurfaces": []
 }

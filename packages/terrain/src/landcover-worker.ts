@@ -28,6 +28,7 @@ import {
   terrainSemanticTilePacket,
 } from './semantic-packet';
 import type { TerrainSemanticTile } from './semantic-types';
+import { type TerrainWorkerErrorEvent, terrainWorkerLost } from './worker-errors';
 
 export interface TerrainLandcoverGenerator {
   generate(
@@ -268,10 +269,13 @@ export function createTerrainLandcoverWorkerBridge(
   let active: Job | undefined;
   let nextId = 1;
   let disposed = false;
+  /** Set once the worker is lost (see worker-errors.ts). */
+  let failure: Error | undefined;
+  let answered = false;
   // Match the in-thread landcover material; custom materials remain on the rendering thread.
   const material = createTerrainGroundMaterial({ agriculture: true, strength: 0 });
   const pump = (): void => {
-    if (active || disposed) return;
+    if (active || disposed || failure) return;
     while (queue.length) {
       const job = takeMostUrgent(queue, (queued) => queued.priority) as Job;
       if (job.signal.aborted) {
@@ -287,6 +291,7 @@ export function createTerrainLandcoverWorkerBridge(
   const receive = (event: { data?: unknown }): void => {
     const result = event.data as Result;
     const job = active;
+    answered = true;
     if (!job || result.id !== job.request.id) return;
     active = undefined;
     job.cleanup();
@@ -337,20 +342,27 @@ export function createTerrainLandcoverWorkerBridge(
     }
     pump();
   };
-  const fail = (event: { message?: string }): void => {
-    disposed = true;
-    for (const job of [...(active ? [active] : []), ...queue]) {
-      job.cleanup();
-      job.reject(new Error(event.message ?? 'Terrain landcover worker failed'));
-    }
+  const fail = (event: TerrainWorkerErrorEvent): void => {
+    const error = new Error(event.message ?? 'Terrain landcover worker failed');
+    const failed = active ? [active] : [];
     active = undefined;
-    queue.length = 0;
+    if (terrainWorkerLost(event, answered)) {
+      failure = error;
+      failed.push(...queue.splice(0));
+    }
+    for (const job of failed) {
+      job.cleanup();
+      job.reject(error);
+    }
+    pump();
   };
   worker.addEventListener('message', receive);
   worker.addEventListener('error', fail);
   return {
     generate(tile, context, options) {
       if (disposed || context.signal.aborted) return Promise.resolve(undefined);
+      // Not `undefined`, which says the tile has no land cover.
+      if (failure) return Promise.reject(failure);
       const {
         heightfield,
         signal,

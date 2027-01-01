@@ -695,6 +695,8 @@ describe('building detail in a terrain package', () => {
       .find((layer) => layer.category === 'human-feature')
       ?.createTile({
         address: { level: 10, x: 3, z: 3 },
+        origin: [0, 0],
+        tileSize: 256,
         signal: new AbortController().signal,
       } as TerrainPyramidTileLayerContext);
     expect(rendered?.buildings.map((b) => b.id).sort()).toEqual(['h6-6', 'h6-7', 'h7-6', 'h7-7']);
@@ -747,6 +749,8 @@ describe('building detail in a terrain package', () => {
       .find((layer) => layer.category === 'human-feature')
       ?.createTile({
         address: { level: 10, x: 3, z: 3 },
+        origin: [0, 0],
+        tileSize: 256,
         signal: new AbortController().signal,
       } as TerrainPyramidTileLayerContext);
     expect(rendered?.buildings.map((b) => b.id)).toEqual(['merged']);
@@ -792,6 +796,36 @@ describe('building detail in a terrain package', () => {
     });
     expect(without.semantics.buildingDetail?.level).toBe(11);
     expect(without.semantics.buildingDetail?.streets).toBeUndefined();
+  });
+
+  it('opens a labels-only source on the feature tiles, at any of their levels, when they carry POIs', async () => {
+    const contexts: string[] = [];
+    const decoder = {
+      decode(data: Uint8Array, context: { address: { level: number }; layers: readonly string[] }) {
+        contexts.push(
+          `${new TextDecoder().decode(data)}@${context.address.level}:${context.layers}`,
+        );
+        return tileWith([]);
+      },
+    };
+    const open = async (layers: NonNullable<TerrainPackageDescriptor['features']>['layers']) => {
+      const pkg = descriptor();
+      if (!pkg.features) throw new Error('fixture needs features');
+      pkg.features.layers = layers;
+      return createTerrainPackageSemanticLayers(pkg, {
+        featuresArchive: archive(0, 9, 'coarse'),
+        buildingDetailArchive: archive(11, 11, 'detail'),
+        decoder,
+      });
+    };
+    const labels = (await open(['water', 'building', 'poi'])).semantics.features?.labels;
+    const signal = new AbortController().signal;
+    expect(await labels?.load({ level: 9, x: 5, z: 6 }, signal)).toBeDefined();
+    expect(await labels?.load({ level: 4, x: 1, z: 1 }, signal)).toBeDefined();
+    // Past the archive's last level there is nothing to read.
+    expect(await labels?.load({ level: 10, x: 5, z: 6 }, signal)).toBeUndefined();
+    expect(contexts).toEqual(['coarse@9:poi', 'coarse@4:poi']);
+    expect((await open(['building'])).semantics.features?.labels).toBeUndefined();
   });
 
   it('draws the detail level’s roads where the pyramid reaches it, and the coarse roads above', async () => {
@@ -845,6 +879,8 @@ describe('building detail in a terrain package', () => {
         .find((layer) => layer.category === 'human-feature')
         ?.createTile({
           address: { level, x: 6, z: 6 },
+          origin: [0, 0],
+          tileSize: 256,
           signal: new AbortController().signal,
         } as TerrainPyramidTileLayerContext);
       return rendered?.transportation.map((road) => road.name);
@@ -929,6 +965,8 @@ describe('building detail in a terrain package', () => {
     });
     const context = {
       address: { level: 10, x: 3, z: 3 },
+      origin: [0, 0],
+      tileSize: 256,
       signal: new AbortController().signal,
     } as TerrainPyramidTileLayerContext;
     await opened.layers.find((layer) => layer.category === 'hydrology')?.createTile(context);
@@ -989,6 +1027,8 @@ describe('building detail in a terrain package', () => {
       .find((layer) => layer.category === 'classification')
       ?.createTile({
         address: { level: reason === 'depth-limited' ? 8 : 10, x: 3, z: 3 },
+        origin: [0, 0],
+        tileSize: 256,
         signal: new AbortController().signal,
       } as TerrainPyramidTileLayerContext);
     expect(rendered?.buildings.map((b) => b.id)).toEqual(['merged']);

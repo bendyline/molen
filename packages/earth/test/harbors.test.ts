@@ -544,6 +544,37 @@ describe('EarthHarbors', () => {
     expect(parent.children).toHaveLength(0);
   });
 
+  it('leaves no rejection behind when the view goes before its boats and docks are prepared', async () => {
+    const unhandled: unknown[] = [];
+    const listen = (reason: unknown): void => {
+      unhandled.push(reason);
+    };
+    process.on('unhandledRejection', listen);
+    try {
+      const reject: ((reason: Error) => void)[] = [];
+      const parent = new THREE.Group();
+      const harbors = new EarthHarbors({
+        parent,
+        boats: [{ id: 'speedboat', length: 6.6, width: 2.6, height: 1.45 }],
+        loadModel: async () => undefined,
+        prepare: () => new Promise<void>((_, fail) => reject.push(fail)),
+      });
+      harbors.added(new THREE.Group(), tile(), context());
+      for (let i = 0; i < 200; i++) harbors.update(1 / 60, [160, 40, 220]);
+      const docks = () => parent.getObjectByName('harbors:docks');
+      expect(reject.length).toBeGreaterThan(1);
+      expect(docks()).toBeUndefined();
+      harbors.dispose();
+      // As a renderer's admission queue does with the work still waiting when it is disposed.
+      for (const fail of reject) fail(new DOMException('Admission queue disposed', 'AbortError'));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(unhandled).toEqual([]);
+      expect(docks()).toBeUndefined();
+    } finally {
+      process.off('unhandledRejection', listen);
+    }
+  });
+
   it('moors and sends out the boats of the place, weighted for it', () => {
     const boat = { length: 6.6, width: 2.6, height: 1.45, cruise: 12 };
     const here = [

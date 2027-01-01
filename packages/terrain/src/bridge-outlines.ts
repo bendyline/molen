@@ -32,8 +32,9 @@ import { transportWidth } from './transport-features';
 
 /**
  * World units past a bridge way's carriageway edge that its outline still covers: sidewalks,
- * barriers and the outline's own slack. Outlines are surveyed, carriageways drawn at a nominal
- * width, and a meter is 1/cos(latitude) world units (1.5 in Seattle), so outlines run wider.
+ * barriers and the outline's own slack: outlines are surveyed, carriageways drawn at a nominal
+ * width. Meters in a metric frame (`TerrainPackageFrame`); on a Web Mercator package drawn without
+ * one a meter is 1/cos(latitude) world units (1.5 in Seattle), and this reaches less far.
  */
 export const TERRAIN_BRIDGE_OUTLINE_MARGIN = 8;
 /** Share of a paved area within reach of bridge decks from which it is taken as their outline. */

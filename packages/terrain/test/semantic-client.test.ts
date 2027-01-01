@@ -17,6 +17,8 @@ import {
   terrainLandcoverColor,
 } from '../src/semantic-client';
 import type { TerrainSemanticTile } from '../src/semantic-types';
+import { WATERWAY_SURFACE_LIFT } from '../src/transport-features';
+import { WATER_CALM_ATTRIBUTE, WATER_CALM_LINE } from '../src/water-shore';
 
 function context(): TerrainPyramidTileLayerContext {
   return {
@@ -175,7 +177,14 @@ describe('normalized semantic mesh adapter', () => {
       expect(water.geometry.boundingBox?.min.y).toBe(8.5);
       expect(water.geometry.boundingBox?.max.y).toBe(8.5);
       expect(ribbon.geometry.boundingBox?.min.z).toBeGreaterThan(75);
-      expect(ribbon.geometry.boundingBox?.min.y).toBeCloseTo(base + 0.35);
+      expect(ribbon.geometry.boundingBox?.min.y).toBeCloseTo(base + WATERWAY_SURFACE_LIFT);
+      // Marked as a line, which the water's vertex shader lifts with distance; the pond is not.
+      expect(new Set(ribbon.geometry.getAttribute(WATER_CALM_ATTRIBUTE).array)).toEqual(
+        new Set([WATER_CALM_LINE]),
+      );
+      expect(Math.max(...water.geometry.getAttribute(WATER_CALM_ATTRIBUTE).array)).toBeLessThan(
+        WATER_CALM_LINE,
+      );
       disposeTerrainSemanticObject(object);
     }
   });
@@ -211,8 +220,10 @@ describe('normalized semantic mesh adapter', () => {
       const index = ribbon?.geometry.getIndex();
       const at = ribbon?.geometry.getAttribute('position');
       const middles: number[] = [];
-      for (let i = 0; index && at && i < index.count; i += 6)
-        middles.push((at.getX(index.getX(i)) + at.getX(index.getX(i + 1))) / 2000);
+      for (let i = 0; index && at && i < index.count; i += 3)
+        middles.push(
+          (at.getX(index.getX(i)) + at.getX(index.getX(i + 1)) + at.getX(index.getX(i + 2))) / 3000,
+        );
       disposeTerrainSemanticObject(object);
       return middles.sort((a, b) => a - b);
     };
@@ -672,7 +683,7 @@ describe('normalized semantic mesh adapter', () => {
     expect(material.transparent).toBe(false);
     expect(material.depthWrite).toBe(true);
     expect(material.userData.terrainWaterMaterial).toBe(true);
-    expect(material.customProgramCacheKey()).toBe('terrain-water@11:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@13:[]');
     expect(() => setTerrainWaterTime(material, 2.5, [100, 200])).not.toThrow();
   });
   it('closes banks against a separate raised landcover layer when this tile renders only water', () => {

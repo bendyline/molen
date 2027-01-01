@@ -1,0 +1,249 @@
+{
+  "id": "maria_theresien_platz",
+  "planId": "maria_theresien_platz",
+  "title": "Maria-Theresien-Platz",
+  "assetId": "molen.worldgen.structure.maria_theresien_platz",
+  "wikidataId": "Q21234884",
+  "category": "monument",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.36077,
+    "latitude": 48.20451
+  },
+  "visualBrief": "The square between Vienna's two great museums as it stands today: the Maria Theresa monument of 1888 by Kaspar von Zumbusch and Carl von Hasenauer, 19.36 m high, the bronze empress enthroned on a dark pedestal with paired columns, four generals on horseback on its corner plinths and four advisers standing before the faces, inside its octagon of granite bollards and chains; the four round Triton and Naiad basins with their stone groups; and the clipped yews and low box domes of the parterres.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2e/maria_theresien_platz/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/93891798",
+    "https://commons.wikimedia.org/wiki/File:Maria-Theresien-Platz_Kunsthistorisches_Museum_Wien_2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:Maria-Theresien-Platz_Wien_Sept_2020_1.jpg",
+    "https://www.openstreetmap.org/node/5981158322",
+    "https://www.openstreetmap.org/way/91725986"
+  ],
+  "dimensions": [
+    {
+      "fact": "Monument 19.36 m high; octagonal enclosure 25.2 by 25.0 m; completed 1887, unveiled 13 May 1888; Carl von Hasenauer and Caspar von Zumbusch",
+      "source": "https://www.openstreetmap.org/way/93891798"
+    },
+    {
+      "fact": "Places of the four generals (Laudon, Daun, Khevenhüller, Traun) 6.9 to 7.8 m from the centre and of the four advisers (Kaunitz, Liechtenstein, Haugwitz, van Swieten) 3.9 to 4.8 m from it",
+      "source": "https://www.openstreetmap.org/node/5981158322"
+    },
+    {
+      "fact": "Four basins, each 4.06 m in radius, and the outlines of the eight lawns round them",
+      "source": "https://www.openstreetmap.org/way/91725986"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 180.15,
+    "anchor": [
+      16.36077,
+      48.20451
+    ],
+    "heading": 0.710349,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/93891798",
+    "notes": "The monument stands at the anchor and faces the Ring; the square has no mapped building. The elevation data carries the monument as a mound of some 0.7 m, levelled in terrain/site-grades.json; the yews and basins follow the square's fall of about a metre from the Museumsplatz to the Ring."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u2/u2e/maria_theresien_platz/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.85
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      },
+      "leaf": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "water": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.15
+      }
+    },
+    "errorMeters": 2.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.15
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "monument",
+      "position": [
+        34,
+        16,
+        20
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "square",
+      "position": [
+        70,
+        48,
+        -78
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "basin",
+      "position": [
+        58,
+        7,
+        46
+      ],
+      "lookAt": [
+        42,
+        2,
+        29
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The yews and box domes stand along the mapped lawns at representative places and sizes; their number is an estimate.",
+    "Heights below the mapped total are scaled over one photograph; the figures and reliefs are simplified.",
+    "The groups in the basins are representative figures, not likenesses of the four sculptures.",
+    "Lamps, benches, flower beds and the winter market are left out."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -74.71578216552734,
+      -1.2000000476837158,
+      -52.2410774230957
+    ],
+    "max": [
+      74.07189178466797,
+      19.379533767700195,
+      52.12860870361328
+    ]
+  },
+  "size": [
+    148.7876739501953,
+    20.57953381538391,
+    104.36968612670898
+  ],
+  "mesh": {
+    "triangles": 37550,
+    "vertices": 74142,
+    "materials": 4,
+    "bytes": 3122332,
+    "sha256": "sha256:ebe0a78f040db4f26cbde902282149375dc7628ac75c55bd6e27905e3a780210"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

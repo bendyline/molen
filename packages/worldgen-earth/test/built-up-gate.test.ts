@@ -7,7 +7,11 @@ import {
 import { describe, expect, it } from 'vitest';
 import { inferBuildingFootprints } from '../src/kernel/building-infill';
 import { createBuiltUpGate } from '../src/kernel/built-up-gate';
+import { polygonsNear } from '../src/kernel/infill-geometry';
 import type { TileGeometry } from '../src/kernel/semantic-adapter';
+import { loadDefaultPack } from './helpers/pack';
+
+const pack = await loadDefaultPack();
 
 /** A 960 m tile under an 8 x 8 grid of 120 m cells: blocks are 4 x 4 cells, 480 m. */
 const geom: TileGeometry = {
@@ -41,10 +45,10 @@ function rectangle(x0: number, z0: number, x1: number, z1: number): TerrainSeman
     ],
   };
 }
-/** A residential street grid every 96 m, dense enough for infill everywhere in the tile. */
-function streets(): TerrainSemanticTile {
+/** A residential street grid, by default every 96 m: dense enough for infill everywhere in the tile. */
+function streets(spacing = 0.1): TerrainSemanticTile {
   const tile = createEmptyTerrainSemanticTile();
-  for (let n = 0.05; n < 1; n += 0.1) {
+  for (let n = 0.05; n < 1; n += spacing) {
     tile.transportation.push({
       class: 'minor_road',
       subclass: 'residential',
@@ -167,5 +171,92 @@ describe('building infill under built-up evidence', () => {
     expect(gated.some((feature) => centre(feature)[0] < 0.48 && centre(feature)[1] < 0.48)).toBe(
       false,
     );
+  });
+
+  it('stands rows behind the street where far more is built than mapped, but only in blocks of rows', () => {
+    const base = Object.values(pack.archstyles)[0];
+    if (!base) throw new Error('Missing test fixture');
+    const town = (
+      evidence: number | undefined,
+      rows: number,
+      { buildings = false, spacing = 0.1 } = {},
+    ) => {
+      const tile = streets(spacing);
+      if (evidence !== undefined) tile.builtUp = coverage(() => evidence);
+      // A mapped house in the middle of a block, where a back row would stand.
+      if (buildings)
+        tile.buildings.push({ class: 'building', polygons: [rectangle(0.48, 0.48, 0.52, 0.52)] });
+      const lots = { rows, units: { min: 2, max: 2 }, setback: { min: 0, max: 0 }, gap: 0 };
+      return inferBuildingFootprints(tile, geom, { seed: 7 }, flat, [], () => ({ ...base, lots }));
+    };
+    const ids = (list: ReturnType<typeof town>) => new Set(list.map((feature) => feature.id));
+    const behind = (list: ReturnType<typeof town>) =>
+      list.filter((feature) => /:b\d/.test(feature.infill.lotId));
+
+    const street = town(undefined, 1);
+    // No evidence, a little of it, and a suburb of yards have the street's houses and no more.
+    expect(behind(street)).toEqual([]);
+    expect(behind(town(0.18, 1))).toEqual([]);
+    expect(behind(town(0.6, 0))).toEqual([]);
+
+    const quarter = town(0.42, 1);
+    const back = behind(quarter);
+    expect(back.length).toBeGreaterThan(street.length * 0.2);
+    // Blocks 288 m deep have room for more rows than one, and get them the more is missing. (The
+    // streets are few enough that the tile's cap on lots does not decide it.)
+    const second = (evidence: number) =>
+      behind(town(evidence, 1, { spacing: 0.3 })).filter((f) => f.infill.lotId.endsWith(':b2'));
+    expect(second(0.22)).toEqual([]);
+    expect(second(0.42).length).toBeGreaterThan(100);
+    // The street's own houses are the ones there were: a row behind never takes a front's place.
+    const all = ids(quarter);
+    expect([...ids(street)].every((id) => all.has(id))).toBe(true);
+    // Every lot keeps to its own ground, whatever street it was laid from.
+    const parcels = new Map(quarter.map((f) => [f.infill.lotId, f.infill.parcel]));
+    const list = [...parcels.values()].filter(({ outer }) =>
+      outer.every(([x, z]) => x < 330 && z < 330),
+    );
+    expect(list.length).toBeGreaterThan(100);
+    for (let i = 0; i < list.length; i++)
+      for (let j = i + 1; j < list.length; j++)
+        expect(polygonsNear(list[i] as never, list[j] as never, 0)).toBe(false);
+    // And clear of what the map does have.
+    const mapped = rectangle(0.48 * 960, 0.48 * 960, 0.52 * 960, 0.52 * 960);
+    for (const feature of town(0.42, 1, { buildings: true }))
+      expect(polygonsNear(feature.infill.parcel, mapped, 0)).toBe(false);
+  });
+
+  it('lines the lanes of a packed quarter with houses, and no other path', () => {
+    const base = Object.values(pack.archstyles)[0];
+    if (!base) throw new Error('Missing test fixture');
+    const quarter = (evidence: number | undefined, rows: number, subclass = 'footway') => {
+      const tile = streets(0.3);
+      if (evidence !== undefined) tile.builtUp = coverage(() => evidence);
+      // A lane down the middle of a block, 144 m from the streets either side.
+      tile.transportation.push({
+        class: 'path',
+        subclass,
+        lines: [
+          [
+            [0.5, 0.36],
+            [0.5, 0.64],
+          ],
+        ],
+      });
+      const lots = { rows, units: { min: 1, max: 1 }, setback: { min: 0, max: 0 }, gap: 0 };
+      return inferBuildingFootprints(tile, geom, { seed: 7 }, flat, [], () => ({ ...base, lots }));
+    };
+    /** Houses whose front wall is within 5 m of the lane. */
+    const facing = (list: ReturnType<typeof quarter>) =>
+      list.filter(
+        ({ infill: { access } }) =>
+          Math.abs(access.to[0] - 480) < 5 && access.to[1] > 340 && access.to[1] < 620,
+      );
+    expect(facing(quarter(0.42, 1)).length).toBeGreaterThan(24);
+    expect(facing(quarter(0.42, 1, 'pedestrian')).length).toBeGreaterThan(24);
+    expect(facing(quarter(0.42, 1, 'cycleway'))).toEqual([]);
+    expect(facing(quarter(0.18, 1))).toEqual([]);
+    expect(facing(quarter(0.42, 0))).toEqual([]);
+    expect(facing(quarter(undefined, 1))).toEqual([]);
   });
 });

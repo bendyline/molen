@@ -18,12 +18,13 @@ export function createDataDiorama(definition: DioramaDefinition): DioramaPlaybac
       `Diorama scene "${definition.scene.name}" has scripts; a data-only diorama is built without them`,
     );
   const prepared = prepareDiorama(definition);
-  const world = buildDataWorld(prepared.scene, {
-    capabilities: [
-      (built) => {
-        installFigures(built);
-      },
-    ],
-  });
-  return playDiorama(world, prepared);
+  const build = () =>
+    buildDataWorld(prepared.scene, {
+      capabilities: [
+        (built) => {
+          installFigures(built);
+        },
+      ],
+    });
+  return playDiorama(build, prepared);
 }

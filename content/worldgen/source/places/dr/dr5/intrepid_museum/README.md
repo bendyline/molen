@@ -1,6 +1,6 @@
 # Intrepid Museum
 
-The aircraft carrier USS Intrepid (CV-11) of 1943 at Pier 86 on the Hudson, a museum since 1982: grey hull 872 ft long with a black boot top, closed bow of 1957 with INTREPID across it and two bridle arms, angled flight deck with its deck-edge lift, island to starboard with two bridges, stack, pole mast and radars; on the deck the white pavilion of the space shuttle Enterprise, a second white tent and twenty aircraft, among them the black Lockheed A-12, an F-14 Tomcat and the E-1B Tracer with its great radome. Across the pier the missile submarine USS Growler (SSG-577) of 1958, grey with a black deck, a tall sail numbered 577, two missile hangars in the bow and a Regulus missile raised on its launcher; at the end of the pier the British Airways Concorde G-BOAD.
+The aircraft carrier USS Intrepid (CV-11) of 1943 at Pier 86 on the Hudson, a museum since 1982: grey hull 872 ft long with a black boot top, closed bow of 1957 with INTREPID across it and two bridle arms, angled flight deck with its deck-edge lift, island to starboard with two bridges, stack, pole mast and radars; on the deck the white pavilion of the space shuttle Enterprise, a second white tent and twenty aircraft, among them the black Lockheed A-12, an F-14 Tomcat and the E-1B Tracer with its great radome. Across the pier the missile submarine USS Growler (SSG-577) of 1958, grey with a black deck, a tall sail numbered 577, two missile hangars in the bow and a Regulus missile raised on its launcher; at the end of the pier the British Airways Concorde G-BOAD. Between them lies the paved deck of Pier 86 with its brick promenade, four open steel stairs under roofs of green glass, the white shelter by the submarine and the museum's visitor building with its blue wall.
 
 ## Dimensions and sources
 
@@ -54,13 +54,15 @@ The aircraft carrier USS Intrepid (CV-11) of 1943 at Pier 86 on the Hudson, a mu
 - https://en.wikipedia.org/wiki/SSM-N-8_Regulus: Wikipedia contributors, CC BY-SA 4.0. Size of the missile.
 - https://en.wikipedia.org/wiki/Concorde: Wikipedia contributors, CC BY-SA 4.0. Length, span, height.
 - https://en.wikipedia.org/wiki/Intrepid_Museum: Wikipedia contributors, CC BY-SA 4.0. Dimensions, dates, what stands on the flight deck.
-- https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer: USDA National Agriculture Imagery Program, served by the U.S. Geological Survey, Public domain (U.S. Government work). The deck today: pavilion and its ridge, second tent, aircraft and their colours, deck-edge lift, colour of the deck.
+- https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer: USDA National Agriculture Imagery Program, served by the U.S. Geological Survey, Public domain (U.S. Government work). The deck today: pavilion and its ridge, second tent, aircraft and their colours, deck-edge lift, colour of the deck. Pier 86 as it is now: paving, stairs, shed, shelter, visitor building and the three white sails at its foot; the second hall on the deck has a pitched roof.
+- https://commons.wikimedia.org/wiki/File:Vista_arerea_della_USS_Intrepid_-_porto_di_New_York.jpg: Sidvics, CC BY-SA 3.0, 2011-08-15. Pier 86 from the air over the river: gray paving in strips, brick promenade with white tables and flagpoles along the north edge and round the end, four steel stairs with pale green roofs and bridges to the hangar deck, a white-roofed shed, the visitor building, plants behind the Concorde, piles under the edge.
+- https://commons.wikimedia.org/wiki/File:At_the_Intrepid_Museum_2023_151.jpg: Mike Peel, CC BY-SA 4.0, 2023-03-12. The visitor building from the ship: white metal panels, a blue wall standing through it, windows, canopy over the doors, dark roofs with plant; dark and light strips of paving.
 
 ## Limitations
 
 - Heights are scaled from photographs, not measured; the ridge of the shuttle pavilion, 16 m over the deck, is the least certain. Enterprise itself stands inside and is not drawn.
 - The aircraft are simplified shapes at their mapped places: types, colours and wings are recognisable, markings are left out. The aircraft on deck change now and then; one trainer mapped on the port lift is left out because the air photograph shows the lift empty.
-- The port side towards the pier is known only from one distant view: the flare under the angled deck is plain. Lifeboats, guns, cables, nets, deck markings and the patches of test paint on the hull are left out or simplified.
+- The port side towards the pier is known only from one distant view: the flare under the angled deck is plain. Lifeboats, guns, cables, nets and most deck markings are left out; the dark camouflage panels of the after hull are placed from one broadside photograph.
 - USS Growler is drawn as she is painted now, grey with a black deck; a photograph of 1989 shows her all black. Her hull goes 2.5 m below the water, not to her true draught of 5.7 m. Small fittings, moorings and gangways are left out.
-- The Concorde stands on the pier as the World draws it, some 0.3 m over the water, level and with the airline name left out.
-- The pier, the gangways, the stair towers (with the one at the Concorde) and the visitor building are not part of the model.
+- The Concorde stands level, with the airline name left out.
+- Pier 86: the stairs are of one pattern, tables, flags and plants stand by rule, and the gangways' exact ways are simplified. The pier lies lower over the water than in life because the World's river stands too high.

@@ -16,6 +16,7 @@ import {
   associateFloatingHomes,
   FLOATING_HOME_LABEL,
   FLOATING_HOME_STYLE,
+  floatingWaterSurfaces,
 } from '../src/kernel/floating-homes';
 import { semanticTileToBatch } from '../src/kernel/semantic-adapter';
 import { loadDefaultPack } from './helpers/pack';
@@ -97,6 +98,52 @@ describe('floating homes', () => {
       seaLevel: 0,
     });
     expect([...sea.values()][0]?.waterline).toBeCloseTo(2.15, 6);
+  });
+
+  it('rides at the height a host stages the water at, down the slope of a river', () => {
+    const tile = lakeTile();
+    const pieces = buildingPieces(tile.buildings);
+    const heights = (surfaces: ReturnType<typeof floatingWaterSurfaces>): number[] =>
+      [...associateFloatingHomes(tile, pieces, SIZE, level(4), { surfaces }).values()].map(
+        (home) => home.waterline,
+      );
+    // A canal in a polder, its ground read from the banks: the houses stood 6 m over it.
+    const canal = floatingWaterSurfaces(
+      tile,
+      SIZE,
+      () => -1.2,
+      () => false,
+    );
+    expect(canal).toEqual([{ feature: 0, polygon: 0, heights: [-1.2] }]);
+    expect(heights(canal)).toEqual([-1.2, -1.2, -1.2, -1.2]);
+    // Falling 5 m across the tile from west to east.
+    const river = floatingWaterSurfaces(
+      tile,
+      SIZE,
+      (_polygon, _feature, [u]) => 10 - 5 * u,
+      () => true,
+    );
+    const along = heights(river);
+    expect(along[0]).toBeCloseTo(10 - (5 * 154) / SIZE, 6);
+    expect(along[3]).toBeCloseTo(10 - (5 * 196) / SIZE, 6);
+    // Nothing to send where the water is not staged, or no building stands in it.
+    expect(
+      floatingWaterSurfaces(
+        tile,
+        SIZE,
+        () => undefined,
+        () => false,
+      ),
+    ).toEqual([]);
+    const shore = { ...tile, buildings: tile.buildings.slice(-1) };
+    expect(
+      floatingWaterSurfaces(
+        shore,
+        SIZE,
+        () => 3,
+        () => false,
+      ),
+    ).toEqual([]);
   });
 
   it('never floats a house in a swimming pool, or without ground to read the water from', () => {

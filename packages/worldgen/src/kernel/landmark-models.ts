@@ -8,7 +8,7 @@ import { dmath } from '@bendyline/molen-kernel/determinism';
 import { buildTextMesh, type FontLibrary } from '@bendyline/molen-materials/text';
 import type { LandmarkDefinitions, LandmarkLamp, SignDesign } from './landmark-types';
 import { MeshBufferBuilder } from './mesh-buffers';
-import { modelBox, modelStroke } from './model-primitives';
+import { modelBox, modelPrism, modelStroke } from './model-primitives';
 import { parseColor } from './schema-common';
 import type { MeshBuffers, Vec2 } from './types';
 
@@ -335,7 +335,9 @@ export function generateLandmarkModel(
   const out = new MeshBufferBuilder();
   for (const part of doc.parts) {
     if (part.tiers && !part.tiers.includes(detail)) continue;
-    modelBox(out, part.center, part.size, part.color, part.yaw ?? 0);
+    if (part.sides !== undefined || part.top !== undefined || part.pitch !== undefined)
+      modelPrism(out, part.center, part.size, part.color, part);
+    else modelBox(out, part.center, part.size, part.color, part.yaw ?? 0);
   }
   return out.finalize();
 }

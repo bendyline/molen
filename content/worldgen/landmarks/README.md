@@ -69,6 +69,17 @@ hosts use it, and custom packs without that style keep their normal fallback.
 The [review fixture](../../../../worldgen-earth/test/fixtures/us-retail-library.batch.json) covers
 the expanded mapped-descriptor set, including shared tenants and a courtyard.
 
+## Airside models
+
+The 30 `airside.*` files are what stands on an airport's apron: jet bridge parts (rotunda, tunnels
+in three lengths, wheels, cabs and links, with a higher set for wide-bodies), control tower shaft
+and cab, hangar doors, floodlight mast, windsock, and ground vehicles (belt and container loaders,
+baggage and container trains, fuel, hydrant and catering trucks, stairs, bus, tug, power unit,
+cones, fuel tank). They are box models like the street furniture here, placed as
+`builtin:airside.<name>` by worldgen-earth's `airside-kit.ts` and written by
+`packages/worldgen/scripts/generate-airside-models.mjs`: edit that and rerun it rather than the
+files. Liveries are invented; none is an airline's or a handler's.
+
 ## Source-business matching
 
 Real source names and stable source IDs live only in the separate

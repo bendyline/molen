@@ -1155,6 +1155,16 @@ A serialized generation request: labeled building outlines, optional labeled pol
               "default": 1,
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "layoutUnitsPerMeter": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Frame units a rule's meters take when its cells are laid out."
+            },
+            "cell": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Edge of the cells closed woods are laid out on, frame units."
             }
           },
           "additionalProperties": false

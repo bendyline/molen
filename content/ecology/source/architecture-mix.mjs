@@ -39,7 +39,9 @@
  * `places` are `[name, longitude, latitude, reach]` in kilometers, and outside Europe a fifth
  * number: how far the middle reaches whose plots are downtown however few of them are mapped
  * (`centre`, regional-styles.ts). Europe's are mapped well enough to be told by their density.
- * Other cities outside Europe are in architecture-mix-cities.mjs.
+ * Other cities outside Europe are in architecture-mix-cities.mjs. Preserved historic centres, whose
+ * buildings are far older than their region's, are in architecture-old-towns.mjs: only a name, a
+ * place and a reach, the styles coming from the mix here.
  */
 
 /** How much of each period stands in a dense centre, and outside it, against the whole stock. */
@@ -3531,13 +3533,19 @@ export const architectureMixes = [
     ages: [3, 5, 28, 64],
     source: 'estimate',
     old: {
-      block: { spanish_colonial: 48, spanish_portales: 18, rioplatense_italianate: 14, local: 20 },
-      row: { spanish_colonial: 48, local: 52 },
+      block: {
+        mexican_terrace: 30,
+        spanish_colonial: 18,
+        spanish_portales: 18,
+        rioplatense_italianate: 14,
+        local: 20,
+      },
+      row: { mexican_terrace: 28, spanish_colonial: 20, local: 52 },
       grand: { spanish_portales: 45, neoclassical_palace: 40, beaux_arts: 15 },
     },
     mid: {
-      block: { art_deco: 34, mission_revival: 26, spanish_colonial: 15, local: 25 },
-      row: { local: 85, spanish_colonial: 15 },
+      block: { art_deco: 34, mission_revival: 26, mexican_terrace: 15, local: 25 },
+      row: { local: 85, mexican_terrace: 15 },
       grand: { stripped_classical: 60, spanish_portales: 40 },
     },
     post: postLatin,
@@ -3554,12 +3562,12 @@ export const architectureMixes = [
     old: {
       block: {
         spanish_portales: 26,
-        spanish_colonial: 26,
+        mexican_terrace: 26,
         haussmann: 18,
         beaux_arts: 14,
         rioplatense_italianate: 16,
       },
-      row: { spanish_colonial: 60, local: 40 },
+      row: { mexican_terrace: 60, local: 40 },
       grand: { beaux_arts: 45, spanish_portales: 40, neoclassical_palace: 15 },
     },
     mid: {

@@ -2,6 +2,7 @@ import type { Vec3 } from '@bendyline/molen-schema';
 import type {
   DioramaFactory,
   DioramaInstance,
+  DioramaMoment,
   DioramaMount,
   DioramaPlacement,
   DioramaPose,
@@ -162,30 +163,84 @@ export class DioramaDirector {
     this.pending.add(pending);
   }
 
+  /** Placements being loaded now. */
+  get loading(): number {
+    let count = 0;
+    for (const entry of this.entries.values()) if (entry.status === 'loading') count++;
+    return count;
+  }
+
+  /** The moment each loaded scene is drawn at now, for a recording (`present` shows them again). */
+  moments(): { id: string; moment: DioramaMoment; tickRate: number }[] {
+    const drawn: { id: string; moment: DioramaMoment; tickRate: number }[] = [];
+    for (const [id, entry] of this.entries) {
+      if (entry.status !== 'playing' && entry.status !== 'held') continue;
+      const { instance } = entry;
+      const moment = instance?.moment?.();
+      if (moment !== undefined && instance?.tickRate !== undefined)
+        drawn.push({ id, moment, tickRate: instance.tickRate });
+    }
+    return drawn;
+  }
+
   /** timeMs is a host clock for eligibility only; scripts advance on their own fixed ticks. */
   update(observer: Vec3, seconds: number, timeMs: number): void {
+    if (this.disposed) return;
+    if (!Number.isFinite(seconds) || seconds < 0)
+      throw new Error('Invalid diorama observer, time or elapsed seconds');
+    this.run(observer, timeMs, false, (entry) => entry.instance?.update(seconds));
+  }
+
+  /**
+   * A playback's update: the scenes in reach drawn at the moments `momentOf` gives (one without a
+   * moment stands as it is), none stepped by a clock. Which scenes are drawn follows from where
+   * the observer is alone, never from how they came there: a scene is in reach out to its exit or
+   * hold distance, so a frame reached by a jump shows what playing up to it would have.
+   */
+  present(
+    observer: Vec3,
+    timeMs: number,
+    momentOf: (id: string, tickRate: number) => DioramaMoment | undefined,
+  ): void {
+    this.run(observer, timeMs, true, (entry) => {
+      const { instance } = entry;
+      const moment = momentOf(entry.placement.id, instance?.tickRate ?? 30);
+      if (moment !== undefined) instance?.present?.(moment);
+    });
+  }
+
+  /** Select what the observer is near enough to, load and release scenes, and `step` the loaded. */
+  private run(
+    observer: Vec3,
+    timeMs: number,
+    byPlace: boolean,
+    step: (entry: Entry) => void,
+  ): void {
     if (this.disposed) return;
     if (
       observer.length !== 3 ||
       observer.some((n) => !Number.isFinite(n)) ||
-      !Number.isFinite(timeMs) ||
-      !Number.isFinite(seconds) ||
-      seconds < 0
+      !Number.isFinite(timeMs)
     )
       throw new Error('Invalid diorama observer, time or elapsed seconds');
     const eligible = [...this.entries.values()]
       .map((entry) => {
         const p = entry.placement;
         const distance = Math.hypot(...p.position.map((n, axis) => n - (observer[axis] as number)));
+        // By place, every scene counts as one already playing: no state decides.
         const retained =
-          entry.status === 'playing' || entry.status === 'loading' || entry.status === 'held';
+          byPlace ||
+          entry.status === 'playing' ||
+          entry.status === 'loading' ||
+          entry.status === 'held';
         const enter = p.enterDistance ?? 350;
         const exit = p.exitDistance ?? enter * 1.2;
         const hold = p.holdDistance ?? 0;
         // Hysteresis: a scene that plays keeps playing until its exit radius.
         const pinned = entry.pins > 0;
-        const plays = pinned || distance <= (retained && entry.stepping ? exit : enter);
         const kept = distance <= Math.max(retained ? exit : enter, hold);
+        const plays =
+          pinned || (byPlace ? kept : distance <= (retained && entry.stepping ? exit : enter));
         return {
           entry,
           distance,
@@ -213,7 +268,7 @@ export class DioramaDirector {
         entry.status = plays ? 'playing' : 'held';
         if (!plays) continue;
         try {
-          entry.instance.update(seconds);
+          step(entry);
         } catch (error) {
           this.stop(entry);
           entry.status = 'failed';

@@ -34,20 +34,18 @@ import {
   terrainPackageArchiveSourceLocation,
   terrainPyramidDescriptorFromPackage,
 } from './package-client';
-import type { TerrainPackageDescriptor } from './package-types';
+import type { TerrainPackageDescriptor, TerrainPackageFrame } from './package-types';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayer } from './pyramid-stream';
-import {
-  type TerrainPyramidDescriptor,
-  type TerrainPyramidTileAddress,
-  terrainPyramidTileOrigin,
-  terrainPyramidTileSize,
-} from './pyramid-types';
+import { type TerrainPyramidTileAddress, terrainPyramidTileSize } from './pyramid-types';
+import { withTerrainRiversides } from './riversides';
 import {
   createTerrainRoadGrading,
   type TerrainRoadGrading,
   type TerrainRoadGroundCorrection,
   withTerrainRoadGrading,
 } from './road-grading';
+import { breathe } from './road-separation';
+import { type TerrainRoadsideWidths, withTerrainRoadsides } from './roadsides';
 import {
   createBuildingDetailTerrainSemanticSource,
   TERRAIN_BUILDING_DETAIL_MAX_DEPTH,
@@ -66,12 +64,17 @@ import { createOverzoomTerrainSemanticSource } from './semantic-overzoom';
 import { composeTerrainSemanticTile } from './semantic-packet';
 import { createRoadDetailTerrainSemanticSource } from './semantic-road-detail';
 import type { TerrainSemanticTile, TerrainWaterFeature } from './semantic-types';
-import { withTerrainStreetsFittedSliced } from './street-fit';
+import { withTerrainRoadSettings, withTerrainStreetsFittedSliced } from './street-fit';
 import type { TerrainStreetWidths } from './street-widths';
+import { withTerrainTrails } from './trails';
 import type { TerrainTunnelPortalResolver } from './tunnel-portal';
 import { withTerrainTunnels } from './tunnels';
 import { withTerrainUnderpasses } from './underpasses';
-import { createTerrainWaterStages, type TerrainWaterStages } from './water-stages';
+import {
+  createTerrainWaterStages,
+  type TerrainInlandSea,
+  type TerrainWaterStages,
+} from './water-stages';
 
 export interface TerrainPackageSemanticLayerStyle {
   id?: string;
@@ -138,6 +141,8 @@ export interface CreateTerrainPackageSemanticLayersOptions
   waterStages?: {
     heights?: TerrainPyramidHeightSource;
     seaLevel?: number;
+    /** Seas mapped as the ocean that stand at a level of their own (the Caspian). */
+    inlandSeas?: readonly TerrainInlandSea[];
     exclude?: (feature: TerrainWaterFeature) => boolean;
   };
   /**
@@ -186,6 +191,25 @@ export interface CreateTerrainPackageSemanticLayersOptions
    * street at its class width, footprints as mapped.
    */
   streetFit?: boolean | TerrainStreetFitOptions;
+  /**
+   * Cut a mown verge out of the fields and woods beside country roads, on the finest two levels of
+   * the land-classification layer (default true; see roadsides.ts): land cover of class `verge`,
+   * which the ground, its grass, its plants and its wheels all read. `{ widths }` names the table
+   * for a tile by the world position of its middle (default `TERRAIN_ROADSIDES` everywhere).
+   */
+  roadsides?: boolean | TerrainRoadsideOptions;
+  /**
+   * Leave a rough strip of grass and scrub between the fields and the rivers, canals, ditches and
+   * lakes on those levels (default true; see riversides.ts): land cover of class `riverbank`.
+   */
+  riversides?: boolean;
+  /**
+   * The frame the tiles are drawn in, as given to the stream (`TerrainPackageStreamOptions.frame`).
+   * What is measured on a tile before it reaches a renderer (trails, underpasses, detail streets)
+   * is measured in its meters; without it a projected-Earth package's lengths read 1 / cos(latitude)
+   * too long. Renderers read the stream's own.
+   */
+  frame?: TerrainPackageFrame;
   /** Carry broad landcover and bounded building massing into distant terrain tiles.
    * Custom renderers must bound their work at these coarser levels. Default false. */
   distantCoverage?: boolean;
@@ -255,20 +279,86 @@ export interface TerrainStreetFitOptions {
   widths?: (x: number, z: number) => TerrainStreetWidths;
 }
 
+/** How the ground beside a package's roads is laid out. */
+export interface TerrainRoadsideOptions {
+  /** The verge table of the tile whose middle is at (x, z), in world units. */
+  widths?: (x: number, z: number) => TerrainRoadsideWidths;
+}
+
+/** Levels, from the finest, whose land has verges and banks: on coarser ones a strip is under two pixels. */
+const SIDE_LEVELS = 2;
+
+interface SideGroundOptions {
+  /** The coarsest level it does this on. */
+  minLevel: number;
+  roadsides: TerrainRoadsideOptions | undefined;
+  riversides: boolean;
+  /** How the human-features layer fits its roads, so a verge starts where its asphalt ends. */
+  streetFit: TerrainStreetFitOptions | undefined;
+}
+
+/**
+ * Cut what lies beside water and roads (riversides.ts, roadsides.ts) out of each tile's land before
+ * `renderer` draws it.
+ */
+function withSideGround(
+  renderer: TerrainSemanticTileRenderer,
+  { minLevel, roadsides, riversides, streetFit }: SideGroundOptions,
+): TerrainSemanticTileRenderer {
+  return {
+    createEmptyTile: (context) => renderer.createEmptyTile?.(context),
+    async createTile(tile, context) {
+      if (context.address.level < minLevel) return renderer.createTile(tile, context);
+      // The stream's own frame: the package's alone is in projected units, not meters.
+      const {
+        tileSize,
+        origin: [x, z],
+        signal,
+      } = context;
+      let ground = tile;
+      // Each part is a task of its own, so the page draws between them: a town's take 2 to 5 ms.
+      if (riversides && tile.water.length > 0) {
+        await breathe();
+        if (!signal.aborted) ground = withTerrainRiversides(ground, { tileSize });
+      }
+      if (roadsides !== undefined && tile.transportation.length > 0) {
+        await breathe();
+        if (!signal.aborted) {
+          const middle = [x + tileSize / 2, z + tileSize / 2] as const;
+          if (streetFit !== undefined)
+            ground = withTerrainRoadSettings(ground, tileSize, streetFit.widths?.(...middle));
+          ground = withTerrainRoadsides(
+            ground,
+            {
+              tileSize,
+              heightAt: (u, v) => context.heightfield.sampleHeight(x + u, z + v),
+            },
+            roadsides.widths?.(...middle),
+          );
+        }
+      }
+      if (ground !== tile) await breathe();
+      return renderer.createTile(ground, context);
+    },
+    disposeTile: (object) => renderer.disposeTile?.(object),
+  };
+}
+
 /**
  * Fit each tile's streets between the footprints that line them (street-fit.ts) before
  * `renderer` draws it, in slices that leave the page its frames.
  */
 function withTerrainStreetFit(
   renderer: TerrainSemanticTileRenderer,
-  pyramid: TerrainPyramidDescriptor,
   { widths }: TerrainStreetFitOptions,
 ): TerrainSemanticTileRenderer {
   return {
     createEmptyTile: (context) => renderer.createEmptyTile?.(context),
     async createTile(tile, context) {
-      const size = terrainPyramidTileSize(pyramid, context.address.level);
-      const [x, z] = terrainPyramidTileOrigin(pyramid, context.address);
+      const {
+        tileSize: size,
+        origin: [x, z],
+      } = context;
       const fitted = await withTerrainStreetsFittedSliced(tile, size, {
         signal: context.signal,
         ...(widths ? { widths: widths(x + size / 2, z + size / 2) } : {}),
@@ -326,6 +416,9 @@ export async function createTerrainPackageSemanticLayers(
     buildingDetail,
     roadDetail = true,
     streetFit = true,
+    roadsides = true,
+    riversides = true,
+    frame,
     admission,
     distantCoverage = false,
     classifiedCover,
@@ -355,6 +448,7 @@ export async function createTerrainPackageSemanticLayers(
           },
         };
   const semantics = await openTerrainPackageSemantics(pkg, openOptions);
+  const tilePyramid = terrainPyramidDescriptorFromPackage(pkg, frame ? { frame } : {});
   const layers: TerrainPyramidTileLayer[] = [];
   let grading: TerrainRoadGrading | undefined;
   let landcoverSource = semantics.landcover?.source;
@@ -420,7 +514,6 @@ export async function createTerrainPackageSemanticLayers(
   // for every reader of the road tiles alike: the grading, the bores, the painter, traffic.
   if (featuresSource !== undefined) {
     const tiled = featuresSource;
-    const pyramid = terrainPyramidDescriptorFromPackage(pkg);
     // One answer per input tile: its readers ask for it again and again (neighbours' grading,
     // bores completing their routes), and some keep what they derived by the tile they were given.
     const opened = new WeakMap<TerrainSemanticTile, TerrainSemanticTile>();
@@ -430,34 +523,43 @@ export async function createTerrainPackageSemanticLayers(
         if (tile === undefined) return undefined;
         let result = opened.get(tile);
         if (result === undefined) {
-          result = withTerrainUnderpasses(tile, terrainPyramidTileSize(pyramid, address.level));
+          result = withTerrainUnderpasses(tile, terrainPyramidTileSize(tilePyramid, address.level));
           opened.set(tile, result);
         }
         return result;
       },
     };
   }
-  // The feature tiles at their own levels: water staging reads a body's outline from them.
-  const nativeFeatures = featuresSource;
-  // Layers may reach past a sidecar's last level; those tiles overzoom its finest tiles.
+  // Layers may reach past a sidecar's last level; those tiles overzoom its finest tiles. Nor does
+  // every sidecar hold all its levels everywhere: an archive cut to an area has coarse tiles that
+  // reach past its edge and no finer ones there. A tile it lacks is drawn from the nearest coarser
+  // one (as elevation is), so refining never takes away what the coarser tile showed.
   const packageMaxLevel = pkg.tileMatrix.maxLevel;
   const reach = (sidecarMax: number): number => (overzoom ? packageMaxLevel : sidecarMax);
   if (overzoom && landcoverSource !== undefined && semantics.landcover !== undefined) {
     landcoverSource = createOverzoomTerrainSemanticSource(
       landcoverSource,
       semantics.landcover.maxLevel,
-      { cacheSize: scaledTileCache(32, decodedTileCache) },
+      {
+        minLevel: semantics.landcover.minLevel,
+        cacheSize: scaledTileCache(32, decodedTileCache),
+      },
     );
   }
   if (overzoom && featuresSource !== undefined && semantics.features !== undefined) {
     featuresSource = createOverzoomTerrainSemanticSource(
       featuresSource,
       semantics.features.maxLevel,
-      { cacheSize: scaledTileCache(32, decodedTileCache) },
+      {
+        minLevel: semantics.features.minLevel,
+        cacheSize: scaledTileCache(32, decodedTileCache),
+      },
     );
   }
   // The feature tiles before the detail streets join the finest of them: water staging levels a
-  // terrain tile's ground from these, which never wait for the streets' own archive.
+  // terrain tile's ground from these, which never wait for the streets' own archive, and reads each
+  // body's outline from them at the sidecar's own levels, with the same tiles standing in for ones
+  // it lacks (each tile of a lake past the sidecar's edge otherwise took a level of its own).
   const groundFeatures = featuresSource;
   // Tiles at the building-detail level or finer take their roads from it (the streets a basemap
   // keeps only at its last zoom), for every reader of the plain road tiles alike: grading, tunnels,
@@ -478,7 +580,7 @@ export async function createTerrainPackageSemanticLayers(
       editNative(detailStreets, level),
       {
         level,
-        tileSize: terrainPyramidTileSize(terrainPyramidDescriptorFromPackage(pkg), level),
+        tileSize: terrainPyramidTileSize(tilePyramid, level),
         cacheSize: scaledTileCache(48, decodedTileCache),
         onMissing: missed,
       },
@@ -493,16 +595,16 @@ export async function createTerrainPackageSemanticLayers(
   if (
     waterStages !== undefined &&
     featuresSource !== undefined &&
-    nativeFeatures !== undefined &&
+    groundFeatures !== undefined &&
     semantics.features !== undefined &&
     pkg.features?.layers.includes('water') === true
   ) {
     staging = createTerrainWaterStages({
       // Whole feature tiles, decoded once for every reader that holds them: a separate decode of
       // their water alone was work the decoder worker, a city's bottleneck, did twice.
-      native: nativeFeatures,
+      native: groundFeatures,
       tiles: featuresSource,
-      ...(groundFeatures !== undefined ? { ground: groundFeatures } : {}),
+      ground: groundFeatures,
       pyramid: terrainPyramidDescriptorFromPackage(pkg),
       sourceMinLevel: semantics.features.minLevel,
       sourceMaxLevel: semantics.features.maxLevel,
@@ -570,15 +672,19 @@ export async function createTerrainPackageSemanticLayers(
   // pedestrian area) and was paved on the ground under the deck. Dropped from the joined tiles
   // both visual layers read, so land colors, paved areas and scatter all go without it. A
   // building height nothing built could have (a house near Pecatu mapped with 211 storeys) is
-  // set aside on the same tiles, so the building is drawn as tall as an unmeasured one.
-  const tilePyramid = terrainPyramidDescriptorFromPackage(pkg);
+  // set aside on the same tiles, so the building is drawn as tall as an unmeasured one. And a
+  // hiking trail, which a basemap files with a town's paved walks, is told by the ground it
+  // crosses (trails.ts), so the painter and everything that keeps off a path read one answer.
   const prepare = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
     enrichAgriculture({
       load: async (address, signal) => {
         const tile = await source.load(address, signal);
         if (tile === undefined) return undefined;
         const size = terrainPyramidTileSize(tilePyramid, address.level);
-        return withPlausibleTerrainBuildingHeights(withoutTerrainBridgeOutlines(tile, size), size);
+        return withTerrainTrails(
+          withPlausibleTerrainBuildingHeights(withoutTerrainBridgeOutlines(tile, size), size),
+          size,
+        );
       },
     });
   const enrich = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
@@ -633,6 +739,14 @@ export async function createTerrainPackageSemanticLayers(
         return features ? composeTerrainSemanticTile(features, tile, { pois: true }) : tile;
       },
     };
+    const renderer =
+      style.renderer ??
+      createDefaultTerrainSemanticRenderer({
+        ...style.mesh,
+        renderWater: false,
+        renderTransportation: false,
+        renderBuildings: false,
+      });
     layers.push(
       createTerrainSemanticPyramidLayer({
         id: style.id ?? 'land-classification',
@@ -641,13 +755,14 @@ export async function createTerrainPackageSemanticLayers(
           enrichEvidence(enrichClassified(enrichCover(prepare(classificationSource)))),
         ),
         renderer:
-          style.renderer ??
-          createDefaultTerrainSemanticRenderer({
-            ...style.mesh,
-            renderWater: false,
-            renderTransportation: false,
-            renderBuildings: false,
-          }),
+          roadsides || riversides
+            ? withSideGround(renderer, {
+                minLevel: reach(semantics.landcover.maxLevel) - SIDE_LEVELS + 1,
+                roadsides: roadsides === true ? {} : roadsides || undefined,
+                riversides,
+                streetFit: streetFit === true ? {} : streetFit || undefined,
+              })
+            : renderer,
         visible: style.visible ?? false,
         minLevel:
           style.minLevel ??
@@ -767,7 +882,7 @@ export async function createTerrainPackageSemanticLayers(
     // blends between neighbours (it grades a tile of other roads on its own), so the bores, the
     // painter, traffic and worldgen all read the fitted streets.
     const fitted = streetFit
-      ? withTerrainStreetFit(bored, tilePyramid, streetFit === true ? {} : streetFit)
+      ? withTerrainStreetFit(bored, streetFit === true ? {} : streetFit)
       : bored;
     layers.push(
       createTerrainSemanticPyramidLayer({

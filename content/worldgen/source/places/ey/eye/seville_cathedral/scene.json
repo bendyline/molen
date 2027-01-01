@@ -3,17 +3,47 @@
   "name": "Seville Cathedral",
   "seed": "seville_cathedral",
   "tickRate": 30,
-  "physics": { "engine": "none" },
-  "camera": { "mode": "fixed", "position": [-161, 87, -136], "lookAt": [-1, 27, -21], "fov": 53 },
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      135,
+      22,
+      125
+    ],
+    "lookAt": [
+      20,
+      22,
+      10
+    ],
+    "fov": 45
+  },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.seville_cathedral",
-          "shadows": { "cast": true, "receive": true }
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
         }
       }
     },
@@ -21,30 +51,25 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#888888",
+            "intensity": 1.15
+          },
           "sun": {
-            "direction": [-0.64, 0.8, -0.48],
-            "color": "#fff1d3",
+            "direction": [
+              -0.5,
+              0.85,
+              0.6
+            ],
+            "color": "#ffffff",
             "intensity": 2.2,
             "castShadow": true
           },
           "background": "#b5d2df",
-          "toneMapping": "agx",
-          "exposure": 1.08,
+          "toneMapping": "neutral",
+          "exposure": 1,
           "shadows": "high"
-        }
-      }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": { "pos": [0, -0.62, 0], "rot": [0, 0, 0, 1] },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "primitive": { "size": [684, 1.18, 684] },
-          "materialRef": "palette:#a8a28c",
-          "shadows": { "receive": true }
         }
       }
     }

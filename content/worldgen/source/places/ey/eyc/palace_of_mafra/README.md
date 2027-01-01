@@ -1,5 +1,32 @@
 # Palace of Mafra
 
-The Palace of Mafra and convent in Portugal, with its long ochre west façade, paired royal pavilions, pale Baroque basilica, open carillons, ribbed dome and open courtyards. [Reference observations](reference-observations.json)
+The royal palace, basilica and convent of Mafra, built from 1717 for King João V. The 220 m west front runs from one square corner pavilion of pale lioz limestone to the other, each standing in a dry moat under a bell-shaped stone dome with three oval windows a side. Between them long yellow wings in three storeys, each with a raised, balustraded middle, lead to the white church front: a porch of six columns, a second order with statues in niches, a wide pediment, and two bell towers with their open belfries, bells, clocks and curling stone crowns. Behind stand the nave with its scrolled buttresses, the round-ended transepts and the ribbed dome with eight arched windows, two rings of round lights and a slender lantern. The two small cloisters, the library wing and the convent round its great parterre court lie behind the front. The Terreiro before it is paved in grey setts with pale rays running out from the rosette on the church steps.
 
-The source generator rebuilds the master GLB. Four authored detail levels use the shared material library. [Site controls](site-controls.json)
+## Dimensions and sources
+
+- Plan of palace, church, towers, corner pavilions, moats, courts, steps and square: OpenStreetMap relation 2124974 and ways 27359423, 148047605, 407009994-407009998, 407170865, 158720875, 407010000-407010003, 407015610, 407015613, 459163321-459163323, 565089970, 129726211, 129726240 (https://www.openstreetmap.org/relation/2124974)
+- The front is about 220 m long; the bell towers are 68 m high (https://en.wikipedia.org/wiki/Palace_of_Mafra)
+- Ground: front square 230.3 m at the palace falling to 228.1 m at the street, church landing 232.75 m, porch floor 233.9 m, moat floors 226.4 m, yards 229.8 to 230.4 m (Portuguese lidar terrain model, 0.5 m) (https://cdd.dgterritorio.gov.pt/dgt-fe/catalogos/colecoes?filter=LiDAR+-+Modelos+Digitais+do+Relevo&language=en)
+- Geodetic mark Mafra on the church dome: ground 234.52 m, height 56.95 m (Direção-Geral do Território, in OpenStreetMap) (https://www.openstreetmap.org/relation/2124974)
+
+## References
+
+- https://commons.wikimedia.org/wiki/File:Europa_-_Portugal_-_Lisboa_-_Mafra_-_Palacio.jpg: Pedro S Bello, CC BY-SA 4.0, 2014-10-05. Aerial view from the south-west. A camera fitted to the mapped plan and the lidar ground gives the heights: wing cornice 22.3 m and coping 24.2 m, window rows, pavilion cornice 25 m, bell and finial to 47.6 m, church cornice 25 m, gable 31.7 m, belfry stages 33-40 m and 41-48 m, tower balls 63 m, drum 28-37 m, dome to 50 m, ball 63.5 m, nave parapet 28.9 m, aisle parapet 22.1 m. Also the bays of the front (4, 5 and 4 windows a side), the corbel table and urns of the raised middles, the buttresses and round ends of the church, roof colours, the two yellow chimneys, the rays of the square (their angles read back onto the ground), the rosette, the steps and the banded ramp.
+- https://commons.wikimedia.org/wiki/File:Basilika_des_Pal%C3%A1cio_Nacional_de_Mafra_mit_Glockent%C3%BCrmen_Portikus_und_Kuppel_Foto_2016_Wolfgang_Pehlemann_DSC00835.jpg: Wolfgang Pehlemann, CC BY-SA 3.0 DE, 2016. The church front nearly square on: six columns, three arches and two square doors, the statues, clocks, belfry openings with bells, the crowns with their ovals and urns, weathercocks, colours of the bare limestone and the strips of yellow plaster beside it.
+- https://commons.wikimedia.org/wiki/File:Ansicht_SSW_Pal%C3%A1cio_Nacional_de_Mafra_mit_Basilika_Terreiro_D._Jo%C3%A3o_V_neugestaltet_-_Foto_2016_Wolfgang_Pehleman_DSC00803.JPG: Wolfgang Pehlemann, CC BY-SA 3.0 DE, 2016. The south-west corner pavilion in daylight: battered base storey, two storeys of windows with pediments and a round-headed middle one, paired pilasters, small frieze windows, balustrade, attic, skirt, ovals and bell; yellow of the side wing.
+- https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Nacional_de_Mafra_-_Portugal_(52522962791).jpg: Vitor Oliveira, CC BY-SA 2.0, 2022-09-11. The wooden scale model in the palace seen from the east: the layout of all roofs and courts, transverse wings, low blocks with light wells, skylights, chimneys and lanterns, and the parterre of the great court.
+- https://commons.wikimedia.org/wiki/File:Mafra_2021_(12).jpg: Joseolgon, CC BY-SA 4.0, 2021-08-13. The same model from the south: nave, buttresses, cloister and side wing.
+- https://commons.wikimedia.org/wiki/File:Maquete_do_Pal%C3%A1cio_Nacional_de_Mafra.jpg: Hipersyl, CC BY 4.0, 2026-03-01. The same model from the east: the east front with four rows of windows, its projecting middle over three arches, the corner sections.
+- https://commons.wikimedia.org/wiki/File:Planta_do_Pal%C3%A1cio_de_Mafra.jpg: Ana P Rodriguez, CC BY-SA 4.0, 2018-06-06. Ground plan: cloister walks, transverse wings, library wing and convent.
+- https://commons.wikimedia.org/wiki/File:Mafra_2021_(25).jpg: Joseolgon, CC BY-SA 4.0, 2021-08-13. A small cloister: arcade with columns, balustraded terrace, two rows of windows and yellow panels above, box hedges round a fountain.
+- https://cdd.dgterritorio.gov.pt/dgt-fe/catalogos/colecoes?filter=LiDAR+-+Modelos+Digitais+do+Relevo&language=en: Direção-Geral do Território, CC BY 4.0. Terrain model of mainland Portugal, 0.5 m, read through the tiles of mapterhorn.com: ground heights of the square, the platform, the moats and the yards.
+- https://dados.gov.pt/datasets/ortofotos-25-cm-portugal-continental-2018: Direção-Geral do Território, CC BY 4.0, 2018. Orthophoto, 25 cm: grey membrane roofs, tiled orange walks over the small cloisters, garden beds, chimneys, glazed domes, parade ground in the east; the roofs of the two-storey houses west of the square, their ridges and lanes.
+- https://www.openstreetmap.org/relation/2124974: OpenStreetMap contributors, ODbL 1.0. Outlines of palace, church, building parts, courts, moat walls, paved square and steps.
+
+## Limitations
+
+- Heights come from one aerial photograph and agree with the published 68 m of the towers; single levels may be off by about half a meter.
+- Side, rear and court walls have evenly spaced windows in the right number of rows; their doors, balconies and the entrance of the army school are left out.
+- The pattern of box beds in the great court follows the wooden scale model in simplified form. The inner roofs of the convent are simplified.
+- The houses across the square are plain plastered blocks under tiled roofs: plans and ridges from the orthophoto, heights of two storeys, evenly spaced windows.
+- Statues, urns, capitals and scrolls are plain faceted shapes. The relief of the gable and the sculpture round the dome windows are reduced to their frames.

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { crispLandcover, landcoverAppearance, orderLandcover } from '../src/landcover-appearance';
+import {
+  crispLandcover,
+  landcoverAppearance,
+  orderLandcover,
+  woodsOverParks,
+} from '../src/landcover-appearance';
 import type { TerrainLandcoverFeature } from '../src/semantic-types';
 
 const feature = (id: string, size: number, subclass?: string): TerrainLandcoverFeature => ({
@@ -43,6 +48,57 @@ describe('aerial land-cover precedence', () => {
     ])
       expect(orderLandcover(input)).toEqual([open, forest, homes, wood]);
   });
+  it("keeps a land-cover grid's classes in their own order, a wood over the fields round it", () => {
+    const seen = (kind: string, size: number): TerrainLandcoverFeature => ({
+      ...feature(kind, size),
+      id: `cover:${kind}`,
+      evidence: 'classified',
+    });
+    // Farmland divided into fields smaller than the wood that stands in it.
+    const country: TerrainLandcoverFeature = { ...feature('forest', 1), evidence: 'classified' },
+      grass = seen('grassland', 0.9),
+      fields = [seen('farmland', 0.1), seen('farmland', 0.2)],
+      wood = seen('forest', 0.6),
+      homes = feature('residential', 0.3);
+    expect(orderLandcover([homes, country, grass, ...fields, wood])).toEqual([
+      country,
+      grass,
+      ...fields,
+      wood,
+      homes,
+    ]);
+  });
+  it('puts a park under the woods mapped on its ground, whichever is larger', () => {
+    const park = feature('park', 0.5),
+      wood = feature('wood', 0.52),
+      grove = feature('landuse', 0.4, 'forest'),
+      pond = feature('sand', 0.1),
+      homes = feature('residential', 0.9);
+    // Smaller than the wood, the park would lie on it, and be lawn.
+    for (const input of [
+      [homes, wood, park, pond],
+      [pond, park, wood, homes],
+    ])
+      expect(orderLandcover(input)).toEqual([homes, park, wood, pond]);
+    expect(orderLandcover([grove, park, pond])).toEqual([park, grove, pond]);
+    // What is not on its ground, and cover only seen from above, leave a park where it was.
+    const away: TerrainLandcoverFeature = {
+      ...feature('wood', 1),
+      polygons: [
+        {
+          outer: [
+            [0.6, 0.6],
+            [2, 0.6],
+            [2, 2],
+            [0.6, 2],
+          ],
+        },
+      ],
+    };
+    expect(woodsOverParks([away, park])).toEqual([away, park]);
+    const seen: TerrainLandcoverFeature = { ...feature('forest', 1), evidence: 'classified' };
+    expect(orderLandcover([park, seen])).toEqual([seen, park]);
+  });
   it('does not blend pavement, fields or courts into neighboring natural cover', () => {
     for (const id of ['farmland', 'gravel', 'parking', 'pavement'])
       expect(crispLandcover(feature(id, 1))).toBe(true);
@@ -78,5 +134,10 @@ describe('aerial land-cover precedence', () => {
     ])
       expect(crispLandcover(patch)).toBe(true);
     expect(orderLandcover([line, skin, turf])).toEqual([turf, skin, line]);
+  });
+  it('ends a reviewed cover on its outline where it asks for it, whatever its name', () => {
+    const lawn = feature('barren', 0.1, 'parterre_lawn');
+    expect(crispLandcover(lawn)).toBe(false);
+    expect(crispLandcover({ ...lawn, edge: 'crisp' })).toBe(true);
   });
 });

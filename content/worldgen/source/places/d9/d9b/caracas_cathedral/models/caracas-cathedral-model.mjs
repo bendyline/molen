@@ -17,27 +17,28 @@ const d = plan.dimensions;
 const palette = 'palette:#ffffff';
 const c = Object.fromEntries(
   Object.entries({
-    plaster: 'ded6c3',
-    pale: 'e5dcc6',
-    limestone: 'c7bfa9',
-    stone: 'b4ac98',
-    plinth: 'a69f90',
-    ochre: 'c3ac8b',
+    plaster: 'f5f6f5',
+    pale: 'fbfbf9',
+    limestone: 'eceeed',
+    stone: 'dcdedd',
+    plinth: 'd3d4d2',
+    ochre: 'e6e6e2',
     clay: 'a66650',
     clayDark: '97614f',
     tile: 'b27a60',
     shadow: '6b6255',
     timber: '725744',
     glass: '676a64',
-    bright: 'e8e2ce',
-    clock: 'c7c2af',
+    bright: 'ffffff',
+    clock: 'e4e4de',
     clockMark: '615c54',
     metal: '716b57',
   }).map(([name, hex]) => [name, rgb(hex)]),
 );
 const surfaces = {
-  plaster: { slot: 'wall', graph: 'stucco', roughness: 0.96 },
-  stone: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.93 },
+  // Whitewash, as in every photograph of the church: the shared stucco and limestone graphs carry a cream of their own.
+  plaster: { slot: 'wall', localRef: palette, roughness: 0.96 },
+  stone: { slot: 'wall', localRef: palette, roughness: 0.93 },
   roof: { slot: 'roof', localRef: palette, roughness: 0.96 },
   trim: { slot: 'trim', localRef: palette, roughness: 0.87 },
   dark: { slot: 'window', localRef: palette, roughness: 0.78 },
@@ -518,7 +519,6 @@ export const model = {
   lookAt,
   sunDirection: [167, 157, 83],
   recipeDependencies: ['generate-motat-building.mjs'],
-  embeddedCanonicalGraphs: ['stucco', 'stone_limestone_raw'],
   mediumFiContext: {
     scale: 1,
     cameraYaw: 0.83,

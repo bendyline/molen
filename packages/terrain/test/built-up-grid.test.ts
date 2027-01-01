@@ -13,6 +13,7 @@ import {
   type TerrainBuiltUpGrid,
   terrainBuiltUpCoverage,
   terrainBuiltUpCovers,
+  terrainBuiltUpSurroundings,
   withTerrainBuiltUp,
 } from '../src/built-up-grid';
 import {
@@ -81,6 +82,46 @@ describe('built-up grid', () => {
     expect(terrainBuiltUpCoverage({ level: 9, x: 122, z: 190 }, grid())).toBeUndefined();
   });
 
+  it('tells a village from the edge of a city by the country round it', () => {
+    // 256 cells of ~107 m at 46 degrees north: a village of four cells in the north-west, a city
+    // as closely built over the whole south-east quarter.
+    const n = 256;
+    const fine = { ...grid(), x: 530, z: 363, resolution: n, runs: [n * n, 0] };
+    const cells = new Uint8Array(n * n);
+    for (let row = 0; row < n; row++)
+      for (let column = 0; column < n; column++)
+        if ((row >= 128 && column >= 128) || (row >> 1 === 20 && column >> 1 === 20))
+          cells[row * n + column] = 40;
+    const at = (level: number, x: number, z: number) => {
+      const factor = 2 ** (level - 10);
+      return terrainBuiltUpSurroundings(
+        { level, x: 530 * factor + x, z: 363 * factor + z },
+        fine,
+        cells,
+      );
+    };
+    // Zoom-15 tiles are 8 cells across: the village fills half of one, the city all of another.
+    const village = at(15, 5, 5);
+    const city = at(15, 24, 24);
+    expect(village.size).toBe(2);
+    expect(Math.max(...village.values)).toBeLessThan(0.01);
+    expect(Math.min(...city.values)).toBe(0.4);
+    // The edge two tiles share reads alike in both, and in the coarser tile over them.
+    const [west, east] = [at(15, 15, 20), at(15, 16, 20)];
+    const column = (tile: { size: number; values: number[] }, c: number): number[] =>
+      Array.from(
+        { length: tile.size + 1 },
+        (_, row) => tile.values[row * (tile.size + 1) + c] as number,
+      );
+    expect(column(west, west.size)).toEqual(column(east, 0));
+    expect(column(west, west.size)[0]).toBeCloseTo(0.2, 1);
+    const parent = at(14, 8, 10);
+    expect(parent.size).toBe(4);
+    expect(column(parent, 0).slice(0, 3)).toEqual(column(east, 0));
+    // A tile as wide as the document keeps a bounded number of points.
+    expect(at(10, 0, 0).size).toBe(32);
+  });
+
   it('samples by tile-unit point, reading the nearest cell past the edge', () => {
     const coverage = terrainBuiltUpCoverage(address, grid());
     if (coverage === undefined) throw new Error('no coverage');
@@ -112,6 +153,12 @@ describe('built-up grid', () => {
         builtUp: { ...coverage, values: coverage.values.map(() => 1.5) },
       }),
     ).toThrow(/builtUp/);
+    expect(() =>
+      assertTerrainSemanticTile({
+        ...createEmptyTerrainSemanticTile(),
+        builtUp: { ...coverage, surroundings: { size: 2, values: [0, 0, 0, 0] } },
+      }),
+    ).toThrow(/surroundings/);
   });
 
   it('rides on the packet a decoded tile crosses to workers in', () => {
@@ -304,6 +351,7 @@ describe('built-up tile enricher', () => {
     // One enriched tile per base tile.
     expect(b).toBe(a);
     expect(child?.builtUp?.values).toEqual([0, 0, 0, 0.1]);
+    expect(child?.builtUp?.surroundings?.values).toHaveLength(4);
     expect(a && terrainSemanticTileContentHash(a)).toBe(
       'base|builtUp:fixture@2020:10/244/380>10/244/380',
     );
@@ -317,6 +365,7 @@ describe('built-up tile enricher', () => {
       columns: 1,
       rows: 1,
       values: [0],
+      surroundings: { size: 1, values: [0, 0, 0, 0] },
     });
     let calls = 0;
     const elsewhere = createBuiltUpTileEnricher({ ...source, bounds: [0, 41, 5, 42] }, undefined, {

@@ -1,8 +1,25 @@
 {
   "format": "molen/scene@3",
-  "name": "Blackpool Tower model review",
+  "name": "Blackpool Tower",
   "seed": "blackpool_tower",
   "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -330,
+      70,
+      40
+    ],
+    "lookAt": [
+      0,
+      72,
+      0
+    ],
+    "fov": 38
+  },
   "entities": [
     {
       "id": "structure",
@@ -31,78 +48,30 @@
       }
     },
     {
-      "id": "ground",
-      "components": {
-        "transform": {
-          "pos": [
-            0.2340841293334961,
-            -0.65,
-            -4.199087142944336
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            285.3,
-            0.3,
-            285.3
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#b4b4a6",
-          "shadows": {
-            "receive": true
-          }
-        }
-      }
-    },
-    {
       "id": "environment",
       "components": {
         "environment": {
           "ambient": {
-            "sky": "#c4dcec",
-            "ground": "#7a7258",
-            "intensity": 2
+            "sky": "#dce5ed",
+            "ground": "#888888",
+            "intensity": 1.15
           },
           "sun": {
             "direction": [
-              -8,
-              14,
-              9
+              -0.5,
+              0.85,
+              0.6
             ],
-            "color": "#fff1d8",
-            "intensity": 3.5,
+            "color": "#ffffff",
+            "intensity": 2.2,
             "castShadow": true
           },
-          "background": "#c4dcec",
+          "background": "#b5d2df",
           "toneMapping": "neutral",
           "exposure": 1,
           "shadows": "high"
         }
       }
     }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      -182,
-      108,
-      205
-    ],
-    "lookAt": [
-      0,
-      72,
-      0
-    ],
-    "fov": 43
-  },
-  "physics": {
-    "engine": "none"
-  }
+  ]
 }

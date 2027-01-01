@@ -5,6 +5,7 @@ import {
   type TerrainSemanticMeshOptions,
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
+  terrainWaterStageOf,
   terrainWaterSurfaceHeight,
 } from '@bendyline/molen-terrain/client';
 import { renderedGroundSampler } from '@bendyline/molen-terrain/kernel';
@@ -64,6 +65,8 @@ interface Tile {
   bounds: Float64Array;
   /** Each water polygon's surface height, where `watered` is 1. */
   waterHeights: Float64Array;
+  /** Of those, the ones that fall along their course: their height at a point of the tile, 0-1. */
+  waterFlows: ReadonlyMap<number, (u: number, v: number) => number>;
   watered: Uint8Array;
   /** Water shapes, searched 500 m out, so always checked. */
   water: Uint32Array;
@@ -287,6 +290,7 @@ export class WildlifeHabitatTiles {
       closed: boolean;
       width: number;
       waterHeight?: number;
+      waterFlow?: (u: number, v: number) => number;
       classified?: boolean;
     }[] = [];
     const polygon = (
@@ -294,6 +298,7 @@ export class WildlifeHabitatTiles {
       p: TerrainSemanticPolygon,
       waterHeight?: number,
       classified?: boolean,
+      waterFlow?: (u: number, v: number) => number,
     ): void => {
       sources.push({
         kind,
@@ -301,6 +306,7 @@ export class WildlifeHabitatTiles {
         closed: true,
         width: 0,
         ...(waterHeight !== undefined ? { waterHeight } : {}),
+        ...(waterFlow !== undefined ? { waterFlow } : {}),
         ...(classified ? { classified } : {}),
       });
     };
@@ -319,19 +325,17 @@ export class WildlifeHabitatTiles {
     for (const feature of tile.water) {
       const kind = ['ocean', 'sea'].includes(feature.class ?? '') ? 'water' : 'freshwater';
       const style = this.waterFeatureStyle?.(feature);
-      for (const p of (style?.hidePolygons ? [] : feature.polygons) ?? [])
+      for (const p of (style?.hidePolygons ? [] : feature.polygons) ?? []) {
+        const elevation = this.waterFeatureStyle?.(feature, { polygon: p, context })?.elevation;
+        const flow = elevation === undefined ? terrainWaterStageOf(p)?.flow : undefined;
         polygon(
           kind,
           p,
-          terrainWaterSurfaceHeight(
-            p,
-            context,
-            0.65,
-            this.seaLevel,
-            this.waterFeatureStyle?.(feature, { polygon: p, context })?.elevation,
-            feature.class,
-          ),
+          terrainWaterSurfaceHeight(p, context, 0.65, this.seaLevel, elevation, feature.class),
+          undefined,
+          flow && ((u, v) => flow(u, v) + 0.65),
         );
+      }
       if (style?.hideLines) continue;
       for (const line of feature.lines ?? [])
         sources.push({
@@ -370,12 +374,13 @@ export class WildlifeHabitatTiles {
       bounds = new Float64Array(n * 4),
       waterHeights = new Float64Array(n),
       watered = new Uint8Array(n);
+    const waterFlows = new Map<number, (u: number, v: number) => number>();
     const water: number[] = [];
     const cellCounts = new Uint32Array(GRID * GRID + 1);
     let at = 0,
       run = 0,
       widest = 0;
-    sources.forEach(({ kind, rings, closed: polygon, width, waterHeight }, shape) => {
+    sources.forEach(({ kind, rings, closed: polygon, width, waterHeight, waterFlow }, shape) => {
       runStart[shape] = run;
       for (const ring of rings) {
         runs[run++] = at;
@@ -393,6 +398,7 @@ export class WildlifeHabitatTiles {
       if (waterHeight !== undefined) {
         waterHeights[shape] = waterHeight;
         watered[shape] = 1;
+        if (waterFlow !== undefined) waterFlows.set(shape, waterFlow);
       }
       // A polygon's bounds are its outer ring's; a line's, the line's.
       const first = runStart[shape] as number;
@@ -448,6 +454,7 @@ export class WildlifeHabitatTiles {
       widths,
       bounds,
       waterHeights,
+      waterFlows,
       watered,
       water: Uint32Array.from(water),
       cells,
@@ -610,7 +617,7 @@ export class WildlifeHabitatTiles {
             water = true;
             height =
               tile.watered[shape] === 1
-                ? (tile.waterHeights[shape] as number)
+                ? (tile.waterFlows.get(shape)?.(u, v) ?? (tile.waterHeights[shape] as number))
                 : tile.height(x, z) + 0.65;
           }
         } else if (shapeKind === 'road') {

@@ -44,7 +44,7 @@
             ],
             "pilotEye": [
               0,
-              3,
+              2.97,
               4.07
             ],
             "hardLandingSpeed": 4,
@@ -94,14 +94,21 @@
               "animation": {
                 "bindings": [
                   {
-                    "node": "Rafale-elevon-right-0",
+                    "node": "Rafale-slat-left",
+                    "source": "flapPosition",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.13
+                  },
+                  {
+                    "node": "Rafale-elevon-left-0",
                     "source": "brakeMix0",
                     "property": "rotation",
                     "axis": "x",
                     "scale": 1
                   },
                   {
-                    "node": "Rafale-elevon-right-1",
+                    "node": "Rafale-elevon-left-1",
                     "source": "brakeMix1",
                     "property": "rotation",
                     "axis": "x",
@@ -115,35 +122,28 @@
                     "scale": 0.13
                   },
                   {
-                    "node": "Rafale-canard-right",
-                    "source": "pitchInput",
-                    "property": "rotation",
-                    "axis": "x",
-                    "scale": -0.25
-                  },
-                  {
-                    "node": "Rafale-elevon-left-0",
+                    "node": "Rafale-elevon-right-0",
                     "source": "brakeMix2",
                     "property": "rotation",
                     "axis": "x",
                     "scale": 1
                   },
                   {
-                    "node": "Rafale-elevon-left-1",
+                    "node": "Rafale-elevon-right-1",
                     "source": "brakeMix3",
                     "property": "rotation",
                     "axis": "x",
                     "scale": 1
                   },
                   {
-                    "node": "Rafale-slat-left",
-                    "source": "flapPosition",
+                    "node": "Rafale-canard-left",
+                    "source": "pitchInput",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": 0.13
+                    "scale": -0.25
                   },
                   {
-                    "node": "Rafale-canard-left",
+                    "node": "Rafale-canard-right",
                     "source": "pitchInput",
                     "property": "rotation",
                     "axis": "x",
@@ -199,11 +199,73 @@
                     "scale": 1
                   },
                   {
+                    "node": "Rafale-gear-bays",
+                    "source": "gearExposed",
+                    "property": "visible",
+                    "scale": 1
+                  },
+                  {
+                    "node": "Rafale-door-left",
+                    "source": "gear",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1.72,
+                    "offset": 1.72
+                  },
+                  {
+                    "node": "Rafale-door-left",
+                    "source": "gearExposed",
+                    "property": "visible",
+                    "scale": 1
+                  },
+                  {
+                    "node": "Rafale-nose-door-left",
+                    "source": "gear",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 1.5,
+                    "offset": -1.5
+                  },
+                  {
+                    "node": "Rafale-nose-door-left",
+                    "source": "gearExposed",
+                    "property": "visible",
+                    "scale": 1
+                  },
+                  {
+                    "node": "Rafale-door-right",
+                    "source": "gear",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 1.72,
+                    "offset": -1.72
+                  },
+                  {
+                    "node": "Rafale-door-right",
+                    "source": "gearExposed",
+                    "property": "visible",
+                    "scale": 1
+                  },
+                  {
+                    "node": "Rafale-nose-door-right",
+                    "source": "gear",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1.5,
+                    "offset": 1.5
+                  },
+                  {
+                    "node": "Rafale-nose-door-right",
+                    "source": "gearExposed",
+                    "property": "visible",
+                    "scale": 1
+                  },
+                  {
                     "node": "canopy-opening",
                     "source": "canopy",
                     "property": "rotation",
-                    "axis": "x",
-                    "scale": -0.85
+                    "axis": "z",
+                    "scale": 1.1
                   },
                   {
                     "node": "canopy-jettison",
@@ -254,8 +316,8 @@
                   }
                 ],
                 "derived": {
-                  "elevonRight": {
-                    "op": "add",
+                  "elevonLeft": {
+                    "op": "subtract",
                     "args": [
                       "pitchDeflection",
                       "rollDeflection"
@@ -275,8 +337,8 @@
                       0.24
                     ]
                   },
-                  "elevonLeft": {
-                    "op": "subtract",
+                  "elevonRight": {
+                    "op": "add",
                     "args": [
                       "pitchDeflection",
                       "rollDeflection"
@@ -306,7 +368,7 @@
                   "brakeMix0Sum": {
                     "op": "add",
                     "args": [
-                      "elevonRight",
+                      "elevonLeft",
                       "brakeMix0Deflection"
                     ]
                   },
@@ -328,7 +390,7 @@
                   "brakeMix1Sum": {
                     "op": "add",
                     "args": [
-                      "elevonRight",
+                      "elevonLeft",
                       "brakeMix1Deflection"
                     ]
                   },
@@ -350,7 +412,7 @@
                   "brakeMix2Sum": {
                     "op": "add",
                     "args": [
-                      "elevonLeft",
+                      "elevonRight",
                       "brakeMix2Deflection"
                     ]
                   },
@@ -372,7 +434,7 @@
                   "brakeMix3Sum": {
                     "op": "add",
                     "args": [
-                      "elevonLeft",
+                      "elevonRight",
                       "brakeMix3Deflection"
                     ]
                   },
@@ -386,6 +448,12 @@
                   }
                 },
                 "sources": {
+                  "flapPosition": {
+                    "component": "aircraftState",
+                    "path": [
+                      "flapPosition"
+                    ]
+                  },
                   "pitchInput": {
                     "component": "aircraftInput",
                     "path": [
@@ -396,12 +464,6 @@
                     "component": "aircraftInput",
                     "path": [
                       "roll"
-                    ]
-                  },
-                  "flapPosition": {
-                    "component": "aircraftState",
-                    "path": [
-                      "flapPosition"
                     ]
                   },
                   "yawInput": {
@@ -582,34 +644,34 @@
               "hud": {
                 "combiner": [
                   [
-                    -0.138,
-                    2.7448,
-                    4.827
+                    -0.15,
+                    2.7431,
+                    4.7936
                   ],
                   [
-                    -0.175,
-                    2.9384,
-                    4.8037
+                    -0.172,
+                    2.8983,
+                    4.7507
                   ],
                   [
-                    -0.096,
-                    3.0675,
-                    4.7881
+                    -0.086,
+                    3.014,
+                    4.7186
                   ],
                   [
-                    0.096,
-                    3.0675,
-                    4.7881
+                    0.086,
+                    3.014,
+                    4.7186
                   ],
                   [
-                    0.175,
-                    2.9384,
-                    4.8037
+                    0.172,
+                    2.8983,
+                    4.7507
                   ],
                   [
-                    0.138,
-                    2.7448,
-                    4.827
+                    0.15,
+                    2.7431,
+                    4.7936
                   ]
                 ],
                 "profile": "euro",
@@ -625,18 +687,18 @@
                   "position": [
                     0.61,
                     1.92,
-                    -5.94
+                    -5.79
                   ],
-                  "radius": 0.4
+                  "radius": 0.3
                 },
                 {
                   "engine": "engine-2",
                   "position": [
                     -0.61,
                     1.92,
-                    -5.94
+                    -5.79
                   ],
-                  "radius": 0.4
+                  "radius": 0.3
                 }
               ],
               "displays": [
@@ -1067,7 +1129,7 @@
               "role": "driver",
               "position": [
                 0,
-                3,
+                2.97,
                 4.07
               ]
             }
@@ -1216,7 +1278,7 @@
             "brakeMix0Sum": {
               "op": "add",
               "args": [
-                "elevonRight",
+                "elevonLeft",
                 "brakeMix0Deflection"
               ]
             },
@@ -1238,7 +1300,7 @@
             "brakeMix1Sum": {
               "op": "add",
               "args": [
-                "elevonRight",
+                "elevonLeft",
                 "brakeMix1Deflection"
               ]
             },
@@ -1260,7 +1322,7 @@
             "brakeMix2Sum": {
               "op": "add",
               "args": [
-                "elevonLeft",
+                "elevonRight",
                 "brakeMix2Deflection"
               ]
             },
@@ -1282,7 +1344,7 @@
             "brakeMix3Sum": {
               "op": "add",
               "args": [
-                "elevonLeft",
+                "elevonRight",
                 "brakeMix3Deflection"
               ]
             },
@@ -1348,14 +1410,21 @@
               "missing": "hide"
             },
             {
-              "node": "Rafale-elevon-right-0",
+              "node": "Rafale-slat-left",
+              "source": "flapPosition",
+              "property": "rotation",
+              "axis": "x",
+              "scale": 0.13
+            },
+            {
+              "node": "Rafale-elevon-left-0",
               "source": "brakeMix0",
               "property": "rotation",
               "axis": "x",
               "scale": 1
             },
             {
-              "node": "Rafale-elevon-right-1",
+              "node": "Rafale-elevon-left-1",
               "source": "brakeMix1",
               "property": "rotation",
               "axis": "x",
@@ -1369,35 +1438,28 @@
               "scale": 0.13
             },
             {
-              "node": "Rafale-canard-right",
-              "source": "pitchInput",
-              "property": "rotation",
-              "axis": "x",
-              "scale": -0.25
-            },
-            {
-              "node": "Rafale-elevon-left-0",
+              "node": "Rafale-elevon-right-0",
               "source": "brakeMix2",
               "property": "rotation",
               "axis": "x",
               "scale": 1
             },
             {
-              "node": "Rafale-elevon-left-1",
+              "node": "Rafale-elevon-right-1",
               "source": "brakeMix3",
               "property": "rotation",
               "axis": "x",
               "scale": 1
             },
             {
-              "node": "Rafale-slat-left",
-              "source": "flapPosition",
+              "node": "Rafale-canard-left",
+              "source": "pitchInput",
               "property": "rotation",
               "axis": "x",
-              "scale": 0.13
+              "scale": -0.25
             },
             {
-              "node": "Rafale-canard-left",
+              "node": "Rafale-canard-right",
               "source": "pitchInput",
               "property": "rotation",
               "axis": "x",
@@ -1453,11 +1515,73 @@
               "scale": 1
             },
             {
+              "node": "Rafale-gear-bays",
+              "source": "gearExposed",
+              "property": "visible",
+              "scale": 1
+            },
+            {
+              "node": "Rafale-door-left",
+              "source": "gear",
+              "property": "rotation",
+              "axis": "z",
+              "scale": -1.72,
+              "offset": 1.72
+            },
+            {
+              "node": "Rafale-door-left",
+              "source": "gearExposed",
+              "property": "visible",
+              "scale": 1
+            },
+            {
+              "node": "Rafale-nose-door-left",
+              "source": "gear",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 1.5,
+              "offset": -1.5
+            },
+            {
+              "node": "Rafale-nose-door-left",
+              "source": "gearExposed",
+              "property": "visible",
+              "scale": 1
+            },
+            {
+              "node": "Rafale-door-right",
+              "source": "gear",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 1.72,
+              "offset": -1.72
+            },
+            {
+              "node": "Rafale-door-right",
+              "source": "gearExposed",
+              "property": "visible",
+              "scale": 1
+            },
+            {
+              "node": "Rafale-nose-door-right",
+              "source": "gear",
+              "property": "rotation",
+              "axis": "z",
+              "scale": -1.5,
+              "offset": 1.5
+            },
+            {
+              "node": "Rafale-nose-door-right",
+              "source": "gearExposed",
+              "property": "visible",
+              "scale": 1
+            },
+            {
               "node": "canopy-opening",
               "source": "canopy",
               "property": "rotation",
-              "axis": "x",
-              "scale": -0.85
+              "axis": "z",
+              "scale": 1.1
             },
             {
               "node": "canopy-jettison",

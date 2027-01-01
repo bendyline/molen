@@ -1,883 +1,965 @@
 {
   "id": "b14_sydney_opera_house",
-  "planId": "B14",
+  "planId": "b14_sydney_opera_house",
   "title": "Sydney Opera House",
   "assetId": "molen.worldgen.structure.b14_sydney_opera_house",
-  "category": "theatre",
-  "mapFeatureId": "relation/9596872",
   "wikidataId": "Q45178",
-  "quality": "medium-fi-exterior",
+  "category": "theatre",
+  "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
     "longitude": 151.21525,
     "latitude": -33.85702
   },
-  "visualBrief": "Two staggered rows of ribbed white ceramic sails rise over the granite terraces of Bennelong Point. The fan-shaped bronze-glazed halls face the harbour and the smaller Bennelong restaurant fronts the southern stairs.",
+  "visualBrief": "Jørn Utzon's opera house on Bennelong Point as it stands: ten main shells of the Concert Hall, the Joan Sutherland Theatre and the Bennelong restaurant, every one cut from a sphere of 75.2 m radius and tiled in white and matte cream chevron lids, with the smaller louvre shells behind them and the side shells between their feet. The southern shell of each hall opens over the monumental steps, the other three over the harbour, stepping down from 67 m to the glass foyers whose skirts overhang the podium. Below them the ribbed pink-brown granite podium with its strip windows, hoods and canopy, the terraces and flights beside the halls, the broadwalk with its globe lamps, and the sea wall with its tide line.",
   "sourceGeometry": {
-    "module": "content/worldgen/source/places/r3/r3g/b14_sydney_opera_house/models/opera-house.mjs",
-    "export": "buildMaster"
+    "module": "content/worldgen/source/places/r3/r3g/b14_sydney_opera_house/models/building.mjs",
+    "export": "buildCloseup"
   },
   "referencePages": [
-    "https://www.sydneyoperahouse.com/our-story/the-spherical-solution",
-    "https://whc.unesco.org/en/list/166/",
-    "https://www.openstreetmap.org/relation/9596872"
+    "https://commons.wikimedia.org/wiki/File:NZ7_2310_(40056098953).jpg",
+    "https://commons.wikimedia.org/wiki/File:NZ7_2333_(46296662914).jpg",
+    "https://commons.wikimedia.org/wiki/File:NZ7_2346_(46296657884).jpg",
+    "https://commons.wikimedia.org/wiki/File:Helicopters_above_the_Opera_House_(6603288139).jpg",
+    "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_(Front_2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_mid-morning_b.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Sydney_Opera_House.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Opera_House_--_2019_--_2896.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_Ceramic_Tile_Pattern.jpg",
+    "https://www.openstreetmap.org/relation/9596872",
+    "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+    "https://www.sydneyoperahouse.com/our-story/the-spherical-solution"
+  ],
+  "dimensions": [
+    {
+      "fact": "Every shell is part of a sphere of 75.2 m radius; the highest stands 67 m above the sea; 183 m long, 120 m wide",
+      "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+    },
+    {
+      "fact": "All shells were derived from one sphere, their ribs being segments of great circles",
+      "source": "https://www.sydneyoperahouse.com/our-story/the-spherical-solution"
+    },
+    {
+      "fact": "Plan of podium, quay, steps, glass roofs and of every shell (roof parts of relation 9596872: 9596873, 9596878, 9596879, 9596883, 9677501, 9677503, 9677509, ways 690624100 and 690624152)",
+      "source": "https://www.openstreetmap.org/relation/9596872"
+    },
+    {
+      "fact": "Heights of tips, valleys, feet, terraces, windows and quays, by intersecting rays of cameras fitted to five photographs with the mapped plan (13 roof points and 230 points on ribs and ridges; residuals of a few pixels, 0.1-0.5 m): Concert Hall tips 67.0, 52.9, 42.7 and 40.8 m, Joan Sutherland Theatre 61.1, 48.0, 38.9 and 34.4 m, restaurant 27.5 and 27.4 m; podium 12.3 m, landings 14.4 and 18.7 m, broadwalk 2.8 m, on a datum that puts the highest tip at 67.0 m",
+      "source": "the photographs listed below"
+    }
   ],
   "geographicProposal": {
-    "id": "b14-sydney-opera-house",
-    "title": "Sydney Opera House",
-    "asset": "molen.worldgen.structure.b14_sydney_opera_house",
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 4.95,
     "anchor": [
       151.21525,
       -33.85702
     ],
     "heading": 0,
-    "orientation": "fixed",
-    "datum": "sea-level",
-    "elevation": 4,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
     "bounds": [
-      151.21416205376224,
-      -33.857993280694444,
-      151.21601649103965,
-      -33.85612745245975
+      151.2139703,
+      -33.8581178,
+      151.2159542,
+      -33.8561094
     ],
-    "minLevel": 14,
-    "status": "source-map-preview",
-    "replaceFootprint": true,
-    "mapIdentity": {
-      "wikidata": "Q45178",
-      "names": [
-        "Sydney Opera House",
-        "Opera House",
-        "Bennelong Point"
-      ],
-      "maxDistance": 130
-    },
     "buildingCutout": {
       "outline": [
         [
-          7.709754,
-          101.345805
+          -100,
+          99.6
         ],
         [
-          -31.865134,
-          91.939212
+          -96.6,
+          76
         ],
         [
-          -40.785893,
-          89.812989
+          -93.6,
+          50.5
         ],
         [
-          -72.281255,
-          82.410176
+          -92.6,
+          45.8
         ],
         [
-          -76.062177,
-          81.486216
+          -78.5,
+          -16.1
         ],
         [
-          -74.425935,
-          74.929445
+          -64,
+          -77.2
         ],
         [
-          -69.997911,
-          56.338961
+          -61.2,
+          -88.6
         ],
         [
-          -67.039732,
-          44.294129
+          -60.3,
+          -92.6
         ],
         [
-          -65.163137,
-          36.434939
+          -58.2,
+          -94.7
         ],
         [
-          -63.998354,
-          31.269696
+          -54.2,
+          -94.4
         ],
         [
-          -58.590433,
-          8.371229
+          -46.6,
+          -92
         ],
         [
-          -54.754044,
-          -7.970472
+          -41.7,
+          -90.8
         ],
         [
-          -53.848102,
-          -11.677407
+          -31.7,
+          -94.4
         ],
         [
-          -51.546269,
-          -21.451242
+          -19.4,
+          -98.3
         ],
         [
-          -51.814354,
-          -22.853864
+          -13.5,
+          -100
         ],
         [
-          -52.276569,
-          -25.269491
+          -5.5,
+          -101
         ],
         [
-          -52.729541,
-          -27.618326
+          0.4,
+          -101.2
         ],
         [
-          -54.578403,
-          -37.258561
+          8.7,
+          -100.6
         ],
         [
-          -51.453826,
-          -49.047241
+          17.8,
+          -98.9
         ],
         [
-          -49.743629,
-          -55.670714
+          28.4,
+          -96
         ],
         [
-          -54.948175,
-          -56.783903
+          35.6,
+          -93.2
         ],
         [
-          -53.127046,
-          -64.698668
+          40.6,
+          -90.2
         ],
         [
-          -52.858961,
-          -65.878646
+          45.5,
+          -86.2
         ],
         [
-          -52.618609,
-          -66.936174
+          50,
+          -81.3
         ],
         [
-          -50.677304,
-          -75.38526
+          53.8,
+          -74.9
         ],
         [
-          -46.517365,
-          -76.865798
+          56.4,
+          -68.7
         ],
         [
-          -39.704309,
-          -78.168225
+          61,
+          -49.2
         ],
         [
-          -34.06528,
-          -79.103301
+          65.1,
+          -48.4
         ],
         [
-          -27.492576,
-          -79.593103
+          57.7,
+          -17.5
         ],
         [
-          -20.734986,
-          -79.348202
+          44.6,
+          -0.3
         ],
         [
-          -14.476588,
-          -78.724818
+          41.7,
+          13
         ],
         [
-          -4.307848,
-          -76.309205
+          23.9,
+          92.3
         ],
         [
-          3.873366,
-          -73.392657
+          26.5,
+          93.1
         ],
         [
-          4.557445,
-          -69.618955
+          30.6,
+          122
         ],
         [
-          5.731472,
-          -62.795117
+          4.3,
+          121.5
         ],
         [
-          6.415551,
-          -54.301493
-        ],
-        [
-          2.948935,
-          -53.81169
-        ],
-        [
-          3.919587,
-          -46.665016
-        ],
-        [
-          4.862507,
-          -39.740975
-        ],
-        [
-          9.327508,
-          -38.494202
-        ],
-        [
-          24.266312,
-          -58.208784
-        ],
-        [
-          27.557286,
-          -57.77464
-        ],
-        [
-          32.013043,
-          -57.585398
-        ],
-        [
-          38.400861,
-          -56.160517
-        ],
-        [
-          43.235635,
-          -54.245833
-        ],
-        [
-          48.135119,
-          -51.952664
-        ],
-        [
-          52.285814,
-          -49.347802
-        ],
-        [
-          55.761674,
-          -46.987841
-        ],
-        [
-          59.108114,
-          -43.202996
-        ],
-        [
-          52.350524,
-          -14.504919
-        ],
-        [
-          42.921328,
-          -1.246778
-        ],
-        [
-          28.675848,
-          58.342724
-        ],
-        [
-          25.615981,
-          69.920029
-        ],
-        [
-          24.654573,
-          73.571336
-        ],
-        [
-          22.842688,
-          80.929614
-        ],
-        [
-          13.413493,
-          78.72547
-        ],
-        [
-          9.928388,
-          93.575624
+          -80.6,
+          101.2
         ]
       ],
       "outlines": [
         [
           [
-            -76.062177,
-            81.486216
+            -100,
+            99.6
           ],
           [
-            -74.425935,
-            74.929445
+            -96.6,
+            76
           ],
           [
-            -69.997911,
-            56.338961
+            -93.6,
+            50.5
           ],
           [
-            -67.039732,
-            44.294129
+            -92.6,
+            45.8
           ],
           [
-            -65.163137,
-            36.434939
+            -78.5,
+            -16.1
           ],
           [
-            -63.998354,
-            31.269696
+            -64,
+            -77.2
           ],
           [
-            -69.128945,
-            30.00065
+            -61.2,
+            -88.6
           ],
           [
-            -59.154336,
-            -12.823997
+            -60.3,
+            -92.6
           ],
           [
-            -53.848102,
-            -11.677407
+            -58.2,
+            -94.7
           ],
           [
-            -51.546269,
-            -21.451242
+            -54.2,
+            -94.4
           ],
           [
-            -51.814354,
-            -22.853864
+            -46.6,
+            -92
           ],
           [
-            -55.447368,
-            -22.197081
+            -41.7,
+            -90.8
           ],
           [
-            -56.251623,
-            -27.095125
+            -31.7,
+            -94.4
           ],
           [
-            -52.729541,
-            -27.618326
+            -19.4,
+            -98.3
           ],
           [
-            -54.578403,
-            -37.258561
+            -13.5,
+            -100
           ],
           [
-            -51.453826,
-            -49.047241
+            -5.5,
+            -101
           ],
           [
-            -49.743629,
-            -55.670714
+            0.4,
+            -101.2
           ],
           [
-            -54.948175,
-            -56.783903
+            8.7,
+            -100.6
           ],
           [
-            -53.127046,
-            -64.698668
+            17.8,
+            -98.9
           ],
           [
-            -55.641498,
-            -65.288657
+            28.4,
+            -96
           ],
           [
-            -55.123817,
-            -67.481636
+            35.6,
+            -93.2
           ],
           [
-            -52.618609,
-            -66.936174
+            40.6,
+            -90.2
           ],
           [
-            -50.677304,
-            -75.38526
+            45.5,
+            -86.2
           ],
           [
-            -46.517365,
-            -76.865798
+            50,
+            -81.3
           ],
           [
-            -39.704309,
-            -78.168225
+            53.8,
+            -74.9
           ],
           [
-            -34.06528,
-            -79.103301
+            56.4,
+            -68.7
           ],
           [
-            -27.492576,
-            -79.593103
+            61,
+            -49.2
           ],
           [
-            -20.734986,
-            -79.348202
+            65.1,
+            -48.4
           ],
           [
-            -14.476588,
-            -78.724818
+            57.7,
+            -17.5
           ],
           [
-            -4.307848,
-            -76.309205
+            44.6,
+            -0.3
           ],
           [
-            3.873366,
-            -73.392657
+            41.7,
+            13
           ],
           [
-            4.557445,
-            -69.618955
+            23.9,
+            92.3
           ],
           [
-            5.731472,
-            -62.795117
+            26.5,
+            93.1
           ],
           [
-            6.415551,
-            -54.301493
+            30.6,
+            122
           ],
           [
-            2.948935,
-            -53.81169
+            4.3,
+            121.5
           ],
           [
-            3.919587,
-            -46.665016
-          ],
-          [
-            4.862507,
-            -39.740975
-          ],
-          [
-            9.327508,
-            -38.494202
-          ],
-          [
-            20.300994162377027,
-            -52.97579589292792
-          ],
-          [
-            20.01393,
-            -53.243963
-          ],
-          [
-            21.940796096269423,
-            -55.13982520139734
-          ],
-          [
-            24.266312,
-            -58.208784
-          ],
-          [
-            27.557286,
-            -57.77464
-          ],
-          [
-            32.013043,
-            -57.585398
-          ],
-          [
-            38.400861,
-            -56.160517
-          ],
-          [
-            43.235635,
-            -54.245833
-          ],
-          [
-            48.135119,
-            -51.952664
-          ],
-          [
-            52.285814,
-            -49.347802
-          ],
-          [
-            55.761674,
-            -46.987841
-          ],
-          [
-            59.108114,
-            -43.202996
-          ],
-          [
-            58.93824048064897,
-            -42.481578551087466
-          ],
-          [
-            60.356096,
-            -41.010012
-          ],
-          [
-            60.134232,
-            -34.297473
-          ],
-          [
-            57.111935113887476,
-            -34.72564011137232
-          ],
-          [
-            52.350524,
-            -14.504919
-          ],
+            -80.6,
+            101.2
+          ]
+        ],
+        [
           [
-            42.921328,
-            -1.246778
+            -118.3,
+            95.4
           ],
           [
-            28.675848,
-            58.342724
+            -115.6,
+            85.6
           ],
           [
-            25.615981,
-            69.920029
+            -105.4,
+            42.6
           ],
           [
-            24.654573,
-            73.571336
+            -103.9,
+            39.2
           ],
           [
-            22.842688,
-            80.929614
+            -100.5,
+            38.2
           ],
           [
-            13.413493,
-            78.72547
+            -97.6,
+            40
           ],
           [
-            9.928388,
-            93.575624
+            -96.5,
+            42.2
           ],
           [
-            7.709754,
-            101.345805
+            -92.4,
+            46
           ],
           [
-            -31.865134,
-            91.939212
+            -93.4,
+            50.7
           ],
           [
-            -40.785893,
-            89.812989
+            -96.4,
+            76
           ],
           [
-            -72.281255,
-            82.410176
+            -99.8,
+            99.6
           ]
         ]
       ],
-      "minimumCoverage": 0.84,
-      "basis": "The replacement mask selects only modeled building features."
+      "minimumCoverage": 0.8,
+      "basis": "The mapped opera house with all its roof parts, on its own quay and forecourt steps, which the model replaces."
     },
     "groundCutout": {
       "outline": [
         [
-          -67.393789,
-          45.772013
+          -100,
+          99.6
         ],
         [
-          23.693689,
-          68.98992
+          -96.6,
+          76
         ],
         [
-          42.693633,
-          -1.501229
+          -93.6,
+          50.5
         ],
         [
-          51.243697,
-          -14.80147
+          -92.6,
+          45.8
         ],
         [
-          57.91267,
-          -40.964895
+          -78.5,
+          -16.1
         ],
         [
-          55.271602,
-          -46.79797
+          -64,
+          -77.2
         ],
         [
-          41.971362,
-          -55.348033
+          -61.2,
+          -88.6
         ],
         [
-          25.973112,
-          -57.361986
+          -60.3,
+          -92.6
         ],
         [
-          5.5099,
-          -37.810594
+          -58.2,
+          -94.7
         ],
         [
-          2.127835,
-          -40.736621
+          -54.2,
+          -94.4
         ],
         [
-          4.616805,
-          -54.549841
+          -46.6,
+          -92
         ],
         [
-          4.445727,
-          -70.073073
+          -41.7,
+          -90.8
         ],
         [
-          -9.101513,
-          -77.654121
+          -31.7,
+          -94.4
         ],
         [
-          -29.222824,
-          -79.687054
+          -19.4,
+          -98.3
         ],
         [
-          -50.104113,
-          -74.689878
+          -13.5,
+          -100
         ],
         [
-          -54.550095,
-          -57.247595
+          -5.5,
+          -101
         ],
         [
-          -49.705017,
-          -56.0126
+          0.4,
+          -101.2
         ],
         [
-          -54.644997,
-          -36.632285
+          8.7,
+          -100.6
         ],
         [
-          -51.319873,
-          -21.337072
+          17.8,
+          -98.9
+        ],
+        [
+          28.4,
+          -96
+        ],
+        [
+          35.6,
+          -93.2
+        ],
+        [
+          40.6,
+          -90.2
+        ],
+        [
+          45.5,
+          -86.2
+        ],
+        [
+          50,
+          -81.3
+        ],
+        [
+          53.8,
+          -74.9
+        ],
+        [
+          56.4,
+          -68.7
+        ],
+        [
+          61,
+          -49.2
+        ],
+        [
+          65.1,
+          -48.4
+        ],
+        [
+          57.7,
+          -17.5
+        ],
+        [
+          44.6,
+          -0.3
+        ],
+        [
+          41.7,
+          13
+        ],
+        [
+          23.9,
+          92.3
+        ],
+        [
+          26.5,
+          93.1
+        ],
+        [
+          30.6,
+          122
+        ],
+        [
+          4.3,
+          121.5
+        ],
+        [
+          -80.6,
+          101.2
         ]
       ],
-      "preservePaving": true,
-      "basis": "The authored elevated podium covers the underlying terrain in the joined building plan."
+      "outlines": [
+        [
+          [
+            -100,
+            99.6
+          ],
+          [
+            -96.6,
+            76
+          ],
+          [
+            -93.6,
+            50.5
+          ],
+          [
+            -92.6,
+            45.8
+          ],
+          [
+            -78.5,
+            -16.1
+          ],
+          [
+            -64,
+            -77.2
+          ],
+          [
+            -61.2,
+            -88.6
+          ],
+          [
+            -60.3,
+            -92.6
+          ],
+          [
+            -58.2,
+            -94.7
+          ],
+          [
+            -54.2,
+            -94.4
+          ],
+          [
+            -46.6,
+            -92
+          ],
+          [
+            -41.7,
+            -90.8
+          ],
+          [
+            -31.7,
+            -94.4
+          ],
+          [
+            -19.4,
+            -98.3
+          ],
+          [
+            -13.5,
+            -100
+          ],
+          [
+            -5.5,
+            -101
+          ],
+          [
+            0.4,
+            -101.2
+          ],
+          [
+            8.7,
+            -100.6
+          ],
+          [
+            17.8,
+            -98.9
+          ],
+          [
+            28.4,
+            -96
+          ],
+          [
+            35.6,
+            -93.2
+          ],
+          [
+            40.6,
+            -90.2
+          ],
+          [
+            45.5,
+            -86.2
+          ],
+          [
+            50,
+            -81.3
+          ],
+          [
+            53.8,
+            -74.9
+          ],
+          [
+            56.4,
+            -68.7
+          ],
+          [
+            61,
+            -49.2
+          ],
+          [
+            65.1,
+            -48.4
+          ],
+          [
+            57.7,
+            -17.5
+          ],
+          [
+            44.6,
+            -0.3
+          ],
+          [
+            41.7,
+            13
+          ],
+          [
+            23.9,
+            92.3
+          ],
+          [
+            26.5,
+            93.1
+          ],
+          [
+            30.6,
+            122
+          ],
+          [
+            4.3,
+            121.5
+          ],
+          [
+            -80.6,
+            101.2
+          ]
+        ],
+        [
+          [
+            -118.3,
+            95.4
+          ],
+          [
+            -115.6,
+            85.6
+          ],
+          [
+            -105.4,
+            42.6
+          ],
+          [
+            -103.9,
+            39.2
+          ],
+          [
+            -100.5,
+            38.2
+          ],
+          [
+            -97.6,
+            40
+          ],
+          [
+            -96.5,
+            42.2
+          ],
+          [
+            -92.4,
+            46
+          ],
+          [
+            -93.4,
+            50.7
+          ],
+          [
+            -96.4,
+            76
+          ],
+          [
+            -99.8,
+            99.6
+          ]
+        ]
+      ],
+      "basis": "The elevation data is a surface model that holds the roofs and falls away under the quays; the model's own broadwalk, terraces and sea walls cover the whole opening."
     },
     "source": "https://www.openstreetmap.org/relation/9596872",
-    "note": "The plan follows the joined OpenStreetMap multipolygon and Protomaps building parts, with separate forecourt, restaurant and harbour-facing ends. The local zero is 4 m above sea level, a visual fit to the waterfront apron. Terrarium varies over the roof, so the authored podium and stairs own their surface.",
-    "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:96810af5541fdbcaf6d3b9edfa62f0b73075c78435d32181804bbdb5536983d0"
+    "notes": "Y = 0 is the broadwalk, which stands 2.8 m above the water in the photographs. The world draws Sydney Harbour at 2.15 m, so the broadwalk is placed at 4.95 m. Model axes are true east and south. Quay lines follow the harbour's mapped edge."
   },
   "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/r3/r3g/b14_sydney_opera_house/models/building.mjs",
+    "level": "skyline",
     "export": "buildSkyline",
     "surfaces": {
-      "ceramic": {
+      "tile": {
         "slot": "roof",
-        "graph": "tile_flat",
-        "roughness": 0.57
-      },
-      "granite": {
-        "slot": "foundation",
-        "graph": "stone_granite",
-        "roughness": 0.88
+        "localRef": "palette:#ffffff",
+        "roughness": 0.42
       },
       "concrete": {
-        "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.85
-      },
-      "bronze": {
         "slot": "trim",
-        "graph": "metal_bronze_cast",
-        "roughness": 0.65
+        "localRef": "palette:#ffffff",
+        "roughness": 0.82
       },
-      "glazing": {
+      "granite": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      },
+      "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.31,
-        "metallic": 0.17
+        "roughness": 0.24,
+        "metallic": 0.25
       }
     },
-    "errorMeters": 5,
-    "module": "content/worldgen/source/places/r3/r3g/b14_sydney_opera_house/models/opera-house.mjs",
-    "level": "skyline",
+    "errorMeters": 2.4,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "ceramic": {
+          "tile": {
             "slot": "roof",
-            "graph": "tile_flat",
-            "roughness": 0.57
-          },
-          "granite": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.88
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
           },
           "concrete": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.85
-          },
-          "bronze": {
             "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "roughness": 0.65
+            "localRef": "palette:#ffffff",
+            "roughness": 0.82
           },
-          "glazing": {
+          "granite": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.31,
-            "metallic": 0.17
+            "roughness": 0.24,
+            "metallic": 0.25
           }
         },
-        "errorMeters": 1.5
+        "errorMeters": 0.9
       },
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "ceramic": {
+          "tile": {
             "slot": "roof",
-            "graph": "tile_flat",
-            "roughness": 0.57
-          },
-          "granite": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.88
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
           },
           "concrete": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.85
-          },
-          "bronze": {
             "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "roughness": 0.65
+            "localRef": "palette:#ffffff",
+            "roughness": 0.82
           },
-          "glazing": {
+          "granite": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.31,
-            "metallic": 0.17
+            "roughness": 0.24,
+            "metallic": 0.25
           }
         },
-        "errorMeters": 0.42
+        "errorMeters": 0.28
       },
       "closeup": {
         "export": "buildCloseup",
         "surfaces": {
-          "ceramic": {
+          "tile": {
             "slot": "roof",
-            "graph": "tile_flat",
-            "roughness": 0.57
-          },
-          "granite": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.88
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
           },
           "concrete": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.85
-          },
-          "bronze": {
             "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "roughness": 0.65
+            "localRef": "palette:#ffffff",
+            "roughness": 0.82
           },
-          "glazing": {
+          "granite": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          },
+          "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.31,
-            "metallic": 0.17
+            "roughness": 0.24,
+            "metallic": 0.25
           }
         },
-        "errorMeters": 0.1
+        "errorMeters": 0.06
       }
-    }
-  },
-  "mediumFiContext": {
-    "groundY": -3.9,
-    "scale": 1,
-    "focus": {
-      "center": [
-        0,
-        16,
-        0
-      ]
     }
   },
   "qaCameras": [
     {
-      "name": "harbour",
+      "name": "cove-west",
       "position": [
-        -208,
-        117,
-        -103
+        -285,
+        28,
+        20
       ],
       "lookAt": [
-        -2,
-        22,
+        -20,
+        20,
         -5
       ],
-      "fov": 37
+      "fov": 40
     },
     {
-      "name": "forecourt",
+      "name": "harbour-north-west",
       "position": [
-        -58,
-        33,
-        154
+        -170,
+        45,
+        -230
       ],
       "lookAt": [
-        0,
-        15,
-        -6
+        -8,
+        18,
+        -25
       ],
-      "fov": 46
+      "fov": 42
     },
     {
-      "name": "east-hall",
+      "name": "steps-south",
       "position": [
-        108,
-        62,
-        -99
+        -45,
+        26,
+        200
       ],
       "lookAt": [
-        7,
-        22,
-        -18
+        -12,
+        18,
+        0
       ],
       "fov": 45
+    },
+    {
+      "name": "farm-cove-east",
+      "position": [
+        230,
+        60,
+        -90
+      ],
+      "lookAt": [
+        5,
+        18,
+        -10
+      ],
+      "fov": 42
     }
   ],
   "limitations": [
-    "Roof edges, tile bands and podium levels are reconstructed from the visible exterior, orthophotography and map outlines. The halls have no interior. The heightfield is used for site context and the quay level is set independently because the DEM contains the roof."
+    "Shell geometry is solved from photographs and the mapped plan, not surveyed; the southern Joan Sutherland shell and the louvre shells carry the largest residuals (about 0.5 m).",
+    "Tile lids are drawn one to a rib and about 2.9 m long; single tiles are not drawn. Near the feet only the long joints are.",
+    "The glass foyers are opaque and have no interior; their folds are simplified to a wall, a cone and a skirt. The restaurant's folded glass is simplified likewise.",
+    "The driveway under the steps is a dark recess. The lower concourse in the south-west is a plain deck without its umbrellas. Handrails, signs, floodlight masts and temporary tents are left out.",
+    "Flights beside the shells are regular; their riser counts are estimated from their heights."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -98.57311248779297,
-      -5.119999885559082,
-      -97.35735321044922
+      -118.35784149169922,
+      -7,
+      -101.31993103027344
     ],
     "max": [
-      68.85680389404297,
-      61.56451416015625,
-      106.34447479248047
+      65.2166976928711,
+      64.62000274658203,
+      122
     ]
   },
   "size": [
-    167.42991638183594,
-    66.68451404571533,
-    203.7018280029297
+    183.5745391845703,
+    71.62000274658203,
+    223.31993103027344
   ],
   "mesh": {
-    "triangles": 60492,
-    "vertices": 121102,
-    "materials": 5,
-    "bytes": 5088880,
-    "sha256": "sha256:d5724620da2bb928c83488e67f8aa45491d388ea5621791d75b6cdf92c87464f"
+    "triangles": 51872,
+    "vertices": 104532,
+    "materials": 4,
+    "bytes": 4388116,
+    "sha256": "sha256:fac175edbddf9e9f2d53031e3e72c183cdced906bcc5e3f9d03c476e7242c9b2"
   },
-  "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.tile_flat",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
-      "uv": "repeats"
-    }
-  ]
+  "sharedSurfaces": []
 }

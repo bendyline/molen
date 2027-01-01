@@ -286,6 +286,60 @@ describe('map overrides applied to a tile', () => {
     ).toBe(untouched.pois);
   });
 
+  it("clears an airport's stands and jet bridges whole with the buildings, never its taxiways", () => {
+    const down = (u: number, from = 0.3, to = 0.7): [number, number][] => [
+      [u, from],
+      [u, to],
+    ];
+    const stand = (id: string, u: number, aircraft?: string) => ({
+      id,
+      class: 'aeroway',
+      subclass: 'parking_position',
+      tags: { 'molen:stand': 'gate', ...(aircraft ? { 'molen:aircraft': aircraft } : {}) },
+      lines: [down(u)],
+    });
+    const source = tile({
+      transportation: [
+        { id: 'taxiway', class: 'aeroway', subclass: 'taxiway', lines: [down(0.5)] },
+        { id: 'mapped-stand', class: 'aeroway', subclass: 'parking_position', lines: [down(0.5)] },
+        stand('through', 0.5, 'narrowbody'),
+        stand('far', 0.2, 'widebody'),
+        {
+          id: 'bridge-in',
+          class: 'aeroway',
+          subclass: 'jet_bridge',
+          lines: [down(0.5, 0.5, 0.52)],
+        },
+        {
+          id: 'bridge-out',
+          class: 'aeroway',
+          subclass: 'jet_bridge',
+          lines: [down(0.2, 0.5, 0.52)],
+        },
+      ],
+    });
+    const ids = (clear?: MapOverride['clear']) =>
+      applyMapOverrides(source, geometry(), [
+        override(clear === undefined ? {} : { clear }),
+      ]).transportation.map((feature) => feature.id);
+    expect(ids()).toEqual(['taxiway', 'mapped-stand', 'far', 'bridge-out']);
+    expect(ids({ buildings: false })).toHaveLength(6);
+
+    // A stand beside the rectangle goes when its aircraft's wing would reach over it.
+    const beside = (aircraft?: string) => {
+      const size = geometry().size / geometry().metersPerUnit;
+      const edge = 0.45 - 10 / size;
+      return applyMapOverrides(
+        tile({ transportation: [stand('beside', edge, aircraft)] }),
+        geometry(),
+        [override()],
+      ).transportation.length;
+    };
+    expect(beside('narrowbody')).toBe(0);
+    expect(beside('light')).toBe(1);
+    expect(beside()).toBe(1);
+  });
+
   it('cuts parking access with the parking, and roads only when asked', () => {
     const across = (v: number): [number, number][] => [
       [0.3, v],

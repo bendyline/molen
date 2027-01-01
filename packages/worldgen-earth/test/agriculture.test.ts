@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import {
+  assertTerrainSemanticTile,
   createEmptyTerrainSemanticTile,
   type TerrainLandcoverFeature,
 } from '@bendyline/molen-terrain/kernel';
@@ -10,6 +11,7 @@ import {
   agricultureStage,
   continuousStage,
   fieldOrientation,
+  inferredFields,
   prepareAgricultureTile,
   withAgricultureRules,
 } from '../src/kernel/agriculture';
@@ -49,6 +51,28 @@ const tileWith = (feature: Partial<TerrainLandcoverFeature> = {}) => ({
   ...createEmptyTerrainSemanticTile(),
   landcover: [{ id: 'field-17', class: 'farmland', polygons: [polygon], ...feature }],
 });
+
+/** Area of a ring, and of features' ground less their holes, in squares of the tile. */
+const area = (ring: readonly Point[]) =>
+  Math.abs(
+    ring.reduce((sum, a, i) => {
+      const b = ring[(i + 1) % ring.length] as Point;
+      return sum + a[0] * b[1] - b[0] * a[1];
+    }, 0),
+  ) / 2;
+const landArea = (features: readonly TerrainLandcoverFeature[]) =>
+  features.reduce(
+    (sum, feature) =>
+      sum +
+      feature.polygons.reduce(
+        (inner, p) =>
+          inner +
+          area(p.outer as Point[]) -
+          (p.holes ?? []).reduce((h, hole) => h + area(hole as Point[]), 0),
+        0,
+      ),
+    0,
+  );
 
 describe('agricultural regions', () => {
   it('uses observed crops before geographic defaults and keeps source provenance', () => {
@@ -99,6 +123,27 @@ describe('agricultural regions', () => {
     expect(left.tile.landcover[0]?.cultivation).toEqual(right.tile.landcover[0]?.cultivation);
     expect(left.rules).toEqual(right.rules);
     expect(prepareAgricultureTile(left.tile, geom, environment)).toEqual(left);
+  });
+  it('grows a planting of a known color in it, whatever its crop wears elsewhere', () => {
+    const july = { ...geom, vegetationMonth: 7 };
+    const grown = (color?: string) =>
+      prepareAgricultureTile(
+        tileWith({
+          crop: 'grapes',
+          agriculture: {
+            fieldId: 'vines',
+            source: 'survey',
+            rowAngle: 27,
+            ...(color && { color }),
+          },
+        }),
+        july,
+        environment,
+      ).tile.landcover[0]?.cultivation;
+    const known = grown('#56702f');
+    const own = grown();
+    expect(known).toEqual({ ...own, color: '#56702f' });
+    expect(own?.color).not.toBe('#56702f');
   });
   it('never converts natural habitat or a farmyard into crops', () => {
     for (const kind of ['forest', 'scrub', 'residential', 'farmyard', 'park']) {
@@ -299,26 +344,6 @@ describe('smallholdings', () => {
     [0, 0],
     [-100, 0],
   ];
-  const area = (ring: readonly Point[]) =>
-    Math.abs(
-      ring.reduce((sum, a, i) => {
-        const b = ring[(i + 1) % ring.length] as Point;
-        return sum + a[0] * b[1] - b[0] * a[1];
-      }, 0),
-    ) / 2;
-  const landArea = (features: readonly TerrainLandcoverFeature[]) =>
-    features.reduce(
-      (sum, feature) =>
-        sum +
-        feature.polygons.reduce(
-          (inner, p) =>
-            inner +
-            area(p.outer as Point[]) -
-            (p.holes ?? []).reduce((h, hole) => h + area(hole as Point[]), 0),
-          0,
-        ),
-      0,
-    );
 
   it("finds a field's main direction from its own edges, not the tile's", () => {
     expect(fieldOrientation([{ outer: turned(notched) }])).toBe(30);
@@ -415,7 +440,7 @@ describe('smallholdings', () => {
     // Iowa farms whole fields.
     const iowa = prepareAgricultureTile(tileWith({ polygons: [{ outer }] }), geom, environment);
     expect(iowa.tile.landcover).toHaveLength(1);
-    expect(iowa.tile.landcover[0]?.cultivation?.soil).toBe('#685b50');
+    expect(iowa.tile.landcover[0]?.cultivation?.soil).toBe('#655c50');
   });
 
   it("keeps a continuous crop's plots at their own stages whatever the month", async () => {
@@ -451,5 +476,189 @@ describe('smallholdings', () => {
         expect(summer?.stage).toBe('growing');
       }
     });
+  });
+});
+
+describe('farmland only a classification saw', () => {
+  const seen = (polygons = [polygon]) =>
+    tileWith({ id: 'cover:farmland', evidence: 'classified', polygons });
+  /** A 1,200 m tile whose corner is `east`, `south` meters from a place. */
+  const at = (lng: number, lat: number, east = 0, level = 15, size = 1200) => {
+    const [px, pz] = projectWgs84(lng, lat);
+    return { ...geom, level, size, originX: px + east, originZ: pz };
+  };
+  const cropsOf = (features: readonly TerrainLandcoverFeature[]) =>
+    new Set(features.map((feature) => feature.cultivation?.crop));
+
+  it('is fields of the size the region farms, each with its own crop', () => {
+    // The Beauce, the Punjab and Iowa, a tile each.
+    const [france = [], punjab = [], iowa = []] = [
+      at(1.6, 48.2),
+      at(75.6, 30.9),
+      at(-93.9, 42.02),
+    ].map((where) => prepareAgricultureTile(seen(), where, environment).tile.landcover);
+    for (const fields of [france, punjab, iowa]) {
+      expect(landArea(fields)).toBeCloseTo(1, 6);
+      expect(cropsOf(fields).size).toBeGreaterThan(1);
+      // Ground seen under the plow is no pasture.
+      expect(cropsOf(fields)).not.toContain('molen.ecology.crop.pasture');
+    }
+    expect(punjab.length).toBeGreaterThan(france.length * 3);
+    expect(iowa.length).toBeLessThan(france.length);
+    // The Midwest's fields lie on the compass; France's lie each neighborhood its own way.
+    expect(iowa.every((field) => (field.cultivation?.rowAngle ?? 1) % 90 === 0)).toBe(true);
+    expect(
+      new Set(france.map((field) => (field.cultivation?.rowAngle ?? 0) % 90)).size,
+    ).toBeGreaterThan(1);
+  });
+
+  it('divides a mapped outline far larger than a field, and no field a mapper drew', () => {
+    const square = (from: number, to: number): TerrainLandcoverFeature['polygons'][number] => ({
+      outer: [
+        [from, from],
+        [to, from],
+        [to, to],
+        [from, to],
+      ],
+    });
+    // A commune's farmland in the Beauce: 81 of the tile's 144 hectares. Then a field of 6.
+    const prepare = (feature: Partial<TerrainLandcoverFeature>, level = 15) =>
+      prepareAgricultureTile(tileWith(feature), at(1.6, 48.2, 0, level), environment);
+    const plain = prepare({ polygons: [square(0.05, 0.8), square(0.8, 1)] });
+    const fields = plain.tile.landcover;
+    expect(fields.length).toBeGreaterThan(8);
+    expect(cropsOf(fields).size).toBeGreaterThan(1);
+    expect(landArea(fields)).toBeCloseTo(0.75 ** 2 + 0.2 ** 2, 6);
+    expect(fields.filter(({ cultivation }) => cultivation?.fieldId === 'map:field-17')).toEqual([
+      expect.objectContaining({ polygons: [square(0.8, 1)] }),
+    ]);
+    // Prepared again it is as it was, on tiles too coarse for fields a color, and what an
+    // authority says is one field stays one.
+    expect(prepareAgricultureTile(plain.tile, at(1.6, 48.2), environment)).toEqual(plain);
+    expect(prepare({}, 12).tile.landcover).toHaveLength(1);
+    expect(
+      prepare({
+        agriculture: { fieldId: 'lpis-1', source: 'register' },
+      } as Partial<TerrainLandcoverFeature>).tile.landcover,
+    ).toHaveLength(1);
+    // An orchard is one planting, however wide.
+    expect(prepare({ class: 'orchard' }).tile.landcover).toHaveLength(1);
+  });
+
+  it('divides alike on both sides of a tile edge, and comes back whole when prepared again', () => {
+    const [west, east] = [at(1.6, 48.2), at(1.6, 48.2, 1200)].map((where) =>
+      prepareAgricultureTile(seen(), where, environment),
+    );
+    if (!west || !east) throw new Error('two tiles');
+    const byField = new Map(
+      east.tile.landcover.map(({ cultivation }) => [cultivation?.fieldId, cultivation]),
+    );
+    const shared = west.tile.landcover.filter(({ cultivation }) =>
+      byField.has(cultivation?.fieldId),
+    );
+    expect(shared.length).toBeGreaterThan(2);
+    for (const { cultivation } of shared)
+      expect(byField.get(cultivation?.fieldId)).toEqual(cultivation);
+    expect(prepareAgricultureTile(west.tile, at(1.6, 48.2), environment)).toEqual(west);
+  });
+
+  it('stays a color on tiles too coarse for fields, and never more fields than a tile can hold', () => {
+    const coarse = prepareAgricultureTile(seen(), at(1.6, 48.2, 0, 12, 9600), environment);
+    expect(coarse.tile.landcover).toEqual(seen().landcover);
+    expect(coarse.rules).toHaveLength(0);
+    // Smallholdings are joined in blocks where a tile is kilometers across.
+    const wide = prepareAgricultureTile(seen(), at(75.6, 30.9, 0, 13, 4800), environment);
+    expect(wide.tile.landcover.length).toBeGreaterThan(200);
+    expect(wide.tile.landcover.length).toBeLessThan(1600);
+  });
+
+  it('keeps to the ground that was seen, holes and all', () => {
+    const hole: TerrainLandcoverFeature['polygons'][number]['outer'] = [
+      [0.3, 0.3],
+      [0.3, 0.6],
+      [0.6, 0.6],
+      [0.6, 0.3],
+    ];
+    const fields = inferredFields(
+      seen([{ ...polygon, holes: [hole] }]).landcover[0] as TerrainLandcoverFeature,
+      { width: 160, length: 320 },
+      at(1.6, 48.2),
+    );
+    expect(fields.length).toBeGreaterThan(1);
+    expect(landArea(fields.map(({ feature }) => feature))).toBeCloseTo(1 - 0.09, 6);
+  });
+
+  it('leaves no sliver at the edge of a wood: one fails the ground of its whole tile', () => {
+    // Woods and clearings of every size, with ragged edges, crossing fields at every angle.
+    const blob = (index: number): Point[] => {
+      const [u, v] = [((index * 0.377) % 1) * 0.9 + 0.05, ((index * 0.619) % 1) * 0.9 + 0.05];
+      const corners = 9 + (index % 14);
+      return Array.from({ length: corners }, (_, i) => {
+        const turn = (i / corners) * Math.PI * 2;
+        const reach = (0.004 + (index % 7) * 0.006) * (1 + 0.4 * Math.sin(index + i * 2.3));
+        return [u + Math.cos(turn) * reach, v + Math.sin(turn) * reach];
+      });
+    };
+    for (const [lng, lat] of [
+      [83.27, 27.47],
+      [1.08, 41.38],
+      [1.6, 48.2],
+    ] as const)
+      for (const level of [13, 14, 15]) {
+        const size = 1200 * 2 ** (15 - level);
+        const tile = seen([{ ...polygon, holes: Array.from({ length: 40 }, (_, i) => blob(i)) }]);
+        const prepared = prepareAgricultureTile(tile, at(lng, lat, 0, level, size), environment);
+        expect(prepared.tile.landcover.length).toBeGreaterThan(20);
+        expect(() => assertTerrainSemanticTile(prepared.tile)).not.toThrow();
+      }
+  });
+
+  it('lays no field over a wood that stands in the farmland', () => {
+    // 720 m across, so many fields' own pieces lie wholly inside it.
+    const wood: TerrainLandcoverFeature['polygons'][number]['outer'] = [
+      [0.2, 0.2],
+      [0.2, 0.8],
+      [0.8, 0.8],
+      [0.8, 0.2],
+    ];
+    const tile = seen([{ ...polygon, holes: [wood] }]);
+    const fields = prepareAgricultureTile(tile, at(1.6, 48.2), environment).tile.landcover;
+    expect(landArea(fields)).toBeCloseTo(1 - 0.36, 3);
+    for (const { polygons } of fields)
+      for (const { outer, holes } of polygons) {
+        expect(area(outer as Point[])).toBeGreaterThan(0);
+        // No piece is all hole, which a triangulation fills.
+        const cut = (holes ?? []).reduce((sum, hole) => sum + area(hole as Point[]), 0);
+        expect(cut).toBeLessThan(area(outer as Point[]) * 0.99);
+        const [x, y] = [0, 1].map(
+          (axis) => outer.reduce((sum, point) => sum + (point[axis] as number), 0) / outer.length,
+        ) as [number, number];
+        if (!holes?.length && outer.length <= 5)
+          expect(x > 0.21 && x < 0.79 && y > 0.21 && y < 0.79).toBe(false);
+      }
+  });
+
+  it('farms no scrap a land-cover grid calls farmland, unless it may go on in the next tile', () => {
+    const square = (west: number, north: number, side: number): typeof polygon => ({
+      outer: [
+        [west, north],
+        [west, north + side],
+        [west + side, north + side],
+        [west + side, north],
+      ],
+    });
+    // 60 m, 60 m at the tile's edge and 240 m across.
+    const [scrap, edge, farm] = [
+      square(0.1, 0.1, 0.05),
+      square(0.95, 0.5, 0.05),
+      square(0.4, 0.4, 0.2),
+    ];
+    const drawn = (polygons: (typeof polygon)[]) =>
+      landArea(
+        prepareAgricultureTile(seen(polygons), at(70.21, 23.89), environment).tile.landcover,
+      );
+    expect(drawn([scrap])).toBe(0);
+    expect(drawn([edge])).toBeCloseTo(0.0025, 6);
+    expect(drawn([scrap, farm])).toBeCloseTo(0.04, 6);
   });
 });

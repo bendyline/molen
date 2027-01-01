@@ -29,6 +29,13 @@ import {
 } from '@bendyline/molen-terrain/kernel';
 import { clipRingToRect } from '@bendyline/molen-worldgen/kernel';
 import polygonClipping, { type MultiPolygon, type Polygon } from 'polygon-clipping';
+import {
+  AIRPORT_BRIDGE_SUBCLASS,
+  AIRPORT_STAND_AIRCRAFT_TAG,
+  AIRPORT_STAND_TAG,
+  STAND_AIRCRAFT,
+  type StandAircraft,
+} from './airport-tags';
 import { isLandcoverDesignation } from './labels';
 import {
   MAP_OVERRIDE_BOARD_CLASS,
@@ -63,6 +70,9 @@ const MIN_PIECE_AREA = 0.25;
 const PART_OVERLAP = 0.999;
 /** Road and rail controls are cleared with the roads, this far (meters) beyond the rectangle. */
 const CONTROL_MARGIN = 15;
+/** Meters a jet bridge stands to either side of its line, and an empty stand's marks of theirs. */
+const BRIDGE_REACH = 4;
+const EMPTY_STAND_REACH = 6;
 /** Slack for "this vertex lies on the tile's clip line", in tile units. */
 const EPS = 1 / 8192;
 
@@ -256,6 +266,18 @@ function fixedTransport(feature: TerrainTransportationFeature): boolean {
     isAeroway(feature) ||
     transportKind(feature) === 'rail'
   );
+}
+
+/**
+ * How far to either side of its line an airport's stand or jet bridge stands, meters, or undefined
+ * for anything else. They are lines for the airside kit to dress, not pavement: where a host clears
+ * the buildings they go whole, with the equipment the kit would have put round them.
+ */
+function apronFixtureReach(feature: TerrainTransportationFeature): number | undefined {
+  if (feature.subclass === AIRPORT_BRIDGE_SUBCLASS) return BRIDGE_REACH;
+  if (feature.tags?.[AIRPORT_STAND_TAG] === undefined) return undefined;
+  const aircraft = STAND_AIRCRAFT[feature.tags[AIRPORT_STAND_AIRCRAFT_TAG] as StandAircraft];
+  return aircraft === undefined ? EMPTY_STAND_REACH : aircraft.span / 2;
 }
 
 function isParkingAccess(feature: TerrainTransportationFeature): boolean {
@@ -497,14 +519,25 @@ export function applyMapOverrides(
     if (changed || covers.length > 0) landcover = [...remaining, ...covers];
   }
 
-  // Roads: parking access goes with the parking, the rest only when asked.
+  // An airport's stands and jet bridges go with the buildings.
   let transportation = tile.transportation;
+  if (buildingMasks.length > 0) {
+    const standing = transportation.filter((feature) => {
+      const reach = apronFixtureReach(feature);
+      return (
+        reach === undefined ||
+        !buildingMasks.some((mask) => reachesRectangle(feature.lines, mask, geom, reach))
+      );
+    });
+    if (standing.length < transportation.length) transportation = standing;
+  }
+  // Roads: parking access goes with the parking, the rest only when asked.
   const roadMasks = masks.filter(
     (mask) => mask.override.clear.roads || mask.override.clear.parking,
   );
-  if (roadMasks.length > 0 && tile.transportation.length > 0) {
+  if (roadMasks.length > 0 && transportation.length > 0) {
     let changed = false;
-    const kept = tile.transportation.flatMap((feature) => {
+    const kept = transportation.flatMap((feature) => {
       if (fixedTransport(feature)) return [feature];
       const parking = isParkingAccess(feature);
       const reached = roadMasks.filter(
@@ -675,6 +708,26 @@ export function applyMapOverrides(
   deriveTerrainSemanticTileContentHash(tile, derived, mapOverrideTileKey(geom, active));
   deriveTerrainSemanticTilePacket(tile, derived);
   return derived;
+}
+
+/** Whether any of `lines` comes within `margin` meters of a mask's rectangle. */
+function reachesRectangle(
+  lines: readonly TerrainSemanticLine[],
+  mask: Mask,
+  geom: TileGeometry,
+  margin: number,
+): boolean {
+  const { axisX, axisZ, half, origin } = mask.part;
+  const k2 = axisX[0] * axisX[0] + axisX[1] * axisX[1];
+  const box: Box = [-half[0] - margin, -half[1] - margin, half[0] + margin, half[1] + margin];
+  return lines.some((line) => {
+    const local = line.map((point): TerrainSemanticPoint => {
+      const x = (point[0] * geom.size + geom.originX) / geom.metersPerUnit - origin[0];
+      const z = (point[1] * geom.size + geom.originZ) / geom.metersPerUnit - origin[1];
+      return [(x * axisX[0] + z * axisX[1]) / k2, (x * axisZ[0] + z * axisZ[1]) / k2];
+    });
+    return clipRoadLine(local, box).length > 0;
+  });
 }
 
 /**

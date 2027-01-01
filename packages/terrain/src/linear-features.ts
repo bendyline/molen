@@ -85,6 +85,8 @@ export type TerrainRoadWear = 0 | 1 | 2 | 3;
  * `laneWidth + TERRAIN_ROAD_WEAR_STEP * wear`; the pavement material splits them with a floor.
  */
 export const TERRAIN_ROAD_WEAR_STEP = 16;
+/** Added to that `w` where the road has no curb (see `TerrainLineBand.uncurbed`). */
+const ROAD_UNCURBED = 64;
 
 /** The surface paint lies on; see `TerrainLineBand.beneath`. */
 export interface TerrainPaintBeneath {
@@ -146,6 +148,11 @@ export interface TerrainLineBand {
    * well kept (no potholes), 1 fair, 2 worn, 3 poor. Roads with lanes only; default 0.
    */
   wear?: TerrainRoadWear;
+  /**
+   * Whether the road has no curbs where it is this far along: no storm drains at its edges or
+   * manholes in its lanes. Curbed everywhere by default.
+   */
+  uncurbed?: (distance: number) => boolean;
   /**
    * Edges the pavement material frays into the ground beneath, for a band that meets bare
    * ground: the one away from the line (`outer`), toward it (`inner`) or both. Not for roads.
@@ -1085,7 +1092,8 @@ export function appendTerrainLineBand(
           band.lanes !== undefined && band.lanes > 0
             ? Math.min(12, band.width / band.lanes) +
                 TERRAIN_ROAD_WEAR_STEP *
-                  Math.max(0, (band.wear ?? 0) - (tone <= TERRAIN_PAVING_FRESH ? 1 : 0))
+                  Math.max(0, (band.wear ?? 0) - (tone <= TERRAIN_PAVING_FRESH ? 1 : 0)) +
+                (band.uncurbed?.((distance + next) / 2) ? ROAD_UNCURBED : 0)
             : 0,
           packed === undefined
             ? fray + 4 * Math.max(0, Math.min(63, Math.round(band.variant ?? 0)))

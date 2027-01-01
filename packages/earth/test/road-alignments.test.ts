@@ -249,6 +249,8 @@ describe('Earth road alignments', () => {
     const dz = Math.floor(v * 2);
     const context = {
       address: { level: level + 1, x: x * 2 + dx, z: z * 2 + dz },
+      origin: [0, 0],
+      tileSize: 600,
       signal: new AbortController().signal,
     } as TerrainPyramidTileLayerContext;
     const features = loaded.layers.find((layer) => layer.category === 'human-feature');

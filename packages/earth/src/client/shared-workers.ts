@@ -128,8 +128,9 @@ function sharedWorkerLink(
     if (ended) return;
     stop();
     port.close();
-    // The pools listen for `error` on their worker and fail what they have in flight.
-    worker.dispatchEvent(Object.assign(new Event('error'), { message }));
+    // The pools listen for `error` on their worker and fail what they have in flight. `lost`: its
+    // port is closed, so unlike after an exception in a `Worker`, nothing more will be answered.
+    worker.dispatchEvent(Object.assign(new Event('error'), { message, lost: true }));
     lost(new Error(message));
   };
   let semanticCache: SemanticCacheStats | undefined;

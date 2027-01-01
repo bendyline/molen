@@ -190,8 +190,9 @@ function worker() {
       handler?.({ data: requests.shift() });
       listeners.get('message')?.({ data: replies.shift() });
     },
-    fail() {
-      listeners.get('error')?.({ message: 'worker crashed' });
+    /** An exception nothing in the worker caught, or with `lost`, the worker gone. */
+    fail(lost = false) {
+      listeners.get('error')?.({ message: 'worker crashed', ...(lost ? { lost } : {}) });
     },
   };
 }
@@ -655,7 +656,7 @@ describe('surface worker', () => {
     expect(thread.requests).toHaveLength(0);
     const failed = bridge.generate(tile, ctx, {});
     const failedQueued = bridge.generate(tile, ctx, {});
-    thread.fail();
+    thread.fail(true);
     await expect(failed).rejects.toThrow('worker crashed');
     await expect(failedQueued).rejects.toThrow('worker crashed');
     await expect(bridge.generate(tile, ctx, {})).rejects.toThrow('worker crashed');
@@ -668,6 +669,29 @@ describe('surface worker', () => {
     await expect(pending).resolves.toBeUndefined();
     await expect(pendingQueued).resolves.toBeUndefined();
     fresh.dispose();
+  });
+
+  it('goes on after an exception nothing in the worker caught, sending again what it carried', async () => {
+    const ctx = context();
+    const tile = fixture();
+    const thread = worker();
+    const bridge = createTerrainSurfaceWorkerBridge(thread.bridge);
+    const options = { fonts, details: { parkedCars: false } };
+    const first = bridge.generate(tile, ctx, options);
+    thread.run();
+    await first;
+    const failed = bridge.generate(tile, ctx, options);
+    const waiting = bridge.generate(tile, ctx, options);
+    expect(thread.requests.at(-1)).not.toHaveProperty('fontUpdate');
+    thread.fail();
+    await expect(failed).rejects.toThrow('worker crashed');
+    // The next job goes at once, with the fonts: what the worker kept of the last is unknown.
+    expect(thread.requests).toHaveLength(2);
+    expect(thread.requests.at(-1)).toHaveProperty('fontUpdate');
+    thread.run();
+    thread.run();
+    expect(await waiting).toBeInstanceOf(THREE.Group);
+    bridge.dispose();
   });
 
   it('keeps stream readiness attached to the newest style and retains visible surfaces during updates', async () => {

@@ -162,6 +162,21 @@ it('casts a short shadow of the sun beside a low block, by day and not onto open
   expect(night.pixels).toEqual(sunny.pixels);
 }, 60_000);
 
+it('draws no line along paving laid over the ground, and one along a slab with sides', async () => {
+  // How many pixels along the side away from the sun have lost it: a sheet and a slab of one height
+  // and outline.
+  const shaded = async (laid: 'sheet' | 'slab'): Promise<number> => {
+    const sunny = await draw(laid, { sun: 3, laid });
+    const contact = await draw(`${laid}-contact`, { sun: 3, laid, contact: { length: 1 } });
+    let pixels = 0;
+    for (let y = 255; y < 315; y++)
+      for (let x = 315; x < 375; x++) if (contact.at(x, y) < sunny.at(x, y) - 12) pixels++;
+    return pixels;
+  };
+  expect(await shaded('sheet')).toBe(0);
+  expect(await shaded('slab')).toBeGreaterThan(40);
+}, 60_000);
+
 it('leaves no dark outline round the leaves of a crown', async () => {
   // The leaves in front stand in the sun of those behind. A leaf's alpha is how much of a pixel it
   // covers, which along its edge must not be taken for how much of its light is the sun's.

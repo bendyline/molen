@@ -9,6 +9,7 @@ import {
 } from '../src/elevation-worker';
 import { TERRAIN_GRADE_SEPARATION } from '../src/grade-separation';
 import { type TerrainGroundCaps, terrainGroundCapsCorrection } from '../src/ground-caps';
+import { groundFloorsOf, setGroundFloors } from '../src/ground-floors';
 import { Heightfield } from '../src/heightfield';
 import { terrainLinePath } from '../src/line-path';
 import { buildChunkGeometry } from '../src/mesh';
@@ -160,6 +161,57 @@ function ports(): [ElevationWorkerLike, ElevationWorkerLike] {
 }
 
 describe('road grading across tiles', () => {
+  it('cuts no road below the floor its ground was given', async () => {
+    // The elevation holds soundings of 25 m where a breakwater stands; its ground was raised to
+    // the water beside it, and that raised field says how low it may go (`shelveBeds`).
+    const soundings = (): number => -25;
+    const heights = heightsFor(soundings);
+    const address = { level: 3, x: 3, z: 3 };
+    const raised = (await heightsFor(() => -0.5).load(address, new AbortController().signal)) as
+      | Heightfield
+      | undefined;
+    const track = (): TerrainSemanticTileSource =>
+      featuresFor({
+        '3/3': [
+          way([
+            [0.1, 0.5],
+            [0.9, 0.5],
+          ]),
+        ],
+      });
+    const at = async (floors: boolean): Promise<Heightfield> => {
+      const field = new Heightfield(
+        (raised as Heightfield).copySamples(),
+        pyramid.tileResolution,
+        pyramid.tileResolution,
+        {
+          origin: terrainPyramidTileOrigin(pyramid, address),
+          worldSize: [SIZE, SIZE],
+          height: RANGE,
+        },
+      );
+      const lowest = new Float32Array(pyramid.tileResolution ** 2).fill(Number.NEGATIVE_INFINITY);
+      // The east half has none: nothing was raised there.
+      for (let i = 0; i < lowest.length; i++) if (i % pyramid.tileResolution < 32) lowest[i] = -0.5;
+      if (floors) setGroundFloors(field, lowest);
+      const grading = createTerrainRoadGrading({ features: track() });
+      const graded = await grading.transformHeightfield(
+        await context(heights, address, { heightfield: field }),
+        heights,
+      );
+      grading.dispose();
+      expect(groundFloorsOf(graded)).toBe(floors ? lowest : undefined);
+      return graded;
+    };
+    const west = [3.3 * SIZE, 3.5 * SIZE] as const,
+      east = [3.7 * SIZE, 3.5 * SIZE] as const;
+    const trench = await at(false);
+    expect(trench.sampleHeight(...west)).toBeLessThan(-20);
+    const held = await at(true);
+    expect(held.sampleHeight(...west)).toBeCloseTo(-0.5, 2);
+    expect(held.sampleHeight(...east)).toBeCloseTo(trench.sampleHeight(...east), 5);
+  });
+
   it('grades in the elevation worker to the ground the main thread makes, meshed in one trip', async () => {
     // The hillside as an elevation archive, so both ways read the same stored heights.
     const side = pyramid.tileResolution;

@@ -122,8 +122,8 @@ The worker packs it into 16-bit numbers where they hold it (3 cm along, 2 mm acr
 negative kind, and the material reads either.
 Roads and lots get asphalt aggregate
 (within a few meters, crisp pale chips and dark pits a few centimeters across), blotchy wear,
-polished wheel tracks and an oil line in each lane, grit in the gutters, storm-drain grates,
-manhole covers and the odd darker repaired section; asphalt and concrete both get hairline cracks.
+polished wheel tracks and an oil line in each lane, grit in the gutters, storm-drain grates and
+manhole covers (only where the road has curbs: a band's `uncurbed` tells by distance), and the odd darker repaired section; asphalt and concrete both get hairline cracks.
 Worn roads also get potholes in the wheel tracks, each with a ragged lip and a halo of alligator
 cracking, plus more patches and cracks: none on freeways, trunk and primary roads (grade 0), a few
 on secondary and tertiary roads (1), more on residential streets (2) and most on service roads and
@@ -238,9 +238,11 @@ spills past a footway onto a lawn (`SurfaceNetwork.findTurningCircles`).
 
 Roads overlap wherever they meet: at a junction, at the corners of their sidewalks, across a narrow
 median. Their paving never shares a plane there, or which road drew on top would change pixel by
-pixel as the camera moved: the widest road keeps its nominal heights, and each road overlapping
-another sits one or more 2 mm steps lower, asphalt, sidewalks, curbs and paint alike
-(`SurfaceNetwork.stackRoads`). There are five levels; where a crowded road finds them all held, it
+pixel as the camera moved: the most important road keeps its nominal heights (by class, then by
+width), and each road overlapping another sits one or more 2 mm steps lower, asphalt, sidewalks,
+curbs and paint alike (`SurfaceNetwork.stackRoads`). On the ground its paving is also cut away
+beneath the road above it, since the coarser meshes drawn from about 100 m up stray farther in
+height than a step. There are five levels; where a crowded road finds them all held, it
 shares the one whose roads lie beside the fewest meters of it, so a busway mapped down an avenue's
 median lane shares a level with a side street at one crossing, never with the avenue along its
 length, and there its paving is cut away beneath the side street's rather than lying in its plane
@@ -286,7 +288,10 @@ land. A sidewalk then runs about 40 m past the last house, bridges gaps under ab
 skips stretches shorter than about 80 m. A tile without building footprints reads mapped
 residential land as built up, and a tile with no land data at all keeps sidewalks on every street.
 Where a sidewalk mapped as its own footway runs alongside a street, the inferred one on that side
-is left out (the curb stays). Streetlights, poles, hydrants and mailboxes stand only where there is
+is left out (the curb stays). A way tagged as a sidewalk counts up to 7 m behind the curb, across a
+planting strip; any other footway or cycle track counts only where the inferred sidewalk would lie
+(`terrainWalkReach`, which street trees and [walkers](ambient-life.md) read too). Gaps of up to 30 m
+in a mapped sidewalk, at a corner or a driveway, get no inferred stub. Streetlights, poles, hydrants and mailboxes stand only where there is
 a sidewalk. Living streets have none.
 
 Where a road continues into another feature (for example where its tags change at a bridge's
@@ -433,8 +438,18 @@ await surfaces.setOptions({
   them with footpaths (`kind: path`, `kind_detail: track`), OpenMapTiles as class `track`; both
   are paths to the painter and the transport graphs (`transportKind`; `isTrackTransport`). Tiles
   rarely carry `surface`, so an untagged track is unpaved; one tagged paved (`concrete:plates`,
-  `asphalt`, …) keeps a path's paving (`isUnpavedTransport`). A footpath is unpaved only when
-  tagged so, and never rutted.
+  `asphalt`, …) keeps a path's paving (`isUnpavedTransport`). A footpath is never rutted.
+- Hiking trails are told from a town's walks by the ground they cross (`withTerrainTrails`,
+  `trails.ts`), since a basemap files both as paths without a `surface`. Read against the land and
+  buildings along it, a `highway=path` through woods or open country is trodden earth 1.2 m wide
+  (the style's `trail` color), a bridleway 2 m; a footway out there, which in Britain is a public
+  footpath over the fields, is gravel 1.6 m wide; a path through a park is gravel without a
+  sidewalk's slabs; and in town, by its houses or its land use, each stays the paved walk it was.
+  The answer is written as the tile's `surface` and `width`, so plants, turf, walkers and footsteps
+  read the same path the painter draws; a mapped surface or width always stands. Until December
+  2026 every trail was a sidewalk of pale concrete 2.4 m wide, a row of cream-colored chips
+  through a forest from the air. Unpaved ways are painted darker in the woods (`WOODS_WAY_TONE`),
+  where litter lies on them and crowns past the sun's shadow map cast no shade.
 - `unpavedAlleys: true` on a style draws residential back alleys as dirt lanes, with wheel ruts
   and ragged edges, for regions where most alleys are unpaved (the world explorer sets it for
   Yuma). Few tiles say which service road is an alley: the Protomaps basemap keeps OpenStreetMap's
@@ -987,7 +1002,21 @@ street the map gives no width to between the footprints that line it:
   Canada, is a third wider. A host names its own with `streetFit: { widths }`. A width includes
   the parking lanes. Where a wall leaves no room for a sidewalk, or a mapped sidewalk, cycle track
   or frontage road runs alongside, the street steps down to the next width in its table that fits.
-  A road without walls beside it keeps its class width.
+  A road without walls beside it keeps its class width, or what the next rule leaves of it.
+- **Country roads.** Out of town a main road is two lanes, whatever its class, with no walls to
+  say so. Where the tile's [built-up evidence](terrain.md) says little is built in the 2.5 km
+  square round a road, the road is drawn no wider than the table's `surroundings` allow: a primary
+  road under 15% built is 7 m, not 12 m and four lanes, and under 25% it is 9 m; a trunk road is 8 m,
+  a secondary road 6 m, a tertiary or unclassified one 5 m. A village on the road does not widen it,
+  which is how roads measure: the widths are medians of 19,800 stretches, surveyed in France and
+  tagged in ten other countries, and tagged lane counts in fifteen large cities set where the
+  widening starts. In the United States and Canada only the emptiest country (under 2 to 3% built)
+  narrows a two-way road to 7 m, and a primary road is 10 m up to 10%. At the edge of a city a road
+  opens out 1 m at a time over 9 m each, and a stretch shorter than 150 m takes its narrower
+  neighbor's width. This rule only narrows, needs no footprints, and does nothing in a tile
+  without the evidence.
+- **Bridges.** A bridge, and a road graded up to one, is narrowed by the country-road rule alone,
+  at one width from end to end. Road grading still clears what crosses it for the class width.
 - **Stretches.** A narrowing is held 12 m past the walls that need it, and a stretch shorter than
   30 m takes its narrower neighbor's width, so a street does not change width lot by lot. A road
   that changes width part way is drawn as pieces that meet end to end.
@@ -999,19 +1028,56 @@ street the map gives no width to between the footprints that line it:
   corners of a building that stand in the street are moved out to its edge. A building the mapped
   line runs through is clipped. One that would lose half its area or more is dropped.
 
-Left as mapped: roads with a mapped `width` or `lanes`, bridges and the roads graded up to them,
-tunnels, roads on another `layer`, ramps, motorways, service roads, paths and rails. Buildings
-raised off the ground (skybridges, upper floors over an arcade) and tiles whose footprints are
-generalized are ignored.
+Left as mapped: roads with a mapped `width` or `lanes`, tunnels, roads on another `layer` that are
+no bridge, ramps, motorways, service roads, paths and rails. Buildings raised off the ground
+(skybridges, upper floors over an arcade) are ignored, and so are footprints a tile holds only
+generalized; its country roads are still narrowed.
 
 The fit runs on the graded tile in slices of about 2 ms, like the grading. Over Qualla's zoom-13
 tile of Singaraja it takes about 23 ms in all, and 21 ms for a zoom-15 tile there with every
-footprint. On that zoom-15 tile, the share of points along a street with a wall more than
+footprint. Country-road widths add 0.1 to 0.2 ms to a zoom-15 tile. On that zoom-15 tile of Singaraja, the share of points along a street with a wall more than
 0.25 m into the carriageway fell from 20% to none on the trunk road, from 39% to 0.7% on
 residential streets and from 71% to 1.3% on living streets.
 
 `streetFit: false` turns it off; in world explorer, compare with `?streetFit=0`. The kernel
 functions are `withTerrainStreetsFitted` (in one go) and `withTerrainStreetsFittedSliced`.
+
+## Roadsides
+
+A basemap says where a road's middle runs and where a field is, so a crop stood up to the asphalt
+and into the river. On the finest two levels the land-classification layer gets what lies between,
+as land cover of its own, before anything reads it: the painter, grass, plants and wheels all find
+the same strip.
+
+- **Verges.** A road in the country has a strip of mown grass on each side (class `verge`):
+  2.5 to 6 m by class in most of the world and 4.5 to 9 m where roads were laid out in wide
+  reserves, 8 and 11 m along a motorway, whose median it fills too. Railways get one of 4 or 5 m.
+  The widths are medians from aerial photos of France, Switzerland, Spain, the Netherlands and
+  Australia. `TERRAIN_ROADSIDES` is the common table and `TERRAIN_ROADSIDES_WIDE` the other, which
+  the Earth view uses in the United States, Canada, Australia, New Zealand, southern Africa and
+  the Netherlands.
+- **Where.** Over fields, woods, rough country and ground nothing maps, out to a mapped field's edge
+  where that begins up to 12 m farther on, and with a wandering edge where there is none. It gives
+  way to a sidewalk where houses line the street, and stays off gardens, parks, paving, sand,
+  rock and water, and off unmapped ground in a town (over 30% built round about).
+- **Banks.** Where the ground was graded to a raised road or a cutting
+  ([Road grading](#road-grading)), the strip follows the slope to its foot or its top.
+- **Rivers.** A river, stream, canal, ditch or lake has a rough strip between its water and a field
+  or a pasture (class `riverbank`): 8 m along a river, 4 along a stream or canal, 2 along a ditch and
+  3 to 5 round a pond or lake. It is tall grass, and scrub in stretches, but not on a canal. Woods,
+  marsh, parks and the sea's shores stay as mapped.
+- **Color.** A verge is the region's `grass`, a quarter of the way to straw, since it is cut and never
+  watered; a palette may name its own `verge`. Where a region's grass is sand, the verge is sand
+  and nothing grows on it.
+- **Edges of the asphalt.** A street with sidewalks has curbs, storm drains and manholes. The
+  stretches of a road without them have none: asphalt, a shoulder 0.4 m wide, then the verge.
+  Sidewalks are weathered concrete, a little lighter than the road (1.2 to 1.5 times the light on
+  aerial photos of eleven towns, where they were once drawn at 2.8).
+
+`roadsides: false` and `riversides: false` on `createTerrainPackageSemanticLayers` leave the land
+as mapped, and `roadsides: { widths }` names a table by place. A host that hands the stream a
+`frame` passes the same one there, so that widths are meters. The kernel functions are
+`withTerrainRoadsides` and `withTerrainRiversides`.
 
 ## Tunnels
 

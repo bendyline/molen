@@ -15,11 +15,25 @@ import { detailKit, quad, sheet, T } from './mesh-kit.mjs';
  * leaving a painted strip above its last row, and never reaches out through the skin. Where the
  * skin swells past `half` (a shoulder, a chine) the wall stands there instead. `yTo` may be a
  * function of z, for a sill that slopes past a canopy bow the column would otherwise climb.
+ * `lean` { from, to }: above height `from` the wall leans in, to half-width `to` at the sill, for a
+ * skin whose shoulder runs out nearly flat from the sill (the column then follows its own line, not
+ * the far wall's jumps).
  * Returns the top of each side's columns, [x, y, z] aft to forward. */
 export function sillLiner(
   d,
   root,
-  { zFrom, zTo, yFrom, yTo, material, zSteps = 14, ySteps = 8, inset = 0.008, half = Infinity },
+  {
+    zFrom,
+    zTo,
+    yFrom,
+    yTo,
+    material,
+    zSteps = 14,
+    ySteps = 8,
+    inset = 0.008,
+    half = Infinity,
+    lean,
+  },
 ) {
   const tops = {};
   for (const side of [1, -1]) {
@@ -27,22 +41,30 @@ export function sillLiner(
     for (let i = 0; i <= zSteps; i++) {
       const z = zFrom + ((zTo - zFrom) * i) / zSteps,
         highest = typeof yTo === 'function' ? yTo(z) : yTo,
-        segments = skinSection(root, z);
+        segments = skinSection(root, z),
+        limit = (y) =>
+          lean && y > lean.from
+            ? half + ((lean.to - half) * (y - lean.from)) / (highest - lean.from)
+            : half,
+        wall = (y) => {
+          const x = wallAt(segments, y, side);
+          return x === undefined || !lean ? x : side * Math.min(side * x, limit(y) + inset);
+        };
       let lo = yFrom,
-        last = wallAt(segments, yFrom, side);
+        last = wall(yFrom);
       if (last === undefined) {
         columns.push(undefined);
         continue;
       }
       for (let y = yFrom + 0.01; y <= highest + 1e-9; y += 0.01) {
-        const x = wallAt(segments, y, side);
+        const x = wall(y);
         if (x === undefined || Math.abs(x - last) > 0.03) break;
         lo = y;
         last = x;
       }
       // The sill to a millimetre: whole centimetres would leave a saw edge along it.
       for (let k = 1; k < 10; k++) {
-        const x = wallAt(segments, lo + 0.001, side);
+        const x = wall(lo + 0.001);
         if (x === undefined || Math.abs(x - last) > 0.03 || lo + 0.001 > highest) break;
         lo += 0.001;
         last = x;
@@ -50,7 +72,7 @@ export function sillLiner(
       columns.push(
         Array.from({ length: ySteps + 1 }, (_, j) => {
           const y = yFrom + ((lo - yFrom) * j) / ySteps,
-            x = wallAt(segments, y, side);
+            x = wall(y);
           return x === undefined ? undefined : [side * Math.min(side * x - inset, half), y, z];
         }),
       );
@@ -107,7 +129,8 @@ export function consoleShelf(
  * forward ends of the consoles, the instrument panel's plane and the front of the footwell.
  * `y` is { floor, deck, skirt, sill }: the floor, the console tops, the panel's lower edge (its
  * plane is closed to the walls above that) and a height above any sill (or a function of z).
- * `inner` is the consoles' inboard half-width, `half` the tub's greatest where the skin is wider.
+ * `inner` is the consoles' inboard half-width, `half` the tub's greatest where the skin is wider,
+ * and `lean` how its walls come in to the sill (see `sillLiner`).
  * `pad` is { wide, deep, round, from, to, lift } for the padded sills, or false. `paint` is
  * { wall, deck, floor, pad, bulkhead, panel }. Returns { tops, padAt, wallAt }: `padAt(side, z)`
  * is the sill's inboard top edge and `wallAt(side, y, z)` the liner's x.
@@ -116,7 +139,7 @@ export function fighterTub(
   d,
   root,
   cabin,
-  { z, y, inner, half = Infinity, pad, paint, inset = 0.018 },
+  { z, y, inner, half = Infinity, lean, pad, paint, inset = 0.018 },
 ) {
   const trim = detailKit(cabin, 'cockpit-side-trim');
   const tops = sillLiner(trim, root, {
@@ -129,6 +152,7 @@ export function fighterTub(
     ySteps: 6,
     inset,
     half,
+    lean,
   });
   const line = { 1: eased(tops[1]), [-1]: eased(tops[-1]) };
   const at = (side, zz) => {
@@ -191,16 +215,23 @@ export function fighterTub(
       paint.deck,
       { caps: false, outward: true },
     );
-    const skin = wallAt(skinSection(root, z.console), y.deck - 0.02, side) ?? side * (inner + 0.2),
+    const segments = skinSection(root, z.console),
+      skin = wallAt(segments, y.deck - 0.02, side) ?? side * (inner + 0.2),
       end = side * Math.min(side * skin, half + inset);
+    // A skin that swells out to a shoulder may be much narrower at the floor than at the deck.
+    const outboard = lean
+      ? [0, 0.25, 0.5, 0.75, 1].map((t) => {
+          const h = y.floor + (y.deck - y.floor) * t,
+            wall = wallAt(segments, h, side) ?? end;
+          return [side * Math.min(side * wall, side * end) - side * inset, h, z.console];
+        })
+      : [
+          [end - side * inset, y.floor, z.console],
+          [end - side * inset, y.deck, z.console],
+        ];
     sheet(
       d,
-      [
-        [side * inner, y.floor, z.console],
-        [end - side * inset, y.floor, z.console],
-        [end - side * inset, y.deck, z.console],
-        [side * inner, y.deck, z.console],
-      ],
+      [[side * inner, y.floor, z.console], ...outboard, [side * inner, y.deck, z.console]],
       paint.deck,
       [0, 0, 1],
     );
@@ -261,7 +292,7 @@ export function fighterTub(
 }
 
 /** A canopy-bow mirror: a rounded glass in a dark shell, on a stalk from `foot`. */
-export function bowMirror(d, at, [w, h], { shell, glass, foot, tilt = [0, 0, 0] }) {
+export function bowMirror(d, at, [w, h], { shell, glass, foot, tilt = [0, 0, 0], proud = 0.0012 }) {
   const g = new T.Group();
   g.position.fromArray(at);
   g.rotation.set(...tilt);
@@ -279,7 +310,7 @@ export function bowMirror(d, at, [w, h], { shell, glass, foot, tilt = [0, 0, 0] 
     });
   const rim = oval(w / 2, h / 2, 0),
     back = oval(w * 0.42, h * 0.38, 0.022),
-    face = oval(w / 2 - 0.004, h / 2 - 0.004, -0.0012),
+    face = oval(w / 2 - 0.004, h / 2 - 0.004, -proud),
     positions = [];
   for (let i = 0; i < 18; i++) {
     const j = (i + 1) % 18;

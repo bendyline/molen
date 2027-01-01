@@ -5,7 +5,7 @@ import {
   ThreeSceneBackend,
 } from '@bendyline/molen-client';
 import { figureKind } from '@bendyline/molen-figures/client';
-import type { SceneManifest, Vec3 } from '@bendyline/molen-schema';
+import type { Keyframe, SceneManifest, Vec3 } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { dioramaHasScripts } from '../scene-kind';
 import type {
@@ -16,6 +16,7 @@ import type {
   DioramaPlacement,
   DioramaPose,
   DioramaSeat,
+  DioramaSeek,
 } from '../types';
 
 export interface DioramaVisualOptions {
@@ -41,6 +42,23 @@ export interface DioramaVisualOptions {
    * scripts is built through the kernel's data entry either way, without SES.
    */
   allowScripts?: boolean;
+}
+
+/**
+ * Seconds between the states kept of a scene that is being recorded (`moment`): a playback that
+ * jumps plays at most this much of it to catch up, a few hundred ticks at the most.
+ */
+const CHECKPOINT_SECONDS = 5;
+
+/** A keyframe a playback can start from: not one of scripts that must run from their first tick. */
+function restartable(keyframe: Keyframe): boolean {
+  const scripts = keyframe.plugins.$scripts;
+  return !(
+    scripts !== null &&
+    typeof scripts === 'object' &&
+    !Array.isArray(scripts) &&
+    scripts.requiresReplay === true
+  );
 }
 
 /**
@@ -90,7 +108,10 @@ export async function createDioramaVisual(
   };
   const sync = (): void => {
     interpolation.sampleActive(timeMs, (id, transform) => backend.setTransform(id, transform));
-    const renderTick = interpolation.estimateRenderTick(timeMs) ?? playback.tick;
+    draw(interpolation.estimateRenderTick(timeMs) ?? playback.tick);
+  };
+  /** Animate and light the models for `renderTick`, whose poses they already have. */
+  const draw = (renderTick: number): void => {
     drawnTick = renderTick;
     if (options.camera) backend.updateLiveAnimations(renderTick, playback.tickRate, options.camera);
     else backend.setAnimationTick(renderTick, playback.tickRate);
@@ -101,6 +122,25 @@ export async function createDioramaVisual(
       for (const object of root.children)
         if ((object as THREE.Light).isLight === true) object.visible = false;
   };
+  /** The mirror, the poses to draw between and the models, after the simulation was moved. */
+  const follow = (seeked: DioramaSeek | undefined): void => {
+    if (seeked === undefined) return;
+    if (seeked.keyframe !== undefined) {
+      mirror.applyKeyframe(seeked.keyframe);
+      interpolation.clear();
+      interpolation.push(seeked.keyframe.tick, mirror.transforms(), 0);
+      moving.clear();
+      mirror.reconcile(backend);
+      return;
+    }
+    const { delta } = seeked;
+    mirror.applyDelta(delta);
+    interpolation.pushDelta(delta.tick, mirror.transformChanges(delta), 0);
+    mirror.reconcile(backend);
+  };
+  /** The states kept while recording: the newest, and the one before while it is still needed. */
+  let checkpoint: Keyframe | undefined;
+  let newer: Keyframe | undefined;
   const dispose = (): void => {
     root.removeFromParent();
     backend.dispose();
@@ -119,8 +159,40 @@ export async function createDioramaVisual(
     throw error;
   }
   return {
+    tickRate: playback.tickRate,
     setPosition(position) {
       root.position.fromArray(position);
+    },
+    moment() {
+      const every = CHECKPOINT_SECONDS * playback.tickRate;
+      if (playback.tick - ((newer ?? checkpoint)?.tick ?? Number.NEGATIVE_INFINITY) >= every) {
+        const taken = playback.keyframe();
+        if (checkpoint === undefined) checkpoint = taken;
+        else newer = taken;
+      }
+      // The models are drawn a tick behind the simulation, so a new state is used once they are
+      // past it. The first has none before it.
+      if (newer !== undefined && drawnTick >= newer.tick) {
+        checkpoint = newer;
+        newer = undefined;
+      }
+      const from = checkpoint as Keyframe;
+      const tick = Math.max(drawnTick, from.tick);
+      return restartable(from) ? { tick, from } : { tick };
+    },
+    present(moment) {
+      const tick = Math.max(0, moment.tick);
+      const to = Math.ceil(tick - 1e-6);
+      if (to !== playback.tick) {
+        // The tick on each side of the moment, to draw between.
+        follow(playback.seek(Math.max(to - 1, moment.from?.tick ?? 0), moment.from));
+        follow(playback.seek(to, moment.from));
+      }
+      for (const id of interpolation.latestIds()) {
+        const transform = interpolation.sampleAt(tick, id);
+        if (transform !== undefined) backend.setTransform(id, transform);
+      }
+      draw(tick);
     },
     update(seconds) {
       const delta = playback.advance(seconds);

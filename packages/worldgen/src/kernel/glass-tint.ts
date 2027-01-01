@@ -65,11 +65,20 @@ function tintWeights(windowStyle: string, wall: RGB): number[] {
 }
 
 /**
- * This building's glass tone (sRGB, 0..1): a tint picked by window style and wall warmth, then
- * jittered with its luminance kept. `seed` is the building's `glass` aspect seed.
+ * This building's glass tone (sRGB, 0..1): a tint picked by window style and wall warmth, or
+ * evenly from a style's own `choices`, then jittered with its luminance kept. `seed` is the
+ * building's `glass` aspect seed.
  */
-export function glassTone(windowStyle: string, wall: RGB, seed: number): RGB {
-  const name = NAMES[pickWeighted(unit01(seed, 0), tintWeights(windowStyle, wall))] ?? 'blue-grey';
+export function glassTone(
+  windowStyle: string,
+  wall: RGB,
+  seed: number,
+  choices?: readonly GlassTintName[],
+): RGB {
+  const weights = choices?.length
+    ? NAMES.map((tint) => (choices.includes(tint) ? 1 : 0))
+    : tintWeights(windowStyle, wall);
+  const name = NAMES[pickWeighted(unit01(seed, 0), weights)] ?? 'blue-grey';
   const base = GLASS_TINTS[name];
   const linear = [0, 1, 2].map(
     (i) => decode(base[i] as number) * (1 + JITTER * (unit01(seed, i + 1) * 2 - 1)),

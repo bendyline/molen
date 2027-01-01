@@ -233,6 +233,25 @@ describe('Earth view actors', () => {
     director.api.setIk('chief', null);
     frame();
     expect(drawn()?.ik).toBeUndefined();
+    // An expression likewise, and let go it eases back rather than away.
+    expect(drawn()?.face).toBeUndefined();
+    director.api.setExpression('chief', null);
+    frame();
+    expect(drawn()?.face).toBeUndefined();
+    director.api.setExpression('chief', 'happy');
+    frame();
+    expect(drawn()?.face).toBe('happy');
+    director.api.setExpression('chief', null);
+    frame();
+    expect(drawn()?.face).toEqual({});
+    director.api.setExpression('nobody', 'happy');
+    // A place's own height, for looking up at a tower.
+    director.api.lookAt('chief', { latitude: 2, longitude: 12, altitude: 130 });
+    frame();
+    expect(drawn()?.lookAt).toEqual([12, 130, 2]);
+    director.api.lookAt('chief', { latitude: 2, longitude: 12 });
+    frame();
+    expect(drawn()?.lookAt).toEqual([12, 101.6, 2]);
     director.dispose();
     ground.geometry.dispose();
   });
@@ -401,6 +420,36 @@ describe('Earth view actors', () => {
     expect(apart(view, pose, target)).toBeLessThan(0.6);
     expect(pose?.behaviour).toBe('idle');
     expect(pose?.heading).toBeCloseTo(Math.PI, 1);
+    view.dispose();
+  });
+
+  it('goes at the pace it is given, jogging above a walk', async () => {
+    const { view } = await mountView();
+    const [x, z] = await startWalking(view);
+    const far = view.toGeo(x + 4, z - 400);
+    const start = view.toGeo(x + 4, z + 2);
+    view.actors.add({
+      id: 'walker',
+      figure: PERSON,
+      ...start,
+      behaviour: { kind: 'goTo', to: far },
+    });
+    view.actors.add({
+      id: 'runner',
+      figure: PERSON,
+      ...view.toGeo(x - 4, z + 2),
+      behaviour: { kind: 'goTo', to: view.toGeo(x - 4, z - 400), pace: 2.6 },
+    });
+    await pump(20);
+    expect(view.actors.pose('walker')?.mode).toBe('walk');
+    expect(view.actors.pose('runner')?.mode).toBe('run');
+    await pump(90);
+    const gone = (id: string) => {
+      const pose = view.actors.pose(id);
+      if (pose === undefined) throw new Error('missing pose');
+      return z + 2 - at(view, pose)[1];
+    };
+    expect(gone('runner') / gone('walker')).toBeGreaterThan(1.4);
     view.dispose();
   });
 

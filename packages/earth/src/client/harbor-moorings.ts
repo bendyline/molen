@@ -38,7 +38,12 @@ export interface HarborBoatKind {
 export interface HarborWater {
   polygon: HarborPolygon;
   height: number;
+  /** Its height at a point, where it falls along its course (a river). */
+  heightAt?: (x: number, z: number) => number;
 }
+
+export const harborWaterHeight = (water: HarborWater, x: number, z: number): number =>
+  water.heightAt === undefined ? water.height : water.heightAt(x, z);
 
 /** A mapped dock or pier outline. */
 export interface HarborDock {
@@ -265,7 +270,7 @@ export function* placeHarborMoorings(
       key: `${kind.id}@${Math.round(x * 2)}:${Math.round(z * 2)}`,
       type: kind.id,
       x,
-      y: water.height,
+      y: harborWaterHeight(water, x, z),
       z,
       yaw,
       length: kind.length,

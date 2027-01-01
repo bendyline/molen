@@ -212,8 +212,10 @@ import {
   type EarthInstrument,
 } from './aircraft';
 import { EarthAirfields, type EarthPlace } from './airfields';
+import { TURNROUND_SCENES } from './airport-facilities';
 import { airportStandClear, EarthAirportPopulation } from './airport-population';
 import { createAirportTerrainGrading } from './airport-terrain';
+import { EarthAirportTurnrounds } from './airport-turnrounds';
 import { withEarthAirports } from './airports';
 import {
   ambientContentFromTypes,
@@ -277,6 +279,7 @@ import {
 import { earthDetailPackage } from './detail-levels';
 import {
   EarthDioramaDirector,
+  type EarthDioramaFrame,
   type EarthDioramaOptions,
   type EarthDioramas,
   EarthLandmarkScenes,
@@ -293,7 +296,8 @@ import { FrameWaiters } from './frame-waiters';
 import { composeEarthGroundGrading } from './ground-grading';
 import { EarthGroundSurface } from './ground-surface';
 import { type EarthHarborStats, EarthHarbors } from './harbors';
-import { withEarthLandcoverPatches } from './landcover-patches';
+import { earthInlandSeas } from './inland-seas';
+import { earthLandcoverPalettes, withEarthLandcoverPatches } from './landcover-patches';
 import {
   type EarthLocality,
   type EarthLocateOptions,
@@ -327,6 +331,7 @@ import {
   type MapOverrideBinding,
 } from './overrides';
 import { EarthParachute, type EarthParachuteStatus } from './parachute';
+import { EarthParkedAircraftLayer } from './parked-aircraft';
 import {
   createEarthAdmissionGovernor,
   createEarthMemoryGuard,
@@ -2208,6 +2213,12 @@ const WALK_BODY_SHOWN = 1.7;
 /** Least time between two reports of detail tiles that could not be read, ms. */
 const DETAIL_REPORT_MS = 30_000;
 /**
+ * Map levels whose place labels `locate` reads: the coarsest that labels every settlement and
+ * district, and one that labels the cities and towns, for those labelled more than a tile off.
+ */
+const LABEL_LEVEL = 12;
+const WIDE_LABEL_LEVEL = 8;
+/**
  * The car or aircraft aboard as a filming shot sees it (stage-film.ts), from its flyby subject:
  * its heading from its velocity while it moves (an aircraft crabbing in a crosswind is filmed
  * along its track), else from its model's +Z; a car is looked at mid-body, an aircraft at its
@@ -2411,8 +2422,8 @@ interface EarthStack {
   wildlife: EarthWildlife | undefined;
   harbors: EarthHarbors | undefined;
   audioTerrain: EarthAudioTerrain;
-  /** The color water was seen to have near a world point, where the package ships it. */
-  waterTone: ((x: number, z: number) => string | undefined) | undefined;
+  /** The color water was seen to have near a world point, from a height over it, where shipped. */
+  waterTone: ((x: number, z: number, height: number) => string | undefined) | undefined;
   /** The ground a wheel rolls on, from the land-cover tiles, for cars and `groundAt`. */
   groundSurface: EarthGroundSurface;
   /** Streets and place labels from the feature tiles, for `locate`. */
@@ -3102,6 +3113,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       };
     };
     const environment = { groundHeight };
+    // Aircraft being turned round are scenes, where the view plays the ones the packs hold.
+    const airportOptions = {
+      turnrounds:
+        options.airportTraffic !== false &&
+        options.dioramas?.maxActive !== 0 &&
+        Object.values(TURNROUND_SCENES).every(
+          (scene) => content?.dioramaScenes?.includes(scene) === true,
+        ),
+    };
 
     const createStack = async (
       frameLatitude: number,
@@ -3132,15 +3152,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           : undefined;
       const waterTone =
         seenWater &&
-        ((x: number, z: number): string | undefined =>
-          seenWater.at(...worldToWgs84(metersPerUnit, x, z)));
+        ((x: number, z: number, height: number): string | undefined =>
+          seenWater.at(...worldToWgs84(metersPerUnit, x, z), height * metersPerUnit));
       const landcoverPatches =
         pkg.coordinateSpace.kind === 'geospatial' && pkg.landcover?.encoding === 'mvt'
           ? content?.landcoverPatches
           : undefined;
-      const landcoverColors = landcoverPatches
-        ? { ...landcoverPatches.colors, ...options.style?.landcover }
-        : options.style?.landcover;
+      const landcoverPalettes = earthLandcoverPalettes(landcoverPatches, options.style);
       const fleet =
         content?.fleet && ambientContent
           ? createEarthFleet(
@@ -3207,15 +3225,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 ...(options.vegetationMonth !== undefined
                   ? { vegetationMonth: options.vegetationMonth }
                   : {}),
-                ...(landcoverColors !== undefined ? { landcoverColors } : {}),
-                ...(options.style?.landcoverByBiome !== undefined
-                  ? {
-                      landcoverColorsByBiome: options.style.landcoverByBiome.map((entry) => ({
-                        biomes: entry.biomes,
-                        colors: entry.landcover,
-                      })),
-                    }
-                  : {}),
+                ...landcoverPalettes,
                 groundMaterial: fieldMaterial,
                 ...(farGroundMaterial !== undefined
                   ? { farLandcover: { material: farGroundMaterial } }
@@ -3357,6 +3367,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             });
             const decoderWorker = semanticDecoderWorker();
             const semantic = await createProfiledTerrainPackageSemanticLayers(pkg, {
+              frame,
               ...(roadAlignments ? { transformFeatures: roadAlignments.transformFeatures } : {}),
               // Worldgen bounds distant tiles to land colors and simple building silhouettes.
               distantCoverage: worldgen !== undefined,
@@ -3402,6 +3413,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 ...(pkg.coordinateSpace.kind === 'geospatial' || pkg.surface?.seaLevel !== undefined
                   ? { seaLevel: pkg.surface?.seaLevel ?? 0 }
                   : {}),
+                inlandSeas: earthInlandSeas(pkg),
                 ...(content?.levelGround ? { levelGround: content.levelGround } : {}),
                 ...(waterFeatures?.size
                   ? {
@@ -3416,6 +3428,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 : roadSigns
                   ? { streetFit: { widths: roadSigns.streetWidthsAt } }
                   : {}),
+              ...(roadSigns ? { roadsides: { widths: roadSigns.roadsidesAt } } : {}),
               // A detail tile that cannot be read leaves the tiles over it their own buildings and
               // roads; the layers build them again later themselves (detail-refresh.ts).
               onDetailMissing: (_address, error) => {
@@ -3477,6 +3490,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                     options.viewingDate,
                   ),
                   content?.airports,
+                  airportOptions,
                 ),
               },
               featuresLayer: (() => {
@@ -3531,6 +3545,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                       options.viewingDate,
                     ),
                     content?.airports,
+                    airportOptions,
                   ),
                 };
               })(),
@@ -3574,6 +3589,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             // Finer building footprints are optional: without them the feature tiles' own stay.
             if (semantic.semantics.buildingDetailError !== undefined)
               report(semantic.semantics.buildingDetailError, 'building detail');
+            // The feature tiles' labels name the settlement and district it reports, wherever the
+            // camera looks: every one at zoom 12 (7-10 km tiles), the cities around at zoom 8.
+            const labels = features?.labels;
+            if (features !== undefined && labels !== undefined)
+              locator.useLabels({
+                level: Math.max(features.minLevel, Math.min(features.maxLevel, LABEL_LEVEL)),
+                ...(features.minLevel <= WIDE_LABEL_LEVEL && features.maxLevel >= LABEL_LEVEL
+                  ? { wideLevel: WIDE_LABEL_LEVEL }
+                  : {}),
+                load: (address, signal) => labels.load(address, signal),
+              });
             // The detail level's roads name the side streets `locate` reports.
             const detailStreets = buildingDetail?.streets;
             if (buildingDetail !== undefined && detailStreets !== undefined)
@@ -6858,23 +6884,35 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       toElevation: (x, z, y) => groundHeight(x, z) ?? y,
     });
     disposers.push(() => airfields.dispose());
+    // The aircraft at an airport's stands that are not spawned: shapes, on the stream's root.
+    const parkedAircraft = new EarthParkedAircraftLayer((object) => renderer.prepareObject(object));
+    disposers.push(() => parkedAircraft.dispose());
+    const turnrounds = airportOptions.turnrounds
+      ? new EarthAirportTurnrounds(dioramaDirector)
+      : undefined;
     const airportPopulation =
       options.airportTraffic !== false && content?.airports && content.types
         ? new EarthAirportPopulation(
             content.airports,
             content.types,
             {
-              spawn: (stand) => {
-                if (!stack || stack.surface.stats().aprons === 0) return false;
-                ownedApi.spawn({
-                  id: stand.id,
-                  type: stand.type,
-                  latitude: stand.latitude,
-                  longitude: stand.longitude,
-                  heading: stand.heading,
-                });
-                return true;
-              },
+              // A playback's clip holds the aircraft that were spawned; it shows the others.
+              ...(player === undefined
+                ? {
+                    spawn: (stand) => {
+                      if (!stack || stack.surface.stats().aprons === 0) return false;
+                      ownedApi.spawn({
+                        id: stand.id,
+                        type: stand.type,
+                        latitude: stand.latitude,
+                        longitude: stand.longitude,
+                        heading: stand.heading,
+                        ...(stand.livery !== undefined ? { livery: stand.livery } : {}),
+                      });
+                      return true;
+                    },
+                  }
+                : {}),
               remove: (id) => ownedApi.remove(id),
               pose: (id) => ownedApi.pose(id),
               blocked: (stand) => {
@@ -6890,6 +6928,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   ]).length > 0
                 )
                   return true;
+                // The airport's own data puts this stand there, up against its terminal.
+                if (stand.mapped === true) return false;
                 // A building drawn there that the plan never saw (the layouts keep clear only what
                 // OpenStreetMap maps on the aprons; a package's building detail can add others).
                 const [x, z] = toWorld(stand.latitude, stand.longitude);
@@ -6912,11 +6952,32 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 const [x, z] = toWorld(stand.latitude, stand.longitude);
                 return stack.stream.isAreaReady(x, z, stand.radius);
               },
+              show: (parked) => {
+                parkedAircraft.set(parked);
+                turnrounds?.set(parked);
+              },
             },
             (error) => emit('message', { text: `Airport aircraft: ${String(error)}` }),
           )
         : undefined;
     disposers.push(() => airportPopulation?.dispose());
+    /** What stands at the airports near the camera, and the scenes at their stands, a few times a second. */
+    const updateAirportPopulation = (current: EarthStack, now: number, force = false): void => {
+      airportPopulation?.update(now, toLatLon(pose.position[0], pose.position[2]), force);
+      const { aircraft } = current;
+      /** Whether a clip's aircraft is off its stand, which it leaves empty wherever it went. */
+      const left = (id: string, x: number, z: number): boolean => {
+        const at = player === undefined ? undefined : aircraft?.pose(id)?.position;
+        return at !== undefined && Math.hypot(at[0] - x, at[2] - z) > 8;
+      };
+      parkedAircraft.update({
+        root: current.stream.object,
+        toWorld,
+        groundHeight,
+        viewer: { x: pose.position[0], z: pose.position[2] },
+        drawn: (id, x, z) => aircraft?.modelShown(id) === true || left(id, x, z),
+      });
+    };
 
     // Adaptive quality: decided at the beginning, then kept. The view first calibrates with the
     // controller's quick recovery and cooldown (EARTH_CALIBRATION_QUALITY), so a slow device
@@ -8175,6 +8236,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         options.style?.haze === false ? undefined : weather?.atmosphere?.relativeHumidity,
       );
     };
+    /**
+     * The camera's height over the lowest ground within 3 km, where the water lies: over a ridge
+     * beside a reservoir the ground right below says little of how far off the lake is seen.
+     */
+    const heightOverLowGround = (current: EarthStack, x: number, z: number): number => {
+      let low = groundHeight(x, z) ?? pose.position[1];
+      for (let i = 0; i < 16; i++) {
+        // Two rings, half a step apart: a gorge is easily missed by one.
+        const around = (i % 2 === 0 ? 1500 : 3000) / current.metersPerUnit;
+        const angle = (i / 16) * Math.PI * 2;
+        const ground = groundHeight(x + around * Math.cos(angle), z + around * Math.sin(angle));
+        if (ground !== undefined && ground < low) low = ground;
+      }
+      return Math.max(0, pose.position[1] - low);
+    };
     /** Water on the world's clock, the ground's origin and snow line, then the frame itself. */
     const sceneryDraw = (current: EarthStack | undefined): void => {
       const origin = renderer.getWorldOrigin();
@@ -8187,7 +8263,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           pose.position[0],
           pose.position[2],
           seconds,
-          current?.waterTone,
+          // From high up the water in view lies farther off than the water below.
+          (x, z) => current?.waterTone?.(x, z, heightOverLowGround(current, x, z)),
         );
       }
       updateEarthWaterSky(
@@ -8226,6 +8303,60 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       }
     };
 
+    /** What the scenes (`view.dioramas`) need of this frame, live or a playback's. */
+    const sceneFrame = (current: EarthStack): EarthDioramaFrame => ({
+      root: current.stream.object,
+      camera: renderer.camera,
+      position: pose.position,
+      timeMs: Date.now(),
+      toWorld,
+      groundHeight,
+    });
+    /**
+     * Landmarks with a scene of their own (a wheel that turns): the scene stands in for the model
+     * near the viewer, swapped in the frame it appears or goes.
+     */
+    const swapLandmarkScenes = (current: EarthStack, now: number): void => {
+      const worldgen = current.worldgen;
+      landmarkScenes.update({
+        stack: current,
+        now,
+        position: pose.position,
+        toGeo: (x, z) => toLatLon(x, z),
+        ...(worldgen !== undefined
+          ? {
+              frames: (x: number, z: number, radius: number) =>
+                worldgen.structureFrames(x, z, radius),
+              setHidden: (id: string, hidden: boolean) => worldgen.setStructureHidden(id, hidden),
+            }
+          : {}),
+      });
+    };
+    /**
+     * The scenes and cableways of a playback's frame, at the moments the clip recorded them. A
+     * scene the recording never had stands as it starts.
+     */
+    const presentScenes = (
+      current: EarthStack,
+      playing: ClipPlayer,
+      now: number,
+      dt: number,
+    ): void => {
+      const { clip, poseTime: t } = playing;
+      dioramaDirector.present(sceneFrame(current), (id) => clip.scene(id, t) ?? { tick: 0 });
+      swapLandmarkScenes(current, now);
+      const { position } = pose;
+      cableways.present(
+        {
+          root: current.stream.object,
+          toWorld,
+          groundHeight,
+          viewer: { x: position[0], z: position[2] },
+        },
+        clip.cableways(t),
+        dt,
+      );
+    };
     /**
      * A playback's frame (`options.playback`), in place of the live one: the clip's world at the
      * playback's time, drawn by the stack's visuals with nothing simulated or spawned, from the
@@ -8444,6 +8575,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       current.ambient?.render(pose.position, dt);
       const wildlife = clip.wildlife(t);
       if (wildlife !== undefined) current.wildlife?.present(wildlife, pose.position);
+      if (Math.abs(now - airfieldsTickAt) >= 200) {
+        airfieldsTickAt = now;
+        updateAirportPopulation(current, now);
+      }
+      presentScenes(current, playing, now, dt);
       if (playbackFigures === undefined) {
         playbackFigures = new AmbientFigures(
           (object) => renderer.prepareObject(object),
@@ -8478,6 +8614,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       let qualityBeforeExport: 'auto' | EarthFixedQuality | undefined;
       /** An export's own clock, ms: a frame a frame, never the wall's (see `pose`). */
       let exportNow = 0;
+      /** Whether an airport's stands were judged on the ground this frame shows (`readiness`). */
+      let standsJudged = false;
       player.offline = {
         canvas,
         begin(size) {
@@ -8528,6 +8666,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           // Ask the stream again at once, for the same camera.
           streamTime = Number.NEGATIVE_INFINITY;
           sceneryView(current, pose, performance.now(), () => []);
+          updateAirportPopulation(current, exportNow);
+          presentScenes(current, player, exportNow, 0);
         },
         readiness() {
           const current = stack;
@@ -8541,6 +8681,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               admission: 0,
               structures: 0,
               models: 0,
+              scenes: 0,
             };
           }
           const loading = current.stream.loading();
@@ -8553,15 +8694,23 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           const models =
             (current.vehicles?.presentPending ?? 0) + (current.aircraft?.presentPending ?? 0);
           const morphing = loading.morphing ?? 0;
+          const drawn =
+            loading.tiles === 0 &&
+            loading.layers === 0 &&
+            morphing === 0 &&
+            incomplete === 0 &&
+            admission === 0 &&
+            structures === 0 &&
+            models === 0;
+          // What stands at an airport, and its scenes, are settled once the ground is.
+          if (!drawn) standsJudged = false;
+          else if (!standsJudged) {
+            standsJudged = true;
+            updateAirportPopulation(current, exportNow, true);
+          }
+          const scenes = dioramaDirector.loading + (airportPopulation?.planning === true ? 1 : 0);
           return {
-            ready:
-              loading.tiles === 0 &&
-              loading.layers === 0 &&
-              morphing === 0 &&
-              incomplete === 0 &&
-              admission === 0 &&
-              structures === 0 &&
-              models === 0,
+            ready: drawn && scenes === 0,
             tiles: loading.tiles,
             layers: loading.layers,
             morphing,
@@ -8569,9 +8718,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             admission,
             structures,
             models,
+            scenes,
           };
         },
         render() {
+          // A scene that finished loading since the last look stands at this frame's moment too.
+          if (stack !== undefined && anchoring === undefined)
+            presentScenes(stack, player, exportNow, 0);
           sceneryDraw(stack);
           frames++;
         },
@@ -8758,7 +8911,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (now - airfieldsTickAt >= 200) {
           airfieldsTickAt = now;
           airfields.tick();
-          airportPopulation?.update(now, toLatLon(pose.position[0], pose.position[2]));
+          updateAirportPopulation(current, now);
         }
       }
       if ((frameInput.boost ?? 0) % 2 === 1) {
@@ -8785,31 +8938,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // Scenes step before the camera (from last frame's place, which only picks the scenes that
       // play), so a rider's eyes are where the seat is drawn this frame.
       if (current !== undefined) {
-        dioramaDirector.update({
-          root: current.stream.object,
-          camera: renderer.camera,
-          position: pose.position,
-          dt,
-          timeMs: Date.now(),
-          toWorld,
-          groundHeight,
-        });
-        // Landmarks with a scene of their own (a wheel that turns): the scene stands in for the
-        // model near the viewer, swapped in the frame it appears or goes.
-        const worldgen = current.worldgen;
-        landmarkScenes.update({
-          stack: current,
-          now,
-          position: pose.position,
-          toGeo: (x, z) => toLatLon(x, z),
-          ...(worldgen !== undefined
-            ? {
-                frames: (x: number, z: number, radius: number) =>
-                  worldgen.structureFrames(x, z, radius),
-                setHidden: (id: string, hidden: boolean) => worldgen.setStructureHidden(id, hidden),
-              }
-            : {}),
-        });
+        dioramaDirector.update({ ...sceneFrame(current), dt });
+        swapLandmarkScenes(current, now);
       }
       if (cableways.size > 0) {
         const { x, z } =
@@ -9060,6 +9190,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             weather: weatherSeconds,
             ...(skyClock !== undefined ? { sky: skyClock.utcMs / 1000 } : {}),
           },
+          scenes: dioramaDirector.moments(),
+          cableways: cableways.moments(),
         });
         recordedRig = rig;
       }
@@ -9854,8 +9986,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const tiles = near?.tiles ?? 0;
         const complete = near?.complete ?? 0;
         const structures = current.worldgen?.structuresPending(radius) ?? 0;
+        // A playback waits for its scenes as for the vehicle its player rides: both are in shot.
         const models =
-          (current.vehicles?.presentPending ?? 0) + (current.aircraft?.presentPending ?? 0);
+          (current.vehicles?.presentPending ?? 0) +
+          (current.aircraft?.presentPending ?? 0) +
+          (player !== undefined
+            ? dioramaDirector.loading + (airportPopulation?.planning === true ? 1 : 0)
+            : 0);
         // A mode asked for and not yet entered waits in orbit (`pending`) for its ground; an
         // observer is in place once the host has fed it a pose.
         const viewer =

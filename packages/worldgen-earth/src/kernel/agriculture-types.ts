@@ -34,6 +34,19 @@ export interface AgriculturePlots {
   length: number;
 }
 
+/**
+ * The usual field where nobody has mapped one: farmland known only from a land-cover
+ * classification is divided into fields about this size (see `inferredFields`).
+ */
+export interface AgricultureFields {
+  /** Field width across its rows, in meters. */
+  width: number;
+  /** Field length along its rows, in meters. */
+  length: number;
+  /** Laid north and south, as surveyed townships are, instead of each neighborhood its own way. */
+  compass?: boolean;
+}
+
 export interface AgricultureProfile {
   /** One crop is selected per field (or per plot), not independently for each plant. */
   crops: Array<{ crop: string; weight: number }>;
@@ -58,6 +71,8 @@ export interface AgricultureProfile {
    * surveyed parcels: the field's outline stays the map's.
    */
   plots?: AgriculturePlots;
+  /** The region's usual field, for farmland no map outlines (`AGRICULTURE_FIELDS` by default). */
+  fields?: AgricultureFields;
 }
 
 const id = z.string().regex(/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/);
@@ -83,6 +98,20 @@ export const agricultureProfileSchema: z.ZodType<AgricultureProfile> = z.strictO
       'Smallholdings: on the finest tiles each field is divided into plots about this size, laid ' +
         "along the field's edges, each with its own crop from the mixture. A visual prior, not " +
         'surveyed parcels.',
+    ),
+  fields: z
+    .strictObject({
+      width: z.number().min(20).max(2000).describe('Field width across its rows, in meters.'),
+      length: z.number().min(20).max(4000).describe('Field length along its rows, in meters.'),
+      compass: z
+        .boolean()
+        .optional()
+        .describe('Fields lie north and south, as in surveyed townships.'),
+    })
+    .optional()
+    .describe(
+      "The region's usual field. Farmland known only from a land-cover classification, with no " +
+        'field mapped in it, is divided into fields about this size. A visual prior.',
     ),
 });
 export const agricultureCropSchema: z.ZodType<AgricultureCrop> = z.strictObject({

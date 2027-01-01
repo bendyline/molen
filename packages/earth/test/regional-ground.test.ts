@@ -50,6 +50,7 @@ describe('regional shores', () => {
         ? {
             open_ground: '#8e836a',
             grassland: '#5b5e4b',
+            forest: '#2e4436',
             beach: '#8a7c6a',
             bare_rock: '#706a5b',
           }
@@ -58,6 +59,7 @@ describe('regional shores', () => {
     expect(bankAt(10, 10, 'bank')).toBe('#5b5e4b');
     expect(bankAt(200, 90, 'beach')).toBe('#8a7c6a');
     expect(bankAt(200, 90, 'cliff')).toBe('#706a5b');
+    expect(bankAt(200, 90, 'woods')).toBe('#2e4436');
     expect(asked).toBe(1);
     // A region that names no grassland banks with its unmapped ground, and no beach is terrain's.
     expect(bankAt(2000, 10, 'bank')).toBe('#8e836a');

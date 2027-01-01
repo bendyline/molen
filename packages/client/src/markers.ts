@@ -4,6 +4,7 @@
 export { composeMarkerImage, type MarkerImageStyle } from './markers/marker-image';
 export {
   createMarkerLayer,
+  MARKER_FEATURES,
   type MarkerHost,
   type MarkerImage,
   MarkerLayer,

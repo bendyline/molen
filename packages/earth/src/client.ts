@@ -30,15 +30,18 @@ export {
   mapOverrideFrame,
   mapOverridePoint,
 } from '@bendyline/molen-worldgen-earth/kernel';
-export type {
-  EarthActorBehaviour,
-  EarthActorChange,
-  EarthActorIk,
-  EarthActorLookTarget,
-  EarthActorPose,
-  EarthActorSettings,
-  EarthActorSpec,
-  EarthActors,
+export {
+  EARTH_ACTOR_FEATURES,
+  type EarthActorBehaviour,
+  type EarthActorChange,
+  type EarthActorExpression,
+  type EarthActorFeatures,
+  type EarthActorIk,
+  type EarthActorLookTarget,
+  type EarthActorPose,
+  type EarthActorSettings,
+  type EarthActorSpec,
+  type EarthActors,
 } from './client/actors';
 export {
   EarthAircraft,
@@ -61,21 +64,34 @@ export {
   type EarthRunwayPlacementOptions,
   type EarthWhenNearOptions,
 } from './client/airfields';
+export type {
+  EarthAirportFacilities,
+  EarthAirportFacilityBuilding,
+  EarthAirportStandKind,
+  EarthAirportStandRecord,
+} from './client/airport-facilities';
 export {
   EarthAirportLights,
   type EarthAirportLightsOptions,
   runwayLights,
 } from './client/airport-lights';
-export type { EarthAirportPopulationHost, EarthAirportStand } from './client/airport-population';
+export type {
+  EarthAirportPopulationHost,
+  EarthAirportStand,
+  EarthParkedAircraft,
+} from './client/airport-population';
 export {
   airportStandClear,
   EarthAirportPopulation,
   planAirportApron,
+  planAirportStands,
 } from './client/airport-population';
 export { createAirportTerrainGrading } from './client/airport-terrain';
+export { EarthAirportTurnrounds, turnroundScene } from './client/airport-turnrounds';
 export {
   createEarthAirports,
   type EarthAirport,
+  type EarthAirportAugmentOptions,
   type EarthAirportIndex,
   type EarthAirportLayout,
   type EarthAirports,
@@ -156,11 +172,13 @@ export {
   blendCamera,
   EARTH_CLIP_FORMAT,
   type EarthClip,
+  type EarthClipCableway,
   type EarthClipCamera,
   type EarthClipEnvironment,
   type EarthClipEvent,
   type EarthClipFigure,
   type EarthClipFrame,
+  type EarthClipScene,
   type EarthClipWildlife,
 } from './client/clip';
 export {
@@ -317,6 +335,7 @@ export {
   type EarthHarborsOptions,
   type EarthMooredBoat,
 } from './client/harbors';
+export { earthInlandSeas } from './client/inland-seas';
 export {
   type EarthLandcoverPatches,
   withEarthLandcoverPatches,

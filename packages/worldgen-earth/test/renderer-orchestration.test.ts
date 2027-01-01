@@ -2265,6 +2265,9 @@ describe('map overrides in the worldgen renderers', () => {
     ] as const)
       expect(Math.abs(value - expected)).toBeLessThan(2);
     expect(tower[0]?.outlines).toHaveLength(1);
+    // The map gives a landmark no height; its model (180 m about its origin) says how high it reaches.
+    expect(tower[0]?.height).toBeUndefined();
+    expect(tower[0]?.top).toBeCloseTo(90, 6);
     // A landmark that replaces nothing is standing there all the same, on a tile of its own.
     const statue = t.renderers.buildingsNear(350, 150, 2);
     expect(statue).toMatchObject([{ kind: 'landmark', id: 'statue', name: 'Statue', distance: 0 }]);
@@ -2368,6 +2371,10 @@ describe('map overrides in the worldgen renderers', () => {
       distance: 0,
     });
     expect(hall?.area).toBeCloseTo(1200, 6);
+    // As high as it was built, though the map gives no height; nothing was built for the block.
+    expect(hall?.height).toBeUndefined();
+    expect(hall?.top).toBe(10);
+    expect(t.renderers.buildingsNear(105, 105, 1)[0]?.top).toBeUndefined();
     // molen's own tags stay inside.
     expect(hall?.tags).toEqual({ building: 'train_station' });
     // A courtyard is not floor.
@@ -2416,13 +2423,13 @@ describe('map overrides in the worldgen renderers', () => {
 
   it('says which tiles it holds, keeps to the finer ones, and names a parted building by its parts', async () => {
     // The adapter argues the use of a parted building's part; the outline is a remainder.
-    const piece = (identity: string, interiorLabels?: string[]) => ({
+    const piece = (identity: string, interiorLabels?: string[], height = 10) => ({
       identity,
       styleId: 'test',
       footprintKind: 'rect',
       roof: 'flat',
       base: 0,
-      height: 10,
+      height,
       area: 100,
       centroid: [0, 0] as [number, number],
       bounds: [0, 0, 0, 0] as [number, number, number, number],
@@ -2434,7 +2441,7 @@ describe('map overrides in the worldgen renderers', () => {
       generator: {
         generate: async () => ({
           ...output(),
-          records: [piece('f:pier', ['terminal']), piece('f:hall|remainder:0')],
+          records: [piece('f:pier', ['terminal'], 24), piece('f:hall|remainder:0')],
         }),
         dispose() {},
       },
@@ -2451,7 +2458,10 @@ describe('map overrides in the worldgen renderers', () => {
       context(new AbortController().signal),
     );
     if (!root) throw new Error('Missing tile');
-    expect(renderers.buildingsNear(50, 45, 5)).toMatchObject([{ id: 'hall', use: 'terminal' }]);
+    // As high as its highest part.
+    expect(renderers.buildingsNear(50, 45, 5)).toMatchObject([
+      { id: 'hall', use: 'terminal', top: 24 },
+    ]);
     expect(renderers.hasBuildingTile({ level: 3, x: 0, z: 0 })).toBe(true);
     expect(renderers.hasBuildingTile({ level: 3, x: 1, z: 0 })).toBe(false);
     // Only tiles at a level or finer: this one is level 3.

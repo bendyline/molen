@@ -3,22 +3,47 @@
   "name": "Lovell Telescope",
   "seed": "jodrell_bank_lovell_telescope",
   "tickRate": 30,
-  "physics": { "engine": "none" },
+  "physics": {
+    "engine": "none"
+  },
   "camera": {
     "mode": "fixed",
-    "position": [10.648985, 43.120000000000005, -111.510205],
-    "lookAt": [0, 31.372000000000003, 0],
-    "fov": 42
+    "position": [
+      120,
+      45,
+      130
+    ],
+    "lookAt": [
+      0,
+      45,
+      0
+    ],
+    "fov": 48
   },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.jodrell_bank_lovell_telescope",
-          "shadows": { "cast": true, "receive": true }
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
         }
       }
     },
@@ -26,30 +51,25 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#888888",
+            "intensity": 1.15
+          },
           "sun": {
-            "direction": [0.62, 0.59, 0.42],
-            "color": "#fff1d3",
+            "direction": [
+              -0.5,
+              0.85,
+              0.6
+            ],
+            "color": "#ffffff",
             "intensity": 2.2,
             "castShadow": true
           },
           "background": "#b5d2df",
-          "toneMapping": "agx",
-          "exposure": 1.08,
+          "toneMapping": "neutral",
+          "exposure": 1,
           "shadows": "high"
-        }
-      }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": { "pos": [0, -0.62, 0], "rot": [0, 0, 0, 1] },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "primitive": { "size": [528, 1.18, 528] },
-          "materialRef": "palette:#889274",
-          "shadows": { "receive": true }
         }
       }
     }

@@ -4,6 +4,25 @@ export {
   prepareAgricultureTile,
 } from './kernel/agriculture';
 export type { AgricultureCrop, AgricultureProfile } from './kernel/agriculture-types';
+export type { AirportBuildingKind, StandAircraft } from './kernel/airport-tags';
+export {
+  AIRPORT_BRIDGE_CAB_TAG,
+  AIRPORT_BRIDGE_SUBCLASS,
+  AIRPORT_BUILDING_TAG,
+  AIRPORT_HALL_CLASS,
+  AIRPORT_HALL_TAG,
+  AIRPORT_MAST_CLASS,
+  AIRPORT_STAND_AIRCRAFT_TAG,
+  AIRPORT_STAND_BRIDGED_TAG,
+  AIRPORT_STAND_SUBCLASS,
+  AIRPORT_STAND_TAG,
+  AIRPORT_STAND_WORKED_TAG,
+  AIRPORT_TOWER_CLASS,
+  AIRPORT_WINDSOCK_CLASS,
+  airportBuildingKind,
+  STAND_AIRCRAFT,
+  standAircraftFor,
+} from './kernel/airport-tags';
 export type { BuildingInfillOptions } from './kernel/building-infill';
 export { inferBuildingFootprints } from './kernel/building-infill';
 export {
@@ -53,12 +72,17 @@ export type {
 } from './kernel/ecology-atlas';
 export { checkEcologyAtlas, createEcologyResolver } from './kernel/ecology-atlas';
 export { ECOLOGY_ATLAS_EXAMPLE, registerEcologyAtlasSchema } from './kernel/ecology-atlas-schema';
-export type { FloatingHome, FloatingHomeWater } from './kernel/floating-homes';
+export type {
+  FloatingHome,
+  FloatingHomeWater,
+  FloatingWaterSurface,
+} from './kernel/floating-homes';
 export {
   associateFloatingHomes,
   FLOATING_HOME_LABEL,
   FLOATING_HOME_STYLE,
   floatingWaterLevel,
+  floatingWaterSurfaces,
 } from './kernel/floating-homes';
 export {
   buildingLabels,

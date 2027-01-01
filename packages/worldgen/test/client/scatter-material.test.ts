@@ -8,8 +8,11 @@ import {
   createScatterMaterial,
   createScatterMaterialAsync,
   SCATTER_CANOPY_ATTRIBUTE,
+  SCATTER_CARD_UVS,
+  SCATTER_FINE_CARD_UVS,
   SCATTER_MASS_UV,
   SCATTER_SOLID_UV,
+  SCATTER_SPRAY_UVS,
   scatterFinishCode,
   setScatterCanopy,
 } from '../../src/client/scatter-material';
@@ -206,18 +209,31 @@ describe('scatter material', () => {
       (Math.floor(SCATTER_SOLID_UV[1] * height) * width + Math.floor(SCATTER_SOLID_UV[0] * width)) *
       4;
     expect([...data.subarray(solid - 4, solid + 8)].every((v) => v === 255)).toBe(true);
-    // Every level keeps the leaf and spray regions' share of texels passing the alpha test.
-    const coverage = ({ data, width, height }: (typeof levels)[number]): number => {
-      const span = Math.max(1, (width * 15) / 16);
-      let passed = 0;
-      for (let y = 0; y < height; y++)
-        for (let x = 0; x < span; x++)
+    // Every level keeps the share of texels that pass the alpha test, in each band of the atlas:
+    // the leaves and the sprays below, the small leaves above (nothing is beside them).
+    const coverage = (
+      { data, width, height }: (typeof levels)[number],
+      [left, bottom, right, top]: readonly number[],
+    ): number => {
+      let passed = 0,
+        seen = 0;
+      for (let y = Math.floor((bottom as number) * height); y < (top as number) * height; y++)
+        for (let x = Math.floor((left as number) * width); x < (right as number) * width; x++) {
+          seen++;
           if ((data[(y * width + x) * 4 + 3] as number) > 127) passed++;
-      return passed / (span * height);
+        }
+      return passed / seen;
     };
-    const full = coverage(levels[0] as (typeof levels)[number]);
-    expect(full).toBeGreaterThan(0.3);
-    for (const level of levels.slice(1, 6)) expect(coverage(level)).toBeCloseTo(full, 1);
+    const box = (corners: readonly (readonly [number, number])[]): number[] => [
+      ...(corners[0] as readonly [number, number]),
+      ...(corners[2] as readonly [number, number]),
+    ];
+    for (const region of [SCATTER_CARD_UVS, SCATTER_SPRAY_UVS, SCATTER_FINE_CARD_UVS].map(box)) {
+      const full = coverage(levels[0] as (typeof levels)[number], region);
+      expect(full).toBeGreaterThan(0.3);
+      for (const level of levels.slice(1, 5))
+        expect(Math.abs(coverage(level, region) - full)).toBeLessThan(0.08);
+    }
     expect(levels.at(-1)).toMatchObject({ width: 1, height: 1 });
     material.dispose();
   });

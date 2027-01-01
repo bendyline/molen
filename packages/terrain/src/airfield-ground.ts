@@ -24,7 +24,7 @@
  * - **Taxiways beyond the infield** (paved): a runway's infield is the ground within 300 m on its
  *   side of its parallel taxiways, grass unless an apron or a building says otherwise. Beyond it
  *   (past the parallel taxiway, or at a corner of the field no runway reaches), the ground within
- *   `taxiwayReach` of a taxiway is paved: the taxilanes between stands and the paving between a
+ *   `terrainTaxiwayReach` of a taxiway is paved: the taxilanes between stands and the paving between a
  *   taxiway and its apron, which maps often leave out of the apron (Haneda's mapped apron stops
  *   short of its taxiways). Inside the infield a taxiway does not pave its surroundings: the
  *   grass of a runway's strip runs to the taxiway's edge.
@@ -116,8 +116,10 @@ export function terrainRunwayStripHalfWidth(width: number | undefined): number {
 /**
  * Meters from a taxiway's centre line that are paved where it runs beyond the infield (aprons'
  * taxilanes, the paving between a taxiway and its stands): half its width plus 30, from 30 to 60.
+ * It is also about the clearance a taxiing aircraft's wings are given, which ambient traffic keeps
+ * out of (molen-ambient's airside.ts).
  */
-function taxiwayReach(width: number | undefined): number {
+export function terrainTaxiwayReach(width: number | undefined): number {
   const w = width !== undefined && Number.isFinite(width) && width > 0 ? width : TAXIWAY_WIDTH;
   return Math.max(30, Math.min(60, w / 2 + 30));
 }
@@ -229,7 +231,7 @@ export function terrainAirfieldPaving(
     if (kind === 'runway')
       runways.push({ segments, half: terrainRunwayStripHalfWidth(feature.width) });
     else {
-      const reach = taxiwayReach(feature.width);
+      const reach = terrainTaxiwayReach(feature.width);
       for (const segment of segments) taxiways.push({ ...segment, reach });
     }
   }

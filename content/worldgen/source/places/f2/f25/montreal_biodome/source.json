@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.montreal_biodome",
+  "kind": "static-structure",
+  "title": "Montreal Biodome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.montreal_biodome",
+        "output": "assets/places/f2/f25/montreal_biodome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b0d96c2c09ce409927c77f1a7a385df0a4b9a7d3db69b6b69b15fc489d5b7b39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "montreal_biodome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "survey",
+        "path": "models/survey.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

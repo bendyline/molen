@@ -953,7 +953,8 @@ export class EarthAmbient implements SemanticTileObserver {
   /**
    * The nearest mapped road lane to world X/Z within `radius` meters: a point on its surface and
    * the kernel vehicle yaw of travel there (0 faces +Z). Undefined when no road tile around the
-   * point has been built yet.
+   * point has been built yet. An airport's own roads count here though traffic keeps off them: a
+   * player's car on an airfield goes back to the road beside it, not over the fence.
    */
   nearestRoad(
     x: number,
@@ -962,6 +963,12 @@ export class EarthAmbient implements SemanticTileObserver {
   ): { position: [number, number, number]; yaw: number } | undefined {
     const network = this.handle.network;
     const hit = network.laneAt(x, z, { class: 'road', radius });
+    const airside = network.airsideRoadAt(x, z, hit?.distance ?? radius);
+    if (airside !== undefined)
+      return {
+        position: [airside.x, airside.y, airside.z],
+        yaw: Math.atan2(airside.dx, airside.dz),
+      };
     if (hit === undefined) return undefined;
     const lane = network.lane(hit.lane);
     // Start a few meters in from the lane's end so the car does not sit inside a junction.

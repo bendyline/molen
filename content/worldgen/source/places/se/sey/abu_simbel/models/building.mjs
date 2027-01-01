@@ -21,17 +21,22 @@ export const surfaces = {
   dark: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.9 },
 };
 
-const ROCKS = ['c9a679', 'c4a276', 'cdaa7e', 'bd996d', 'c7a378', 'c19d70'].map(rgb),
-  CUT = rgb('c79d72'),
-  FIGURE = rgb('cfa67c'),
-  PALE = rgb('d6b088'),
-  SHADE = rgb('a67f59'),
-  GLYPH = rgb('976f4c'),
-  RUBBLE = [rgb('9f8568'), rgb('a2886b'), rgb('9c8266')],
-  PATH = rgb('c4ad8b'),
-  MUD = rgb('9a7753'),
+// Set against photographs in the World's own sun, which adds a sixth to red and green and nothing to blue.
+const ROCKS = ['bda48f', 'b59a85', 'c6ae98', 'a98b73', 'b9a08a', 'b0967f'].map(rgb),
+  CUT = rgb('b59579'),
+  FIGURE = rgb('ba9b80'),
+  PALE = rgb('c4a98d'),
+  SHADE = rgb('967860'),
+  GLYPH = rgb('86694f'),
+  RUBBLE = [rgb('c0aa94'), rgb('c5af99'), rgb('bba58f')],
+  SAND = rgb('c0ab98'),
+  CLEFT = rgb('8a6f5a'),
+  LEAF = rgb('4f5c35'),
+  TRUNK = rgb('655342'),
+  PATH = rgb('c0aa92'),
+  MUD = rgb('8f7257'),
   DARK = rgb('2b211a'),
-  DECK = rgb('b59a78');
+  DECK = rgb('a68c70');
 
 const pick = (detail, ...values) => values[detail];
 const mix = (a, b, t) => a + (b - a) * t;
@@ -154,8 +159,10 @@ function station(s) {
     [A, B] = [STATIONS[i], STATIONS[i + 1]];
   const foot = lerp(A[0], B[0], t),
     edge = lerp(A[1], B[1], t),
+    lift = noise(s * 2.6 + 3.3, 8) * (s > 14 ? 0.4 : 1.6) * Math.min(1, edge[2] / 25),
     back = lerp(A[2], B[2], t),
     curve = mix(A[3], B[3], t);
+  edge[2] += lift;
   const m = lerp(OUT[i], OUT[i + 1], t),
     l = Math.hypot(...m),
     n = m.map((v) => v / l);
@@ -192,19 +199,30 @@ const calm = (c, y) => {
   return Math.min(1, q);
 };
 
-/** How far a bed stands out from the even slope, in metres: broad bulges, long shelves, now and then a cleft. */
+/**
+ * How far a bed stands out from the even slope, in metres: broad bulges, long shelves that overhang the
+ * bed below them, blocks between upright joints, now and then a cleft.
+ */
 function jut(c, k, y, detail) {
   const u = c.along;
-  const n = noise(u / 14, y / 8) * 1.2;
-  if (detail < 3) return (n + noise(u / 6 + 40, y / 3 + 9) * 0.4) * calm(c, y);
-  const shelf = 0.7 * noise(u / 9 + k * 17.3, k + 0.5) + 0.22 * noise(u / 3.1 + k * 7.7, k + 30.5),
-    cleft = hash(Math.floor(u / 2.3), Math.floor(k / 5) + 77) > 0.965 ? -0.7 : 0;
-  return (n + shelf + cleft) * calm(c, y);
+  const n = noise(u / 14, y / 8) * 1.5 + noise(u / 31 + 5, y / 17 + 3) * 1.4;
+  if (detail < 3) return (n + noise(u / 6 + 40, y / 3 + 9) * 0.6) * calm(c, y);
+  const shelf = 0.95 * noise(u / 9 + k * 17.3, k + 0.5) + 0.35 * noise(u / 3.1 + k * 7.7, k + 30.5),
+    block = 1.1 * (hash(Math.floor(u / 7.3 + 0.6 * noise(y / 9, 3)), Math.floor(k / 4) + 53) - 0.5),
+    cleft = split(u, k) ? -1.1 : 0;
+  const rough = u > 16000 && u < 17000 ? 1.5 : 1; // the short face over the small temple is as broken as the rest
+  return (n + rough * (shelf + block) + cleft - 1.7 * crack(u, k)) * calm(c, y);
 }
-const tone = (u, y, k) => {
-  const t = 0.5 + 0.5 * noise(u / 24 + 7, y / 13),
-    m = 0.955 + 0.08 * hash(k, 31);
-  return lerp(ROCKS[3], ROCKS[2], t).map((v) => v * m);
+const split = (u, k) => hash(Math.floor(u / 2.3), Math.floor(k / 5) + 77) > 0.962;
+/** Long level gaps between two beds, where the rock over them throws a shadow: 0 to 1. */
+const crack = (u, k) => (hash(k, 300) > (u > 16000 && u < 17000 ? 0.2 : 0.55) ? Math.max(0, Math.min(1, noise(u / 11 + k * 5.3, k * 2.1) * 4 - 0.6)) : 0);
+const tone = (u, y, k, foot = 1) => {
+  const t = 0.5 + 0.5 * noise(u / 24 + 9.6, y / 13),
+    s = 0.5 + 0.5 * noise(u / 7 + k * 3.1, y / 4 + 11),
+    m = 0.95 + 0.1 * hash(k, 31);
+  const rock = lerp(lerp(ROCKS[3], ROCKS[2], t), ROCKS[1], 0.3 * s).map((v) => v * m);
+  // The foot is dusted with the sand it stands in.
+  return lerp(SAND, lerp(rock, CLEFT, 0.4 * crack(u, k) + (split(u, k) ? 0.12 : 0)), Math.min(1, foot));
 };
 
 /** The rock face between two stations, from height y0 up to the edge. */
@@ -250,7 +268,7 @@ function face(out, detail, s0, s1, y0, sealed = [true, true]) {
       const [a, b] = [cols[i], cols[i + 1]];
       if (hi(a, k) <= y0 && hi(b, k) <= y0) continue;
       if (done(a, lo(a, k)) && done(b, lo(b, k))) continue;
-      const color = tone(a.along, beds[k], k);
+      const color = tone(a.along, beds[k], k, y0 ? 1 : 0.35 + beds[k] / 5);
       patch(out, 'rock', WORLD, foot(a, k), foot(b, k), head(b, k), head(a, k), color);
       if (detail === 3) patch(out, 'rock', WORLD, head(a, k), head(b, k), foot(b, k + 1), foot(a, k + 1), color);
       if (k === 0 && y0 === 0) {
@@ -262,18 +280,18 @@ function face(out, detail, s0, s1, y0, sealed = [true, true]) {
 
 /** The rubble behind: plain slopes from the edge of the rock down to the desert. */
 function backs(out, detail) {
-  const rows = pick(detail, 1, 1, 2, 5),
-    step = pick(detail, 1, 1, 0.5, 0.25);
+  const rows = pick(detail, 1, 1, 3, 8),
+    step = pick(detail, 1, 1, 0.5, 0.2);
   const S = [];
   for (let s = 0; s < STATIONS.length - 1; s += step) S.push(station(s));
   S.push(station(STATIONS.length - 1.0001));
   const at = (c, j, i) => {
     const t = j / rows,
       p = [mix(c.edge[0], c.back[0], t), mix(c.edge[2], c.back[2] - 2.5, t), mix(c.edge[1], c.back[1], t)];
-    if (j && j < rows) p[1] += noise(i * step * 1.9, j * 1.3) * 0.7;
+    if (j && j < rows) p[1] += noise(i * step * 1.9, j * 1.3) * 0.7 + (hash(i, j + 40) - 0.5) * 0.35;
     return p;
   };
-  for (let i = 0; i + 1 < S.length; i++) for (let j = 0; j < rows; j++) patch(out, 'rubble', WORLD, at(S[i], j, i), at(S[i + 1], j, i + 1), at(S[i + 1], j + 1, i + 1), at(S[i], j + 1, i), RUBBLE[Math.floor(hash(i, j) * 3)]);
+  for (let i = 0; i + 1 < S.length; i++) for (let j = 0; j < rows; j++) patch(out, 'rubble', WORLD, at(S[i], j, i), at(S[i + 1], j, i + 1), at(S[i + 1], j + 1, i + 1), at(S[i], j + 1, i), lerp(RUBBLE[Math.floor(hash(i, j) * 3)], SAND, rows > 1 ? 0.65 * (j / (rows - 1)) ** 2 : 0.2));
   if (detail < 2) return;
   // The stone kerb along the edge of the rock, and the steps up from the back door.
   const strip = (pts, w, h, color) => {
@@ -297,6 +315,94 @@ function backs(out, detail) {
     box(out, 'carved', f, [-w - 0.45, h - 1, -11], [w + 0.45, h + 0.05, 1.45], DECK, { bottom: true });
     flat(out, 'dark', f, -w + 0.4, w - 0.4, -2, h - 0.95, -0.8, DARK);
   }
+}
+
+/** Drift sand and fallen blocks along the foot of the rock, and drift along the foot of the rubble. */
+function footing(out, detail) {
+  if (detail < 2) return;
+  const step = pick(detail, 1, 1, 0.34, 0.13);
+  const clear = (c) => CALM.every(({ foot, w }) => Math.hypot(c.foot[0] - foot[0], c.foot[1] - foot[1]) > w + 2) && !inFront(c.s);
+  const inFront = (s) => (s > GREAT_EDGE - 0.12 && s < GREAT_EDGE + 1.12) || (s > SMALL_EDGE - 0.12 && s < SMALL_EDGE + 1.12);
+  const drift = [];
+  for (let s = 0; s < STATIONS.length - 1; s += step) drift.push(station(s));
+  drift.push(station(STATIONS.length - 1.0001));
+  const row = (c, i) => {
+    const h = 0.5 + 0.9 * hash(i, 201),
+      w = 3.2 + 3.4 * hash(i, 202),
+      p = c.face(h, 1.1);
+    return [
+      [p[0], h, p[2]],
+      [c.foot[0] + c.n[0] * w * 0.5, h * 0.42, c.foot[1] + c.n[1] * w * 0.5],
+      [c.foot[0] + c.n[0] * w, -0.35, c.foot[1] + c.n[1] * w],
+    ];
+  };
+  for (let i = 0; i + 1 < drift.length; i++) {
+    const [a, b] = [drift[i], drift[i + 1]];
+    if (!clear(a) || !clear(b)) continue;
+    const [p, q] = [row(a, i), row(b, i + 1)];
+    for (let k = 0; k < 2; k++) patch(out, 'rubble', WORLD, p[k + 1], q[k + 1], q[k], p[k], lerp(SAND, RUBBLE[1], 0.35 * hash(i, k + 210)));
+  }
+  // Blocks that have come off the ledges.
+  const count = pick(detail, 0, 0, 34, 150);
+  for (let i = 0; i < count; i++) {
+    const c = station(hash(i, 220) * (STATIONS.length - 1.001));
+    if (!clear(c)) continue;
+    const far = 0.6 + 7 * hash(i, 221) ** 2,
+      size = (0.35 + 1.25 * Math.pow(hash(i, 222), 3)) * (detail === 2 ? 1.5 : 1);
+    const at = [c.foot[0] + c.n[0] * far, c.foot[1] + c.n[1] * far],
+      low = -0.3;
+    const block = (y, q) =>
+      Array.from({ length: 5 }, (_, k) => {
+        const t = ((k + 0.5 * hash(i, 230)) / 5) * Math.PI * 2,
+          r = size * q * (0.75 + 0.5 * hash(i * 7 + k, 231));
+        return [at[0] + Math.sin(t) * r * 1.3, y, at[1] + Math.cos(t) * r];
+      });
+    skin(out, 'rock', WORLD, [block(low, 1), block(size * 0.75, 0.95), block(size * 1.15, 0.6)], tone(i * 13.7, i * 3, i, 0.8));
+  }
+}
+
+/** The few trees of the court and the wooden shelter by the small temple. */
+function court(out, detail) {
+  if (detail < 2) return;
+  const sides = pick(detail, 0, 0, 5, 7);
+  const limb = (p, q, r) => {
+    const d = q.map((v, i) => v - p[i]),
+      l = Math.hypot(...d);
+    const a = Math.abs(d[1]) > 0.9 * l ? [1, 0, 0] : [0, 1, 0];
+    const u = [d[1] * a[2] - d[2] * a[1], d[2] * a[0] - d[0] * a[2], d[0] * a[1] - d[1] * a[0]].map((v, _, m) => v / Math.hypot(...m));
+    const w = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]].map((v) => v / l);
+    const turn = (c, rr) => Array.from({ length: 4 }, (_, k) => { const t = (k / 4) * Math.PI * 2; return c.map((v, i) => v + rr * (Math.cos(t) * u[i] + Math.sin(t) * w[i])); });
+    skin(out, 'mud', WORLD, [turn(p, r), turn(q, r * 0.7)], TRUNK);
+  };
+  const crown = (x, y, z, r, h, k) => {
+    const level = (yy, q, kk) => Array.from({ length: sides }, (_, i) => { const t = ((i + 0.5 * kk) / sides) * Math.PI * 2, m = r * q * (0.8 + 0.4 * hash(i + k * 11, kk + 240)); return [x + Math.sin(t) * m, yy, z + Math.cos(t) * m]; });
+    skin(out, 'rubble', WORLD, [level(y, 0.55, 0), level(y + h * 0.35, 1, 1), level(y + h * 0.8, 0.72, 2), level(y + h, 0.25, 0)], lerp(LEAF, SAND, 0.15 * hash(k, 250)), { first: true });
+  };
+  // Two umbrella acacias and two palms, where the photographs from the lake show them.
+  for (const [x, z, h, r, k] of [[64, 47, 5.2, 3.4, 1], [139, 116, 5.6, 4, 2], [147, 108, 4.6, 3, 3]]) {
+    limb([x, -0.5, z], [x + 0.5, h * 0.55, z + 0.3], 0.2);
+    limb([x + 0.5, h * 0.55, z + 0.3], [x + r * 0.5, h * 0.8, z - 0.4], 0.12);
+    limb([x + 0.5, h * 0.55, z + 0.3], [x - r * 0.4, h * 0.8, z + 0.7], 0.12);
+    crown(x + 0.4, h * 0.68, z, r, h * 0.36, k);
+  }
+  for (const [x, z, h, k] of [[60, 42, 7, 1], [151, 112, 5.4, 2]]) {
+    limb([x, -0.5, z], [x + 0.3, h, z], 0.24);
+    const n = pick(detail, 0, 0, 7, 12);
+    for (let i = 0; i < n; i++) {
+      const t = (i / n) * Math.PI * 2 + k,
+        l = 2.3 + 0.7 * hash(i, 260 + k);
+      const e = (q, y, s) => [x + 0.3 + Math.sin(t + s) * l * q, h + y, z + Math.cos(t + s) * l * q];
+      const [a, b, c] = [e(0.05, 0.1, 0), e(0.55, 0.65, 0), e(1, -0.5, 0)];
+      const side = [Math.cos(t) * 0.34, 0, -Math.sin(t) * 0.34];
+      const o = (p, s) => p.map((v, m) => v + side[m] * s);
+      patch(out, 'rubble', WORLD, o(a, -0.4), o(a, 0.4), o(b, 1), o(b, -1), LEAF);
+      patch(out, 'rubble', WORLD, o(b, -1), o(b, 1), o(c, 0.25), o(c, -0.25), LEAF);
+    }
+  }
+  // The shelter: posts and a flat roof of beams.
+  const f = frame(128, 118, 0, [-0.664, 0.748]);
+  for (const a of [-5, 0, 5]) for (const b of [-2.2, 2.2]) box(out, 'mud', f, [a - 0.14, -0.6, b - 0.14], [a + 0.14, 2.9, b + 0.14], TRUNK);
+  box(out, 'mud', f, [-5.6, 2.85, -2.8], [5.6, 3.1, 2.8], MUD, { bottom: true });
 }
 
 // ---------------------------------------------------------------------------------- the Great Temple
@@ -753,6 +859,8 @@ function hills(out, detail) {
 }
 function build(out, detail) {
   hills(out, detail);
+  footing(out, detail);
+  court(out, detail);
   greatFront(out, detail);
   greatCourt(out, detail);
   outworks(out, detail);

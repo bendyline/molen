@@ -19,6 +19,7 @@
  * the bores, so a bore starts where its road comes down.
  */
 import type { TerrainGroundCorrection } from './ground-caps';
+import { groundFloorsOf, keepGroundFloors } from './ground-floors';
 import type { Heightfield } from './heightfield';
 import { keepTerrainFeatures, type TerrainKeptFeatures } from './kept-features';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
@@ -455,6 +456,8 @@ const SLICE_MS = 2;
  * as an approach is cut, and as far as the tile's grading reaches past its edge (see `reach`).
  */
 const PORTAL_REACH = TERRAIN_TUNNEL_CUTTING_REACH + 150;
+/** Meters either side of the way down to a tunnel's mouth that go as low as it is cut. */
+const CUTTING_BESIDE = 24;
 
 function remember<T>(cache: Map<string, T>, key: string, value: T, limit: number): T {
   cache.delete(key);
@@ -1381,6 +1384,12 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       if (signal.aborted) return heightfield;
       if (cut.length > 0) lines = withCuttings(lines, cut, spacing);
       if (lines.length === 0) return heightfield;
+      // The profiles are read from the elevation as it came: beside water over soundings, whose
+      // bed was raised to the shore, a road goes no lower than that (ground-floors.ts).
+      const held = (graded: Heightfield): Heightfield =>
+        groundFloorsOf(heightfield) === undefined
+          ? graded
+          : keepGroundFloors(heightfield, graded, besideCuttings(cut, spacing));
       // As far as a bench and its blend reach past the tile, a profile's window past that, and
       // the other carriageway of a divided road past that.
       const reach = 16 + spacing * 2.7 + ROAD_PROFILE_WINDOW + ROAD_CARRIAGEWAY_REACH + 12;
@@ -1417,7 +1426,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
           },
           signal,
         );
-        return graded ?? heightfield;
+        return graded ? held(graded) : heightfield;
       }
       const ground = await reference(
         pyramid,
@@ -1452,7 +1461,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         if (signal.aborted) return heightfield;
         slice = performance.now();
       }
-      return pass.finish();
+      return held(pass.finish());
     },
     gradeTile(tile, context) {
       const known = gradedTiles.get(tile);
@@ -1544,4 +1553,29 @@ export function withTerrainRoadGrading(
     },
     disposeTile: (object) => renderer.disposeTile?.(object),
   };
+}
+
+/** Whether a place lies on the way down to a tunnel's mouth, or its banks at this spacing. */
+function besideCuttings(
+  cuttings: readonly TerrainTunnelCutting[],
+  spacing: number,
+): ((x: number, z: number) => boolean) | undefined {
+  if (cuttings.length === 0) return undefined;
+  const near = CUTTING_BESIDE + 2 * spacing;
+  return (x, z) =>
+    cuttings.some(({ chain, distances, depth, grade }) => {
+      for (let i = 0; i + 1 < distances.length; i++) {
+        if (depth - grade * (distances[i] as number) <= 0) return false;
+        const ax = chain[i * 2] as number,
+          az = chain[i * 2 + 1] as number;
+        const dx = (chain[i * 2 + 2] as number) - ax,
+          dz = (chain[i * 2 + 3] as number) - az;
+        const t = Math.max(
+          0,
+          Math.min(1, ((x - ax) * dx + (z - az) * dz) / Math.max(1e-6, dx * dx + dz * dz)),
+        );
+        if (Math.hypot(x - ax - dx * t, z - az - dz * t) <= near) return true;
+      }
+      return false;
+    });
 }

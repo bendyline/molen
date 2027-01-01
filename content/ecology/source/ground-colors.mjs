@@ -12,7 +12,9 @@
  * towns) stand 3 to 10 L* above the reading beside them, with a little more chroma. Sunlight then
  * yellows it, the more the lighter it is: over 20 places drawn in December 2026 crowns stood b* 4
  * past their reading in these terms, grass 6 and pale dry pasture 8. So `SUNLIGHT` comes off first,
- * as it does for roofs (roof-tones.mjs).
+ * as it does for roofs (roof-tones.mjs). It reddens earth and straw a little too: dry ground at
+ * Paphos, in Montana and in the Magaliesberg was drawn a* 1.5 to 2.6 past its reading, tan turned
+ * salmon, so `SUNLIGHT_RED` comes off what is warm already.
  */
 import { fromLab, toLab } from './lab.mjs';
 
@@ -168,9 +170,68 @@ export const measuredLawns = {
   willamette: '#565445',
 };
 
-/** What watered turf reads as: the temperate towns' grass. */
-const WATERED = measuredLawns.temperate;
-/** a* above which a region's town grass is dry, and its parks and pitches are watered. */
+/**
+ * Grass inside mapped parks and gardens of the same cities: OpenStreetMap's `leisure=park` where
+ * WorldCover sees grassland, 8 to 12 points a habitat (Copernicus Sentinel-2, growing season;
+ * December 2026). Where towns are dry their parks are watered: from Brisbane to Cape Town they read
+ * a* 3 to 8 greener than the towns' other grass. Europe's read a little browner than it.
+ */
+export const measuredParks = {
+  african_desert: '#645c4d',
+  african_mangrove: '#5c5943',
+  african_moist_forest: '#5d5a4b',
+  african_savanna: '#63584c',
+  american_desert: '#605d4f',
+  asian_moist_forest: '#605f53',
+  atlantic_lowland: '#585343',
+  australian_arid: '#5d5e4d',
+  australian_heath: '#62634a',
+  australian_woodland: '#585a45',
+  boreal: '#424d37',
+  california_chaparral: '#635d50',
+  caribbean_dry_forest: '#525746',
+  dry_forest: '#706a59',
+  east_asian_deciduous: '#5a5f4c',
+  east_asian_evergreen: '#676555',
+  european_broadleaf: '#565243',
+  flooded_grassland: '#575e46',
+  fynbos: '#525341',
+  mangrove: '#515b48',
+  mediterranean: '#575443',
+  mediterranean_basin: '#716653',
+  montane_grassland: '#535744',
+  northwoods: '#4a4b3d',
+  nz_northern_forest: '#505441',
+  nz_tussock: '#424c34',
+  oceanic_tropical: '#4c5742',
+  pacific_coastal: '#504e3f',
+  pampas: '#575542',
+  prairie_parkland: '#485240',
+  rainforest: '#4e5749',
+  sahelian_savanna: '#766a59',
+  savanna: '#50523c',
+  siberian_boreal: '#404b3a',
+  south_asian_monsoon: '#60594d',
+  southeastern_pine: '#454e3c',
+  southern_beech_forest: '#4d533b',
+  southern_rainforest: '#545643',
+  steppe: '#4f5641',
+  sudanian_savanna: '#7b6c55',
+  temperate: '#4c503b',
+  temperate_conifers: '#4b5241',
+  tropical_conifers: '#5c5544',
+  tundra: '#4d4e42',
+  willamette: '#4d513a',
+};
+
+/**
+ * A golf course, which is watered wherever it lies: the median of 50 zoom-15 tiles with one, in 22
+ * habitats from Phoenix and Brisbane to Fife and Hokkaido (Copernicus Sentinel-2, growing season;
+ * December 2026). It is L* 33, a* -9, b* 11, and half of them within 3 of that, where the open
+ * ground beside runs from a* -14 to 5. Only the driest (the Outback, Arizona in part) read browner.
+ */
+const COURSE = '#475238';
+/** a* above which grass is dry. */
 const DRY = -1;
 /** Green grass gains more color without its shade than dry grass, whose straw shows through both. */
 const LAWN_CHROMA = { green: 1.5, dry: 1.2 };
@@ -187,27 +248,41 @@ export const mixed = (one, other, share) => {
   return fromLab(a.map((v, i) => v + (b[i] - v) * share));
 };
 
-/** Mown grass has no shade in it that the World draws for itself, and stands lighter than wild. */
+/**
+ * Mown grass has no shade in it that the World draws for itself, and stands lighter than wild. The
+ * sun yellows it like any ground (`unlit`): without that, parks from Brisbane to Kinderdijk were
+ * drawn b* 6 to 9 past their palette, and dull grass turned straw. A lawn stays at least as yellow
+ * as it is green, though, as every leaf is: Korea's deep green came out teal.
+ */
 function paintedLawn(hex) {
   const [l, a, b] = toLab(hex);
   const chroma = a > DRY ? LAWN_CHROMA.dry : LAWN_CHROMA.green;
-  return fromLab([l + Math.max(4, (58 - l) / 2), a * chroma, b * chroma]);
+  const [light, red, yellow] = unlit([l + Math.max(4, (58 - l) / 2), a * chroma, b * chroma]);
+  return fromLab([light, red, Math.max(yellow, -red)]);
 }
 
 /** A laid-out sports field: fed, watered and mown, so greener than the grass round it. */
 const PLAYED = { turf: '#667c49', share: 0.4 };
 
+/** Golf courses and pitches among lawns painted `grass`: watered, or that grass where it is greener. */
+export function turfColor(grass) {
+  const watered = paintedLawn(COURSE);
+  return toLab(grass)[1] < toLab(watered)[1] ? grass : watered;
+}
+
 /**
- * A habitat's lawns by class: unwatered grass as measured, parks and gardens halfway to watered turf
- * where the towns' grass is dry, pitches and golf courses all the way; and the yards between homes.
+ * A habitat's lawns by class: unwatered grass as measured; parks and gardens halfway from what their
+ * grass reads as to watered turf, since a 10 m pixel of a park has paths, beds and shade in it, or
+ * that reading where it is greener; pitches and golf courses watered; and the yards between homes.
  */
 export function lawnColors(name) {
   const reading = measuredLawns[name];
   if (!reading) return {};
-  const dry = toLab(reading)[1] > DRY;
   const grass = paintedLawn(reading);
-  const park = dry ? paintedLawn(mixed(reading, WATERED, 0.5)) : grass;
-  const turf = dry ? paintedLawn(WATERED) : grass;
+  const parks = measuredParks[name] ?? reading;
+  const greener = toLab(parks)[1] < toLab(COURSE)[1];
+  const park = paintedLawn(greener ? parks : mixed(parks, COURSE, 0.5));
+  const turf = turfColor(grass);
   const [l, a, b] = toLab(grass);
   const yard = fromLab([l - YARD.shade, a * YARD.lawn, b * YARD.lawn]);
   return {
@@ -457,11 +532,16 @@ const LIFT = 9;
 const CHROMA = 1.2;
 /** b* that sunlight adds to white; to a darker surface, its lightness's share of that. */
 const SUNLIGHT = 12;
+/** a* that it adds to white, the same way. */
+const SUNLIGHT_RED = 4;
 
-/** CIELAB with b* less what sunlight will add to it, down to none for a grey. */
+/** CIELAB with a* and b* less what sunlight will add to them, down to none for a grey. */
 export function unlit([l, a, b]) {
-  const added = (SUNLIGHT * l) / 100;
-  return [l, a, b - added * Math.min(1, Math.max(0, b) / (2 * added))];
+  const less = (value, white) => {
+    const added = (white * l) / 100;
+    return value - added * Math.min(1, Math.max(0, value) / (2 * added));
+  };
+  return [l, less(a, SUNLIGHT_RED), less(b, SUNLIGHT)];
 }
 
 /** A palette color for measured reflectance `hex`, `lift` L* lighter. */

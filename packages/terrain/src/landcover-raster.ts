@@ -20,7 +20,8 @@ import { cloneTerrainGroundMaterial } from './ground-material';
 import type { Heightfield } from './heightfield';
 import { hypot2 } from './hypot';
 import { crispLandcover, landcoverAppearance } from './landcover-appearance';
-import { nearBoundary, rasterizeLandcoverFeatures } from './landcover-blend';
+import { nearBoundary } from './landcover-blend';
+import { rasterizeLandcoverFeatures } from './landcover-cells';
 import { chunkNormalAt, terrainSurfaceTopology } from './mesh';
 import type {
   TerrainBuildingFeature,

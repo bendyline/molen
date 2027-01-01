@@ -3,17 +3,47 @@
   "name": "Roman Theatre of Sabratha",
   "seed": "roman_theatre_of_sabratha",
   "tickRate": 30,
-  "physics": { "engine": "none" },
-  "camera": { "mode": "fixed", "position": [72, 37, 59], "lookAt": [18, 8, -4], "fov": 59 },
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      6,
+      20,
+      52
+    ],
+    "lookAt": [
+      0,
+      10,
+      -9
+    ],
+    "fov": 45
+  },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.roman_theatre_of_sabratha",
-          "shadows": { "cast": true, "receive": true }
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
         }
       }
     },
@@ -21,30 +51,25 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#888888",
+            "intensity": 1.15
+          },
           "sun": {
-            "direction": [-0.43, 0.82, 0.4],
-            "color": "#fff1d3",
+            "direction": [
+              -0.5,
+              0.85,
+              0.6
+            ],
+            "color": "#ffffff",
             "intensity": 2.2,
             "castShadow": true
           },
           "background": "#b5d2df",
-          "toneMapping": "agx",
-          "exposure": 1.08,
+          "toneMapping": "neutral",
+          "exposure": 1,
           "shadows": "high"
-        }
-      }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": { "pos": [0, -3.9428620000000003, 0], "rot": [0, 0, 0, 1] },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "primitive": { "size": [484, 1.18, 484] },
-          "materialRef": "palette:#aa9b7b",
-          "shadows": { "receive": true }
         }
       }
     }

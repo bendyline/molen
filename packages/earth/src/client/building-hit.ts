@@ -20,9 +20,15 @@ export interface EarthBuildingHit {
   outlines: [longitude: number, latitude: number][][];
   /** WGS84 `[west, south, east, north]`. */
   bounds: [west: number, south: number, east: number, north: number];
-  /** Meters. */
+  /** What the map says, meters: absent where it says nothing, and for a landmark (see `top`). */
   height?: number;
   levels?: number;
+  /**
+   * How high what is drawn there reaches, meters above sea level (`EarthView.groundHeight`'s
+   * datum): the roof of the building or of its highest part, mapped height or not, or the top of a
+   * landmark's model. Absent until its tile's buildings are generated.
+   */
+  top?: number;
   /** Meters from the place asked about; 0 inside it. */
   distance: number;
   /** For a building an override placed: that override's id. */

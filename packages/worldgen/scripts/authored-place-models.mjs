@@ -42,7 +42,6 @@ import { berlinHohenschonhausenModel } from './structure-berlin-hohenschonhausen
 import { berlinObservatoryModel } from './structure-berlin-observatory.mjs';
 import { bigRockPointModel } from './structure-big-rock-point-nuclear-power-plant.mjs';
 import { blackPyramidModel } from './structure-black-pyramid.mjs';
-import { blackpoolTowerModel } from './structure-blackpool-tower.mjs';
 import { bodieIslandModel } from './structure-bodie-island-lighthouse.mjs';
 import { boggoRoadModel } from './structure-boggo-road-gaol.mjs';
 import { brasiliaTvTowerModel } from './structure-brasilia-tv-tower.mjs';
@@ -284,7 +283,6 @@ export const authoredPlaceModels = [
   atalayaCastleModel,
   aachenCathedralModel,
   aerialLiftBridgeModel,
-  blackpoolTowerModel,
   capeLookoutLighthouseModel,
   edenHotelModel,
   englebrightDamModel,

@@ -205,6 +205,13 @@ vec3 surfaceAt(ivec2 p, float away) { return viewAt((vec2(p) * 2.0 + 0.5) / fram
  * that something stands up out of the point's own surface: open ground never shades itself, however
  * low the sun, nor do a road's paint and paving, laid a few centimeters over each other, outline
  * themselves in black.
+ *
+ * Nor does one sheet of ground laid over another. A world's paving is draped some way over its grass
+ * to keep the two apart in the depth buffer (a street 14 cm, a taxiway 33), with nothing under its
+ * edge: it stands for ground that meets flush. Shaded like a thing, every taxiway, path and sidewalk
+ * had a dark line along the side away from the sun and seemed to float. What tells a sheet from a
+ * thing is that it faces the way the ground does and lies low. A thing as low still has its shadow
+ * from its sides: a curb's face, a tire, a blade of grass.
  */
 const CONTACT = `
 // Toward the sun, in view space, and how much of its light a thing in the way takes (0: no search).
@@ -215,6 +222,18 @@ uniform vec4 contact;
 const int MARCH = 8;
 // What stands no higher than this over a surface belongs to it, meters.
 const float LAID = 0.04;
+// A surface no higher than this over another that faces the same way, to this cosine, is a sheet of
+// ground laid over it, meters.
+const float SHEET = 0.4;
+const float LEVEL = 0.97;
+bool isSheet(ivec2 q, vec3 there, float high, vec3 n, vec2 size) {
+  if (high > SHEET) return false;
+  ivec2 last = ivec2(size) - 1;
+  float d = depthAt(q);
+  vec3 facing = cross(stepAlong(q, ivec2(1, 0), d, there, last, size),
+    stepAlong(q, ivec2(0, 1), d, there, last, size));
+  return dot(facing, n) > LEVEL * length(facing);
+}
 float sunAt(ivec2 p, vec3 here, vec3 n, float away, vec2 size) {
   // A face the sun only grazes, or turned away from it, has its shade from its own lighting.
   float share = sun.w * smoothstep(0.04, 0.2, dot(n, sun.xyz)) *
@@ -237,8 +256,10 @@ float sunAt(ivec2 p, vec3 here, vec3 n, float away, vec2 size) {
     ivec2 q = ivec2(uv * size);
     vec3 there = pointAt(q, depthAt(q), size);
     float before = there.z - at.z;
-    if (before > 0.0 && before < thickness)
-      hidden = max(hidden, smoothstep(low, 2.0 * low, dot(there - here, n)) * min(1.0, (1.0 - t) * 3.0));
+    if (before <= 0.0 || before >= thickness) continue;
+    float high = dot(there - here, n);
+    float hides = smoothstep(low, 2.0 * low, high) * min(1.0, (1.0 - t) * 3.0);
+    if (hides > hidden && !isSheet(q, there, high, n, size)) hidden = hides;
   }
   return 1.0 - hidden * share;
 }`;

@@ -125,6 +125,23 @@ describe('water tone', () => {
     expect(await at(5)).toBe(terrainWaterTone(...BROWN));
   });
 
+  it('looks farther for water from high up', async () => {
+    const tone = createTerrainWaterTone(SOURCE, undefined, {
+      fetch: (async (url: URL) =>
+        String(url).includes('/1400/800')
+          ? Response.json(grid(1400, 800, [undefined, EMERALD, undefined, EMERALD]))
+          : new Response(null, { status: 404 })) as unknown as typeof fetch,
+      reach: 3000,
+    });
+    // West of the lake by more than the reach: nothing on foot, the lake from a hill's height.
+    const here = place(1400, 800, 0.4, 0.5);
+    tone.at(...here);
+    await settled();
+    expect(tone.at(...here)).toBeUndefined();
+    expect(tone.at(...here, 400)).toBeUndefined();
+    expect(tone.at(...here, 5000)).toBe(terrainWaterTone(...EMERALD));
+  });
+
   it('moves from one water to the next without a step', async () => {
     const west = grid(1400, 800, [EMERALD, EMERALD, EMERALD, EMERALD]);
     const east = grid(1401, 800, [BROWN, BROWN, BROWN, BROWN]);

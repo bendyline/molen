@@ -745,6 +745,7 @@ const guide = view.actors.add({
 view.actors.setBehaviour(guide, { kind: 'goTo', to: { latitude, longitude, heading } });
 view.actors.lookAt(guide, 'viewer');      // a place, 'viewer', { actor: id }, or null
 view.actors.setIk(guide, { 'hand.r': [-0.25, 1.9, 0.2] }); // a raised hand; null lets go
+view.actors.setExpression(guide, 'happy'); // or { smile: 0.4, browsUp: 0.2 }; null lets go
 view.actors.pose(guide);                  // { latitude, longitude, altitude, heading, speed, mode, behaviour, mounted?, placed }
 view.on('actorchange', ({ id, change, reason }) => {
   // added | arrived | boarded | alighted | stuck | teleported | removed
@@ -761,7 +762,7 @@ until `remove(id)`. A behaviour decides what it does:
 | `{ kind: 'idle' }` | Stands, turning toward its `lookAt` target when that is behind it. The default. |
 | `{ kind: 'wander', around, radius?, on? }` | Strolls within `radius` (default 20 m) of a place, pausing between walks: along the mapped footways (it stands when ambient life is off or no footway is near), or with `on: 'ground'` to spots anywhere on the open ground, as a dog in a park or sheep in a field do; a ground stroll that runs into something picks another spot. An override's actors take `on` where `view.overrides.features.groundWander` is true. |
 | `{ kind: 'follow', target, distance?, jogBeyond?, teleportBeyond? }` | Keeps `distance` (2.5 m) behind the viewer on foot or another actor (`{ actor: id }`), jogs past `jogBeyond` (8 m), and teleports behind the target past `teleportBeyond` (60 m; `Infinity` never). |
-| `{ kind: 'goTo', to, arriveWithin? }` | Walks to a place, emits `arrived` within `arriveWithin` (1 m), then idles facing `to.heading`. |
+| `{ kind: 'goTo', to, arriveWithin?, pace? }` | Walks to a place, emits `arrived` within `arriveWithin` (1 m), then idles facing `to.heading`. `pace` is how fast, m/s: a walk (1.5) unless given, 4 at most, and a jog above a walk. It goes in a straight line: a host that knows a way round sends it point by point. |
 | `{ kind: 'board', vehicle, seat?, force?, running? }` | Walks to the door nearest the seat and sits: `seat` names one, otherwise the first free `passenger` seat. An aircraft is boarded with its engine stopped, or with `running` while it stands on the ground with its engine on (a helicopter under a turning rotor). `force` seats it at once, from anywhere and whatever the vehicle is doing. |
 | `{ kind: 'ride', seat? }` | Sits on a [ride](rides.md)'s seat at once (rides never stop): `seat` names one (an `EarthRideSeat.id`), otherwise the free seat on the viewer's own mount when the viewer rides, then the nearest on that ride, else the free seat nearest the actor. |
 | `{ kind: 'alight' }` | Steps out by the vehicle's exits once it has stopped, then idles; off a ride, stands on the ground under the seat. |
@@ -770,6 +771,21 @@ until `remove(id)`. A behaviour decides what it does:
 left, +y up from its feet, +z ahead), with the way each elbow bends, until it is given `null`: the
 figure's IK, as a set piece's gestures use it (`gestureFrame` in `@bendyline/molen-stage`). Not on an
 actor that sits.
+
+`setExpression(id, expression)` has an actor's face show something, by name or as weights per movement
+([Expressions](figure-looks.md#expressions)): it eases in over about a third of a second, on foot or
+seated, and the actor blinks now and then from then on. `null` eases back to the face its body was
+built with. The face is drawn while the actor is near the camera (within about 100 m), on a body of its
+own with morph targets, about 1 MB each, so give it to whoever the viewer is talking to rather than to
+everyone. A replay shows the faces as built.
+
+`lookAt` a place turns the head toward eye height over the ground there, or to the place's `altitude`
+(metres above the sea) where it has one: up at a tower. Only a point within 30 m turns it, so for
+something across town name a point nearer by on the way to it.
+
+Actors step up curbs and the edge of a lawn beside a pavement, as the viewer does
+(`EARTH_ACTOR_FEATURES.stepRise`, 0.35 m). `EARTH_ACTOR_FEATURES` says what actors can do before a view
+exists: `expressions`, a `goTo`'s `pace`, and that.
 
 `stuck` carries a reason: `blocked` (a goal and no progress for three seconds), `target-mounted`,
 `no-vehicle`, `no-seat`, `moving` (the vehicle has not stopped) or `unreachable`. Each is reported
@@ -977,7 +993,7 @@ setInterval(() => {
 }, 1000);
 ```
 
-`view.locate` says where a place is in words, from the map tiles the view streams, with no
+`view.locate` says where a place is in words, from the terrain package's own map tiles, with no
 geocoding service behind it:
 
 - `street`: the nearest road with a name or a route number within `streetRadius` meters of its
@@ -1000,14 +1016,17 @@ geocoding service behind it:
   its extents and 10 km), with `within` saying which. The map labels a settlement with a point, not an
   outline, so `extent` is an estimate from its kind and population (`placeExtent`: 1.2 km for a
   village, about 13 km for a city of 700,000). Inside more than one, the place belongs to the one it
-  is most central to for its size.
+  is most central to for its size. The labels are read around the place, wherever the camera looks:
+  the first lookup in a new area loads the feature tiles at zoom 12 within 3 km, labels only (25-150
+  KB each, one to four of them), and where none of those settlements holds the place, zoom 8 for a
+  city labelled farther off. Until they arrive a place in no settlement known yet has no `locality`,
+  rather than a guess at the one it is near, so ask again a moment later.
 - `district`: the suburb, quarter or neighbourhood whose label the place is within, when the map has
   one.
 
 Labels come with the terrain package's `poi` features (see [Terrain](terrain.md)); a package
-without them gets streets only. Settlement labels seen earlier in the session are remembered after
-their tiles leave, so a city still names its outskirts once only finer tiles, which do not carry
-the city's label, are loaded. A lookup takes well under a millisecond in a dense city, but it reads
+without them gets streets only. The labels of tiles the view draws count too, and are remembered
+after their tiles leave. A lookup takes well under a millisecond in a dense city, but it reads
 map data: call it on a timer or a key press, not every frame. The view's frame changes on a
 re-anchor; the remembered labels start again with it.
 
@@ -1025,9 +1044,14 @@ view.on('buildingchange', ({ building, previous }) => {
 
 A hit (`EarthBuildingHit`) is the mapped footprint or placed landmark: `kind`, `id` (the map
 feature's, stable while its tile streams), `name`, `class` (the map's finer class when it has one),
-`outlines` and `bounds` in `[longitude, latitude]`, `height`, `levels`, `distance` (meters from the
-place asked about; 0 inside the footprint) and:
+`outlines` and `bounds` in `[longitude, latitude]`, `height` and `levels` where the map has them,
+`distance` (meters from the place asked about; 0 inside the footprint) and:
 
+- `top`: how high what is drawn there reaches, in meters above sea level: the roof of the building or
+  of its highest part, whether the map gives a height or worldgen chose one, or the top of a
+  landmark's model, which has no `height`. Less `view.groundHeight(latitude, longitude)` it is the
+  height over the ground at a place, for a marker or a label above a roof. Like `use`, it is there
+  once the building's tile has been generated.
 - `area`: the plan area in square meters, courtyards excluded, every piece of a footprint a tile edge
   cut counted.
 - `tags`: the map tags the footprint kept, such as `building`, `building:use`, `aeroway`, `amenity`
@@ -1288,7 +1312,10 @@ Limits of this version:
 - The terrain is not reshaped. Buildings are fitted to the ground as mapped ones are, and a model
   stands on the ground at its origin or on its footprint's highest, mean or lowest ground.
 - Cleared roads leave their grading: the ground stays leveled where the road ran. Bridges,
-  tunnels, railways and runways are never cut, and traffic turns around at the new dead ends.
+  tunnels, railways, runways and taxiways are never cut, and traffic turns around at the new dead
+  ends.
+- An airport's stands and jet bridges go whole with the cleared buildings, with the aircraft and
+  equipment round them. `view.survey` lists neither, so they do not keep a site from fitting.
 - From high altitude a generated building is a plain block in a neutral color, as every building
   is at that distance.
 - Vehicles the host owns elsewhere are not moved out of the way of a building that appears.
@@ -1562,6 +1589,7 @@ A patch with `vegetation: { kind: "wood" }` also supplies woodland to the worldg
 For an orchard, set `kind` to `"orchard"`, choose a `crop` from the ecology catalog, and give
 `rowAngle` in degrees from east towards south in the range [0, 180). The renderer preserves the
 field's identity across tile boundaries and uses the existing crop spacing and plant variants.
+The patch cover's color is the planting's own, of its leaves rather than of the soil between rows.
 List a generalized source class such as `garden` in `overlapClasses` to replace its cover only
 within the planted outline. Keep the source footprint, photo date and planting approximations
 in the site's review.
@@ -1575,6 +1603,16 @@ Use `vegetation: { kind: "authored" }` where a placed model supplies the crop or
 The patch paints the soil on the existing terrain and suppresses inferred planting for the
 listed `overlapClasses` inside its outline. Stekník's hop trellises use separate soil covers
 for the bare and planted fields within their mapped boundaries.
+
+Planting rules match a cover's name word by word, so name a cover that must stay bare without
+`garden`, `park`, `wood`, `grass` or another planted class: a cover called `book_garden_pavers`
+is planted as a garden.
+Paved classes match too: `plaza`, `square`, `pedestrian`, `pavement`, `footway`, `sidewalk` or
+`parking` anywhere in the name lays that paving over the patch, whatever its color.
+
+A patch's edge is drawn as natural ground's is, ragged over about 9 m. Set `edge: "crisp"` where
+the real one is a line, as round a parterre's lawns or a raked court. Chenonceau's gardens are
+laid this way: gravel first, then each clipped lawn on it.
 
 The world-explorer sample builds the worldgen collection as a small style core plus regional
 model archives. All material graphs, style documents, asset sidecars and catalogs remain in
@@ -2693,13 +2731,18 @@ with `composeEarthGroundGrading(semantic.roadGrading, airportGrading)`. See
 [Road grading](surface-rendering.md#road-grading). Streets the map gives no width to are also
 fitted between the buildings that line them, narrower or wider, so a town of narrow streets does
 not have its houses standing in the road and a suburb's streets have room to park; the United
-States and Canada have a table of widths of their own. `streetFit: false` draws every street at its class width (see
+States and Canada have a table of widths of their own. Where a package's built-up evidence shows
+open country, main roads are drawn with two lanes, as most are. `streetFit: false` draws every street at its class width (see
 [Street widths](surface-rendering.md#street-widths)).
+Country roads have mown verges and rivers rough banks, wider where a country's roads were laid out
+in wide reserves (see [Roadsides](surface-rendering.md#roadsides)).
 
 The `molen.earth` content pack supplies a lazy worldwide runway catalog and a detailed Boeing
 Field layout. Both Earth hosts use measured runway endpoints and widths, draw runway numbers,
 thresholds and centre lines, and keep airport pavement visible from flight altitude. Mapped
-taxiways and aprons have airport markings; airside areas do not become car parks or city streets.
+taxiways and aprons have airport markings; airside areas do not become car parks or city streets,
+and ambient traffic keeps off the airfield's own roads
+([The transport network](ambient-life.md#the-transport-network)).
 Where runways cross, the wider (or, as wide, the longer) runway's pavement and markings carry on
 through the crossing and the other's markings stop at its edges; overlapping runways, taxiways
 and mapped apron, taxiway and runway areas each lie a few millimetres apart, so no two share a
@@ -2767,7 +2810,44 @@ disable automatic parking. Hosts composing their own loop can use `planAirportAp
 `EarthAirportPopulation` with callbacks into their aircraft world.
 
 Apron population ships for Boeing Field and the large and medium airports whose aprons
-OpenStreetMap maps. Small airports, and airports without mapped aprons, keep their runways only:
-catalog records never invent parking ground. The **Living places** picker also offers
+OpenStreetMap maps, and at every airport with mapped stands (below). An airport with neither keeps
+its runways only: catalog records never invent parking ground. The **Living places** picker also offers
 flight-school briefing and cargo handling at Boeing Field; these ground scenes reserve space
 beside the boardable fleet.
+
+### Terminals, stands and ground equipment
+
+A basemap says a terminal is a building like any other and a jet bridge a narrow one. The earth
+pack's facility records (`content/earth/airports/facilities`, inferred from OpenStreetMap) say
+which of the map's buildings is what, and `withEarthAirports` writes that into the semantic tiles
+before anything draws them. A view with the `molen.earth` and `molen.worldgen.default` packs needs
+no option for it. Airports of every size are drawn, each with what it has:
+
+| Part | Drawn as |
+| --- | --- |
+| Terminals and piers | Glazed curtain walls over a service level (`molen.worldgen.airport.terminal`, `.pier`), with taller departures halls standing out of the roof of a large terminal; plainer regional and small ones for smaller airports |
+| Hangars, cargo buildings, airfield sheds | Metal-clad sheds; a hangar has its doors on the side its apron is |
+| Parking garages | Open decks (the `parking` use), with the map's storeys or inferred ones |
+| Control tower | A shaft and a glazed cab of the tower's height |
+| Jet bridges | Rotunda, telescoping tunnel, wheels and a cab square to the aircraft's forward left door, higher for a wide-body |
+| Stands | Lead-in line, and the ground round it paved where the map has no apron |
+| Aircraft | At a fixed share of the stands, by the wingspan the stand has room for. The nearest twelve within 1.8 km can be boarded; the rest, out to 6 km, are plain shapes |
+| Ground equipment | Belt or container loaders, baggage trains, fuel and catering trucks, ground power, stairs and buses where there is no bridge, cones |
+| The rest | Floodlight masts, windsocks |
+
+These are generic buildings on mapped footprints: no airport is modeled, heights the map lacks are
+inferred, and which stands are taken, by what, is invented (the same on every visit). An airport
+OpenStreetMap maps sparsely has less.
+
+At some stands with clear ground on the aircraft's right the crew is at work: people, baggage or
+container trains and a fuel truck play as a data-only scene (`airside-turnaround`,
+`airside-turnaround-wide` in the `molen.dioramas` pack; see [Dioramas](dioramas.md)) in place of
+the still vehicles. They take slots of the view's `dioramas.maxActive`, nearest first, within
+420 m. Without that pack, with `dioramas: { maxActive: 0 }` or with `airportTraffic: false` those
+stands have the still equipment like any other.
+
+A host composing its own loop passes `{ turnrounds: true }` as the third argument of
+`withEarthAirports` only if it plays the scenes, reads the records with
+`content.airports.facilitiesIn(bounds)`, plans the aircraft with `planAirportStands`, and gets
+everything standing near the observer from `EarthAirportPopulationHost.show`, whose list
+`EarthAirportTurnrounds` turns into scenes in the host's `view.dioramas`.

@@ -1,4 +1,5 @@
-/** One continuous skin over a body's rings, shared by the F-14D, F-15C and F/A-18C. */
+/** One continuous skin over a body's rings, shared by the F-14D, F-15C and F/A-18C; and over open
+ * strips that share their edges, for bodies that divide into trunks (the Rafale C). */
 import { smoothSurface } from '../surface-normals.mjs';
 import { T } from './mesh-kit.mjs';
 
@@ -57,6 +58,48 @@ export function ruledSkin(d, rings, material, { crease = 40 } = {}) {
   // Every panel turns the same way round its ring, so one decision faces the whole skin outward.
   // Deciding panel by panel would leave opposed neighbours, whose normals cannot be shared.
   if (outward < 0) for (const { points } of triangles) points.reverse();
+  shadeTogether(d, triangles, crease);
+}
+/**
+ * Skin over several open strips, smoothed as one surface. A strip is `{ rows, material, flip }`:
+ * rows of 3D points, each row as long as the one before it, facing out of the side from which the
+ * rows run to the left and the points down (`flip` turns it round, for a mirrored strip).
+ * `material` is one material, or (row, point) => material, null where the strip is open. Strips
+ * that share an edge must share its points.
+ */
+export function stripSkin(d, strips, { crease = 40 } = {}) {
+  const triangles = [];
+  for (const { rows, material, flip = false } of strips) {
+    const paintAt = typeof material === 'function' ? material : () => material;
+    for (let i = 0; i < rows.length - 1; i++)
+      for (let j = 0; j < rows[i].length - 1; j++) {
+        const paint = paintAt(i, j);
+        if (!paint) continue;
+        const [a, b, c, e] = [rows[i][j], rows[i + 1][j], rows[i + 1][j + 1], rows[i][j + 1]].map(
+          (p) => new T.Vector3(...p),
+        );
+        // The shorter diagonal, so both sides of a symmetric body bend the same way.
+        const split =
+          a.distanceToSquared(c) <= b.distanceToSquared(e) + 1e-9
+            ? [
+                [a, e, c],
+                [a, c, b],
+              ]
+            : [
+                [a, e, b],
+                [e, c, b],
+              ];
+        for (const points of split) {
+          const normal = points[1].clone().sub(points[0]).cross(points[2].clone().sub(points[0]));
+          if (normal.lengthSq() < 1e-14) continue;
+          triangles.push({ points: flip ? points.reverse() : points, paint });
+        }
+      }
+  }
+  shadeTogether(d, triangles, crease);
+}
+/** Add triangles to the kit with one set of smooth normals, split only by material. */
+function shadeTogether(d, triangles, crease) {
   const geometry = new T.BufferGeometry();
   geometry.setAttribute(
     'position',

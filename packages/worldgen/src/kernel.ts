@@ -166,6 +166,8 @@ export type {
   ScatterLod,
   ScatterPopulation,
   ScatterRule,
+  ScatterStand,
+  ScatterStandCrown,
   ScatterStreetTrees,
   ScatterSurfaceSeason,
   ScatterTint,
@@ -183,6 +185,20 @@ export {
   unit01,
   WORLDGEN_SEED_SCHEME,
 } from './kernel/seed';
+export type { StandCrown, StandPatch, StandSet } from './kernel/stands';
+export {
+  STAND_REGIONS,
+  STAND_STRIDE,
+  STAND_TYPES,
+  standAcross,
+  standBit,
+  standCrownHash,
+  standCrowns,
+  standEdges,
+  standGround,
+  standPatchAt,
+  standTurned,
+} from './kernel/stands';
 export type { Stoop } from './kernel/stoops';
 export { validateStylePack } from './kernel/stylepack-schema';
 export type {
